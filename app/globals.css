@@ -6,7 +6,7 @@
 /* MEC responsive mega header */
 .mec-header{position:fixed;inset:0 0 auto;z-index:40;background:rgba(251,250,245,.96);backdrop-filter:blur(14px)}
 .mec-announcement{height:32px;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--lime);font-size:10px;font-weight:900;letter-spacing:.11em;text-transform:uppercase}
-.mec-header-inner{width:calc(100% - clamp(28px,4vw,72px));max-width:none;height:86px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:clamp(18px,1.8vw,34px);position:relative}
+.mec-header-inner{width:calc(100% - clamp(56px,8vw,144px));max-width:none;height:86px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:clamp(18px,1.8vw,34px);position:relative}
 .mec-header-brand{justify-self:start;display:flex;align-items:center;gap:10px;min-width:max-content;max-width:none!important;white-space:nowrap;color:#3f3f3f}
 .mec-wordmark{max-width:none!important}
 .mec-desktop-nav{justify-self:start;min-width:0}
