@@ -18,7 +18,7 @@
 .mec-call-link{display:inline-flex;align-items:center;gap:7px;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;color:var(--ink)}
 .mec-apply-link{min-height:44px;margin-right:4px;padding:0 19px;display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:white;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;box-shadow:4px 4px 0 var(--lime);white-space:nowrap;transition:.2s}
 .mec-apply-link:hover{transform:translateY(-2px)}
-.mec-nav-link,.mec-nav-trigger{border-radius:0!important;background:transparent!important;padding-inline:8px!important;font-family:Arial,Helvetica,sans-serif!important;font-size:12px!important;font-weight:800!important;text-transform:uppercase;letter-spacing:.06em}
+.mec-nav-link,.mec-nav-trigger{border-radius:0!important;background:transparent!important;padding-inline:8px!important;font-family:Arial,Helvetica,sans-serif!important;font-size:12px!important;font-weight:800!important;text-transform:none;letter-spacing:.04em}
 .mec-header-actions svg{width:18px;height:18px}
 .mec-nav-link:hover,.mec-nav-trigger:hover{color:#668000!important}
 .mec-menu-button{color:var(--ink);background:transparent!important}
