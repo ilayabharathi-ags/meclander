@@ -9,16 +9,10 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from '@/components/ui/navigation-menu';
-import { ArrowRight, Menu, MoveRight, Phone, X } from 'lucide-react';
+import { ArrowRight, Menu, MoveRight, X } from 'lucide-react';
 import { useState } from 'react';
 
 const navigationItems = [
-  {
-    title: 'About',
-    href: '#about',
-    description: '',
-    items: [],
-  },
   {
     title: 'Programs',
     description: 'Six future-focused engineering degrees built for the AI era.',
@@ -77,12 +71,6 @@ export function Header1() {
 
   return (
     <header className="mec-header">
-      <div className="mec-announcement">
-        <span>2026 admissions now open</span>
-        <span aria-hidden="true">•</span>
-        <strong>TNEA Code 1203</strong>
-      </div>
-
       <div className="mec-header-inner shell">
         <a className="mec-header-brand" href="#top" aria-label="Madras Engineering College home">
           <img className="mec-logo-mark" src="/mec-shield.png" alt="" aria-hidden="true" />
@@ -130,7 +118,6 @@ export function Header1() {
         </div>
 
         <div className="mec-header-actions">
-          <a className="mec-call-link" href="tel:+917002080020"><Phone className="size-4" /> <span>+91 70020 80020</span></a>
           <a className="mec-apply-link" href="#apply">Apply now <ArrowRight className="size-4" /></a>
           <Button
             variant="ghost"
