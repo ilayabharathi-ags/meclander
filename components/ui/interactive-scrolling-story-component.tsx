@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 
 const slides = [
   {
@@ -35,43 +35,11 @@ const slides = [
 
 export function ScrollingFeatureShowcase() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const section = sectionRef.current;
-        if (!section) return;
-        const rect = section.getBoundingClientRect();
-        const travel = Math.max(section.offsetHeight - window.innerHeight, 1);
-        const progress = Math.min(0.999, Math.max(0, -rect.top / travel));
-        setActiveIndex(Math.min(slides.length - 1, Math.floor(progress * slides.length)));
-      });
-    };
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
-  }, []);
-
-  const jumpTo = (index: number) => {
-    const section = sectionRef.current;
-    if (!section) return;
-    const start = window.scrollY + section.getBoundingClientRect().top;
-    const travel = section.offsetHeight - window.innerHeight;
-    window.scrollTo({ top: start + (travel * index) / slides.length + 2, behavior: "smooth" });
-  };
 
   return (
-    <section ref={sectionRef} className="relative h-[240svh] bg-white font-sans" aria-label="The MEC learning journey">
+    <section className="relative bg-white font-sans" aria-label="The MEC learning journey">
       <div
-        className="sticky top-0 h-svh w-full overflow-hidden transition-colors duration-700"
+        className="min-h-[680px] w-full overflow-hidden transition-colors duration-700 md:h-[760px]"
         style={{ backgroundColor: slides[activeIndex].color }}
       >
         <div className="mx-auto grid h-full w-full max-w-[1600px] md:grid-cols-2">
@@ -80,7 +48,7 @@ export function ScrollingFeatureShowcase() {
               {slides.map((slide, index) => (
                 <button
                   key={slide.eyebrow}
-                  onClick={() => jumpTo(index)}
+                  onClick={() => setActiveIndex(index)}
                   className={`h-1 rounded-full bg-black transition-all duration-500 ${index === activeIndex ? "w-12 opacity-80" : "w-6 opacity-20 hover:opacity-40"}`}
                   aria-label={`Show ${slide.eyebrow}`}
                 />
@@ -111,7 +79,7 @@ export function ScrollingFeatureShowcase() {
               backgroundSize: "3.5rem 3.5rem",
             }}
           >
-            <div className="relative h-[78svh] w-[62%] overflow-hidden rounded-3xl border-4 border-black/5 shadow-2xl">
+            <div className="relative h-[640px] w-[62%] overflow-hidden rounded-3xl border-4 border-black/5 shadow-2xl">
               <div className="absolute inset-0 transition-transform duration-700 ease-[cubic-bezier(.25,1,.5,1)]" style={{ transform: `translateY(-${activeIndex * 100}%)` }}>
                 {slides.map((slide) => (
                   <div key={slide.title} className="h-full w-full">
