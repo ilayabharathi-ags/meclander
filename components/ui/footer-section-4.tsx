@@ -70,9 +70,9 @@ export default function Footer4() {
               <rect width="100%" height="100%" filter="url(#mec-footer-noise)" />
             </svg>
 
-            <div className="relative z-10 flex items-center gap-3">
-              <img src="/mec-shield.png" alt="MEC crest" className="size-14 object-contain" />
-              <div className="text-sm font-black uppercase leading-tight tracking-[-0.02em]">Madras<br />Engineering College</div>
+            <div className="relative z-10 flex items-center gap-4">
+              <img src="/mec-shield.png" alt="MEC crest" className="h-20 w-auto shrink-0 object-contain md:h-24" />
+              <div className="whitespace-nowrap text-sm font-black uppercase tracking-[-0.025em] sm:text-base lg:text-lg">Madras Engineering College</div>
             </div>
 
             <div className="relative z-10">
