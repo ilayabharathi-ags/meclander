@@ -54,7 +54,7 @@ export default function Footer4() {
   };
 
   return (
-    <footer id="contact" className="bg-neutral-100 px-[var(--mec-page-gutter)] py-12 font-sans text-neutral-950">
+    <footer id="contact" className="!bg-white px-[var(--mec-page-gutter)] py-12 font-sans !text-neutral-950">
       <motion.div
         className="mx-auto max-w-7xl"
         initial="hidden"
