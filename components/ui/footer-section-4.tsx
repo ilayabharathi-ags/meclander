@@ -54,9 +54,10 @@ export default function Footer4() {
   };
 
   return (
-    <footer id="contact" className="!bg-white px-[var(--mec-page-gutter)] py-12 font-sans !text-neutral-950">
+    <footer id="contact" className="!bg-white py-12 font-sans !text-neutral-950">
       <motion.div
-        className="mx-auto w-full max-w-none"
+        className="mx-auto max-w-none"
+        style={{ width: "calc(100% - (2 * var(--mec-page-gutter)))" }}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-100px" }}
