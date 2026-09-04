@@ -9,6 +9,7 @@ import ExperienceGap from '@/components/ui/experience-gap';
 import { Stats } from '@/components/ui/statistics-card';
 import { ElasticGallery } from '@/components/ui/elastic-gallery';
 import ProgramUpdates from '@/components/ui/v-accordion-10';
+import { ScrollingFeatureShowcase } from '@/components/ui/interactive-scrolling-story-component';
 import { ArrowRight, Check, Download, Landmark, MessageCircle, Phone, ShieldCheck } from 'lucide-react';
 
 export default function Home() {
@@ -88,6 +89,7 @@ export default function Home() {
       </section>
       <Stats />
       <ExperienceGap />
+      <ScrollingFeatureShowcase />
       <ElasticGallery />
       <ProgramUpdates />
       <a
