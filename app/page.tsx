@@ -13,6 +13,7 @@ import { ScrollingFeatureShowcase } from '@/components/ui/interactive-scrolling-
 import MecIntegrationShowcase from '@/components/ui/integration-showcase';
 import StackFeatureSection from '@/components/ui/stack-feature-section';
 import FeatureSections from '@/components/ui/feature-sections';
+import Footer4 from '@/components/ui/footer-section-4';
 import { ArrowRight, Check, Download, Landmark, MessageCircle, Phone, ShieldCheck } from 'lucide-react';
 
 export default function Home() {
@@ -98,6 +99,7 @@ export default function Home() {
       <MecIntegrationShowcase />
       <StackFeatureSection />
       <FeatureSections />
+      <Footer4 />
       <a
         className="mec-whatsapp"
         href="https://wa.me/917002080020"
