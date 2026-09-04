@@ -69,7 +69,7 @@ export function ScrollingFeatureShowcase() {
   };
 
   return (
-    <section ref={sectionRef} className="relative h-[400svh] bg-white font-sans" aria-label="The MEC learning journey">
+    <section ref={sectionRef} className="relative h-[240svh] bg-white font-sans" aria-label="The MEC learning journey">
       <div
         className="sticky top-0 h-svh w-full overflow-hidden transition-colors duration-700"
         style={{ backgroundColor: slides[activeIndex].color }}
