@@ -39,7 +39,7 @@ export function ScrollingFeatureShowcase() {
   return (
     <section className="relative bg-white font-sans" aria-label="The MEC learning journey">
       <div
-        className="min-h-[680px] w-full overflow-hidden transition-colors duration-700 md:h-[760px]"
+        className="h-svh min-h-[680px] w-full overflow-hidden transition-colors duration-700"
         style={{ backgroundColor: slides[activeIndex].color }}
       >
         <div className="mx-auto grid h-full w-full max-w-[1600px] md:grid-cols-2">
@@ -79,7 +79,7 @@ export function ScrollingFeatureShowcase() {
               backgroundSize: "3.5rem 3.5rem",
             }}
           >
-            <div className="relative h-[640px] w-[62%] overflow-hidden rounded-3xl border-4 border-black/5 shadow-2xl">
+            <div className="relative h-[78svh] w-[62%] overflow-hidden rounded-3xl border-4 border-black/5 shadow-2xl">
               <div className="absolute inset-0 transition-transform duration-700 ease-[cubic-bezier(.25,1,.5,1)]" style={{ transform: `translateY(-${activeIndex * 100}%)` }}>
                 {slides.map((slide) => (
                   <div key={slide.title} className="h-full w-full">
