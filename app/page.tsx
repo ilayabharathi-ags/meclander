@@ -8,6 +8,7 @@ import TableSubscriptions from '@/components/ui/table-subscriptions';
 import ExperienceGap from '@/components/ui/experience-gap';
 import { Stats } from '@/components/ui/statistics-card';
 import { ElasticGallery } from '@/components/ui/elastic-gallery';
+import ProgramUpdates from '@/components/ui/v-accordion-10';
 import { ArrowRight, Check, Download, Landmark, MessageCircle, Phone, ShieldCheck } from 'lucide-react';
 
 export default function Home() {
@@ -88,6 +89,7 @@ export default function Home() {
       <Stats />
       <ExperienceGap />
       <ElasticGallery />
+      <ProgramUpdates />
       <a
         className="mec-whatsapp"
         href="https://wa.me/917002080020"
