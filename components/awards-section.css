@@ -1,0 +1,68 @@
+.awards-heading {
+  max-width:1265px;
+  margin:0;
+  color:#172014;
+  font-size:clamp(55px,7.25vw,106px);
+  line-height:1.13;
+  font-weight:500;
+  letter-spacing:-.065em;
+  text-wrap:balance;
+}
+.awards-heading em {
+  position:relative;
+  z-index:0;
+  display:inline-block;
+  font-style:normal;
+  white-space:nowrap;
+}
+.awards-heading em::after {
+  content:'';
+  position:absolute;
+  z-index:-1;
+  bottom:.055em;
+  left:-.04em;
+  right:-.04em;
+  height:.36em;
+  background:#d8ff80;
+  border-radius:2px;
+  transform:rotate(-2deg);
+}
+@media(max-width:600px) {
+  .awards-heading { font-size:clamp(46px,10vw,62px); }
+}
+
+.awards-section {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-height:100svh;
+  padding:100px var(--mec-page-gutter);
+  background:#fff;
+}
+.awards-section-header { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; width:100%; }
+.awards-showcase {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  width:100%;
+  max-width:1120px;
+  margin:72px auto 0;
+  padding:0;
+  list-style:none;
+}
+.awards-entry { min-width:0; text-align:center; padding:12px 40px; color:#172014; }
+.awards-entry + .awards-entry { border-left:1px solid #e4e8df; }
+.awards-entry-mark { display:grid; place-items:center; width:64px; height:64px; margin:0 auto 20px; background:#eff8dc; border-radius:50%; }
+.awards-entry-mark svg { width:34px; height:34px; color:#526a2b; }
+.awards-entry-level { margin:0 0 10px; font-size:11px; text-transform:uppercase; letter-spacing:.16em; font-weight:600; color:#747b6c; }
+.awards-entry h3 { margin:0; font-size:clamp(36px,3.6vw,52px); line-height:1.1; font-weight:500; letter-spacing:-.055em; }
+.awards-entry-name { margin:18px 0 0; font-size:17px; line-height:1.5; color:#535e49; }
+.awards-entry-meta { display:flex; align-items:center; justify-content:center; gap:10px; margin-top:26px; font-size:12px; color:#858b7f; }
+.awards-entry-meta span + span::before { content:'·'; margin-right:10px; }
+@media(max-width:900px) { .awards-entry { padding-inline:20px; } }
+@media(max-width:640px) {
+  .awards-section { padding-block:64px; }
+  .awards-showcase { max-width:400px; grid-template-columns:1fr; margin-top:40px; }
+  .awards-entry { padding:32px 12px; }
+  .awards-entry + .awards-entry { border-left:0; border-top:1px solid #e4e8df; }
+  .awards-entry-meta { margin-top:20px; }
+}

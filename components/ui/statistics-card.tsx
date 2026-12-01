@@ -6,12 +6,14 @@ import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
 const chartData = [
-  { value: 35, label: 'Theory only', className: 'bg-[#ff7a59]', delay: 0.15 },
-  { value: 44, label: 'Case studies', className: 'bg-[#f2b84b] text-[#11110f]', delay: 0.22 },
-  { value: 52, label: 'Standard labs', className: 'bg-[#8b6ee8]', delay: 0.3 },
-  { value: 68, label: 'Industry exposure', className: 'bg-[#25bdb1]', delay: 0.38 },
-  { value: 80, label: 'Portfolio work', className: 'bg-[#52a7ff]', delay: 0.46 },
-  { value: 92, label: 'MEC build-first', className: 'bg-[#caff3d] text-[#11110f]', showToolTip: true, delay: 0.54 },
+  { value: 35, label: 'Semester 1', className: 'bg-[#ff7a59]', delay: 0.15 },
+  { value: 44, label: 'Semester 2', className: 'bg-[#f2b84b] text-[#11110f]', delay: 0.22 },
+  { value: 52, label: 'Semester 3', className: 'bg-[#8b6ee8]', delay: 0.3 },
+  { value: null, label: 'Semester 4', className: 'bg-[#db87cc]', delay: 0.34 },
+  { value: 68, label: 'Semester 5', className: 'bg-[#25bdb1]', delay: 0.38 },
+  { value: null, label: 'Semester 6', className: 'bg-[#48c5db]', delay: 0.42 },
+  { value: 80, label: 'Semester 7', className: 'bg-[#52a7ff]', delay: 0.46 },
+  { value: 92, label: 'Semester 8', className: 'bg-[#caff3d] text-[#11110f]', showToolTip: true, delay: 0.54 },
 ];
 
 const candyPattern = {
@@ -42,13 +44,15 @@ export function Stats() {
   );
 }
 
-function BarChart({ value, label, className = '', showToolTip = false, delay = 0 }: { value: number; label: string; className?: string; showToolTip?: boolean; delay?: number }) {
+function BarChart({ value, label, className = '', showToolTip = false, delay = 0 }: { value: number | null; label: string; className?: string; showToolTip?: boolean; delay?: number }) {
   return (
     <div className="group relative flex h-full w-full flex-col">
-      <div className="relative min-h-0 flex-1 overflow-hidden rounded-[26px] sm:rounded-[40px]" style={candyPattern}>
-        <motion.div initial={{ opacity: 0, scaleY: 0 }} whileInView={{ opacity: 1, scaleY: 1 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.65, type: 'spring', damping: 20, delay }} style={{ height: `${value}%`, transformOrigin: 'bottom' }} className={cn('absolute bottom-0 w-full rounded-[26px] bg-[#11110f] p-2 text-white sm:rounded-[40px] sm:p-3', className)}>
+      <div className="relative min-h-0 flex-1 overflow-hidden rounded-3xl" style={candyPattern}>
+        {value !== null && (
+        <motion.div initial={{ opacity: 0, scaleY: 0 }} whileInView={{ opacity: 1, scaleY: 1 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.65, type: 'spring', damping: 20, delay }} style={{ height: `${value}%`, transformOrigin: 'bottom' }} className={cn('absolute bottom-0 w-full rounded-3xl bg-[#11110f] p-2 text-white sm:p-3', className)}>
           <div className="flex h-12 w-full items-center justify-center rounded-full bg-white/15 text-sm font-black tracking-tight sm:h-16 sm:text-lg"><NumberFlow value={value} suffix="%" /></div>
         </motion.div>
+        )}
       </div>
 
       {showToolTip && <motion.div initial={{ opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: delay + 0.35 }} className="absolute bottom-[94%] left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-lg bg-[#11110f] px-3 py-2 text-xs font-black uppercase tracking-[.08em] text-white after:absolute after:left-1/2 after:top-full after:-translate-x-1/2 after:border-4 after:border-transparent after:border-t-[#11110f]">MEC approach</motion.div>}

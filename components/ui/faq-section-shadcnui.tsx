@@ -48,7 +48,7 @@ export function FAQSection() {
   const baseId = useId();
 
   return (
-    <section className="flex min-h-screen w-full items-center bg-white px-4 py-24">
+    <section className="home-faq-section flex min-h-screen w-full items-center bg-white px-4 py-24">
       <div className="mx-auto w-full max-w-4xl">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -67,10 +67,11 @@ export function FAQSection() {
           >
             <HelpCircle className="h-8 w-8 text-[var(--muted-foreground)]" aria-hidden="true" />
           </motion.div>
+          <p className="home-section-label">Questions & answers</p>
           <h2 className="mb-4 text-3xl font-semibold tracking-[-0.04em] sm:text-4xl md:text-5xl">
-            Frequently Asked Questions
+            Frequently Asked<br /><span className="home-heading-highlight">Questions</span>
           </h2>
-          <p className="text-sm text-[var(--foreground)]/70 sm:text-base md:text-lg">
+          <p className="home-intro-description text-sm text-[var(--foreground)]/70 sm:text-base md:text-lg">
             Everything you need to know about our library
           </p>
         </motion.div>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+  <defs>
+    <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse">
+      <path d="M 56 0 L 0 0 0 56" fill="none" stroke="#000000" stroke-opacity="0.1" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="2048" height="2048" fill="#ffffff" />
+  <rect width="2048" height="2048" fill="url(#grid)" />
+</svg>

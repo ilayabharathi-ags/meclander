@@ -1,15 +1,33 @@
 "use client";
 
-import * as React from "react";
-import { motion } from "framer-motion";
-import { cn } from "@/lib/utils";
+// components/ui/integration-showcase.tsx
 
+import * as React from 'react';
+import { motion, stagger, type Variants } from 'framer-motion';
+import Image from 'next/image';
+import { cn } from '@/lib/utils'; // Assuming you have a `cn` utility from shadcn
+
+/**
+ * Type definition for a single integration item.
+ * @property {string} name - The name of the integration (e.g., "Notion").
+ * @property {string} description - A brief description of the integration.
+ * @property {string} iconSrc - The URL for the integration's icon.
+ */
 export interface Integration {
   name: string;
   description: string;
   iconSrc: string;
 }
 
+/**
+ * Props for the IntegrationShowcase component.
+ * @property {string} title - The main heading. Use `~` to wrap the word you want to highlight (e.g., "Connect your ~favorite~ tools").
+ * @property {string} subtitle - The descriptive text below the title.
+ * @property {string} illustrationSrc - The URL for the decorative illustration.
+ * @property {string} illustrationAlt - Alt text for the illustration.
+ * @property {Integration[]} integrations - An array of integration objects to display in the grid.
+ * @property {string} [className] - Optional additional class names for the container.
+ */
 export interface IntegrationShowcaseProps {
   title: string;
   subtitle: string;
@@ -19,88 +37,113 @@ export interface IntegrationShowcaseProps {
   className?: string;
 }
 
-function HighlightedTitle({ text }: { text: string }) {
-  const parts = text.split("~");
+// Function to parse the title and wrap the highlighted word in a span
+const HighlightedTitle = ({ text }: { text: string }) => {
+  const parts = text.split(/~/);
   return (
-    <h2 className="text-4xl font-semibold leading-[1.02] tracking-[-0.04em] text-neutral-950 md:text-6xl">
-      {parts.map((part, index) => index === 1 ? (
-        <span key={`${part}-${index}`} className="relative whitespace-nowrap">
-          <span className="relative z-10">{part}</span>
-          <svg aria-hidden="true" viewBox="0 0 418 42" className="absolute -bottom-1.5 left-0 h-3 w-full text-lime-300" preserveAspectRatio="none">
-            <path d="M2 25C83 3 170 4 251 19c59 11 107 17 165 3" fill="none" stroke="currentColor" strokeWidth="16" strokeLinecap="round" />
-          </svg>
-        </span>
-      ) : <React.Fragment key={`${part}-${index}`}>{part}</React.Fragment>)}
+    <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+      {parts.map((part, index) =>
+        index % 2 === 1 ? (
+          <span key={index} className="relative whitespace-nowrap">
+            <span className="relative">{part}</span>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 418 42"
+              className="absolute -bottom-1.5 left-0 h-auto w-full text-primary"
+              preserveAspectRatio="none"
+            >
+              <path
+                d="M203.371.916c-26.013-2.078-76.686 1.98-114.243 8.919-37.556 6.939-78.622 17.103-122.256 28.703-43.633 11.6-4.984 14.306 43.123 7.021 48.107-7.285 93.638-16.096 146.446-17.742 52.808-1.646 105.706 5.429 158.649 14.13 52.943 8.701 105.886 19.342 158.826 29.483 52.94 10.141 52.94 10.141-11.41-19.043C371.18 14.363 322.753 5.488 281.339 2.143 239.925-1.201 203.371.916 203.371.916z"
+                fill="currentColor"
+              />
+            </svg>
+          </span>
+        ) : (
+          part
+        ),
+      )}
     </h2>
   );
-}
+};
 
-export const IntegrationShowcase = React.forwardRef<HTMLElement, IntegrationShowcaseProps>(
-  ({ title, subtitle, illustrationSrc, illustrationAlt, integrations, className }, ref) => (
-    <section ref={ref} className={cn("w-full bg-white px-[var(--mec-page-gutter)] py-24 font-sans", className)}>
-      <div className="mx-auto max-w-7xl">
-        <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
-          <div className="max-w-3xl">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-neutral-600">Industry ecosystem</p>
+export const IntegrationShowcase = React.forwardRef<
+  HTMLElement,
+  IntegrationShowcaseProps
+>(({ title, subtitle, illustrationSrc, illustrationAlt, integrations, className }, ref) => {
+  // Animation variants for the container and items
+  const containerVariants: Variants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        delayChildren: stagger(0.1),
+      },
+    },
+  };
+
+  const itemVariants: Variants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.5,
+        ease: "easeOut",
+      },
+    },
+  };
+
+  return (
+    <section ref={ref} className={cn('w-full py-16 sm:py-24', className)}>
+      <div className="mx-auto w-full px-[var(--mec-page-gutter)]">
+        {/* Header Section */}
+        <div className="grid grid-cols-1 items-start gap-x-12 gap-y-10 lg:grid-cols-2">
+          <div className="max-w-xl">
             <HighlightedTitle text={title} />
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-neutral-600 md:text-lg">{subtitle}</p>
+            <p className="mt-4 text-base text-muted-foreground sm:text-lg">
+              {subtitle}
+            </p>
           </div>
-          <div className="flex justify-center lg:justify-end">
-            <div className="grid size-52 place-items-center rounded-full bg-neutral-950 p-10 md:size-64">
-              <img src={illustrationSrc} alt={illustrationAlt} className="max-h-full max-w-full object-contain" />
-            </div>
+          <div className="flex items-center justify-center lg:justify-center">
+            <Image unoptimized 
+              width={256}
+              height={256}
+              src={illustrationSrc} 
+              alt={illustrationAlt} 
+              className="w-64 h-auto object-contain"
+            />
           </div>
         </div>
 
+        {/* Integrations Grid */}
         <motion.div
-          className="mt-16 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-          variants={{ hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.07 } } }}
+          className="mt-16 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+          variants={containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={{ once: true, amount: 0.2 }}
         >
           {integrations.map((item) => (
-            <motion.article key={item.name} variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.45 } } }} className="flex items-start gap-4 border-t border-neutral-200 pt-5">
-              <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-neutral-50 p-2">
-                <img src={item.iconSrc} alt={`${item.name} logo`} className="max-h-full max-w-full object-contain" />
+            <motion.div key={item.name} variants={itemVariants} className="flex items-start space-x-4">
+              <div className="flex-shrink-0">
+                <Image unoptimized 
+                  width={32}
+                  height={32}
+                  src={item.iconSrc} 
+                  alt={`${item.name} logo`} 
+                  className="h-8 w-8 object-contain" 
+                />
               </div>
               <div>
-                <h3 className="text-sm font-semibold text-neutral-950">{item.name}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-neutral-500">{item.description}</p>
+                <h3 className="text-sm font-semibold text-foreground">{item.name}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">{item.description}</p>
               </div>
-            </motion.article>
+            </motion.div>
           ))}
         </motion.div>
       </div>
     </section>
-  ),
-);
-
-IntegrationShowcase.displayName = "IntegrationShowcase";
-
-const mecIntegrations: Integration[] = [
-  { name: "HPE", description: "Enterprise systems and infrastructure perspectives.", iconSrc: "/company-logos/hpe.webp" },
-  { name: "Mercedes-Benz", description: "Software-led mobility and complex product systems.", iconSrc: "/company-logos/mercedes-benz.webp" },
-  { name: "Oracle", description: "Data platforms and enterprise application thinking.", iconSrc: "/company-logos/oracle.webp" },
-  { name: "Adobe", description: "Digital products, design systems and creative technology.", iconSrc: "/company-logos/adobe.webp" },
-  { name: "Cisco", description: "Networking, security and connected infrastructure.", iconSrc: "/company-logos/cisco.webp" },
-  { name: "Dell", description: "Modern computing and technology operations.", iconSrc: "/company-logos/dell.png" },
-  { name: "Palo Alto Networks", description: "Cybersecurity principles and resilient systems.", iconSrc: "/company-logos/palo-alto.webp" },
-  { name: "PayPal", description: "Scalable fintech products and payment experiences.", iconSrc: "/company-logos/paypal.webp" },
-  { name: "Red Hat", description: "Open-source engineering and cloud-native systems.", iconSrc: "/company-logos/redhat.webp" },
-  { name: "Salesforce", description: "Enterprise platforms and customer technology.", iconSrc: "/company-logos/salesforce.webp" },
-  { name: "Intel", description: "Compute architecture and performance-led engineering.", iconSrc: "/company-logos/intel.webp" },
-  { name: "Siemens", description: "Industrial software and intelligent automation.", iconSrc: "/company-logos/siemens.webp" },
-];
-
-export default function MecIntegrationShowcase() {
-  return (
-    <IntegrationShowcase
-      title="Learn from the ~systems~ shaping industry."
-      subtitle="MEC connects classroom foundations with the tools, engineering practices and technology contexts used across modern product companies."
-      illustrationSrc="/mec-shield.png"
-      illustrationAlt="Madras Engineering College crest"
-      integrations={mecIntegrations}
-    />
   );
-}
+});
+
+IntegrationShowcase.displayName = 'IntegrationShowcase';

@@ -1,0 +1,28 @@
+.mec-interior .home-feature-hero h2#mec-image-hero-title {
+  max-width: 32rem;
+  margin: 0;
+  font-size: 3rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -.05em;
+  text-align: left;
+}
+
+@media (min-width: 768px) {
+  .mec-interior .home-feature-hero h2#mec-image-hero-title {
+    font-size: 4.5rem;
+  }
+}
+
+.home-feature-hero { font-family:Arial,Helvetica,sans-serif; color:#172014; }
+.home-feature-hero #mec-image-hero-title { color:#172014; font-size:clamp(46px,4vw,76px); font-weight:500; line-height:1.13; letter-spacing:-.065em; }
+.ai-tools-highlight { position:relative; display:inline-block; isolation:isolate; }
+.ai-tools-highlight::after { content:''; position:absolute; z-index:-1; left:-.03em; right:-.03em; bottom:.055em; height:.36em; background:#d8ff80; border-radius:2px; transform:rotate(-2deg); }
+.home-feature-hero p { color:#71786b; }
+.home-feature-hero .ai-tools-badge { border-color:#e0e5da; color:#596250; }
+.home-feature-hero .ai-tools-admissions { min-height:50px; border:1px solid #172014; border-radius:6px; background:#172014; color:white; font-weight:600; }
+.home-feature-hero .ai-tools-admissions svg { color:#caff3d; }
+.home-feature-hero .ai-tools-admissions:hover { background:#33412a; }
+.home-feature-hero .ai-tools-enquire { min-height:50px; border:1px solid #dfe5d8; border-radius:6px; background:white; color:#172014; }
+.home-feature-hero .ai-tools-enquire:hover { background:#f4f7ef; }
+.home-feature-hero a:focus-visible { outline:2px solid #527500; outline-offset:4px; }

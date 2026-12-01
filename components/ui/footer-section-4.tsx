@@ -1,44 +1,60 @@
 "use client";
 
 import { motion, type Variants } from "framer-motion";
-import { Mail, MapPin, Phone } from "lucide-react";
 import { FaInstagram, FaLinkedinIn, FaYoutube } from "react-icons/fa";
 
 const footerLinks = [
   {
     title: "Programs",
     links: [
-      { label: "B.Tech CSE & AI", href: "#programs" },
-      { label: "Curriculum", href: "#curriculum" },
-      { label: "HustleX Sprint", href: "#curriculum" },
-      { label: "Internships", href: "#outcomes" },
+      { label: "Computer Science & Engineering", href: "https://www.madrascollege.ac.in/be-computer-science-engineering" },
+      { label: "Information Technology", href: "https://www.madrascollege.ac.in/btech-information-technology" },
+      { label: "AI & Data Science", href: "https://www.madrascollege.ac.in/btech-artificial-intelligence-data-science" },
+      { label: "AI & Machine Learning", href: "https://www.madrascollege.ac.in/be-cse-artificial-intelligence-machine-learning" },
+      { label: "Cyber Security", href: "https://www.madrascollege.ac.in/be-cse-cyber-security" },
+      { label: "CS + BS", href: "https://www.madrascollege.ac.in/be-computer-science-business-systems" },
+      { label: "Curriculum", href: "/home#curriculum" },
+      { label: "HustleX Sprint", href: "/home#curriculum" },
     ],
   },
   {
     title: "Admissions",
     links: [
-      { label: "Apply Now", href: "#apply" },
-      { label: "Download Brochure", href: "#brochure" },
-      { label: "Scholarships", href: "#faq" },
-      { label: "Admissions FAQ", href: "#faq" },
+      { label: "Contact admissions", href: "/contact-us?interest=Admissions" },
+      { label: "Download Brochure", href: "/home#brochure" },
+      { label: "Ask about applying", href: "/contact-us?interest=Admissions" },
+      { label: "Eligibility", href: "/home#faq" },
+      { label: "Fees", href: "/home#faq" },
+      { label: "Scholarships", href: "/home#faq" },
+      { label: "Education Loans", href: "/home#faq" },
+      { label: "Admissions FAQ", href: "/home#faq" },
     ],
   },
   {
     title: "MEC",
     links: [
-      { label: "About", href: "#about" },
-      { label: "Life at MEC", href: "#campus" },
-      { label: "Industry Network", href: "#outcomes" },
-      { label: "Contact", href: "#contact" },
+      { label: "About", href: "/about" },
+      { label: "Life at MEC", href: "/campus-life" },
+      { label: "Industry Network", href: "/placements" },
+      { label: "Internships", href: "/placements" },
+      { label: "Placement Readiness", href: "/placements" },
+      { label: "Startup++", href: "/startup" },
+      { label: "Student Stories", href: "/campus-life" },
+      { label: "Study Abroad", href: "/study-abroad" },
+      { label: "Contact", href: "/contact-us" },
     ],
   },
   {
-    title: "Connect",
+    title: "Resources",
     links: [
-      { label: "Instagram", href: "#" },
-      { label: "LinkedIn", href: "#" },
-      { label: "YouTube", href: "#" },
-      { label: "WhatsApp", href: "https://wa.me/917002080020" },
+      { label: "Campus Tour", href: "/campus-life" },
+      { label: "Student Life", href: "/campus-life" },
+      { label: "Career Outcomes", href: "/placements" },
+      { label: "Industry Partners", href: "/placements" },
+      { label: "Frequently Asked Questions", href: "/home#faq" },
+      { label: "Mandatory Disclosure", href: "https://www.madrascollege.ac.in/MandatoryDisclosure.pdf" },
+      { label: "Campus Security Audit", href: "https://www.madrascollege.ac.in/campus-security-audit.pdf" },
+      { label: "Visit MEC", href: "https://www.google.com/maps/place/Madras+Engineering+College/@12.9277504,79.9926235,18z" },
     ],
   },
 ];
@@ -54,7 +70,7 @@ export default function Footer4() {
   };
 
   return (
-    <footer id="contact" className="!bg-white py-12 font-sans !text-neutral-950">
+    <footer id="contact" className="!bg-white py-12 font-sans !text-neutral-950 md:py-16">
       <motion.div
         className="mx-auto max-w-none"
         style={{ width: "calc(100% - (2 * var(--mec-page-gutter)))" }}
@@ -70,14 +86,25 @@ export default function Footer4() {
               <rect width="100%" height="100%" filter="url(#mec-footer-noise)" />
             </svg>
 
-            <div className="relative z-10 flex items-center gap-4">
-              <img src="/mec-shield.png" alt="MEC crest" className="h-20 w-auto shrink-0 object-contain md:h-24" />
-              <div className="whitespace-nowrap text-sm font-black uppercase tracking-[-0.025em] sm:text-base lg:text-lg">Madras Engineering College</div>
+            <div className="relative z-10 flex flex-col items-center text-center">
+              <div className="flex items-center justify-center gap-3 whitespace-nowrap uppercase leading-none tracking-[-0.035em]">
+                <img
+                  src="/mec-shield.png"
+                  alt=""
+                  aria-hidden="true"
+                  className="h-12 w-auto shrink-0 object-contain lg:h-14"
+                />
+                <p className="text-[clamp(15px,1.8vw,25px)] font-light">
+                  <strong className="font-black">Madras</strong>{" "}
+                  Engineering College
+                </p>
+              </div>
+
             </div>
 
-            <div className="relative z-10">
+            <div className="relative z-10 flex flex-col items-center text-center">
               <h2 className="max-w-sm text-3xl font-semibold leading-[1.02] tracking-[-0.04em] md:text-4xl">Build what&apos;s next with AI.</h2>
-              <div className="mt-7 flex gap-3">
+              <div className="mt-7 flex justify-center gap-3">
                 {[FaInstagram, FaLinkedinIn, FaYoutube].map((Icon, index) => (
                   <a key={index} href="#" aria-label={["Instagram", "LinkedIn", "YouTube"][index]} className="grid size-10 place-items-center rounded-full bg-black/10 transition hover:bg-black hover:text-white"><Icon className="size-4" /></a>
                 ))}
@@ -93,30 +120,19 @@ export default function Footer4() {
                   <h3 className="text-sm font-semibold text-neutral-950">{section.title}</h3>
                   <ul className="mt-6 space-y-3">
                     {section.links.map((link) => (
-                      <li key={link.label}><a href={link.href} className="text-sm text-neutral-500 transition hover:text-neutral-950">{link.label}</a></li>
+                      <li key={link.label}><a href={link.href} className="break-words text-sm text-neutral-500 transition hover:text-neutral-950">{link.label}</a></li>
                     ))}
                   </ul>
                 </nav>
               ))}
             </div>
 
-            <div className="mt-14 grid gap-8 border-t border-neutral-200 pt-8 lg:grid-cols-[1fr_1.15fr]">
-              <div className="space-y-3 text-sm text-neutral-600">
-                <p className="flex items-start gap-3"><MapPin className="mt-0.5 size-4 shrink-0" />Chennai, Tamil Nadu, India</p>
-                <a href="tel:+917002080020" className="flex items-center gap-3 transition hover:text-black"><Phone className="size-4" />+91 70020 80020</a>
-                <a href="mailto:admissions@madrascollege.ac.in" className="flex items-center gap-3 transition hover:text-black"><Mail className="size-4" />admissions@madrascollege.ac.in</a>
-              </div>
-
-              <div>
-                <h3 className="text-sm font-semibold">Admissions updates</h3>
-                <p className="mt-2 text-sm text-neutral-500">Receive application dates, program news and campus updates.</p>
-                <form className="mt-4 flex flex-col gap-3 sm:flex-row" onSubmit={(event) => event.preventDefault()}>
-                  <label className="sr-only" htmlFor="footer-email">Email address</label>
-                  <input id="footer-email" type="email" required placeholder="Enter your email" className="min-h-11 min-w-0 flex-1 rounded-lg border border-neutral-300 px-4 text-sm outline-none focus:border-neutral-950" />
-                  <button type="submit" className="min-h-11 rounded-lg bg-neutral-950 px-6 text-sm font-semibold text-white transition hover:bg-neutral-800">Subscribe</button>
-                </form>
-              </div>
+            <div className="mt-14">
+              <p className="-mb-5 mt-10 whitespace-nowrap text-center text-[clamp(1.85rem,6.2vw,7rem)] font-semibold leading-none tracking-[-0.04em] text-neutral-200 md:-mb-7">
+                Learn. Lead. Level Up.
+              </p>
             </div>
+
           </motion.div>
         </div>
       </motion.div>

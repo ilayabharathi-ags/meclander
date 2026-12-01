@@ -1,0 +1,43 @@
+.mec-can-scroll {
+  background: #fff;
+  color: #172014;
+  padding: 100px var(--mec-page-gutter) 120px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.mec-can-scroll-header { text-align: center; margin: 0 auto 100px; max-width: 1280px; }
+.mec-can-scroll-header h2 { margin: 0; font-size: clamp(36px, 5.5vw, 80px); }
+.mec-can-scroll-content {
+  --word-height: clamp(88px, 10vw, 140px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 64px);
+  max-width: 1100px;
+  margin: 0 auto;
+  font-size: clamp(40px, 6.8vw, 98px);
+  font-weight: 500;
+  letter-spacing: -.065em;
+  line-height: 1.15;
+}
+.mec-can-scroll-prefix {
+  position: sticky;
+  top: calc(50svh - var(--word-height) / 2);
+  align-self: start;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: var(--word-height);
+  margin: 0;
+}
+.mec-can-scroll-words { list-style: none; margin: 0; padding: 0; min-width: 0; }
+.mec-can-scroll-word { display: flex; align-items: center; min-height: var(--word-height); }
+.mec-can-scroll-word span { background: linear-gradient(transparent 64%, #d8ff80 64%, #d8ff80 94%, transparent 94%); }
+@media (max-width: 600px) {
+  .mec-can-scroll { padding-block: 64px 80px; }
+  .mec-can-scroll-header { margin-bottom: 64px; }
+  .mec-can-scroll-content { --word-height: 88px; font-size: clamp(25px, 6.7vw, 40px); gap: 14px; letter-spacing: -.055em; }
+  .mec-can-scroll-content { grid-template-columns: auto minmax(0, 1fr); width: max-content; max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mec-can-scroll-content { --word-height: 1.6em; }
+  .mec-can-scroll-prefix { position: static; }
+}

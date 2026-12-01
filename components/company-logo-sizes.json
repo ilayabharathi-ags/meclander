@@ -1,0 +1,162 @@
+{
+  "google.svg": {
+    "width": 102,
+    "height": 33
+  },
+  "microsoft-on-white.svg": {
+    "width": 139,
+    "height": 29
+  },
+  "amazon-on-white.svg": {
+    "width": 112,
+    "height": 41
+  },
+  "meta.svg": {
+    "width": 72,
+    "height": 48
+  },
+  "adobe.webp": {
+    "width": 114,
+    "height": 30
+  },
+  "intel.webp": {
+    "width": 72,
+    "height": 47
+  },
+  "salesforce.webp": {
+    "width": 69,
+    "height": 48
+  },
+  "cisco.webp": {
+    "width": 80,
+    "height": 42
+  },
+  "oracle.webp": {
+    "width": 136,
+    "height": 18
+  },
+  "atlassian.webp": {
+    "width": 136,
+    "height": 17
+  },
+  "paypal.webp": {
+    "width": 118,
+    "height": 32
+  },
+  "linkedin.webp": {
+    "width": 116,
+    "height": 29
+  },
+  "dell.png": {
+    "width": 115,
+    "height": 35
+  },
+  "sap.webp": {
+    "width": 83,
+    "height": 41
+  },
+  "qualcomm.webp": {
+    "width": 136,
+    "height": 25
+  },
+  "vmware.webp": {
+    "width": 136,
+    "height": 21
+  },
+  "redhat.webp": {
+    "width": 120,
+    "height": 28
+  },
+  "siemens.webp": {
+    "width": 136,
+    "height": 22
+  },
+  "hpe.webp": {
+    "width": 109,
+    "height": 38
+  },
+  "service-now.webp": {
+    "width": 136,
+    "height": 20
+  },
+  "akamai.webp": {
+    "width": 91,
+    "height": 37
+  },
+  "applied-materials.webp": {
+    "width": 116,
+    "height": 29
+  },
+  "autodesk.svg": {
+    "width": 136,
+    "height": 23
+  },
+  "check-point.png": {
+    "width": 87,
+    "height": 39
+  },
+  "crowdstrike.webp": {
+    "width": 137,
+    "height": 25
+  },
+  "fortinet.webp": {
+    "width": 137,
+    "height": 17
+  },
+  "informatica.png": {
+    "width": 117,
+    "height": 29
+  },
+  "mercedes-benz.webp": {
+    "width": 116,
+    "height": 29
+  },
+  "micron.webp": {
+    "width": 111,
+    "height": 31
+  },
+  "palo-alto.webp": {
+    "width": 136,
+    "height": 25
+  },
+  "sentinelone.webp": {
+    "width": 136,
+    "height": 23
+  },
+  "synopsys.webp": {
+    "width": 126,
+    "height": 29
+  },
+  "texas-instruments.webp": {
+    "width": 105,
+    "height": 39
+  },
+  "thales.webp": {
+    "width": 136,
+    "height": 16
+  },
+  "ibm.svg": {
+    "width": 92,
+    "height": 37
+  },
+  "github.svg": {
+    "width": 112,
+    "height": 30
+  },
+  "dropbox.svg": {
+    "width": 129,
+    "height": 35
+  },
+  "zoom.svg": {
+    "width": 48,
+    "height": 48
+  },
+  "spotify.svg": {
+    "width": 64,
+    "height": 64
+  },
+  "figma.svg": {
+    "width": 48,
+    "height": 48
+  }
+}

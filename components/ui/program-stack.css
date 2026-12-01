@@ -1,0 +1,31 @@
+.program-stack { padding:100px var(--mec-page-gutter); background:#fff; color:#172014; }
+.program-stack-inner { max-width:1120px; margin-inline:auto; }
+.program-stack-header { text-align:center; margin-bottom:60px; }
+.program-stack-header h2 { margin:0; font-size:clamp(55px,7.25vw,106px); line-height:1.13; font-weight:500; letter-spacing:-.065em; text-wrap:balance; }
+.program-stack-header h2 em { position:relative; z-index:0; display:inline-block; font-style:normal; }
+.program-stack-header h2 em::after { content:''; position:absolute; z-index:-1; bottom:.055em; left:-.04em; right:-.04em; height:.36em; background:#d8ff80; border-radius:2px; transform:rotate(-2deg); }
+
+.program-table-wrap { width:100%; max-width:1040px; margin-inline:auto; }
+.program-table { width:100%; border-collapse:collapse; text-align:left; table-layout:fixed; }
+.program-table th,.program-table td { padding:28px 0; vertical-align:middle; }
+.program-table tbody tr { border-bottom:1px solid #e4e8df; }
+.program-table-course { display:flex; align-items:baseline; gap:28px; padding-right:24px; }
+.program-table-number { flex:0 0 24px; color:#8a9183; font-size:12px; font-weight:400; font-variant-numeric:tabular-nums; }
+.program-table-name { color:#172014; font-size:clamp(18px,1.65vw,24px); font-weight:400; line-height:1.45; letter-spacing:-.035em; text-wrap:pretty; }
+.program-table-action { text-align:right; }
+.program-table a { display:inline-flex; align-items:center; justify-content:flex-end; min-height:44px; gap:14px; color:#172014; font-size:13px; font-weight:500; white-space:nowrap; }
+.program-table a svg { box-sizing:content-box; width:18px; height:18px; padding:10px; border-radius:50%; background:#f4f6ef; transition:background .18s; }
+.program-table a:hover svg { background:#d8ff80; }
+.program-table a:hover span { text-decoration:underline; text-underline-offset:4px; }
+.program-table a:focus-visible { outline:2px solid #527500; outline-offset:5px; border-radius:4px; }
+@media(max-width:700px) {
+ .program-stack { padding-block:64px; }
+ .program-stack-header { margin-bottom:44px; }
+ .program-table th,.program-table td { padding-block:22px; }
+ .program-table-course { gap:14px; padding-right:12px; }
+ .program-table-number { flex-basis:18px; }
+ .program-table a span { display:none; }
+ .program-table a svg { width:16px; height:16px; padding:8px; }
+}
+@media(max-width:600px) { .program-stack-header h2 { font-size:clamp(46px,10vw,62px); } }
+@media(prefers-reduced-motion:reduce) { .program-table a svg { transition:none; } }

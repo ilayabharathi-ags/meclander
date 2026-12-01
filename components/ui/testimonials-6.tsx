@@ -25,10 +25,11 @@ const thirdColumn = testimonials.slice(6, 9);
 
 export function TestimonialsSection() {
   return (
-    <section className="relative min-h-screen bg-white py-24">
+    <section className="home-testimonials-section relative min-h-screen bg-white py-24">
       <div className="mx-auto max-w-5xl">
-        <div className="mx-auto flex max-w-sm flex-col items-center justify-center gap-4">
-          <h2 className="text-3xl font-semibold tracking-[-0.04em] lg:text-4xl">What our users say</h2>
+        <div className="mx-auto flex max-w-5xl flex-col items-center justify-center gap-4">
+          <p className="home-section-label">Testimonials</p>
+          <h2 className="text-3xl font-semibold tracking-[-0.04em] lg:text-4xl">What our<br /><span className="home-heading-highlight">users say</span></h2>
           <p className="text-center text-sm text-muted-foreground">See what our customers have to say about us.</p>
         </div>
         <div className={cn("mt-10 flex max-h-160 justify-center gap-6 overflow-hidden", "mask-[linear-gradient(to_bottom,transparent,black_25%,black_75%,transparent)]")}>

@@ -1,0 +1,108 @@
+/* Home-only type and spacing tokens. Keep component layouts and motion independent. */
+.mec-home-page {
+  --home-ink: #172014;
+  --home-muted: #747b6e;
+  --home-highlight: #d8ff80;
+  --home-heading-size: clamp(40px, 6vw, 88px);
+  --home-section-space: clamp(64px, 7.5vw, 100px);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Full-width section titles share one scale; split layouts retain their smaller scale. */
+.mec-home-page :is(.company-showcase > h3, .awards-heading,
+  #learning-comparison-heading, .program-stack-header h2, #mentor-sessions-heading,
+  section[data-home-theme] h2, section[aria-roledescription="carousel"] h2,
+  #activities-heading, .mec-stacking-journey > header h2,
+  .home-faq-section h2, .home-testimonials-section h2, #bootcamps-heading,
+  #collaborators-heading) {
+  font-size: var(--home-heading-size);
+  font-weight: 500;
+  line-height: 1.13;
+  letter-spacing: -.06em;
+  color: var(--home-ink);
+  text-wrap: balance;
+}
+.mec-home-page section[aria-roledescription="carousel"] {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Eyebrow / title / description rhythm. */
+.mec-home-page :is(.home-section-label, .mec-bootcamps-badge,
+  .mec-funding-eyebrow, .mec-career-eyebrow, .mec-admissions-cta-label) {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: .18em;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+.mec-home-page :is(.home-section-description, .home-intro-description) {
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: normal;
+  color: var(--home-muted);
+  margin-top: 24px;
+}
+.mec-home-page .ai-home-redesign header .home-section-label { margin: 0 0 20px; }
+.mec-home-page .mec-admissions-cta .home-section-description { color: #435332; }
+
+/* The same marker depth and angle across all heading implementations. */
+.mec-home-page :is(.home-heading-highlight, .stats-home-highlight,
+  .first-hero h2 em, .company-showcase h3 em, .awards-heading em,
+  .mec-difference-heading h2 em, .program-stack-header h2 em,
+  .mentor-home-highlight, .mec-stacking-journey em,
+  .mec-funding h2 em, .ai-home-redesign h2 span)::after {
+  bottom: .04em;
+  height: .32em;
+  left: -.02em;
+  right: -.02em;
+  border-radius: 2px;
+  background: var(--home-highlight);
+  transform: rotate(-2deg);
+}
+
+/* Regular sections use consistent outer spacing; sticky scenes keep their scroll runway. */
+.mec-home-page :is(.awards-section, .mec-difference, .program-stack,
+  #mentor-sessions, .learning-methodology, .home-faq-section,
+  .home-testimonials-section, .ai-home-redesign, .mec-bootcamps,
+  #placement-program, #study-abroad) {
+  padding-block: var(--home-section-space);
+}
+.mec-home-page :is(.awards-section, .home-faq-section, .home-testimonials-section) { min-height: auto; }
+.mec-home-page .home-faq-section { padding-inline: var(--mec-page-gutter); }
+.mec-home-page :is(.first-hero-actions a, .admissions-cta-content a,
+  .mec-career-explore, .mec-funding-copy > a) {
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 600;
+  border-radius: 6px;
+  min-height: 52px;
+}
+@media (max-width: 640px) {
+  .mec-home-page { --home-heading-size: clamp(34px, 9vw, 48px); }
+  .mec-home-page :is(.home-section-label, .mec-bootcamps-badge,
+    .mec-funding-eyebrow, .mec-career-eyebrow, .mec-admissions-cta-label) { font-size: 11px; }
+  .mec-home-page :is(.home-section-description, .home-intro-description) { font-size: 16px; margin-top: 20px; }
+}
+
+/* Compact headings for content that shares a row with cards, images or actions. */
+.mec-home-page :is(#admissions-cta-title, #funding-heading,
+  .mec-admissions-cta h2, #mec-ai-first-title, #platform-feature-heading) {
+  font-size: clamp(36px, 4.8vw, 64px);
+  font-weight: 500;
+  line-height: 1.13;
+  letter-spacing: -.06em;
+}
+@media (max-width: 640px) {
+  .mec-home-page :is(#admissions-cta-title, #funding-heading,
+    .mec-admissions-cta h2, #mec-ai-first-title, #platform-feature-heading) {
+    font-size: var(--home-heading-size);
+  }
+}
+
+/* Give both logo grids the same breathing room below their introductions. */
+.mec-home-page .company-showcase > .home-section-description {
+  margin-bottom: clamp(48px, 6.25vw, 88px);
+}
