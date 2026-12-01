@@ -63,10 +63,10 @@
 .mec-future-connect p{grid-column:1/-1;font-weight:700}
 .mec-future-mosaic{position:relative;height:610px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;column-gap:12px;padding-inline:12px;background-image:linear-gradient(90deg,transparent calc(25% - .5px),rgba(17,17,17,.55) calc(25% - .5px),rgba(17,17,17,.55) calc(25% + .5px),transparent calc(25% + .5px),transparent calc(50% - .5px),rgba(17,17,17,.55) calc(50% - .5px),rgba(17,17,17,.55) calc(50% + .5px),transparent calc(50% + .5px),transparent calc(75% - .5px),rgba(17,17,17,.55) calc(75% - .5px),rgba(17,17,17,.55) calc(75% + .5px),transparent calc(75% + .5px))}
 .mec-mosaic-card{position:relative;z-index:2;width:100%;overflow:hidden;background-color:#111;background-repeat:no-repeat;background-size:cover;box-shadow:0 10px 28px rgba(0,0,0,.08)}
-.mec-mosaic-one{align-self:end;aspect-ratio:1;border-radius:50%;background-image:url('/hero-poster.webp');background-position:9% center}
-.mec-mosaic-two{align-self:start;height:64%;margin-top:46px;border-radius:999px 999px 0 0;background-image:url('/hero-poster.webp');background-position:36% center}
-.mec-mosaic-three{align-self:end;height:72%;border-radius:999px 999px 0 0;background-image:url('/og.png');background-position:100% center}
-.mec-mosaic-four{align-self:end;height:60%;border-radius:999px 999px 0 0;background-image:url('/hero-poster.webp');background-position:73% center}
+.mec-mosaic-one{align-self:end;aspect-ratio:1;border-radius:50%;background-image:var(--mec-hero-poster);background-position:9% center}
+.mec-mosaic-two{align-self:start;height:64%;margin-top:46px;border-radius:999px 999px 0 0;background-image:var(--mec-hero-poster);background-position:36% center}
+.mec-mosaic-three{align-self:end;height:72%;border-radius:999px 999px 0 0;background-image:var(--mec-og-image);background-position:100% center}
+.mec-mosaic-four{align-self:end;height:60%;border-radius:999px 999px 0 0;background-image:var(--mec-hero-poster);background-position:73% center}
 .mec-year{position:absolute;z-index:3;padding:4px 8px;background:#fff;font-size:clamp(72px,7.5vw,116px);font-weight:400;line-height:.82;letter-spacing:-.09em}
 .mec-year-top{top:22px;left:2%}.mec-year-bottom{bottom:18px;left:27%}
 .mec-future-note{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;padding-block:8px}

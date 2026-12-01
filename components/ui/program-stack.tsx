@@ -1,3 +1,4 @@
+import { sitePath } from '@/lib/site-path';
 import { ArrowUpRight } from 'lucide-react';
 import { programs } from '@/lib/programs';
 import './program-stack.css';
@@ -18,7 +19,7 @@ export default function ProgramStack() {
               {programs.map((program, index) => (
                 <tr key={program.slug}>
                   <th scope="row"><div className="program-table-course"><span className="program-table-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><span className="program-table-name">{program.degree} in {program.title}</span></div></th>
-                  <td className="program-table-action"><a href={`/programs/${program.slug}`} aria-label={`Explore ${program.degree} in ${program.title}`}><span>Explore</span> <ArrowUpRight aria-hidden="true" /></a></td>
+                  <td className="program-table-action"><a href={sitePath(`/programs/${program.slug}`)} aria-label={`Explore ${program.degree} in ${program.title}`}><span>Explore</span> <ArrowUpRight aria-hidden="true" /></a></td>
                 </tr>
               ))}
             </tbody>

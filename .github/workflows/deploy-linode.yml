@@ -1,0 +1,40 @@
+name: Deploy MEC Lander to Linode
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: meclander-linode
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main' && vars.LINODE_HOST != ''
+    runs-on: ubuntu-latest
+    environment: linode-preview
+    env:
+      LINODE_HOST: ${{ vars.LINODE_HOST }}
+      LINODE_SSH_KEY: ${{ secrets.LINODE_SSH_KEY }}
+      LINODE_KNOWN_HOSTS: ${{ secrets.LINODE_KNOWN_HOSTS }}
+    steps:
+      - name: Deploy commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          : "${LINODE_SSH_KEY:?Missing LINODE_SSH_KEY}"
+          : "${LINODE_KNOWN_HOSTS:?Missing LINODE_KNOWN_HOSTS}"
+          ssh_dir=$(mktemp -d)
+          trap 'rm -rf "$ssh_dir"' EXIT
+          printf '%s\n' "$LINODE_SSH_KEY" > "$ssh_dir/key"
+          chmod 600 "$ssh_dir/key"
+          printf '%s\n' "$LINODE_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+          ssh -i "$ssh_dir/key" \
+            -o "UserKnownHostsFile=$ssh_dir/known_hosts" \
+            -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            -o BatchMode=yes -o ConnectTimeout=15 \
+            "mecdeploy@$LINODE_HOST" \
+            "/usr/local/bin/deploy-meclander $GITHUB_SHA"

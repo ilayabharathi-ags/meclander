@@ -1,3 +1,4 @@
+import { sitePath } from '@/lib/site-path';
 import PageShell from '@/components/page-shell';
 import { programs } from '@/lib/programs';
 
@@ -12,7 +13,7 @@ export default function ProgramsPage() {
         <p className="lead">Explore six engineering pathways built around the technologies, questions and possibilities that interest you.</p>
         <a className="mec-hero-apply" href="#degrees">Explore programs →</a>
       </div>
-      <img className="photo" src="/hero-poster.webp" alt="MEC student community" />
+      <img className="photo" src={sitePath("/hero-poster.webp")} alt="MEC student community" />
     </section>
 
     <section id="degrees" className="page-wrap scroll-mt-24">
@@ -24,7 +25,7 @@ export default function ProgramsPage() {
           <h3>{program.title}</h3>
           <p>{program.intro}</p>
           <p className="tag">{program.cards.map(({ title }) => title).join(' · ')}</p>
-          <a href={`/programs/${program.slug}`}>Explore this program ↗</a>
+          <a href={sitePath(`/programs/${program.slug}`)}>Explore this program ↗</a>
         </article>)}
       </div>
     </section>
@@ -46,7 +47,7 @@ export default function ProgramsPage() {
     <section className="page-wrap">
       <div className="page-cta">
         <div><h2>Not sure where to start?</h2><p>Talk through your interests with the MEC team.</p></div>
-        <a className="mec-hero-apply" href="/contact-us">Let’s talk →</a>
+        <a className="mec-hero-apply" href={sitePath("/contact-us")}>Let’s talk →</a>
       </div>
     </section>
   </PageShell>;

@@ -1,5 +1,6 @@
 'use client';
 
+import { sitePath } from '@/lib/site-path';
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -140,7 +141,7 @@ export default function CampusLifeSections() {
 
     <section id="student-support" className="cl-section cl-support" aria-labelledby="cl-support-title">
       <div className="cl-support-intro"><span className="cl-support-heart"><Heart size={38} strokeWidth={1.3} aria-hidden="true" /></span><h2 id="cl-support-title">You don’t have to<br /><em>figure it out alone.</em></h2><p>From a small question to a bigger conversation, start by reaching out.</p><Link href="/contact-us#get-in-touch" className="cl-dark-button">Let’s talk <ArrowUpRight size={18} aria-hidden="true" /></Link></div>
-      <div className="cl-support-accordion">{support.map((item,index)=><details key={item.title} name="campus-support" open={index===0}><summary><span>0{index+1}</span>{item.title}<Plus size={20} aria-hidden="true" /></summary><div><p>{item.text}</p>{item.href.startsWith('/')?<Link href={item.href} className="cl-text-link">{item.link}<ArrowUpRight size={16} aria-hidden="true" /></Link>:<a href={item.href} className="cl-text-link" target="_blank" rel="noreferrer">{item.link}<ArrowUpRight size={16} aria-hidden="true" /></a>}</div></details>)}</div>
+      <div className="cl-support-accordion">{support.map((item,index)=><details key={item.title} name="campus-support" open={index===0}><summary><span>0{index+1}</span>{item.title}<Plus size={20} aria-hidden="true" /></summary><div><p>{item.text}</p>{item.href.startsWith('/')?<Link href={item.href} className="cl-text-link">{item.link}<ArrowUpRight size={16} aria-hidden="true" /></Link>:<a href={sitePath(item.href)} className="cl-text-link" target="_blank" rel="noreferrer">{item.link}<ArrowUpRight size={16} aria-hidden="true" /></a>}</div></details>)}</div>
     </section>
 
 

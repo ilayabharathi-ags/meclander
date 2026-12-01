@@ -1,3 +1,4 @@
+import { sitePath } from '@/lib/site-path';
 import { ArrowRight, GraduationCap, Landmark, ShieldCheck } from 'lucide-react';
 import './first-home-hero.css';
 import CompanyLogoShowcase from './company-logo-showcase';
@@ -13,8 +14,8 @@ export default function FirstHomeHero() {
         <p className="first-hero-degree">B.Tech in Computer Science &amp; AI</p>
         <p className="first-hero-description">Learn from engineers who&apos;ve built real systems.<br /> Build the skills to create what comes next.</p>
         <div className="first-hero-actions">
-          <a href="/contact-us?interest=Admissions" className="first-hero-primary">Apply now <ArrowRight aria-hidden="true" /></a>
-          <a href="/programs" className="first-hero-secondary">Explore our programs <ArrowRight aria-hidden="true" /></a>
+          <a href={sitePath("/contact-us?interest=Admissions")} className="first-hero-primary">Apply now <ArrowRight aria-hidden="true" /></a>
+          <a href={sitePath("/programs")} className="first-hero-secondary">Explore our programs <ArrowRight aria-hidden="true" /></a>
         </div>
       </div>
       <div className="first-hero-accreditations"><span><ShieldCheck aria-hidden="true" /> AICTE Approved</span><span><GraduationCap aria-hidden="true" /> Anna University Affiliated</span><span><Landmark aria-hidden="true" /> TNEA Code 1203</span></div>

@@ -1,3 +1,4 @@
+import { sitePath } from '@/lib/site-path';
 import { Check, X } from "lucide-react";
 
 const comparisons = [
@@ -29,7 +30,7 @@ export default function ComparisonSection() {
           <div className="grid grid-cols-[minmax(0,1fr)_92px_82px] border-b-[0.5px] border-neutral-300 md:grid-cols-[minmax(0,1fr)_180px_130px] xl:grid-cols-[minmax(0,1fr)_230px_160px]">
             <div className="flex items-end p-4 text-left text-xs font-semibold uppercase tracking-[0.16em] text-neutral-500 md:p-5">What students receive</div>
             <div className="flex min-h-16 items-center justify-center bg-[var(--lime)] p-3 md:min-h-16 md:p-3">
-              <img src="/mec-shield.png" alt="Madras Engineering College" className="h-9 w-auto md:h-11" />
+              <img src={sitePath("/mec-shield.png")} alt="Madras Engineering College" className="h-9 w-auto md:h-11" />
             </div>
             <div className="flex items-center justify-center p-3 text-center text-xs font-semibold uppercase tracking-[0.16em] text-neutral-500 md:p-6">Others</div>
           </div>

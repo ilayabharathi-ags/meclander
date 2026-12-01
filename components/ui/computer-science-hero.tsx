@@ -1,3 +1,4 @@
+import { sitePath } from '@/lib/site-path';
 import Image from 'next/image';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import type { Program } from '@/lib/programs';
@@ -8,7 +9,7 @@ export default function ProgramHero({ program }: { program: Program }) {
   return (
     <section className="cse-program-hero" aria-labelledby="program-hero-title">
       <div className="cse-program-hero-media" aria-hidden="true">
-        <Image src="/hero-poster.webp" alt="" fill priority sizes="100vw" />
+        <Image src={sitePath("/hero-poster.webp")} alt="" fill priority sizes="100vw" />
       </div>
       <div className="cse-program-hero-shade" aria-hidden="true" />
 
@@ -18,7 +19,7 @@ export default function ProgramHero({ program }: { program: Program }) {
         <p className="cse-program-hero-description">{program.intro}</p>
         <div className="cse-program-hero-actions">
           <a className="cse-program-hero-primary" href="#program-content">Explore the program <ArrowDown aria-hidden="true" /></a>
-          <a className="cse-program-hero-secondary" href={contactHref}>Ask about admissions <ArrowUpRight aria-hidden="true" /></a>
+          <a className="cse-program-hero-secondary" href={sitePath(contactHref)}>Ask about admissions <ArrowUpRight aria-hidden="true" /></a>
         </div>
       </div>
 

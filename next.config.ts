@@ -1,5 +1,7 @@
 import type { NextConfig } from 'next';
 
-const nextConfig: NextConfig = {};
+const nextConfig: NextConfig = process.env.MEC_TARGET === 'linode'
+  ? { basePath: '/dummy', output: 'standalone', images: { unoptimized: true } }
+  : {};
 
 export default nextConfig;

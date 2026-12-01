@@ -1,3 +1,4 @@
+import { sitePath } from '@/lib/site-path';
 import Image from 'next/image';
 import type { ReactNode } from 'react';
 import PageShell from '@/components/page-shell';
@@ -22,13 +23,13 @@ export default function TopicPage({ content, hero, closingSection, exploreSectio
     <PageShell>
       {hero ?? <section className="page-wrap split">
         <div>
-          <a className="mb-6 inline-flex text-sm font-semibold text-neutral-600 hover:text-neutral-950" href="/programs">← All programs</a>
+          <a className="mb-6 inline-flex text-sm font-semibold text-neutral-600 hover:text-neutral-950" href={sitePath("/programs")}>← All programs</a>
           <p className="eyebrow">{content.label}</p>
           <h1>{content.heading}<br /><span className="muted">{content.accent}</span></h1>
           <p className="lead">{content.intro}</p>
           <a className="mec-hero-apply" href="#explore">Explore the program →</a>
         </div>
-        <Image className="photo" src="/hero-poster.webp" alt="The MEC student community" width={800} height={600} />
+        <Image className="photo" src={sitePath("/hero-poster.webp")} alt="The MEC student community" width={800} height={600} />
       </section>}
       {exploreSection ?? <section id="explore" className="page-wrap scroll-mt-24">
         <p className="eyebrow">Areas to explore</p>
@@ -57,7 +58,7 @@ export default function TopicPage({ content, hero, closingSection, exploreSectio
       {closingSection ?? <section className="page-wrap">
         <div className="page-cta">
           <div><h2>{content.cta}</h2><p>Start a conversation with the MEC team.</p></div>
-          <a className="mec-hero-apply" href={`/contact-us?interest=${encodeURIComponent(content.interest)}`}>{content.action} →</a>
+          <a className="mec-hero-apply" href={sitePath(`/contact-us?interest=${encodeURIComponent(content.interest)}`)}>{content.action} →</a>
         </div>
       </section>}
     </PageShell>

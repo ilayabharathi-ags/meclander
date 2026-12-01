@@ -1,3 +1,4 @@
+import { sitePath } from '@/lib/site-path';
 import { ArrowRight } from 'lucide-react';
 import FlowArt, { FlowSection } from './story-scroll';
 import './mec-story-scroll.css';
@@ -16,7 +17,7 @@ export default function MecStoryScroll() {
       <h2>{chapter.title}<br /><em>{chapter.highlight}</em></h2>
       <p className="mec-flow-description">{chapter.description}</p>
       {chapter.points.length>0 && <div className="mec-flow-points">{chapter.points.map(([title,description])=><div key={title}><h3>{title}</h3><p>{description}</p></div>)}</div>}
-      <div className="mec-flow-bottom"><a href="/contact-us?interest=Admissions">Contact admissions <ArrowRight aria-hidden="true" /></a><span>Learn by Doing</span></div>
+      <div className="mec-flow-bottom"><a href={sitePath("/contact-us?interest=Admissions")}>Contact admissions <ArrowRight aria-hidden="true" /></a><span>Learn by Doing</span></div>
     </FlowSection>)}
   </FlowArt>;
 }

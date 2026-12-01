@@ -1,20 +1,21 @@
+import { sitePath } from '@/lib/site-path';
 const features = [
   {
     title: "Project-based learning",
     description: "Turn concepts into working systems through ambitious builds, critiques and real product milestones.",
-    image: "/student-3.png",
+    image: sitePath("/student-3.png"),
     alt: "MEC students collaborating on a project",
   },
   {
     title: "Industry mentorship",
     description: "Learn engineering judgement and modern delivery practices with guidance from experienced practitioners.",
-    image: "/student-6.png",
+    image: sitePath("/student-6.png"),
     alt: "MEC student learning with industry guidance",
   },
   {
     title: "Paid work experience",
     description: "Complete three paid internships and a twelve-month residency before you graduate from the program.",
-    image: "/student-9.png",
+    image: sitePath("/student-9.png"),
     alt: "MEC student preparing for professional work",
   },
 ];

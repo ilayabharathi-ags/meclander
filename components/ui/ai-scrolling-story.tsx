@@ -1,5 +1,6 @@
 'use client';
 
+import { sitePath } from '@/lib/site-path';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import './ai-scrolling-story.css';
@@ -62,7 +63,7 @@ export default function AiScrollingStory() {
             <p>{slide.description}</p>
           </div>)}
         </div>
-        <a className="mec-ai-story-cta" href="/contact-us?interest=Admissions">Talk to admissions <ArrowRight size={20} aria-hidden="true" /></a>
+        <a className="mec-ai-story-cta" href={sitePath("/contact-us?interest=Admissions")}>Talk to admissions <ArrowRight size={20} aria-hidden="true" /></a>
       </div>
       <div className="mec-ai-story-visual">
         <div className="mec-ai-story-images">

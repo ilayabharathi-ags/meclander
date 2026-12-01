@@ -1,5 +1,6 @@
 "use client";
 
+import { sitePath } from '@/lib/site-path';
 import {
   Tooltip,
   TooltipContent,
@@ -22,25 +23,25 @@ export default function Testimonial1() {
       percentage: "80%",
       label: "manual payment tasks",
       isIncrease: false,
-      logo: "/customer/netflix.png",
+      logo: sitePath("/customer/netflix.png"),
     },
     {
       percentage: "30%",
       label: "international fees",
       isIncrease: false,
-      logo: "/customer/vercel.png",
+      logo: sitePath("/customer/vercel.png"),
     },
     {
       percentage: "25%",
       label: "payment reconciliation",
       isIncrease: false,
-      logo: "/customer/amazon.png",
+      logo: sitePath("/customer/amazon.png"),
     },
     {
       percentage: "$100K",
       label: "saved per year",
       isIncrease: true,
-      logo: "/customer/alibaba.png",
+      logo: sitePath("/customer/alibaba.png"),
     },
   ];
   return (

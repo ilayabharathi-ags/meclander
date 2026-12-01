@@ -1,3 +1,4 @@
+import { sitePath } from '@/lib/site-path';
 import type { Metadata } from 'next';
 import './globals.css';
 import { Header1 } from '@/components/ui/header';
@@ -11,13 +12,13 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Madras Engineering College | Build What Comes Next',
     description: 'Engineering a 10x mindset through AI-native, product-focused learning.',
-    images: [{ url: '/og.png', width: 1200, height: 630 }],
+    images: [{ url: sitePath('/og.png'), width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Madras Engineering College | Build What Comes Next',
     description: 'Engineering a 10x mindset through AI-native, product-focused learning.',
-    images: ['/og.png'],
+    images: [sitePath('/og.png')],
   },
 };
 
@@ -27,7 +28,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" style={{
+      '--mec-hero-poster': `url(${sitePath('/hero-poster.webp')})`,
+      '--mec-og-image': `url(${sitePath('/og.png')})`,
+    } as React.CSSProperties}>
       <body>
         <div className="mec-landing min-h-screen bg-white">
           <Header1 />

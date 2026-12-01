@@ -1,5 +1,6 @@
 "use client";
 
+import { sitePath } from '@/lib/site-path';
 import { MoveRight, PhoneCall } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -24,7 +25,7 @@ function Hero() {
               </p>
             </div>
             <div className="flex flex-wrap gap-4">
-              <Button size="lg" className="ai-tools-admissions h-11 gap-4 px-8" variant="outline" nativeButton={false} render={<a href="/contact-us?interest=Admissions" aria-label="Talk to admissions" />}>
+              <Button size="lg" className="ai-tools-admissions h-11 gap-4 px-8" variant="outline" nativeButton={false} render={<a href={sitePath("/contact-us?interest=Admissions")} aria-label="Talk to admissions" />}>
                 Talk to admissions <PhoneCall className="size-4" />
               </Button>
               <Button size="lg" className="ai-tools-enquire h-11 gap-4 px-8" nativeButton={false} render={<a href="https://wa.me/917002080020" aria-label="Enquire now" />}>

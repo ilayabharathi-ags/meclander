@@ -1,0 +1,16 @@
+[Unit]
+Description=MEC Lander preview
+After=network.target
+
+[Service]
+User=mecdeploy
+WorkingDirectory=/srv/meclander/current/dist/standalone
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=3100
+ExecStart=/usr/bin/node server.js
+Restart=on-failure
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

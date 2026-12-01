@@ -1,5 +1,6 @@
 "use client";
 
+import { sitePath } from '@/lib/site-path';
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Download } from "lucide-react";
 import './interactive-scrolling-story-component.css';
@@ -69,8 +70,8 @@ export function ScrollingFeatureShowcase({ applyHref = "/contact-us?interest=Adm
               ))}
             </div>
             <div className="mt-4 flex flex-wrap gap-3">
-              <a href={applyHref} className="journey-original-primary inline-flex min-h-14 items-center justify-center gap-4 rounded-md border px-7 text-sm font-semibold transition">Apply Now <ArrowRight className="size-5" /></a>
-              <a href={brochureHref} className="journey-original-secondary inline-flex min-h-14 items-center justify-center gap-3 rounded-md border bg-white px-7 text-sm font-semibold transition hover:bg-neutral-100"><Download className="size-5" /> Download Brochure</a>
+              <a href={sitePath(applyHref)} className="journey-original-primary inline-flex min-h-14 items-center justify-center gap-4 rounded-md border px-7 text-sm font-semibold transition">Apply Now <ArrowRight className="size-5" /></a>
+              <a href={sitePath(brochureHref)} className="journey-original-secondary inline-flex min-h-14 items-center justify-center gap-3 rounded-md border bg-white px-7 text-sm font-semibold transition hover:bg-neutral-100"><Download className="size-5" /> Download Brochure</a>
             </div>
           </div>
           <div className="relative hidden md:block" style={{ backgroundImage: "linear-gradient(to right,rgba(0,0,0,.1) 1px,transparent 1px),linear-gradient(to bottom,rgba(0,0,0,.1) 1px,transparent 1px)", backgroundSize: "3.5rem 3.5rem" }} aria-hidden="true" />

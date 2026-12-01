@@ -1,5 +1,6 @@
 'use client';
 
+import { sitePath } from '@/lib/site-path';
 import { ArrowRight, Download } from 'lucide-react';
 import type { ReactNode } from 'react';
 import './hero-section.css';
@@ -19,7 +20,7 @@ export default function HeroSection({ announcement = 'New announcement on your i
       {(showAnnouncement || showHeading || showDescription || showActions) && <div className="mec-grid-hero__content">
         {showAnnouncement && <div className="mec-grid-hero__announcement">
           <span>{announcement}</span>
-          <a href={applyHref}>
+          <a href={sitePath(applyHref)}>
             <span>Read more</span>
             <span aria-hidden="true">→</span>
           </a>
@@ -31,10 +32,10 @@ export default function HeroSection({ announcement = 'New announcement on your i
         {showDescription && <p>{description}</p>}
 
         {showActions && <div className="mec-grid-hero__actions">
-          <a href={applyHref} className="mec-hero-apply">
+          <a href={sitePath(applyHref)} className="mec-hero-apply">
             {primaryLabel} <ArrowRight />
           </a>
-          <a href={brochureHref} className="mec-hero-brochure">
+          <a href={sitePath(brochureHref)} className="mec-hero-brochure">
             {secondaryLabel === 'Download Brochure' ? <><Download /> {secondaryLabel}</> : secondaryLabel}
           </a>
         </div>}

@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+base=/srv/meclander
+repo="$base/repo"
+commit="${1:?Expected a commit SHA}"
+[[ "$commit" =~ ^[0-9a-f]{40}$ ]] || exit 2
+
+exec 9>"$base/deploy.lock"
+flock 9
+
+git -C "$repo" fetch origin +refs/heads/main:refs/remotes/origin/main
+if [[ "$commit" != "$(git -C "$repo" rev-parse origin/main)" ]]; then
+    echo "Skipping $commit because origin/main has moved."
+    exit 0
+fi
+
+release=$(mktemp -d "$base/releases/${commit:0:12}.XXXXXX")
+git -C "$repo" archive "$commit" | tar -x -C "$release"
+
+(
+    cd "$release"
+    npm ci --include=dev
+    MEC_TARGET=linode npm run build
+    test -f dist/standalone/server.js
+)
+
+previous=$(readlink "$base/current" || true)
+
+activate() {
+    ln -sfn "$1" "$base/next-release"
+    mv -Tf "$base/next-release" "$base/current"
+}
+
+activate "$release"
+if sudo -n /usr/bin/systemctl restart meclander.service; then
+    for attempt in {1..15}; do
+        status=$(curl -sS --max-time 2 -o /dev/null -w '%{http_code}' \
+            http://127.0.0.1:3100/dummy/dummy-home) || status=000
+        if [[ "$status" == 200 ]]; then
+            exit 0
+        fi
+        sleep 1
+    done
+fi
+
+echo "Release $commit failed the service check." >&2
+if [[ -n "$previous" ]]; then
+    activate "$previous"
+    sudo -n /usr/bin/systemctl restart meclander.service
+fi
+exit 1

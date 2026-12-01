@@ -1,3 +1,4 @@
+import { sitePath } from '@/lib/site-path';
 import TeamSectionHeading from "@/components/ui/team-section-heading";
 import { TechnologyLogoCloud } from "@/components/ui/technology-logo-cloud";
 import { FAQSection } from "@/components/ui/faq-section-shadcnui";
@@ -26,7 +27,7 @@ export default function AboutPage() {
           <div className="ab-actions"><Link className="ab-button" href="/programs">Explore MEC <ArrowUpRight /></Link><Link className="ab-link" href="#team-portraits">Meet our team <ArrowUpRight /></Link></div>
         </div>
         <figure className="ab-intro-visual">
-          <Image unoptimized width={2898} height={1918} src="/hero-poster.webp" alt="The Madras Engineering College student community together on campus" fetchPriority="high" />
+          <Image unoptimized width={2898} height={1918} src={sitePath("/hero-poster.webp")} alt="The Madras Engineering College student community together on campus" fetchPriority="high" />
           <figcaption><span>THIS IS MEC</span><strong>Many minds.<br />One place to grow.</strong></figcaption>
           <span className="ab-intro-photo-label">Learning starts with people.</span>
         </figure>

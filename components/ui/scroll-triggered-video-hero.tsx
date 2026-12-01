@@ -1,5 +1,6 @@
 'use client';
 
+import { sitePath } from '@/lib/site-path';
 import React, { useRef, useState, useEffect } from 'react';
 import { motion, useScroll, useSpring, AnimatePresence } from 'framer-motion';
 import { ChevronRight, PlayCircle } from 'lucide-react';
@@ -98,7 +99,7 @@ const VideoBackground = ({ currentChapterIndex }: { currentChapterIndex: number 
           <video
             src={chapter.videoUrl}
             className="h-full w-full object-cover"
-            poster="/hero-poster.webp"
+            poster={sitePath("/hero-poster.webp")}
             preload="metadata"
             autoPlay
             muted

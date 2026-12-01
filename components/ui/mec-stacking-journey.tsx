@@ -1,3 +1,4 @@
+import { sitePath } from '@/lib/site-path';
 import StackingCards, { StackingCardItem } from './stacking-cards';
 import './mec-stacking-journey.css';
 
@@ -31,7 +32,7 @@ export default function MecStackingJourney() {
             </dl>
           </div>
           <div className="mec-journey-card-photo">
-            <img src={`/images/learning-journey/${card.image}`} alt={card.alt} style={{objectPosition:card.position}} loading="lazy" decoding="async" />
+            <img src={sitePath(`/images/learning-journey/${card.image}`)} alt={card.alt} style={{objectPosition:card.position}} loading="lazy" decoding="async" />
             <div className="mec-journey-photo-caption" aria-hidden="true"><span>LEARN BY DOING</span><span>0{index + 1} / 04</span></div>
           </div>
         </article>

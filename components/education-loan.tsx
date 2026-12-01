@@ -1,3 +1,4 @@
+import { sitePath } from '@/lib/site-path';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, GraduationCap } from 'lucide-react';
@@ -13,7 +14,7 @@ export default function EducationLoan() {
         <Link className="mec-loan-link" href="/contact-us?interest=Education%20Loan">Talk to admissions <ArrowUpRight size={20} /></Link>
       </div>
       <div className="mec-loan-visual">
-        <div className="mec-loan-photo"><Image src="/hero-poster.webp" alt="Students together at Madras Engineering College" fill sizes="(max-width: 760px) 90vw, 45vw" /><span>Your next chapter starts here.</span></div>
+        <div className="mec-loan-photo"><Image src={sitePath("/hero-poster.webp")} alt="Students together at Madras Engineering College" fill sizes="(max-width: 760px) 90vw, 45vw" /><span>Your next chapter starts here.</span></div>
         <div className="mec-loan-card">
           <div className="mec-loan-card-top"><span>INVEST IN YOUR NEXT CHAPTER</span><GraduationCap size={30} strokeWidth={1.5} /></div>
           <h3 className="mec-loan-rate">0<span>%</span></h3>

@@ -1,3 +1,4 @@
+import { sitePath } from '@/lib/site-path';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowDown, ArrowUpRight, MoveUpRight } from 'lucide-react';
@@ -6,7 +7,7 @@ import './hero-03.css';
 export function HeroSection03() {
   return (
     <section className="startup-hero" aria-labelledby="startup-hero-title">
-      <div className="startup-hero-background" aria-hidden="true"><Image src="/hero-poster.webp" alt="" fill priority sizes="100vw" style={{ objectFit: 'cover', objectPosition: 'center 45%' }} /></div>
+      <div className="startup-hero-background" aria-hidden="true"><Image src={sitePath("/hero-poster.webp")} alt="" fill priority sizes="100vw" style={{ objectFit: 'cover', objectPosition: 'center 45%' }} /></div>
       <div className="startup-hero-main">
         <div className="startup-hero-message">
           <h1 id="startup-hero-title">What if?<br /><em>Why not.</em></h1>

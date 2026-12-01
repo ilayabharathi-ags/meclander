@@ -1,5 +1,6 @@
 "use client";
 
+import { sitePath } from '@/lib/site-path';
 import { motion, type Variants } from "framer-motion";
 import { FaInstagram, FaLinkedinIn, FaYoutube } from "react-icons/fa";
 
@@ -89,7 +90,7 @@ export default function Footer4() {
             <div className="relative z-10 flex flex-col items-center text-center">
               <div className="flex items-center justify-center gap-3 whitespace-nowrap uppercase leading-none tracking-[-0.035em]">
                 <img
-                  src="/mec-shield.png"
+                  src={sitePath("/mec-shield.png")}
                   alt=""
                   aria-hidden="true"
                   className="h-12 w-auto shrink-0 object-contain lg:h-14"
@@ -120,7 +121,7 @@ export default function Footer4() {
                   <h3 className="text-sm font-semibold text-neutral-950">{section.title}</h3>
                   <ul className="mt-6 space-y-3">
                     {section.links.map((link) => (
-                      <li key={link.label}><a href={link.href} className="break-words text-sm text-neutral-500 transition hover:text-neutral-950">{link.label}</a></li>
+                      <li key={link.label}><a href={sitePath(link.href)} className="break-words text-sm text-neutral-500 transition hover:text-neutral-950">{link.label}</a></li>
                     ))}
                   </ul>
                 </nav>
