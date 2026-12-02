@@ -8,6 +8,7 @@ import AboutLearningComparison from "@/components/about-learning-comparison";
 import AboutMentorSessions from "@/components/about-mentor-sessions";
 import AdmissionsCta from '@/components/admissions-cta';
 import AwardsSection from "@/components/awards-section";
+import CompanyLogoShowcase from '@/components/company-logo-showcase';
 import { Feature } from "@/components/ui/feature";
 import CareerPathCards from "@/components/ui/career-path-cards";
 import LearningMethodology from '@/components/learning-methodology';
@@ -25,8 +26,10 @@ export default function Home() {
   return (
     <main className="mec-home-page">
       <FirstHomeHero />
-      <BlocksSection />
       <AwardsSection />
+      <CompanyLogoShowcase />
+      <CompanyLogoShowcase id="build-with-ai-title" heading="Build what’s next" highlight="with AI." />
+      <BlocksSection />
       <AboutLearningComparison />
       <ProgramStack />
       <AboutMentorSessions />

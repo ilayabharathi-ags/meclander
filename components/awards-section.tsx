@@ -1,26 +1,42 @@
-import { Award } from 'lucide-react';
+import { sitePath } from '@/lib/site-path';
 import './awards-section.css';
+
+const awards = [
+  { id: 1, title: 'Emerging Engineering College Award', issuer: 'The Times of India', date: '2026' },
+  { id: 2, title: 'Excellence in Infrastructure & Sustainable Campus', issuer: 'Times Education Icons', date: '2026' },
+  { id: 3, title: 'Award of Excellence', issuer: 'Imarticus Learning', date: '8 August 2026' },
+];
 
 export default function AwardsSection() {
   return (
     <section className="awards-section" aria-labelledby="awards-title">
-      <header className="awards-section-header">
-        <p className="home-section-label">Recognition</p><h2 id="awards-title" className="awards-heading">
-          More than a degree.<br /><em>A launchpad</em>
-        </h2>
-<p className="home-section-description">Celebrating creativity, ambition and the work that brings ideas to life.</p>
-      </header>
-      <ul className="awards-showcase" aria-label="Awards">
-        {[1, 2, 3].map(number => (
-          <li className="awards-entry" key={number}>
-            <div className="awards-entry-mark"><Award aria-hidden="true" strokeWidth={1.4} /></div>
-            <p className="awards-entry-level">Gold award</p>
-            <h3>Winner.</h3>
-            <p className="awards-entry-name">A Design Award<br />&amp; Competition</p>
-            <div className="awards-entry-meta"><span>Ali Imam</span><span>June 2025</span></div>
-          </li>
-        ))}
-      </ul>
+      <div className="awards-layout">
+        <div className="awards-intro">
+          <p className="home-section-label">Recognition</p>
+          <h2 id="awards-title">More than a degree.<br /><span className="home-heading-highlight">A launchpad</span></h2>
+          <p className="awards-description">Celebrating creativity, ambition and the work that brings ideas to life.</p>
+        </div>
+        <ul className="awards-showcase" aria-label="Award cards">
+          {awards.map((award) => (
+            <li className="awards-entry" key={award.id}>
+              <div className="awards-medallion">
+                <img
+                  className="awards-medallion-emblem"
+                  src={sitePath('/awards/times-education-emblem.png')}
+                  alt="Times Education Icons India"
+                  width={376}
+                  height={348}
+                />
+                <p className="awards-entry-level">{award.date}</p>
+                <p className="awards-entry-name">{award.issuer}</p>
+              </div>
+              <div className="awards-entry-caption">
+                <h3>{award.title}</h3>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

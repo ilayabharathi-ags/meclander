@@ -34,14 +34,8 @@ const navigationItems = [
     items: [],
   },
   {
-    title: 'Start Up',
+    title: 'Build Your Startup',
     href: '/startup',
-    description: '',
-    items: [],
-  },
-  {
-    title: 'Study Abroad',
-    href: '/study-abroad',
     description: '',
     items: [],
   },
@@ -105,7 +99,7 @@ export function Header1() {
         </div>
 
         <div className="mec-header-actions">
-          <a className="mec-apply-link" href={sitePath("/contact-us?interest=Admissions")}>Contact admissions <ArrowRight className="size-4" /></a>
+          <span className="mec-apply-link">TNEA Code 1203</span>
           <Button
             variant="ghost"
             size="icon"
@@ -128,7 +122,7 @@ export function Header1() {
                 </>}
               </div>
             ))}
-            <a className="mec-mobile-apply" href={sitePath("/contact-us?interest=Admissions")} onClick={() => setOpen(false)}>Contact admissions <ArrowRight /></a>
+            <span className="mec-mobile-apply">TNEA Code 1203</span>
           </div>
         )}
       </div>
