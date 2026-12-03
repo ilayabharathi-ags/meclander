@@ -1,28 +1,57 @@
 import { sitePath } from '@/lib/site-path';
-import { Bot, BrainCircuit, ChartNoAxesCombined, Cloud, Code2, Database, FlaskConical, Layout, MessageSquare, MousePointer2, PenTool, Shield, Terminal } from 'lucide-react';
-import { SiGit, SiJavascript, SiPython } from 'react-icons/si';
+import { Cloud, Database, HardDrive, Network, Package } from 'lucide-react';
+import { DiMsqlServer } from 'react-icons/di';
+import { FaCss3Alt } from 'react-icons/fa';
+import {
+  SiBootstrap, SiDocker, SiExpress, SiGit, SiGithub, SiGrafana, SiHelm,
+  SiHtml5, SiJavascript, SiJenkins, SiJson, SiJsonwebtokens, SiKubernetes,
+  SiLinux, SiMongodb, SiNginx, SiNodedotjs, SiPostgresql, SiPostman,
+  SiPrometheus, SiReact, SiSwagger, SiTerraform, SiYaml,
+} from 'react-icons/si';
+import { TbApi, TbInfinity, TbSql } from 'react-icons/tb';
+import { VscAzure } from 'react-icons/vsc';
 import logoSizes from './company-logo-sizes.json';
 import './company-logo-showcase.css';
 
 const companyLogos = [["Google","google.svg"],["Microsoft","microsoft-on-white.svg"],["Amazon","amazon-on-white.svg"],["Meta","meta.svg"],["Adobe","adobe.webp"],["Intel","intel.webp"],["Salesforce","salesforce.webp"],["Cisco","cisco.webp"],["Oracle","oracle.webp"],["Atlassian","atlassian.webp"],["PayPal","paypal.webp"],["LinkedIn","linkedin.webp"],["Dell","dell.png"],["SAP","sap.webp"],["Qualcomm","qualcomm.webp"],["VMware","vmware.webp"],["Red Hat","redhat.webp"],["Siemens","siemens.webp"]];
 
 const skills = [
-  ["Python", SiPython, "#3776ab"],
-  ["JavaScript", SiJavascript, "#a87500"],
-  ["Web Development", Code2, "#2563eb"],
-  ["Databases", Database, "#087e7e"],
-  ["Data Analysis", ChartNoAxesCombined, "#137843"],
-  ["Machine Learning", BrainCircuit, "#6d28d9"],
-  ["Prompt Engineering", Terminal, "#a14312"],
-  ["AI Agents", Bot, "#036985"],
-  ["Cloud Computing", Cloud, "#2563eb"],
-  ["Cybersecurity", Shield, "#137843"],
-  ["Git & Version Control", SiGit, "#d0412a"],
-  ["Software Testing", FlaskConical, "#6d28d9"],
-  ["UI/UX Design", Layout, "#a62876"],
-  ["Prototyping", MousePointer2, "#955600"],
-  ["Product Design", PenTool, "#a62876"],
-  ["Technical Communication", MessageSquare, "#087e7e"],
+  ["HTML5", SiHtml5, "#e34f26"],
+  ["CSS3", FaCss3Alt, "#1572b6"],
+  ["Bootstrap", SiBootstrap, "#7952b3"],
+  ["JavaScript", SiJavascript, "#ba8900"],
+  ["React.js", SiReact, "#087ea4"],
+  ["Node.js", SiNodedotjs, "#43853d"],
+  ["Express.js", SiExpress, "#171717"],
+  ["REST API", TbApi, "#137843"],
+  ["JWT", SiJsonwebtokens, "#b02ba4"],
+  ["MongoDB", SiMongodb, "#008c45"],
+  ["SQL", TbSql, "#1565a7"],
+  ["PostgreSQL", SiPostgresql, "#336791"],
+  ["Microsoft SQL Server", DiMsqlServer, "#b51f29"],
+  ["React Native", SiReact, "#087ea4"],
+  ["Git", SiGit, "#e34c26"],
+  ["GitHub", SiGithub, "#24292f"],
+  ["Linux", SiLinux, "#a67600"],
+  ["Docker", SiDocker, "#1d63ed"],
+  ["Kubernetes", SiKubernetes, "#326ce5"],
+  ["Microsoft Azure", VscAzure, "#0078d4"],
+  ["Azure App Service", Cloud, "#0078d4"],
+  ["Azure Container Registry", Package, "#0078d4"],
+  ["Azure SQL Database", Database, "#0078d4"],
+  ["Azure Storage", HardDrive, "#0078d4"],
+  ["Azure Kubernetes Service (AKS)", Network, "#0078d4"],
+  ["Terraform", SiTerraform, "#7b42bc"],
+  ["Jenkins", SiJenkins, "#d33833"],
+  ["CI/CD", TbInfinity, "#6d28d9"],
+  ["JSON", SiJson, "#444444"],
+  ["Postman", SiPostman, "#e94e1b"],
+  ["Swagger", SiSwagger, "#598000"],
+  ["YAML", SiYaml, "#cb171e"],
+  ["Nginx", SiNginx, "#009639"],
+  ["Helm", SiHelm, "#277a9f"],
+  ["Prometheus", SiPrometheus, "#e6522c"],
+  ["Grafana", SiGrafana, "#dd6100"],
 ] as const;
 
 type CompanyLogoShowcaseProps = {

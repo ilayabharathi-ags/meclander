@@ -90,7 +90,8 @@
 .company-showcase[aria-labelledby="company-showcase-title"] .company-showcase-logo {
   position: relative;
   grid-column: auto;
-  height: clamp(88px, 10vw, 138px);
+  min-height: clamp(88px, 10vw, 138px);
+  height: auto;
   padding: 16px;
   background: #fff;
 }
