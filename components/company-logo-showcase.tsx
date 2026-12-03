@@ -118,7 +118,7 @@ export default function CompanyLogoShowcase({
       <ul className="company-showcase-grid" aria-label="Companies">
         {companyLogos.map(([name, file]) => (
           <li className="company-showcase-logo" key={name}>
-            <img src={sitePath(`/company-logos/${file}`)} alt={name} loading="lazy" style={{ width: logoSizes[file as keyof typeof logoSizes].width }} />
+            <img src={sitePath(`/company-logos/${file}`)} alt={name} loading="lazy" style={{ width: logoSizes[file as keyof typeof logoSizes].width * 1.2 }} />
           </li>
         ))}
       </ul>
