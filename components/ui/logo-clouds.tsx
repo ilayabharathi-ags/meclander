@@ -34,7 +34,7 @@ export function SkillLogoGrid({ logos }: { logos: LogoEntry[] }) {
   const repeatDelay = 3.2 + Math.max(0, logos.length - 1) * WIPE_STAGGER;
 
   return (
-    <ul className="mx-auto flex max-w-6xl list-none flex-wrap justify-center gap-y-8 p-0 md:gap-y-12" aria-label="Technical skills">
+    <ul className="mx-auto flex w-full list-none flex-wrap justify-center gap-y-8 p-0 md:gap-y-12" aria-label="Technical skills">
       {logos.map(({ icon, name, id }, index) => (
         <li key={id ?? name} className="min-w-0 basis-1/3 px-2 text-center text-xs font-medium leading-snug text-neutral-600 sm:basis-1/6 sm:text-sm lg:basis-1/8">
           <motion.div
