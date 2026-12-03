@@ -29,9 +29,6 @@ export function SkillLogoGrid({
 }: {
   logos: (LogoEntry & { featured: boolean })[];
 }) {
-  const [expanded, setExpanded] = React.useState(false);
-  const [paused, setPaused] = React.useState(false);
-  const gridId = React.useId();
   const featured = logos.filter((logo) => logo.featured);
   const extras = logos.filter((logo) => !logo.featured).slice(0, 6);
   const rowCount = 3;
@@ -44,60 +41,27 @@ export function SkillLogoGrid({
 
   return (
     <div className="mx-auto max-w-[90rem]">
-      <div hidden={expanded}>
-        <div className="skill-logo-marquee" data-paused={paused}>
-          {rows.map((row, index) => (
-            <div key={index} className="skill-logo-track">
-              {[false, true].map((duplicate) => (
-                <ul
-                  key={String(duplicate)}
-                  className="skill-logo-strip"
-                  aria-hidden={duplicate || undefined}
-                  aria-label={duplicate ? undefined : `Featured skills, row ${index + 1}`}
-                >
-                  {row.map(({ icon, name, id, featured }) => (
-                    <li key={id ?? name} data-featured={featured} className="skill-logo-badge">
-                      {icon}
-                      <span className="skill-logo-name">{name}</span>
-                    </li>
-                  ))}
-                </ul>
-              ))}
-            </div>
-          ))}
-        </div>
-        <button
-          type="button"
-          className="skill-logo-pause mx-auto mt-3 block text-sm underline"
-          onClick={() => setPaused((current) => !current)}
-        >
-          {paused ? "Resume scrolling" : "Pause scrolling"}
-        </button>
+      <div className="skill-logo-marquee">
+        {rows.map((row, index) => (
+          <div key={index} className="skill-logo-track">
+            {[false, true].map((duplicate) => (
+              <ul
+                key={String(duplicate)}
+                className="skill-logo-strip"
+                aria-hidden={duplicate || undefined}
+                aria-label={duplicate ? undefined : `Featured skills, row ${index + 1}`}
+              >
+                {row.map(({ icon, name, id, featured }) => (
+                  <li key={id ?? name} data-featured={featured} className="skill-logo-badge">
+                    {icon}
+                    <span className="skill-logo-name">{name}</span>
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        ))}
       </div>
-      <div id={gridId} hidden={!expanded}>
-        <ul className="skill-logo-grid" aria-label="Technical skills">
-          {logos.map(({ icon, name, id }) => (
-            <li key={id ?? name} className="skill-logo-tile">
-              {icon}
-              <span>{name}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <button
-        type="button"
-        aria-controls={gridId}
-        aria-expanded={expanded}
-        onClick={() => setExpanded((current) => !current)}
-        className="mx-auto mt-8 block rounded-full bg-[#172014] px-6 py-3 text-sm font-medium text-white hover:bg-[#35442d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#527138]"
-      >
-        {expanded ? "Show fewer skills" : (
-          <>
-            <span className="sm:hidden">See {logos.length - featured.length} more skills</span>
-            <span className="hidden sm:inline">Show more skills</span>
-          </>
-        )}
-      </button>
     </div>
   );
 }

@@ -71,52 +71,6 @@
   .company-showcase h3 { font-size: clamp(46px, 10vw, 62px); margin-bottom: 26px; }
 }
 
-.skill-logo-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin: 0;
-  padding: 0 1px 1px 0;
-  list-style: none;
-}
-.skill-logo-tile {
-  display: flex;
-  min-width: 0;
-  min-height: 98px;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  margin: 0 -1px -1px 0;
-  border: 1px solid #dedede;
-  padding: 14px 8px;
-  text-align: center;
-  font-size: .875rem;
-  font-weight: 600;
-  line-height: 1.35;
-  color: #172014;
-  background: white;
-}
-@media (width < 640px) {
-  .skill-logo-tile:is(:nth-child(4n+1), :nth-child(4n)) { background: #f7f7f7; }
-}
-@media (width >= 640px) {
-  .skill-logo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .skill-logo-tile { position: relative; min-height: 124px; }
-  .skill-logo-tile:nth-child(n+5):not(:nth-child(4n+1))::before {
-    content: "";
-    position: absolute;
-    z-index: 1;
-    top: -7px;
-    left: -7px;
-    width: 13px;
-    height: 13px;
-    pointer-events: none;
-    background: linear-gradient(#172014, #172014) center / 1px 100% no-repeat,
-      linear-gradient(#172014, #172014) center / 100% 1px no-repeat;
-  }
-  .skill-logo-tile:is(:nth-child(8n+1), :nth-child(8n+3), :nth-child(8n+6), :nth-child(8n+8)) { background: #f7f7f7; }
-}
-
 .skill-logo-marquee {
   overflow: hidden;
   mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
@@ -128,7 +82,6 @@
 }
 .skill-logo-track:nth-child(2) { animation-duration: 44s; animation-delay: -9s; }
 .skill-logo-track:nth-child(3) { animation-delay: -18s; }
-.skill-logo-marquee[data-paused="true"] .skill-logo-track { animation-play-state: paused; }
 .skill-logo-strip {
   --skill-badge-size: clamp(56px, 5vw, 76px);
   --skill-badge-gap: clamp(18px, 4vw, 54px);
@@ -183,5 +136,5 @@
   .skill-logo-marquee { mask-image: none; }
   .skill-logo-track { width: 100%; animation: none; }
   .skill-logo-strip { min-width: 0; width: 100%; flex-wrap: wrap; padding-inline: 8px; }
-  .skill-logo-strip[aria-hidden="true"], .skill-logo-pause { display: none; }
+  .skill-logo-strip[aria-hidden="true"] { display: none; }
 }

@@ -76,12 +76,16 @@
 }
 
 /* Split the gap across section edges so full-width backgrounds meet cleanly. */
-.mec-home-page > section:not(.first-hero) {
+.mec-home-page > section:not(.first-hero, .tlc) {
   margin-block: 0;
   padding-block: var(--home-section-inset);
   min-height: auto;
 }
-.mec-home-page > .tlc .tlc-copy { padding-top: 0; }
+.mec-home-page > .first-hero { padding-block-end: var(--home-section-inset); }
+
+/* Let the final sticky card release at the section boundary. */
+.mec-home-page .mec-stacking-cards { padding-bottom: 0; }
+.mec-home-page .mec-stacking-cards::after { content: none; }
 
 .mec-home-page .home-faq-section { padding-inline: var(--mec-page-gutter); }
 .mec-home-page :is(.first-hero-actions a, .admissions-cta-content a,
