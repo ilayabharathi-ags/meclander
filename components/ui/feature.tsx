@@ -96,7 +96,7 @@ function Feature() {
         <ul className="grid min-w-0 grid-cols-3 gap-px overflow-hidden rounded-2xl bg-neutral-100" aria-label="Placement program company logos">
           {placementLogos.slice(0, 21).map((logo, index) => (
             <li key={logo.src} className={`flex justify-center bg-white px-4 ${index < 3 ? "h-[66px] items-start pb-5" : "h-24 items-center py-5"}`}>
-              <img src={logo.src} alt={logo.name} loading="lazy" className="h-9 w-24 max-w-full object-contain grayscale" />
+              <img src={logo.src} alt={logo.name} loading="lazy" className="h-9 w-24 max-w-full object-contain" />
             </li>
           ))}
           <li className="col-span-3 flex h-24 items-center justify-center gap-2 bg-white text-neutral-600">

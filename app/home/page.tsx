@@ -30,6 +30,7 @@ export default function Home() {
       <FirstHomeHero />
       <AwardsSection />
       <MecStackingJourney />
+      <ProgramStack />
       <TidelineCta
         eyebrow="Your next step"
         headline={<>Your next chapter.<br /><span data-tideline-stop>Starts here.</span></>}
@@ -37,7 +38,6 @@ export default function Home() {
         action="Contact admissions"
         href={sitePath("/contact-us?interest=Admissions")}
       />
-      <ProgramStack />
       <Feature />
       <CompanyLogoShowcase />
       <CompanyLogoShowcase id="build-with-ai-title" heading="Build what’s next" highlight="with AI." />

@@ -53,7 +53,7 @@
   .mec-home-page .tlc {
     --tlc-gutter: var(--home-feature-gutter);
   }
-  .mec-home-page .ai-home-redesign {
+  .mec-home-page :is(.ai-home-redesign, #placement-program) {
     padding-inline: var(--home-feature-gutter);
   }
 }
