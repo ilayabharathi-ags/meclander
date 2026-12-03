@@ -39,6 +39,7 @@ export default function Home() {
         href={sitePath("/contact-us?interest=Admissions")}
       />
       <Feature showAverageOffer={false} />
+      <AiFirstSection theme="home" />
       <CoverFlowCarousel />
       <CompanyLogoShowcase />
       <CompanyLogoShowcase id="build-with-ai-title" heading="Build what’s next" highlight="with AI." />
@@ -51,7 +52,6 @@ export default function Home() {
       <FAQSection />
       <TestimonialsSection />
       <AdmissionsCta />
-      <AiFirstSection theme="home" />
       <AiBootcamps />
       <CareerPathCards />
       <section id="study-abroad" aria-labelledby="collaborators-heading" className="scroll-mt-24 overflow-hidden bg-white px-[var(--mec-page-gutter)] py-24">
