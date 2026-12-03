@@ -55,14 +55,11 @@ function Feature({ showAverageOffer = true }: { showAverageOffer?: boolean }) {
               {[
                 { label: "Companies hiring", value: "100+" },
                 { label: "Average offer", value: "₹8 LPA*" },
-                { label: "Highest offer", value: "₹24 LPA", sample: true },
-                { label: "Placement rate", value: "92%", sample: true },
-              ].map(({ label, value, sample }) => (
+                { label: "Highest offer", value: "₹24 LPA" },
+                { label: "Placement rate", value: "92%" },
+              ].map(({ label, value }) => (
                 <div key={label} className="flex min-w-0 flex-col-reverse justify-end gap-2 rounded-2xl border border-[#dce9c6] bg-[#f1ffd3] px-3 py-4 sm:px-4">
-                  <dt className="text-sm leading-snug text-[#4b5746]">
-                    {label}
-                    {sample && <span className="mt-1 block text-xs">Sample figure</span>}
-                  </dt>
+                  <dt className="text-sm leading-snug text-[#4b5746]">{label}</dt>
                   <dd className="text-2xl font-semibold leading-tight tracking-tight tabular-nums text-[#172014] sm:text-3xl">{value}</dd>
                 </div>
               ))}
