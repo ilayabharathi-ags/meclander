@@ -38,7 +38,7 @@ export default function Home() {
         action="Contact admissions"
         href={sitePath("/contact-us?interest=Admissions")}
       />
-      <Feature />
+      <Feature showAverageOffer={false} />
       <BlocksSection />
       <CompanyLogoShowcase />
       <CompanyLogoShowcase id="build-with-ai-title" heading="Build what’s next" highlight="with AI." />

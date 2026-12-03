@@ -11,7 +11,7 @@ const benefits = [
   { title: "Learn from industry", description: "Develop your ideas with feedback and real-world context." },
 ];
 
-function Feature() {
+function Feature({ showAverageOffer = true }: { showAverageOffer?: boolean }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const togglePlayback = async () => {
@@ -46,9 +46,11 @@ function Feature() {
               </li>
             ))}
           </ul>
-          <p className="mt-3 flex w-full flex-wrap items-baseline justify-center gap-x-2 rounded-2xl bg-[#f1ffd3] px-4 py-6 text-center text-xl text-neutral-600">
-            Average <strong className="text-4xl font-semibold tracking-tight text-neutral-950">₹8 LPA*</strong> offer
-          </p>
+          {showAverageOffer && (
+            <p className="mt-3 flex w-full flex-wrap items-baseline justify-center gap-x-2 rounded-2xl bg-[#f1ffd3] px-4 py-6 text-center text-xl text-neutral-600">
+              Average <strong className="text-4xl font-semibold tracking-tight text-neutral-950">₹8 LPA*</strong> offer
+            </p>
+          )}
         </div>
         <div className="relative mx-auto w-full max-w-[414px] overflow-hidden rounded-3xl">
           <video
