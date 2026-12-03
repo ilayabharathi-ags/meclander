@@ -66,27 +66,33 @@ export default function CompanyLogoShowcase({
   heading = "Build practical",
   highlight = "tech skills.",
 }: CompanyLogoShowcaseProps = {}) {
-  const showSkills = id === "company-showcase-title";
-
-  return (
-    <section className="company-showcase" aria-labelledby={id}>
-      <p className="home-section-label">{showSkills ? "Skills" : "Build with AI"}</p>
-      <h3 id={id}>{heading}<br /><span>{highlight}</span></h3>
-      <p className="home-section-description">{showSkills ? "Explore skills across software engineering, AI, and product development." : "Explore the tools and ideas shaping the next generation of technology."}</p>
-      {showSkills ? (
+  if (id === "company-showcase-title") {
+    return (
+      <section className="bg-white px-[var(--mec-page-gutter)] py-20 sm:py-28" aria-labelledby={id}>
+        <header className="mx-auto mb-12 max-w-2xl text-center md:mb-16">
+          <h3 id={id} className="text-3xl font-bold tracking-tight text-neutral-950 md:text-4xl">{heading} {highlight}</h3>
+          <p className="mt-4 text-base text-neutral-600">Explore skills across software engineering, AI, and product development.</p>
+        </header>
         <SkillLogoGrid logos={skills.map(([name, Icon, color]) => ({
           name,
           icon: <Icon aria-hidden="true" className="size-6 shrink-0 sm:size-8" style={{ color }} />,
         }))} />
-      ) : (
-        <ul className="company-showcase-grid" aria-label="Companies">
-          {companyLogos.map(([name, file]) => (
-            <li className="company-showcase-logo" key={name}>
-              <img src={sitePath(`/company-logos/${file}`)} alt={name} loading="lazy" style={{ width: logoSizes[file as keyof typeof logoSizes].width }} />
-            </li>
-          ))}
-        </ul>
-      )}
+      </section>
+    );
+  }
+
+  return (
+    <section className="company-showcase" aria-labelledby={id}>
+      <p className="home-section-label">Build with AI</p>
+      <h3 id={id}>{heading}<br /><span>{highlight}</span></h3>
+      <p className="home-section-description">Explore the tools and ideas shaping the next generation of technology.</p>
+      <ul className="company-showcase-grid" aria-label="Companies">
+        {companyLogos.map(([name, file]) => (
+          <li className="company-showcase-logo" key={name}>
+            <img src={sitePath(`/company-logos/${file}`)} alt={name} loading="lazy" style={{ width: logoSizes[file as keyof typeof logoSizes].width }} />
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
