@@ -1,13 +1,13 @@
 import { sitePath } from '@/lib/site-path';
 import { SkillLogoGrid } from '@/components/ui/logo-clouds';
-import { Cloud, Database, HardDrive, Network, Package } from 'lucide-react';
+import { DatabaseZap, Factory, Network, Table2, Workflow } from 'lucide-react';
 import { DiMsqlServer } from 'react-icons/di';
 import { FaCss3Alt } from 'react-icons/fa';
 import {
-  SiBootstrap, SiDocker, SiExpress, SiGit, SiGithub, SiGrafana, SiHelm,
+  SiApachespark, SiBootstrap, SiDatabricks, SiDocker, SiExpress, SiGrafana, SiHelm,
   SiHtml5, SiJavascript, SiJenkins, SiJson, SiJsonwebtokens, SiKubernetes,
-  SiLinux, SiMongodb, SiNginx, SiNodedotjs, SiPostgresql, SiPostman,
-  SiPrometheus, SiReact, SiSwagger, SiTerraform, SiYaml,
+  SiMongodb, SiNginx, SiNodedotjs, SiPostgresql, SiPostman,
+  SiPrometheus, SiPython, SiReact, SiSnowflake, SiSwagger, SiTerraform, SiYaml,
 } from 'react-icons/si';
 import { TbApi, TbInfinity, TbSql } from 'react-icons/tb';
 import { VscAzure } from 'react-icons/vsc';
@@ -27,20 +27,12 @@ const skills = [
   ["REST API", TbApi, "#137843"],
   ["JWT", SiJsonwebtokens, "#b02ba4"],
   ["MongoDB", SiMongodb, "#008c45"],
-  ["SQL", TbSql, "#1565a7"],
   ["PostgreSQL", SiPostgresql, "#336791"],
   ["Microsoft SQL Server", DiMsqlServer, "#b51f29"],
   ["React Native", SiReact, "#087ea4"],
-  ["Git", SiGit, "#e34c26"],
-  ["GitHub", SiGithub, "#24292f"],
-  ["Linux", SiLinux, "#a67600"],
   ["Docker", SiDocker, "#1d63ed"],
   ["Kubernetes", SiKubernetes, "#326ce5"],
   ["Microsoft Azure", VscAzure, "#0078d4"],
-  ["Azure App Service", Cloud, "#0078d4"],
-  ["Azure Container Registry", Package, "#0078d4"],
-  ["Azure SQL Database", Database, "#0078d4"],
-  ["Azure Storage", HardDrive, "#0078d4"],
   ["Azure Kubernetes Service (AKS)", Network, "#0078d4"],
   ["Terraform", SiTerraform, "#7b42bc"],
   ["Jenkins", SiJenkins, "#d33833"],
@@ -53,6 +45,15 @@ const skills = [
   ["Helm", SiHelm, "#277a9f"],
   ["Prometheus", SiPrometheus, "#e6522c"],
   ["Grafana", SiGrafana, "#dd6100"],
+  ["Snowflake", SiSnowflake, "#0087b9"],
+  ["Snowpipe", Workflow, "#0087b9"],
+  ["SQL and Stored Procedures", TbSql, "#1565a7"],
+  ["Python and PySpark", SiPython, "#3776ab"],
+  ["Apache Spark", SiApachespark, "#e25a1c"],
+  ["Delta Live Tables (DLT)", Table2, "#e04436"],
+  ["Azure Data Factory (ADF)", Factory, "#0078d4"],
+  ["Azure Databricks", SiDatabricks, "#e04436"],
+  ["Azure Data Engineering", DatabaseZap, "#0078d4"],
 ] as const;
 
 type CompanyLogoShowcaseProps = {
