@@ -1,5 +1,6 @@
 "use client";
 import * as React from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { LOGOS } from "@/components/ui/logo-clouds-utils/logos";
 
@@ -23,6 +24,44 @@ const DEFAULT_LOGOS: LogoEntry[] = LOGOS.map((l) => ({
   name: l.name,
   id: l.name,
 }));
+
+const WIPE_DURATION = 0.92;
+const WIPE_STAGGER = 0.11;
+const WIPE_TIMES = [0, 0.4, 1];
+
+export function SkillLogoGrid({ logos }: { logos: LogoEntry[] }) {
+  const reduceMotion = useReducedMotion();
+  const repeatDelay = 3.2 + Math.max(0, logos.length - 1) * WIPE_STAGGER;
+
+  return (
+    <ul className="company-showcase-grid" aria-label="Technical skills">
+      {logos.map(({ icon, name, id }, index) => (
+        <li key={id ?? name} className="company-showcase-logo text-center text-sm font-semibold leading-snug text-[#172014] sm:text-base">
+          <motion.div
+            className="flex min-w-0 flex-col items-center gap-2"
+            animate={reduceMotion ? undefined : {
+              clipPath: ["inset(0 0% 0 0)", "inset(0 100% 0 0)", "inset(0 0% 0 0)"],
+              filter: ["blur(0px)", "blur(8px)", "blur(0px)"],
+              opacity: [1, 0.2, 1],
+            }}
+            transition={{
+              delay: 3.2 + index * WIPE_STAGGER,
+              duration: WIPE_DURATION,
+              times: WIPE_TIMES,
+              ease: "easeInOut",
+              repeat: Infinity,
+              repeatDelay,
+            }}
+            whileHover={reduceMotion ? undefined : { scale: 1.07, transition: { duration: 0.2 } }}
+          >
+            {icon}
+            <span>{name}</span>
+          </motion.div>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 function LogoItem({ logo }: { logo: LogoEntry }) {
   return (

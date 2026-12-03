@@ -1,4 +1,5 @@
 import { sitePath } from '@/lib/site-path';
+import { SkillLogoGrid } from '@/components/ui/logo-clouds';
 import { Cloud, Database, HardDrive, Network, Package } from 'lucide-react';
 import { DiMsqlServer } from 'react-icons/di';
 import { FaCss3Alt } from 'react-icons/fa';
@@ -72,18 +73,20 @@ export default function CompanyLogoShowcase({
       <p className="home-section-label">{showSkills ? "Skills" : "Build with AI"}</p>
       <h3 id={id}>{heading}<br /><span>{highlight}</span></h3>
       <p className="home-section-description">{showSkills ? "Explore skills across software engineering, AI, and product development." : "Explore the tools and ideas shaping the next generation of technology."}</p>
-      <ul className="company-showcase-grid" aria-label={showSkills ? "Technical skills" : "Companies"}>
-        {showSkills ? skills.map(([skill, Icon, color]) => (
-          <li className="company-showcase-logo flex-col gap-2 text-center text-sm font-semibold leading-snug text-[#172014] sm:text-base" key={skill}>
-            <Icon aria-hidden="true" className="size-6 shrink-0 sm:size-8" style={{ color }} />
-            {skill}
-          </li>
-        )) : companyLogos.map(([name, file]) => (
-          <li className="company-showcase-logo" key={name}>
-            <img src={sitePath(`/company-logos/${file}`)} alt={name} loading="lazy" style={{ width: logoSizes[file as keyof typeof logoSizes].width }} />
-          </li>
-        ))}
-      </ul>
+      {showSkills ? (
+        <SkillLogoGrid logos={skills.map(([name, Icon, color]) => ({
+          name,
+          icon: <Icon aria-hidden="true" className="size-6 shrink-0 sm:size-8" style={{ color }} />,
+        }))} />
+      ) : (
+        <ul className="company-showcase-grid" aria-label="Companies">
+          {companyLogos.map(([name, file]) => (
+            <li className="company-showcase-logo" key={name}>
+              <img src={sitePath(`/company-logos/${file}`)} alt={name} loading="lazy" style={{ width: logoSizes[file as keyof typeof logoSizes].width }} />
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   );
 }
