@@ -30,6 +30,7 @@ type LogoOrbitProps = {
   className?: string;
   iconSize?: number;
   paused?: boolean;
+  showTracks?: boolean;
 };
 
 const BRAKE = 4;
@@ -40,6 +41,7 @@ export function LogoOrbit({
   className,
   iconSize = 48,
   paused = false,
+  showTracks = false,
 }: LogoOrbitProps) {
   const reduceMotion = useReducedMotion();
   const stageRef = useRef<HTMLDivElement>(null);
@@ -128,6 +130,15 @@ export function LogoOrbit({
         setActive(null);
       }}
     >
+      {showTracks && orbits.map(({ radius }) => (
+        <div
+          key={radius}
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 left-1/2 aspect-square -translate-1/2 rounded-full border-2 border-dotted border-slate-300"
+          style={{ width: `${radius * 100}%` }}
+        />
+      ))}
+
       <div className="pointer-events-none absolute inset-0 z-2 grid place-items-center px-[18%] text-center *:pointer-events-auto">
         {children}
       </div>
