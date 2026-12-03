@@ -61,6 +61,11 @@ const skills = [
   ["Azure Data Engineering", DatabaseZap, "#0078d4"],
 ] as const;
 
+const phoneSkills = new Set<string>([
+  "HTML5", "JavaScript", "React.js", "Node.js",
+  "PostgreSQL", "Docker", "Microsoft Azure", "Snowflake",
+]);
+
 type CompanyLogoShowcaseProps = {
   id?: string;
   heading?: string;
@@ -86,23 +91,18 @@ export default function CompanyLogoShowcase({
           <h2>{heading}<br /><em>{highlight}</em></h2>
           <p className="home-section-description">Explore skills across software engineering, AI, and product development.</p>
         </header>
-        <div className="relative hidden h-[clamp(20rem,105vw,30rem)] overflow-hidden motion-safe:max-sm:block">
-          <LogoOrbit
-            className="absolute top-1/2 right-0 w-[135%] max-w-none translate-x-1/2 -translate-y-1/2"
-            iconSize={36}
-            showTracks
-            orbits={[
-              { items: orbitItems.slice(0, 10), radius: 0.44, lap: 38 },
-              { items: orbitItems.slice(10, 22), radius: 0.67, lap: 48 },
-              { items: orbitItems.slice(22), radius: 0.90, lap: 60 },
-            ]}
-          >
-            <span className="grid size-20 place-items-center rounded-full bg-slate-50 text-[#087ea4] shadow-md">
-              <SiReact className="size-10" aria-hidden="true" />
-            </span>
-          </LogoOrbit>
+        <div className="sm:hidden">
+          <ul className="m-0 grid list-none grid-cols-4 gap-x-2 gap-y-6 p-0" aria-label="Featured technical skills">
+            {skills.filter(([name]) => phoneSkills.has(name)).map(([name, Icon, color]) => (
+              <li key={name} title={name} className="flex justify-center">
+                <Icon aria-hidden="true" className="size-8" style={{ color }} />
+                <span className="sr-only">{name}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-center text-sm font-semibold text-neutral-600">+{skills.length - phoneSkills.size} more skills</p>
         </div>
-        <div className="motion-safe:max-sm:hidden xl:motion-safe:hidden">
+        <div className="hidden sm:block xl:motion-safe:hidden">
           <SkillLogoGrid logos={skills.map(([name, Icon, color]) => ({
             name,
             icon: <Icon aria-hidden="true" className="size-8 shrink-0 sm:size-10" style={{ color }} />,
