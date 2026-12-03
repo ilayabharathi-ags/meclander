@@ -19,14 +19,16 @@ export default function AwardsSection() {
         <ul className="awards-showcase" aria-label="Awards">
           {awards.map((award) => (
             <li className="awards-entry" key={award.id}>
-              <Image
-                unoptimized
-                className="awards-medallion-emblem"
-                src={sitePath('/awards/times-education-emblem.png')}
-                alt=""
-                width={376}
-                height={348}
-              />
+              <div className="awards-podium">
+                <Image
+                  unoptimized
+                  className="awards-medallion-emblem"
+                  src={sitePath('/awards/times-education-emblem.png')}
+                  alt=""
+                  width={376}
+                  height={348}
+                />
+              </div>
               <div className="awards-entry-caption">
                 <p className="awards-entry-level">{[award.dayMonth, award.year].filter(Boolean).join(' ')}</p>
                 <h3>{award.title}</h3>
