@@ -69,9 +69,10 @@ export default function CompanyLogoShowcase({
   if (id === "company-showcase-title") {
     return (
       <section className="bg-white px-[var(--mec-page-gutter)] py-20 sm:py-28" aria-labelledby={id}>
-        <header className="mx-auto mb-12 max-w-2xl text-center md:mb-16">
-          <h3 id={id} className="text-3xl font-bold tracking-tight text-neutral-950 md:text-4xl">{heading} {highlight}</h3>
-          <p className="mt-4 text-base text-neutral-600">Explore skills across software engineering, AI, and product development.</p>
+        <header className="program-stack-header">
+          <p className="home-section-label">Skills</p>
+          <h2 id={id}>{heading}<br /><em>{highlight}</em></h2>
+          <p className="home-section-description">Explore skills across software engineering, AI, and product development.</p>
         </header>
         <SkillLogoGrid logos={skills.map(([name, Icon, color]) => ({
           name,
