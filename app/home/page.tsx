@@ -31,7 +31,7 @@ export default function Home() {
       <AwardsSection />
       <MecStackingJourney />
       <ProgramStack />
-      <CompanyLogoShowcase />
+      <EducationFunding />
       <TidelineCta
         eyebrow="Your next step"
         headline={<>Your next chapter.<br /><span data-tideline-stop>Starts here.</span></>}
@@ -48,7 +48,6 @@ export default function Home() {
       <AboutMentorSessions />
       <StatsBento label="Culturals & Fun" startupProfiles homeTheme />
       <LearningMethodology />
-      <EducationFunding />
       <FAQSection />
       <TestimonialsSection />
       <AdmissionsCta />

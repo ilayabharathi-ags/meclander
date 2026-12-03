@@ -1,5 +1,5 @@
 import { sitePath } from '@/lib/site-path';
-import { SkillLogoGrid } from '@/components/ui/logo-clouds';
+import { SkillLogoMarquee } from '@/components/ui/logo-clouds';
 import { DatabaseZap, Factory, Network, Table2, Workflow } from 'lucide-react';
 import { DiMsqlServer } from 'react-icons/di';
 import { FaCss3Alt } from 'react-icons/fa';
@@ -60,13 +60,6 @@ const skills = [
   ["Azure Data Engineering", DatabaseZap, "#0078d4"],
 ] as const;
 
-const phoneSkills = new Set<string>([
-  "HTML5", "CSS3", "Bootstrap", "JavaScript", "React.js", "Node.js",
-  "Express.js", "REST API", "MongoDB", "PostgreSQL", "React Native",
-  "Docker", "Kubernetes", "Microsoft Azure", "CI/CD", "Snowflake",
-  "Python and PySpark", "Azure Databricks",
-]);
-
 // These glyphs occupy less of their SVG canvas than the surrounding logos.
 const skillIconScale: Partial<Record<(typeof skills)[number][0], number>> = {
   "REST API": 1.2,
@@ -74,6 +67,18 @@ const skillIconScale: Partial<Record<(typeof skills)[number][0], number>> = {
   "CI/CD": 1.2,
   "SQL and Stored Procedures": 1.2,
 };
+
+export function TechnicalSkillsMarquee({ rowCount }: { rowCount: number }) {
+  return (
+    <SkillLogoMarquee
+      rowCount={rowCount}
+      logos={skills.map(([name, Icon, color]) => ({
+        name,
+        icon: <Icon aria-hidden="true" className="size-8 shrink-0" style={{ color, "--skill-icon-scale": skillIconScale[name] } as React.CSSProperties} />,
+      }))}
+    />
+  );
+}
 
 type CompanyLogoShowcaseProps = {
   id?: string;
@@ -88,19 +93,13 @@ export default function CompanyLogoShowcase({
 }: CompanyLogoShowcaseProps = {}) {
   if (id === "company-showcase-title") {
     return (
-      <section id={id} className="bg-white px-[var(--mec-page-gutter)] py-20 sm:py-28" aria-label="Skills">
-        <header className="program-stack-header">
+      <section id={id} className="skills-showcase px-[var(--mec-page-gutter)]" aria-labelledby="skills-heading">
+        <header className="skills-showcase-copy program-stack-header">
           <p className="home-section-label">Skills</p>
-          <h2>{heading}<br /><em>{highlight}</em></h2>
+          <h2 id="skills-heading">{heading}<br /><em>{highlight}</em></h2>
           <p className="home-section-description">Explore skills across software engineering, AI, and product development.</p>
         </header>
-        <SkillLogoGrid
-          logos={skills.map(([name, Icon, color]) => ({
-            name,
-            featured: phoneSkills.has(name),
-            icon: <Icon aria-hidden="true" className="size-8 shrink-0 sm:size-10" style={{ color, "--skill-icon-scale": skillIconScale[name] } as React.CSSProperties} />,
-          }))}
-        />
+        <TechnicalSkillsMarquee rowCount={4} />
       </section>
     );
   }

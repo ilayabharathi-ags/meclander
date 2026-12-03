@@ -24,44 +24,32 @@ const DEFAULT_LOGOS: LogoEntry[] = LOGOS.map((l) => ({
   id: l.name,
 }));
 
-export function SkillLogoGrid({
-  logos,
-}: {
-  logos: (LogoEntry & { featured: boolean })[];
-}) {
-  const featured = logos.filter((logo) => logo.featured);
-  const extras = logos.filter((logo) => !logo.featured).slice(0, 6);
-  const rowCount = 3;
-  const featuredPerRow = Math.ceil(featured.length / rowCount);
-  const extrasPerRow = Math.ceil(extras.length / rowCount);
-  const rows = Array.from({ length: rowCount }, (_, index) => [
-    ...featured.slice(index * featuredPerRow, (index + 1) * featuredPerRow),
-    ...extras.slice(index * extrasPerRow, (index + 1) * extrasPerRow),
-  ]);
+export function SkillLogoMarquee({ logos, rowCount }: { logos: LogoEntry[]; rowCount: number }) {
+  const rows = Array.from({ length: rowCount }, (_, row) =>
+    logos.filter((_, index) => index % rowCount === row),
+  );
 
   return (
-    <div className="mx-auto max-w-[90rem]">
-      <div className="skill-logo-marquee">
-        {rows.map((row, index) => (
-          <div key={index} className="skill-logo-track">
-            {[false, true].map((duplicate) => (
-              <ul
-                key={String(duplicate)}
-                className="skill-logo-strip"
-                aria-hidden={duplicate || undefined}
-                aria-label={duplicate ? undefined : `Featured skills, row ${index + 1}`}
-              >
-                {row.map(({ icon, name, id, featured }) => (
-                  <li key={id ?? name} data-featured={featured} className="skill-logo-badge">
-                    {icon}
-                    <span className="skill-logo-name">{name}</span>
-                  </li>
-                ))}
-              </ul>
-            ))}
-          </div>
-        ))}
-      </div>
+    <div className="skill-logo-marquee">
+      {rows.map((row, index) => (
+        <div key={index} className="skill-logo-track">
+          {[false, true].map((duplicate) => (
+            <ul
+              key={String(duplicate)}
+              className="skill-logo-strip"
+              aria-hidden={duplicate || undefined}
+              aria-label={duplicate ? undefined : `Skills, row ${index + 1}`}
+            >
+              {row.map(({ icon, name, id }) => (
+                <li key={id ?? name} className="skill-logo-badge">
+                  {icon}
+                  <span className="skill-logo-name">{name}</span>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      ))}
     </div>
   );
 }

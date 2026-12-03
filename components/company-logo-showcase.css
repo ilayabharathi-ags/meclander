@@ -71,7 +71,41 @@
   .company-showcase h3 { font-size: clamp(46px, 10vw, 62px); margin-bottom: 26px; }
 }
 
+.skills-showcase {
+  display: grid;
+  grid-template-areas: "copy" "logos";
+  gap: 24px;
+  align-items: center;
+  background: #fff;
+}
+.skills-showcase .skills-showcase-copy {
+  grid-area: copy;
+  margin: 0;
+}
+.skills-showcase .skills-showcase-copy #skills-heading {
+  font-size: clamp(38px, 5.7vw, 96px);
+}
+.skills-showcase-copy .home-section-description { margin-block-end: 0; }
+@media (width >= 900px) {
+  .skills-showcase {
+    grid-template-areas: "copy logos";
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    column-gap: clamp(48px, 7vw, 112px);
+  }
+  .skills-showcase .skills-showcase-copy {
+    padding-inline-start: clamp(24px, 5.75vw, 116px);
+    text-align: left;
+  }
+  .skills-showcase .skills-showcase-copy #skills-heading { text-wrap: initial; }
+  .skills-showcase-copy .home-section-description { max-width: 36ch; margin-inline: 0; }
+}
+
 .skill-logo-marquee {
+  grid-area: logos;
+  width: 100%;
+  max-width: 880px;
+  justify-self: center;
+  min-width: 0;
   overflow: hidden;
   mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
 }
@@ -82,15 +116,14 @@
 }
 .skill-logo-track:nth-child(2) { animation-duration: 44s; animation-delay: -9s; }
 .skill-logo-track:nth-child(3) { animation-delay: -18s; }
+.skill-logo-track:nth-child(4) { animation-duration: 38s; animation-delay: -6s; }
 .skill-logo-strip {
-  --skill-badge-size: clamp(56px, 5vw, 76px);
-  --skill-badge-gap: clamp(18px, 4vw, 54px);
+  --skill-badge-size: clamp(60px, 5.6vw, 94px);
+  --skill-badge-gap: clamp(12px, 1.2vw, 20px);
   display: flex;
   flex: none;
   gap: var(--skill-badge-gap);
-  min-width: min(90rem, 100vw);
-  justify-content: space-around;
-  padding: 10px calc(var(--skill-badge-gap) / 2) 14px;
+  padding: 7px calc(var(--skill-badge-gap) / 2);
 }
 .skill-logo-badge {
   position: relative;
@@ -99,11 +132,15 @@
   place-items: center;
   width: var(--skill-badge-size);
   aspect-ratio: 1;
-  border-radius: 50%;
+  border-radius: 12px;
   background: white;
-  box-shadow: 0 2px 7px #1720141f;
+  box-shadow: 0 2px 5px #1720140d;
 }
-.skill-logo-badge > svg { scale: var(--skill-icon-scale, 1); }
+.skill-logo-badge > svg {
+  width: 46%;
+  height: 46%;
+  scale: var(--skill-icon-scale, 1);
+}
 .skill-logo-name {
   position: absolute;
   z-index: 1;
@@ -128,9 +165,6 @@
 }
 @keyframes skill-logo-scroll {
   to { transform: translateX(-50%); }
-}
-@media (width < 640px) {
-  .skill-logo-badge[data-featured="false"] { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .skill-logo-marquee { mask-image: none; }
