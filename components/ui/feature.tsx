@@ -46,10 +46,24 @@ function Feature({ showAverageOffer = true }: { showAverageOffer?: boolean }) {
               </li>
             ))}
           </ul>
-          {showAverageOffer && (
+          {showAverageOffer ? (
             <p className="mt-3 flex w-full flex-wrap items-baseline justify-center gap-x-2 rounded-2xl bg-[#f1ffd3] px-4 py-6 text-center text-xl text-neutral-600">
               Average <strong className="text-4xl font-semibold tracking-tight text-neutral-950">₹8 LPA*</strong> offer
             </p>
+          ) : (
+            <dl aria-label="Placement statistics" className="grid grid-cols-2 border-l border-t border-neutral-200">
+              {[
+                { label: "Companies hiring", value: "100+" },
+                { label: "Average offer", value: "₹8 LPA*" },
+                { label: "Highest offer", value: "Pending" },
+                { label: "Placement rate", value: "Pending" },
+              ].map(({ label, value }) => (
+                <div key={label} className="flex min-h-28 flex-col items-center justify-center gap-2 border-b border-r border-neutral-200 px-3 py-5 text-center odd:bg-neutral-100">
+                  <dt className="text-sm text-neutral-600">{label}</dt>
+                  <dd className="text-2xl font-semibold tracking-tight text-neutral-950">{value}</dd>
+                </div>
+              ))}
+            </dl>
           )}
         </div>
         <div className="relative mx-auto w-full max-w-[414px] overflow-hidden rounded-3xl">
