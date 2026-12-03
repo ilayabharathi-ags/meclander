@@ -51,16 +51,16 @@ function Feature({ showAverageOffer = true }: { showAverageOffer?: boolean }) {
               Average <strong className="text-4xl font-semibold tracking-tight text-neutral-950">₹8 LPA*</strong> offer
             </p>
           ) : (
-            <dl aria-label="Placement statistics" className="grid grid-cols-2 border-l border-t border-neutral-200">
+            <dl aria-label="Placement statistics" className="mt-2 grid grid-cols-2 gap-2 sm:gap-3">
               {[
                 { label: "Companies hiring", value: "100+" },
                 { label: "Average offer", value: "₹8 LPA*" },
-                { label: "Highest offer", value: "Pending" },
-                { label: "Placement rate", value: "Pending" },
+                { label: "Highest offer", value: null },
+                { label: "Placement rate", value: null },
               ].map(({ label, value }) => (
-                <div key={label} className="flex min-h-28 flex-col items-center justify-center gap-2 border-b border-r border-neutral-200 px-3 py-5 text-center odd:bg-neutral-100">
-                  <dt className="text-sm text-neutral-600">{label}</dt>
-                  <dd className="text-2xl font-semibold tracking-tight text-neutral-950">{value}</dd>
+                <div key={label} className={`flex min-w-0 flex-col-reverse justify-end gap-2 rounded-2xl border px-3 py-4 sm:px-4 ${value ? "border-[#dce9c6] bg-[#f1ffd3]" : "border-[#e1e7dc] bg-[#f7f9f5]"}`}>
+                  <dt className="text-sm leading-snug text-[#4b5746]">{label}</dt>
+                  <dd className={value ? "text-2xl font-semibold leading-tight tracking-tight tabular-nums text-[#172014] sm:text-3xl" : "text-sm font-medium leading-tight text-[#596553]"}>{value ?? "Pending"}</dd>
                 </div>
               ))}
             </dl>
