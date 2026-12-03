@@ -43,7 +43,6 @@ function MobileSkillRows({ logos }: { logos: LogoEntry[] }) {
             <div
               className="flex w-max animate-[skill-logo-scroll_30s_linear_infinite]"
               style={{
-                animationDirection: index % 2 ? "reverse" : "normal",
                 animationDuration: `${row.length * 3.4}s`,
                 animationPlayState: paused ? "paused" : "running",
               }}
