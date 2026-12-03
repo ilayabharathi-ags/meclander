@@ -8,6 +8,9 @@
   margin: 0 auto;
   padding: 100px 0;
 }
+@keyframes skill-logo-scroll {
+  to { transform: translateX(-50%); }
+}
 .company-showcase h3 {
   margin: 0 0 32px;
   color: #172014;

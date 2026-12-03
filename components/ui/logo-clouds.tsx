@@ -29,37 +29,80 @@ const WIPE_DURATION = 0.92;
 const WIPE_STAGGER = 0.11;
 const WIPE_TIMES = [0, 0.4, 1];
 
+function MobileSkillRows({ logos }: { logos: LogoEntry[] }) {
+  const [paused, setPaused] = React.useState(false);
+  const rows = Array.from({ length: 4 }, (_, index) =>
+    logos.slice(Math.floor(index * logos.length / 4), Math.floor((index + 1) * logos.length / 4)),
+  );
+
+  return (
+    <div className="hidden motion-safe:max-sm:block" aria-label="Technical skills">
+      <div className="space-y-5 overflow-hidden">
+        {rows.map((row, index) => (
+          <div key={index} className="overflow-hidden">
+            <div
+              className="flex w-max animate-[skill-logo-scroll_30s_linear_infinite]"
+              style={{
+                animationDirection: index % 2 ? "reverse" : "normal",
+                animationDuration: `${row.length * 3.4}s`,
+                animationPlayState: paused ? "paused" : "running",
+              }}
+            >
+              {[false, true].map((duplicate) => (
+                <ul key={String(duplicate)} aria-hidden={duplicate || undefined} className="m-0 flex shrink-0 list-none p-0">
+                  {row.map(({ icon, name, id }) => (
+                    <li key={id ?? name} className="flex w-28 shrink-0 flex-col items-center gap-2 px-2 text-center text-xs font-medium leading-snug text-neutral-600">
+                      {icon}
+                      <span>{name}</span>
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+      <button type="button" className="mx-auto mt-5 block rounded px-2 py-1 text-xs font-medium text-neutral-600 underline" onClick={() => setPaused(!paused)}>
+        {paused ? "Resume scrolling" : "Pause scrolling"}
+      </button>
+    </div>
+  );
+}
+
 export function SkillLogoGrid({ logos }: { logos: LogoEntry[] }) {
   const reduceMotion = useReducedMotion();
   const repeatDelay = 3.2 + Math.max(0, logos.length - 1) * WIPE_STAGGER;
 
   return (
-    <ul className="mx-auto flex w-full max-w-[90rem] list-none flex-wrap justify-center gap-y-6 p-0 md:gap-y-8" aria-label="Technical skills">
-      {logos.map(({ icon, name, id }, index) => (
-        <li key={id ?? name} className="min-w-0 basis-1/3 px-2 text-center text-xs font-medium leading-snug text-neutral-600 sm:basis-1/6 sm:text-sm lg:basis-1/8">
-          <motion.div
-            className="flex min-w-0 flex-col items-center gap-2"
-            animate={reduceMotion ? undefined : {
-              clipPath: ["inset(0 0% 0 0)", "inset(0 100% 0 0)", "inset(0 0% 0 0)"],
-              filter: ["blur(0px)", "blur(8px)", "blur(0px)"],
-              opacity: [1, 0.2, 1],
-            }}
-            transition={{
-              delay: 3.2 + index * WIPE_STAGGER,
-              duration: WIPE_DURATION,
-              times: WIPE_TIMES,
-              ease: "easeInOut",
-              repeat: Infinity,
-              repeatDelay,
-            }}
-            whileHover={reduceMotion ? undefined : { scale: 1.07, transition: { duration: 0.2 } }}
-          >
-            {icon}
-            <span>{name}</span>
-          </motion.div>
-        </li>
-      ))}
-    </ul>
+    <>
+      <MobileSkillRows logos={logos} />
+      <ul className="mx-auto flex w-full max-w-[90rem] list-none flex-wrap justify-center gap-y-6 p-0 motion-safe:max-sm:hidden md:gap-y-8" aria-label="Technical skills">
+        {logos.map(({ icon, name, id }, index) => (
+          <li key={id ?? name} className="min-w-0 basis-1/3 px-2 text-center text-xs font-medium leading-snug text-neutral-600 sm:basis-1/6 sm:text-sm lg:basis-1/8">
+            <motion.div
+              className="flex min-w-0 flex-col items-center gap-2"
+              animate={reduceMotion ? undefined : {
+                clipPath: ["inset(0 0% 0 0)", "inset(0 100% 0 0)", "inset(0 0% 0 0)"],
+                filter: ["blur(0px)", "blur(8px)", "blur(0px)"],
+                opacity: [1, 0.2, 1],
+              }}
+              transition={{
+                delay: 3.2 + index * WIPE_STAGGER,
+                duration: WIPE_DURATION,
+                times: WIPE_TIMES,
+                ease: "easeInOut",
+                repeat: Infinity,
+                repeatDelay,
+              }}
+              whileHover={reduceMotion ? undefined : { scale: 1.07, transition: { duration: 0.2 } }}
+            >
+              {icon}
+              <span>{name}</span>
+            </motion.div>
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }
 
