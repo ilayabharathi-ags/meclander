@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import { sitePath } from '@/lib/site-path';
-import { GraduationCap, Landmark, ShieldCheck } from 'lucide-react';
 import './first-home-hero.css';
 import HeroBackgroundVideo from './hero-background-video';
 
@@ -19,7 +18,7 @@ export default function FirstHomeHero() {
         <div className="first-hero-main">
           <h1 id="first-hero-title" className="first-hero-headline">
             <span>India&apos;s first.</span>{' '}
-            <span><em>AI-native.</em> By design.</span>
+            <span><em>AI-native</em> design.</span>
           </h1>
           <p className="first-hero-degree">B.Tech in Computer Science &amp; AI</p>
           <p className="first-hero-description">
@@ -36,7 +35,6 @@ export default function FirstHomeHero() {
         </div>
         <HeroBackgroundVideo />
       </div>
-      <div className="first-hero-accreditations"><span><ShieldCheck aria-hidden="true" /> AICTE Approved</span><span><GraduationCap aria-hidden="true" /> Anna University Affiliated</span><span><Landmark aria-hidden="true" /> TNEA Code 1203</span></div>
     </section>
   );
 }

@@ -17,7 +17,7 @@ const statistics = [
 export default function MecStackingJourney() {
   return <section className="mec-stacking-journey" aria-labelledby="mec-stacking-title">
     <header><p className="home-section-label">Your learning journey</p><h2 id="mec-stacking-title">Learn. Build.<br /><em>Become.</em></h2><p className="home-section-description">From your first idea to work you can show. Build your skills through every stage of your engineering journey.</p></header>
-    <StackingCards totalCards={cards.length} className="mec-stacking-cards">
+    <StackingCards scaleMultiplier={0} totalCards={cards.length} className="mec-stacking-cards">
       {cards.map((card,index) => <StackingCardItem key={card.stage} index={index}>
         <article className="mec-journey-card">
           <div className="mec-journey-card-copy">

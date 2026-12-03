@@ -22,18 +22,18 @@
 
 .awards-controls { display: flex; gap: 12px; margin-top: 24px; }
 .awards-controls button { display: grid; place-items: center; min-width: 44px; min-height: 44px; cursor: pointer; }
-.awards-controls button:last-child { color: #526a2b; }
+.awards-controls button:last-child { color: #652896; }
 .awards-controls button {
-  border: 1px solid #dce4d2;
-  border-radius: 50%;
-  background: #f8faf5;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 .awards-controls button:hover { background: #eef4e5; }
 .awards-controls button:focus-visible { outline: 2px solid #526a2b; outline-offset: 3px; }
 
 .awards-showcase {
   display: grid;
-  grid-template-columns: minmax(0, 1.85fr) repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
   align-items: center;
   gap: clamp(10px, 1.6vw, 24px);
   padding: 0;
@@ -42,6 +42,7 @@
 }
 
 .awards-entry {
+  position: relative;
   display: grid;
   grid-template-rows: auto 1fr;
   justify-items: center;
@@ -56,10 +57,21 @@
   box-shadow: 0 5px 16px #17201408;
 }
 
+.awards-card-select {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+.awards-card-select:focus-visible { outline: 2px solid #652896; outline-offset: 3px; }
+
 .awards-entry:first-child {
   min-height: clamp(410px, 31vw, 468px);
   padding: clamp(24px, 3vw, 44px) clamp(16px, 2vw, 32px);
-  background: #f5f8ee;
+  background: #fff;
   border-color: #cbd8b8;
   box-shadow: 0 14px 36px #17201412;
 }
@@ -70,7 +82,7 @@
 .awards-entry:first-child .awards-medallion-emblem { width: min(100%, 166px); }
 .awards-entry-caption {
   display: grid;
-  grid-template-rows: 1fr auto auto;
+  grid-template-rows: auto 1fr auto; align-items: center;
   justify-items: center;
   gap: 8px;
 }
@@ -79,13 +91,19 @@
   margin-top: 8px;
   padding: 4px 10px;
   border-radius: 999px;
-  background: #eaf0df;
+  letter-spacing: .02em;
   color: #384a2b;
   font-size: 12px;
-  font-weight: 650;
+  font-weight: 800;
+}
+.awards-entry-level strong {
+  color: #172014;
+  font-size: 1.2em;
+  font-weight: 900;
+  letter-spacing: .02em;
 }
 .awards-entry-name { color: #535e49; font-size: 13px; }
-.awards-entry-caption h3 { align-self: start; font-size: clamp(15px, 1.35vw, 20px); font-weight: 650; line-height: 1.2; text-wrap: balance; overflow-wrap: anywhere; }
+.awards-entry-caption h3 { align-self: center; font-size: clamp(15px, 1.35vw, 20px); font-weight: 650; line-height: 1.2; text-wrap: balance; overflow-wrap: anywhere; }
 .awards-entry:first-child h3 { max-width: 22ch; font-size: clamp(22px, 2.2vw, 32px); }
 
 @media (max-width: 1100px) {

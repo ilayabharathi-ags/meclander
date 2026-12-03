@@ -64,13 +64,20 @@
 }
 
 /* Regular sections use consistent outer spacing; sticky scenes keep their scroll runway. */
-.mec-home-page :is(.awards-section, .mec-difference, .program-stack,
+.mec-home-page :is(.mec-difference, .program-stack,
   #mentor-sessions, .learning-methodology, .home-faq-section,
   .home-testimonials-section, .ai-home-redesign, .mec-bootcamps,
   #placement-program, #study-abroad) {
   padding-block: var(--home-section-space);
 }
 .mec-home-page :is(.awards-section, .home-faq-section, .home-testimonials-section) { min-height: auto; }
+.mec-home-page .awards-section:has(+ .company-showcase) {
+  padding-bottom: clamp(36.92px, 4.97vw, 71px);
+}
+.mec-home-page .awards-section + .company-showcase {
+  min-height: calc(100svh - max(58px, 12svh));
+  padding-top: 71px;
+}
 .mec-home-page .home-faq-section { padding-inline: var(--mec-page-gutter); }
 .mec-home-page :is(.first-hero-actions a, .admissions-cta-content a,
   .mec-career-explore, .mec-funding-copy > a) {

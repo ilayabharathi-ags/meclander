@@ -27,6 +27,7 @@ export default function Home() {
     <main className="mec-home-page">
       <FirstHomeHero />
       <AwardsSection />
+      <MecStackingJourney />
       <CompanyLogoShowcase />
       <CompanyLogoShowcase id="build-with-ai-title" heading="Build what’s next" highlight="with AI." />
       <BlocksSection />
@@ -36,7 +37,6 @@ export default function Home() {
       <StatsBento label="Culturals & Fun" startupProfiles homeTheme />
       <CoverFlowCarousel />
       <LearningMethodology />
-      <MecStackingJourney />
       <EducationFunding />
       <FAQSection />
       <TestimonialsSection />
