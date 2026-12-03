@@ -18,7 +18,7 @@ export type LogoOrbitItem = {
 
 type Orbit = {
   items: LogoOrbitItem[];
-  /* Radius as a share of the stage width. */
+  /* Diameter as a share of the square stage. */
   radius: number;
   /* Seconds per lap; negative reverses direction. */
   lap: number;
@@ -32,7 +32,6 @@ type LogoOrbitProps = {
   paused?: boolean;
 };
 
-const TILT = 0.42;
 const BRAKE = 4;
 
 export function LogoOrbit({
@@ -69,9 +68,9 @@ export function LogoOrbit({
         const el = itemRefs.current[k];
         if (!el) return;
         const angle = turns[r]! + (i / n) * Math.PI * 2;
-        const rx = (orbits[r]!.radius * w) / 2;
-        const x = Math.cos(angle) * rx;
-        const y = Math.sin(angle) * rx * TILT;
+        const radius = (orbits[r]!.radius * Math.min(w, h)) / 2;
+        const x = Math.cos(angle) * radius;
+        const y = Math.sin(angle) * radius;
         const depth = Math.sin(angle);
         const near = (depth + 1) / 2;
         el.style.transform = `translate(${(w / 2 + x).toFixed(1)}px, ${(h / 2 + y).toFixed(1)}px) translate(-50%, -50%) scale(${(0.86 + near * 0.19).toFixed(3)})`;
@@ -120,7 +119,7 @@ export function LogoOrbit({
     <div
       data-slot="logo-orbit"
       ref={stageRef}
-      className={cn("relative isolate aspect-[16/9] w-full", className)}
+      className={cn("relative isolate mx-auto aspect-square w-full max-w-5xl", className)}
       onPointerEnter={(event) => {
         if (event.pointerType !== "touch") hovering.current = true;
       }}
