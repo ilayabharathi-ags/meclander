@@ -39,6 +39,19 @@ export default function AboutPage() {
       <div className="relative mx-auto max-w-6xl">
         <TeamSectionHeading id="about-logo-cloud-heading" description="Companies shaping technology." />
         <TechnologyLogoCloud />
+        <dl aria-label="Placement statistics" className="mt-8 grid grid-cols-2 border-l border-t border-neutral-200 md:grid-cols-4">
+          {[
+            { label: "Companies hiring", value: "100+" },
+            { label: "Average offer", value: "₹8 LPA*" },
+            { label: "Highest offer", value: "Pending" },
+            { label: "Placement rate", value: "Pending" },
+          ].map(({ label, value }) => (
+            <div key={label} className="flex min-h-28 flex-col items-center justify-center gap-2 border-b border-r border-neutral-200 px-3 py-5 text-center odd:bg-neutral-100">
+              <dt className="text-sm text-neutral-600">{label}</dt>
+              <dd className="text-2xl font-semibold tracking-tight text-neutral-950">{value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
     <HeroSection applyHref="/contact-us?interest=Admissions" brochureHref="/home#brochure" />
