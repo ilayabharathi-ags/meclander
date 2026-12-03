@@ -1,5 +1,6 @@
 "use client";
 import * as React from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { LOGOS } from "@/components/ui/logo-clouds-utils/logos";
 
@@ -24,32 +25,55 @@ const DEFAULT_LOGOS: LogoEntry[] = LOGOS.map((l) => ({
   id: l.name,
 }));
 
-export function SkillLogoMarquee({ logos, rowCount }: { logos: LogoEntry[]; rowCount: number }) {
+export function SkillLogoMarquee({ logos, rowCount, animated = true, label = "Skills", showNames = true }: { label?: string; showNames?: boolean; logos: LogoEntry[]; rowCount: number; animated?: boolean }) {
   const rows = Array.from({ length: rowCount }, (_, row) =>
     logos.filter((_, index) => index % rowCount === row),
   );
 
-  return (
-    <div className="skill-logo-marquee">
+  const viewport = React.useRef<HTMLDivElement>(null);
+  const viewportId = React.useId();
+  const scroll = (direction: number) => {
+    const area = viewport.current;
+    if (area) area.scrollBy({ left: direction * area.clientWidth * 0.8, behavior: "auto" });
+  };
+
+  const tracks = (
+    <div id={viewportId} ref={viewport} className="skill-logo-marquee">
       {rows.map((row, index) => (
         <div key={index} className="skill-logo-track">
-          {[false, true].map((duplicate) => (
+          {(animated ? [false, true] : [false]).map((duplicate) => (
             <ul
               key={String(duplicate)}
               className="skill-logo-strip"
               aria-hidden={duplicate || undefined}
-              aria-label={duplicate ? undefined : `Skills, row ${index + 1}`}
+              aria-label={duplicate ? undefined : `${label}, row ${index + 1}`}
             >
               {row.map(({ icon, name, id }) => (
                 <li key={id ?? name} className="skill-logo-badge">
                   {icon}
-                  <span className="skill-logo-name">{name}</span>
+                  {showNames && <span className="skill-logo-name">{name}</span>}
                 </li>
               ))}
             </ul>
           ))}
         </div>
       ))}
+    </div>
+  );
+
+  if (animated) return tracks;
+
+  return (
+    <div>
+      {tracks}
+      <div className="skill-logo-controls">
+        <button type="button" aria-label={`Scroll ${label.toLowerCase()} left`} aria-controls={viewportId} onClick={() => scroll(-1)}>
+          <ChevronLeft size={20} aria-hidden="true" />
+        </button>
+        <button type="button" aria-label={`Scroll ${label.toLowerCase()} right`} aria-controls={viewportId} onClick={() => scroll(1)}>
+          <ChevronRight size={20} aria-hidden="true" />
+        </button>
+      </div>
     </div>
   );
 }

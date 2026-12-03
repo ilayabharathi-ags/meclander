@@ -68,15 +68,28 @@ const skillIconScale: Partial<Record<(typeof skills)[number][0], number>> = {
   "SQL and Stored Procedures": 1.2,
 };
 
-export function TechnicalSkillsMarquee({ rowCount }: { rowCount: number }) {
+const skillLogos = skills.map(([name, Icon, color]) => ({
+  name,
+  icon: <Icon aria-hidden="true" className="size-8 shrink-0" style={{ color, "--skill-icon-scale": skillIconScale[name] } as React.CSSProperties} />,
+}));
+
+const placementSkills = new Set<string>([
+  "HTML5", "CSS3", "JavaScript", "React.js", "Node.js", "Express.js", "REST API",
+  "MongoDB", "PostgreSQL", "SQL and Stored Procedures", "Docker", "Kubernetes",
+  "Microsoft Azure", "Terraform", "Jenkins", "CI/CD", "Postman", "Helm", "Snowflake", "Python and PySpark",
+  "Apache Spark", "Azure Data Factory (ADF)", "Azure Databricks", "Azure Data Engineering",
+]);
+
+export function TechnicalSkillsGrid() {
   return (
-    <SkillLogoMarquee
-      rowCount={rowCount}
-      logos={skills.map(([name, Icon, color]) => ({
-        name,
-        icon: <Icon aria-hidden="true" className="size-8 shrink-0" style={{ color, "--skill-icon-scale": skillIconScale[name] } as React.CSSProperties} />,
-      }))}
-    />
+    <ul className="placement-skills" aria-label="Core technical skills">
+      {skillLogos.filter(({ name }) => placementSkills.has(name)).map(({ name, icon }) => (
+        <li key={name} className="placement-skill">
+          {icon}
+          <span>{name}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -99,7 +112,7 @@ export default function CompanyLogoShowcase({
           <h2 id="skills-heading">{heading}<br /><em>{highlight}</em></h2>
           <p className="home-section-description">Explore skills across software engineering, AI, and product development.</p>
         </header>
-        <TechnicalSkillsMarquee rowCount={4} />
+        <SkillLogoMarquee rowCount={4} logos={skillLogos} />
       </section>
     );
   }

@@ -17,10 +17,14 @@
 @media(max-width:380px){.mec-funding-panel{padding:22px}.mec-funding-panel>p{font-size:36px}}
 @media(max-width:700px){.mec-funding-visual{min-height:560px}.mec-funding-panel{width:90%;height:53%}.mec-funding-photo{width:90%;height:52%}.mec-funding-photo img{object-position:right center}}
 
-.mec-funding-skills {
+.mec-funding-companies {
   grid-column: 1 / -1;
   min-width: 0;
   padding-top: 20px;
 }
-.mec-funding-skills .skill-logo-marquee { max-width: none; }
-.mec-funding-skills .skill-logo-track { animation-duration: 125s; }
+.mec-funding-companies .skill-logo-marquee { max-width: none; }
+.mec-funding-companies .skill-logo-track { animation-duration: 66s; }
+
+.mec-funding-companies .skill-logo-badge img { width: 100%; height: 40px; object-fit: contain; }
+
+.mec-funding-companies .skill-logo-badge { grid-template-rows: 1fr; min-height: 80px; }

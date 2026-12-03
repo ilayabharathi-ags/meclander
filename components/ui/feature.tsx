@@ -11,7 +11,7 @@ const benefits = [
   { title: "Learn from industry", description: "Develop your ideas with feedback and real-world context." },
 ];
 
-function Feature({ showAverageOffer = true }: { showAverageOffer?: boolean }) {
+function Feature({ showAverageOffer = true, logoPanel }: { showAverageOffer?: boolean; logoPanel?: React.ReactNode }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const togglePlayback = async () => {
@@ -24,7 +24,7 @@ function Feature({ showAverageOffer = true }: { showAverageOffer?: boolean }) {
   };
   return (
     <section id="placement-program" className="w-full scroll-mt-24 bg-white px-[var(--mec-page-gutter)] py-20 text-neutral-950 lg:py-40" aria-labelledby="platform-feature-heading">
-      <div className={`grid grid-cols-1 items-start gap-8 lg:grid-cols-3 ${showAverageOffer ? "" : "lg:items-end"}`}>
+      <div className={`grid grid-cols-1 items-start gap-8 lg:grid-cols-3 ${showAverageOffer || logoPanel ? "" : "lg:items-end"}`}>
         <div className="flex flex-col gap-5">
           <div className="flex flex-col gap-4">
             <div><Badge variant="outline" className="h-auto px-3 py-1">Admissions 2026</Badge></div>
@@ -108,8 +108,8 @@ function Feature({ showAverageOffer = true }: { showAverageOffer?: boolean }) {
             </div>
           )}
         </div>
-        <div className="min-w-0">
-        <ul className="grid min-w-0 grid-cols-3 gap-px overflow-hidden rounded-2xl bg-neutral-100" aria-label="Placement program company logos">
+        <div className={logoPanel ? "min-w-0 lg:self-stretch" : "min-w-0"}>
+        {logoPanel ?? <ul className="grid min-w-0 grid-cols-3 gap-px overflow-hidden rounded-2xl bg-neutral-100" aria-label="Placement program company logos">
           {placementLogos.slice(0, 21).map((logo, index) => (
             <li key={logo.src} className={`flex justify-center bg-white px-4 ${index < 3 ? "h-[66px] items-start pb-5" : "h-24 items-center py-5"}`}>
               <img src={logo.src} alt={logo.name} loading="lazy" className="h-9 w-24 max-w-full object-contain" />
@@ -119,7 +119,7 @@ function Feature({ showAverageOffer = true }: { showAverageOffer?: boolean }) {
             <span className="text-2xl font-semibold tracking-tight text-neutral-950">100+</span>
             <span className="text-sm">companies hiring</span>
           </li>
-        </ul>
+        </ul>}
         </div>
       </div>
     </section>
