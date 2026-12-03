@@ -52,7 +52,7 @@ export default function CompanyLogoShowcase({
         </header>
         <SkillLogoGrid logos={skills.map(([name, Icon, color]) => ({
           name,
-          icon: <Icon aria-hidden="true" className="size-6 shrink-0 sm:size-8" style={{ color }} />,
+          icon: <Icon aria-hidden="true" className="size-8 shrink-0 sm:size-10" style={{ color }} />,
         }))} />
       </section>
     );
