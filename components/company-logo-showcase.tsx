@@ -86,7 +86,7 @@ export default function CompanyLogoShowcase({
           <h2>{heading}<br /><em>{highlight}</em></h2>
           <p className="home-section-description">Explore skills across software engineering, AI, and product development.</p>
         </header>
-        <div className="relative hidden h-[clamp(20rem,105vw,30rem)] overflow-hidden rounded-3xl border border-slate-200 motion-safe:max-sm:block">
+        <div className="relative hidden h-[clamp(20rem,105vw,30rem)] overflow-hidden motion-safe:max-sm:block">
           <LogoOrbit
             className="absolute top-1/2 right-0 w-[135%] max-w-none translate-x-1/2 -translate-y-1/2"
             iconSize={36}
@@ -134,7 +134,7 @@ export default function CompanyLogoShowcase({
       <ul className="company-showcase-grid" aria-label="Companies">
         {companyLogos.map(([name, file]) => (
           <li className="company-showcase-logo" key={name}>
-            <img src={sitePath(`/company-logos/${file}`)} alt={name} loading="lazy" style={{ width: logoSizes[file as keyof typeof logoSizes].width * 1.2 }} />
+            <img src={sitePath(`/company-logos/${file}`)} alt={name} loading="lazy" style={{ width: logoSizes[file as keyof typeof logoSizes].width }} />
           </li>
         ))}
       </ul>
