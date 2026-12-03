@@ -39,7 +39,7 @@ export function LogoOrbit({
   orbits,
   children,
   className,
-  iconSize = 44,
+  iconSize = 48,
   paused = false,
 }: LogoOrbitProps) {
   const reduceMotion = useReducedMotion();
@@ -74,8 +74,8 @@ export function LogoOrbit({
         const y = Math.sin(angle) * rx * TILT;
         const depth = Math.sin(angle);
         const near = (depth + 1) / 2;
-        el.style.transform = `translate(${(w / 2 + x).toFixed(1)}px, ${(h / 2 + y).toFixed(1)}px) translate(-50%, -50%) scale(${(0.7 + near * 0.35).toFixed(3)})`;
-        el.style.opacity = (0.28 + near * 0.72).toFixed(3);
+        el.style.transform = `translate(${(w / 2 + x).toFixed(1)}px, ${(h / 2 + y).toFixed(1)}px) translate(-50%, -50%) scale(${(0.86 + near * 0.19).toFixed(3)})`;
+        el.style.opacity = (0.88 + near * 0.12).toFixed(3);
         el.style.zIndex = depth > 0 ? "3" : "1";
       });
     };
@@ -166,7 +166,7 @@ export function LogoOrbit({
               style={{ width: iconSize, height: iconSize }}
             >
               <span
-                className="grid size-[45%] place-items-center transition-[color,scale] duration-200 ease-out *:size-full"
+                className="grid size-[62%] place-items-center transition-[color,scale] duration-200 ease-out *:size-full"
                 style={{ color: item.color, scale: on ? "1.12" : "1" }}
               >
                 {item.icon}
