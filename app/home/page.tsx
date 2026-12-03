@@ -37,12 +37,12 @@ export default function Home() {
         action="Contact admissions"
         href={sitePath("/contact-us?interest=Admissions")}
       />
-      <AiFirstSection theme="home" />
+      <ProgramStack />
+      <Feature />
       <CompanyLogoShowcase />
       <CompanyLogoShowcase id="build-with-ai-title" heading="Build what’s next" highlight="with AI." />
       <BlocksSection />
       <AboutLearningComparison />
-      <ProgramStack />
       <AboutMentorSessions />
       <StatsBento label="Culturals & Fun" startupProfiles homeTheme />
       <CoverFlowCarousel />
@@ -51,9 +51,9 @@ export default function Home() {
       <FAQSection />
       <TestimonialsSection />
       <AdmissionsCta />
+      <AiFirstSection theme="home" />
       <AiBootcamps />
       <CareerPathCards />
-      <Feature />
       <section id="study-abroad" aria-labelledby="collaborators-heading" className="scroll-mt-24 overflow-hidden bg-white px-[var(--mec-page-gutter)] py-24">
         <span id="collaborators" aria-hidden="true" />
         <div className="relative w-full">
