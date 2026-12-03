@@ -118,7 +118,6 @@
 .skill-logo-track:nth-child(3) { animation-delay: -18s; }
 .skill-logo-track:nth-child(4) { animation-duration: 38s; animation-delay: -6s; }
 .skill-logo-strip {
-  --skill-badge-size: clamp(60px, 5.6vw, 94px);
   --skill-badge-gap: clamp(12px, 1.2vw, 20px);
   display: flex;
   flex: none;
@@ -130,38 +129,30 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: var(--skill-badge-size);
-  aspect-ratio: 1;
   border-radius: 12px;
   background: white;
   box-shadow: 0 2px 5px #1720140d;
 }
 .skill-logo-badge > svg {
-  width: 46%;
-  height: 46%;
+  width: 36px;
+  height: 36px;
   scale: var(--skill-icon-scale, 1);
 }
+.skill-logo-badge {
+  width: clamp(112px, 9vw, 144px);
+  min-height: 108px;
+  aspect-ratio: auto;
+  grid-template-rows: 44px 1fr;
+  gap: 8px;
+  padding: 10px 8px;
+}
 .skill-logo-name {
-  position: absolute;
-  z-index: 1;
-  inset-block-end: 0;
-  left: 50%;
-  width: max-content;
-  max-width: 8rem;
-  transform: translateX(-50%);
-  border-radius: 6px;
-  padding: 4px 8px;
-  background: #172014;
-  color: white;
-  font-size: .75rem;
-  line-height: 1.25;
+  color: #172014;
+  font: 600 .875rem / 1.25 Arial, Helvetica, sans-serif;
   text-align: center;
-  opacity: 0;
-  pointer-events: none;
 }
 @media (hover: hover) {
   .skill-logo-marquee:has(.skill-logo-badge:hover) .skill-logo-track { animation-play-state: paused; }
-  .skill-logo-badge:hover .skill-logo-name { opacity: 1; }
 }
 @keyframes skill-logo-scroll {
   to { transform: translateX(-50%); }
