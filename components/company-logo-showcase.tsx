@@ -61,9 +61,19 @@ const skills = [
 ] as const;
 
 const phoneSkills = new Set<string>([
-  "HTML5", "JavaScript", "React.js", "Node.js",
-  "PostgreSQL", "Docker", "Microsoft Azure", "Snowflake",
+  "HTML5", "CSS3", "Bootstrap", "JavaScript", "React.js", "Node.js",
+  "Express.js", "REST API", "MongoDB", "PostgreSQL", "React Native",
+  "Docker", "Kubernetes", "Microsoft Azure", "CI/CD", "Snowflake",
+  "Python and PySpark", "Azure Databricks",
 ]);
+
+// These glyphs occupy less of their SVG canvas than the surrounding logos.
+const skillIconScale: Partial<Record<(typeof skills)[number][0], number>> = {
+  "REST API": 1.2,
+  "Microsoft SQL Server": 1.35,
+  "CI/CD": 1.2,
+  "SQL and Stored Procedures": 1.2,
+};
 
 type CompanyLogoShowcaseProps = {
   id?: string;
@@ -85,11 +95,10 @@ export default function CompanyLogoShowcase({
           <p className="home-section-description">Explore skills across software engineering, AI, and product development.</p>
         </header>
         <SkillLogoGrid
-          phonePreviewCount={phoneSkills.size}
           logos={skills.map(([name, Icon, color]) => ({
             name,
             featured: phoneSkills.has(name),
-            icon: <Icon aria-hidden="true" className="size-8 shrink-0 sm:size-10" style={{ color }} />,
+            icon: <Icon aria-hidden="true" className="size-8 shrink-0 sm:size-10" style={{ color, "--skill-icon-scale": skillIconScale[name] } as React.CSSProperties} />,
           }))}
         />
       </section>
