@@ -1,6 +1,5 @@
 "use client";
 import * as React from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { LOGOS } from "@/components/ui/logo-clouds-utils/logos";
 
@@ -25,41 +24,41 @@ const DEFAULT_LOGOS: LogoEntry[] = LOGOS.map((l) => ({
   id: l.name,
 }));
 
-const WIPE_DURATION = 0.92;
-const WIPE_STAGGER = 0.11;
-const WIPE_TIMES = [0, 0.4, 1];
-
-export function SkillLogoGrid({ logos }: { logos: LogoEntry[] }) {
-  const reduceMotion = useReducedMotion();
-  const repeatDelay = 3.2 + Math.max(0, logos.length - 1) * WIPE_STAGGER;
+export function SkillLogoGrid({
+  logos,
+  phonePreviewCount,
+}: {
+  logos: (LogoEntry & { featured: boolean })[];
+  phonePreviewCount: number;
+}) {
+  const [expanded, setExpanded] = React.useState(false);
+  const gridId = React.useId();
 
   return (
-    <ul className="mx-auto flex w-full max-w-[90rem] list-none flex-wrap justify-center gap-y-6 p-0 md:gap-y-8" aria-label="Technical skills">
-      {logos.map(({ icon, name, id }, index) => (
-        <li key={id ?? name} className="min-w-0 basis-1/3 px-2 text-center text-xs font-medium leading-snug text-neutral-600 sm:basis-1/6 sm:text-sm lg:basis-1/8">
-          <motion.div
-            className="flex min-w-0 flex-col items-center gap-2"
-            animate={reduceMotion ? undefined : {
-              clipPath: ["inset(0 0% 0 0)", "inset(0 100% 0 0)", "inset(0 0% 0 0)"],
-              filter: ["blur(0px)", "blur(8px)", "blur(0px)"],
-              opacity: [1, 0.2, 1],
-            }}
-            transition={{
-              delay: 3.2 + index * WIPE_STAGGER,
-              duration: WIPE_DURATION,
-              times: WIPE_TIMES,
-              ease: "easeInOut",
-              repeat: Infinity,
-              repeatDelay,
-            }}
-            whileHover={reduceMotion ? undefined : { scale: 1.07, transition: { duration: 0.2 } }}
-          >
+    <div className="mx-auto max-w-[90rem]">
+      <ul id={gridId} data-expanded={expanded} className="skill-logo-grid" aria-label="Technical skills">
+        {logos.map(({ icon, name, id, featured }) => (
+          <li key={id ?? name} data-featured={featured} className="skill-logo-tile">
             {icon}
             <span>{name}</span>
-          </motion.div>
-        </li>
-      ))}
-    </ul>
+          </li>
+        ))}
+      </ul>
+      <button
+        type="button"
+        aria-controls={gridId}
+        aria-expanded={expanded}
+        onClick={() => setExpanded((current) => !current)}
+        className="mx-auto mt-8 block rounded-full bg-[#172014] px-6 py-3 text-sm font-medium text-white hover:bg-[#35442d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#527138]"
+      >
+        {expanded ? "Show fewer skills" : (
+          <>
+            <span className="sm:hidden">Show {logos.length - phonePreviewCount} more skills</span>
+            <span className="hidden sm:inline">Show more skills</span>
+          </>
+        )}
+      </button>
+    </div>
   );
 }
 

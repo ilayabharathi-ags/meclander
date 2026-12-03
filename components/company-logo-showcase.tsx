@@ -1,6 +1,5 @@
 import { sitePath } from '@/lib/site-path';
 import { SkillLogoGrid } from '@/components/ui/logo-clouds';
-import { LogoOrbit } from '@/components/ui/logo-orbit';
 import { DatabaseZap, Factory, Network, Table2, Workflow } from 'lucide-react';
 import { DiMsqlServer } from 'react-icons/di';
 import { FaCss3Alt } from 'react-icons/fa';
@@ -78,50 +77,21 @@ export default function CompanyLogoShowcase({
   highlight = "tech skills.",
 }: CompanyLogoShowcaseProps = {}) {
   if (id === "company-showcase-title") {
-    const orbitItems = skills.map(([label, Icon, color]) => ({
-      label,
-      color,
-      icon: <Icon aria-hidden="true" />,
-    }));
-
     return (
       <section id={id} className="bg-white px-[var(--mec-page-gutter)] py-20 sm:py-28" aria-label="Skills">
-        <header className="program-stack-header xl:motion-safe:hidden">
+        <header className="program-stack-header">
           <p className="home-section-label">Skills</p>
           <h2>{heading}<br /><em>{highlight}</em></h2>
           <p className="home-section-description">Explore skills across software engineering, AI, and product development.</p>
         </header>
-        <div className="sm:hidden">
-          <ul className="m-0 grid list-none grid-cols-4 gap-x-2 gap-y-6 p-0" aria-label="Featured technical skills">
-            {skills.filter(([name]) => phoneSkills.has(name)).map(([name, Icon, color]) => (
-              <li key={name} title={name} className="flex justify-center">
-                <Icon aria-hidden="true" className="size-8" style={{ color }} />
-                <span className="sr-only">{name}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-6 text-center text-sm font-semibold text-neutral-600">+{skills.length - phoneSkills.size} more skills</p>
-        </div>
-        <div className="hidden sm:block xl:motion-safe:hidden">
-          <SkillLogoGrid logos={skills.map(([name, Icon, color]) => ({
+        <SkillLogoGrid
+          phonePreviewCount={phoneSkills.size}
+          logos={skills.map(([name, Icon, color]) => ({
             name,
+            featured: phoneSkills.has(name),
             icon: <Icon aria-hidden="true" className="size-8 shrink-0 sm:size-10" style={{ color }} />,
-          }))} />
-        </div>
-        <div className="mx-auto hidden max-w-[90rem] xl:motion-safe:block">
-          <LogoOrbit orbits={[
-            { items: orbitItems.slice(0, 17), radius: 0.66, lap: 42 },
-            { items: orbitItems.slice(17), radius: 0.94, lap: -56 },
-          ]}>
-            <header className="text-[#172014]">
-              <p className="home-section-label">Skills</p>
-              <h2 className="text-[clamp(2.5rem,4vw,4.5rem)] font-medium leading-[1.1] tracking-[-.06em]">
-                {heading}<br /><span className="home-heading-highlight">{highlight}</span>
-              </h2>
-              <p className="home-section-description mx-auto max-w-sm">Explore skills across software engineering, AI, and product development.</p>
-            </header>
-          </LogoOrbit>
-        </div>
+          }))}
+        />
       </section>
     );
   }

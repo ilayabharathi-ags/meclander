@@ -70,3 +70,53 @@
 @media (max-width: 600px) {
   .company-showcase h3 { font-size: clamp(46px, 10vw, 62px); margin-bottom: 26px; }
 }
+
+.skill-logo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  padding: 1px;
+  list-style: none;
+  background: #dedede;
+}
+.skill-logo-tile {
+  display: flex;
+  min-width: 0;
+  min-height: 98px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 8px;
+  text-align: center;
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #172014;
+  background: white;
+}
+@media (width < 640px) {
+  .skill-logo-grid[data-expanded="false"] > :not([data-featured="true"]) { display: none; }
+  .skill-logo-grid[data-expanded="false"] > :nth-child(4n+1 of [data-featured="true"]),
+  .skill-logo-grid[data-expanded="false"] > :nth-child(4n of [data-featured="true"]),
+  .skill-logo-grid[data-expanded="true"] > :is(:nth-child(4n+1), :nth-child(4n)) { background: #f7f7f7; }
+}
+@media (width >= 640px) {
+  .skill-logo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .skill-logo-tile { position: relative; min-height: 124px; }
+  .skill-logo-tile:nth-child(n+5):not(:nth-child(4n+1))::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: -7px;
+    left: -7px;
+    width: 13px;
+    height: 13px;
+    pointer-events: none;
+    background: linear-gradient(#172014, #172014) center / 1px 100% no-repeat,
+      linear-gradient(#172014, #172014) center / 100% 1px no-repeat;
+  }
+  .skill-logo-grid[data-expanded="false"] > :nth-child(n+25) { display: none; }
+  .skill-logo-tile:is(:nth-child(8n+1), :nth-child(8n+3), :nth-child(8n+6), :nth-child(8n+8)) { background: #f7f7f7; }
+}
