@@ -24,7 +24,7 @@ function Feature({ showAverageOffer = true }: { showAverageOffer?: boolean }) {
   };
   return (
     <section id="placement-program" className="w-full scroll-mt-24 bg-white px-[var(--mec-page-gutter)] py-20 text-neutral-950 lg:py-40" aria-labelledby="platform-feature-heading">
-      <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-3">
+      <div className={`grid grid-cols-1 items-start gap-8 lg:grid-cols-3 ${showAverageOffer ? "" : "lg:items-end"}`}>
         <div className="flex flex-col gap-5">
           <div className="flex flex-col gap-4">
             <div><Badge variant="outline" className="h-auto px-3 py-1">Admissions 2026</Badge></div>
