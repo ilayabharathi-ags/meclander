@@ -66,7 +66,7 @@ function Feature({ showAverageOffer = true, logoPanel }: { showAverageOffer?: bo
             </dl>
           )}
         </div>
-        <div className="relative mx-auto w-full max-w-[414px] overflow-hidden rounded-3xl">
+        <div className={`relative mx-auto w-full max-w-[414px] overflow-hidden rounded-3xl ${logoPanel ? "placement-video" : ""}`}>
           <video
             ref={videoRef}
             className="block aspect-[9/16] w-full bg-black object-contain"

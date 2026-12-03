@@ -122,3 +122,21 @@
 .mec-home-page .company-showcase > .home-section-description {
   margin-bottom: clamp(48px, 6.25vw, 88px);
 }
+
+
+@media (width >= 1024px) {
+  .mec-home-page .placement-video {
+    align-self: stretch;
+  }
+  .mec-home-page .placement-video::before {
+    content: "";
+    display: block;
+    aspect-ratio: 9 / 16;
+  }
+  .mec-home-page .placement-video video {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-fit: cover;
+  }
+}

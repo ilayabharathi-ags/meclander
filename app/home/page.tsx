@@ -1,7 +1,6 @@
 import FirstHomeHero from '@/components/first-home-hero';
 import './hero.css';
 import './section-headings.css';
-import EducationFunding from '@/components/education-funding';
 import StatsBento from '@/components/ui/stats-bento';
 import { CoverFlowCarousel } from '@/components/ui/3-d-coverflow-carousel';
 import AboutLearningComparison from "@/components/about-learning-comparison";
@@ -47,7 +46,6 @@ export default function Home() {
       </section>
       <MecStackingJourney />
       <ProgramStack />
-      <EducationFunding />
       <TidelineCta
         eyebrow="Your next step"
         headline={<>Your next chapter.<br /><span data-tideline-stop>Starts here.</span></>}
@@ -59,9 +57,9 @@ export default function Home() {
         showAverageOffer={false}
         logoPanel={<TechnicalSkillsGrid />}
       />
+      <CompanyLogoShowcase id="build-with-ai-title" heading="Build what’s next" highlight="with AI." />
       <AiFirstSection theme="home" />
       <CoverFlowCarousel />
-      <CompanyLogoShowcase id="build-with-ai-title" heading="Build what’s next" highlight="with AI." />
       <BlocksSection />
       <AboutLearningComparison />
       <AboutMentorSessions />
