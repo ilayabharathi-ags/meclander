@@ -1,0 +1,161 @@
+@property --tlc-phase {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --tlc-line {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 104%;
+}
+
+.tlc {
+  --tlc-line: 104%;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  width: 100%;
+  min-height: 78vh;
+  min-height: 78svh;
+  padding-bottom: 92px;
+  background: #172014;
+  color: #f8faf4;
+}
+.tlc[data-seen="true"] { --tlc-line: var(--tlc-target); }
+
+@keyframes tlc-fill {
+  from { --tlc-line: 101%; }
+  to { --tlc-line: var(--tlc-target); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tlc[data-seen="true"]:not([data-motion="reduced"]) {
+    animation: tlc-fill 2.6s cubic-bezier(.3,.05,.25,1) both;
+  }
+}
+.tlc-copy { padding: clamp(60px, 8vw, 124px) var(--tlc-gutter, var(--mec-page-gutter)) 24px; }
+.tlc-eyebrow {
+  margin: 0 0 20px;
+  color: #d8ff80;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.tlc h2 { max-width: 13ch; margin: 0; font-size: clamp(46px, 7vw, 110px); line-height: 1.06; }
+.tlc-description { max-width: 46ch; margin: 22px 0 0; font-size: clamp(16px, 1.6vw, 22px); line-height: 1.55; }
+.tlc-water {
+  position: absolute;
+  inset: 0;
+  background: var(--home-highlight, #d8ff80);
+  color: #172014;
+  pointer-events: none;
+  clip-path: polygon(
+    0% calc(var(--tlc-line) + 9px * sin(0deg + var(--tlc-phase))),
+    2% calc(var(--tlc-line) + 9px * sin(36deg + var(--tlc-phase))),
+    4% calc(var(--tlc-line) + 9px * sin(72deg + var(--tlc-phase))),
+    6% calc(var(--tlc-line) + 9px * sin(108deg + var(--tlc-phase))),
+    8% calc(var(--tlc-line) + 9px * sin(144deg + var(--tlc-phase))),
+    10% calc(var(--tlc-line) + 9px * sin(180deg + var(--tlc-phase))),
+    12% calc(var(--tlc-line) + 9px * sin(216deg + var(--tlc-phase))),
+    14% calc(var(--tlc-line) + 9px * sin(252deg + var(--tlc-phase))),
+    16% calc(var(--tlc-line) + 9px * sin(288deg + var(--tlc-phase))),
+    18% calc(var(--tlc-line) + 9px * sin(324deg + var(--tlc-phase))),
+    20% calc(var(--tlc-line) + 9px * sin(360deg + var(--tlc-phase))),
+    22% calc(var(--tlc-line) + 9px * sin(396deg + var(--tlc-phase))),
+    24% calc(var(--tlc-line) + 9px * sin(432deg + var(--tlc-phase))),
+    26% calc(var(--tlc-line) + 9px * sin(468deg + var(--tlc-phase))),
+    28% calc(var(--tlc-line) + 9px * sin(504deg + var(--tlc-phase))),
+    30% calc(var(--tlc-line) + 9px * sin(540deg + var(--tlc-phase))),
+    32% calc(var(--tlc-line) + 9px * sin(576deg + var(--tlc-phase))),
+    34% calc(var(--tlc-line) + 9px * sin(612deg + var(--tlc-phase))),
+    36% calc(var(--tlc-line) + 9px * sin(648deg + var(--tlc-phase))),
+    38% calc(var(--tlc-line) + 9px * sin(684deg + var(--tlc-phase))),
+    40% calc(var(--tlc-line) + 9px * sin(720deg + var(--tlc-phase))),
+    42% calc(var(--tlc-line) + 9px * sin(756deg + var(--tlc-phase))),
+    44% calc(var(--tlc-line) + 9px * sin(792deg + var(--tlc-phase))),
+    46% calc(var(--tlc-line) + 9px * sin(828deg + var(--tlc-phase))),
+    48% calc(var(--tlc-line) + 9px * sin(864deg + var(--tlc-phase))),
+    50% calc(var(--tlc-line) + 9px * sin(900deg + var(--tlc-phase))),
+    52% calc(var(--tlc-line) + 9px * sin(936deg + var(--tlc-phase))),
+    54% calc(var(--tlc-line) + 9px * sin(972deg + var(--tlc-phase))),
+    56% calc(var(--tlc-line) + 9px * sin(1008deg + var(--tlc-phase))),
+    58% calc(var(--tlc-line) + 9px * sin(1044deg + var(--tlc-phase))),
+    60% calc(var(--tlc-line) + 9px * sin(1080deg + var(--tlc-phase))),
+    62% calc(var(--tlc-line) + 9px * sin(1116deg + var(--tlc-phase))),
+    64% calc(var(--tlc-line) + 9px * sin(1152deg + var(--tlc-phase))),
+    66% calc(var(--tlc-line) + 9px * sin(1188deg + var(--tlc-phase))),
+    68% calc(var(--tlc-line) + 9px * sin(1224deg + var(--tlc-phase))),
+    70% calc(var(--tlc-line) + 9px * sin(1260deg + var(--tlc-phase))),
+    72% calc(var(--tlc-line) + 9px * sin(1296deg + var(--tlc-phase))),
+    74% calc(var(--tlc-line) + 9px * sin(1332deg + var(--tlc-phase))),
+    76% calc(var(--tlc-line) + 9px * sin(1368deg + var(--tlc-phase))),
+    78% calc(var(--tlc-line) + 9px * sin(1404deg + var(--tlc-phase))),
+    80% calc(var(--tlc-line) + 9px * sin(1440deg + var(--tlc-phase))),
+    82% calc(var(--tlc-line) + 9px * sin(1476deg + var(--tlc-phase))),
+    84% calc(var(--tlc-line) + 9px * sin(1512deg + var(--tlc-phase))),
+    86% calc(var(--tlc-line) + 9px * sin(1548deg + var(--tlc-phase))),
+    88% calc(var(--tlc-line) + 9px * sin(1584deg + var(--tlc-phase))),
+    90% calc(var(--tlc-line) + 9px * sin(1620deg + var(--tlc-phase))),
+    92% calc(var(--tlc-line) + 9px * sin(1656deg + var(--tlc-phase))),
+    94% calc(var(--tlc-line) + 9px * sin(1692deg + var(--tlc-phase))),
+    96% calc(var(--tlc-line) + 9px * sin(1728deg + var(--tlc-phase))),
+    98% calc(var(--tlc-line) + 9px * sin(1764deg + var(--tlc-phase))),
+    100% calc(var(--tlc-line) + 9px * sin(1800deg + var(--tlc-phase))),
+    100% 100%, 0 100%
+  );
+}
+.tlc-water .tlc-eyebrow { color: #384a2b; }
+.tlc-action {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  margin-inline: var(--tlc-gutter, var(--mec-page-gutter));
+  padding: 15px 21px;
+  border: 1px solid #d4dec6;
+  border-radius: 999px;
+  background: #fff;
+  color: #172014;
+  font-weight: 700;
+  box-shadow: 0 8px 24px #17201433;
+}
+.tlc-action:focus-visible { outline: 2px solid #526a2b; outline-offset: 4px; }
+
+@media (min-width: 900px) {
+  .tlc-copy { padding-right: max(26%, var(--tlc-gutter, var(--mec-page-gutter))); }
+  .tlc-action {
+    position: absolute;
+    top: min(var(--tlc-line), 86%);
+    right: 0;
+    transform: translateY(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tlc, .tlc[data-seen="true"] { --tlc-line: var(--tlc-target); transition: none; }
+}
+
+@keyframes tlc-swell {
+  to { --tlc-phase: 360deg; }
+}
+@keyframes tlc-bob {
+  to { translate: 0 7px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tlc[data-seen="true"]:not([data-motion="reduced"]) .tlc-water:not(.tlc-water-back) {
+    animation: tlc-swell 2.4s linear 2.6s 4;
+  }
+}
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .tlc[data-seen="true"]:not([data-motion="reduced"]) .tlc-action {
+    animation: tlc-bob 2.4s ease-in-out 2.6s 4 alternate;
+  }
+}
+
+.tlc--paper { background: #f7faf0; color: #172014; }
+.tlc--paper .tlc-eyebrow { color: #384a2b; }
+.tlc-water-back { --tlc-phase: 120deg; background: #526a2b; transform: translateY(-7px); }
+.tlc-details { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 22px; }
+.tlc[data-motion="reduced"] { --tlc-line: var(--tlc-target); transition: none; }

@@ -46,6 +46,17 @@
   margin-top: 24px;
 }
 .mec-home-page .ai-home-redesign header .home-section-label { margin: 0 0 20px; }
+@media (min-width: 768px) {
+  .mec-home-page {
+    --home-feature-gutter: calc(var(--mec-page-gutter) + clamp(12px, 1.6vw, 34px));
+  }
+  .mec-home-page .tlc {
+    --tlc-gutter: var(--home-feature-gutter);
+  }
+  .mec-home-page .ai-home-redesign {
+    padding-inline: var(--home-feature-gutter);
+  }
+}
 .mec-home-page .mec-admissions-cta .home-section-description { color: #435332; }
 
 /* The same marker depth and angle across all heading implementations. */

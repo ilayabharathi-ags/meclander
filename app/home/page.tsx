@@ -18,6 +18,8 @@ import { TestimonialsSection } from '@/components/ui/testimonials-6';
 import ProgramStack from '@/components/ui/program-stack';
 import { LogoCloud } from '@/components/ui/logo-cloud-2';
 import AiFirstSection from '@/components/ui/ai-first-section';
+import { TidelineCta } from "@/components/ui/tideline-cta";
+import { sitePath } from "@/lib/site-path";
 import { AiBootcamps } from "@/components/ui/ai-bootcamps";
 import BlocksSection from '@/components/ui/blocks-section';
 import './design-consistency.css';
@@ -28,6 +30,14 @@ export default function Home() {
       <FirstHomeHero />
       <AwardsSection />
       <MecStackingJourney />
+      <TidelineCta
+        eyebrow="Your next step"
+        headline={<>Your next chapter.<br /><span data-tideline-stop>Starts here.</span></>}
+        sub="Find the right program for you. Talk to our admissions team about your next step at MEC."
+        action="Contact admissions"
+        href={sitePath("/contact-us?interest=Admissions")}
+      />
+      <AiFirstSection theme="home" />
       <CompanyLogoShowcase />
       <CompanyLogoShowcase id="build-with-ai-title" heading="Build what’s next" highlight="with AI." />
       <BlocksSection />
@@ -41,7 +51,6 @@ export default function Home() {
       <FAQSection />
       <TestimonialsSection />
       <AdmissionsCta />
-      <AiFirstSection theme="home" />
       <AiBootcamps />
       <CareerPathCards />
       <Feature />
