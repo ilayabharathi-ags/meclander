@@ -39,13 +39,13 @@ export default function Home() {
         href={sitePath("/contact-us?interest=Admissions")}
       />
       <Feature showAverageOffer={false} />
+      <CoverFlowCarousel />
       <CompanyLogoShowcase />
       <CompanyLogoShowcase id="build-with-ai-title" heading="Build what’s next" highlight="with AI." />
       <BlocksSection />
       <AboutLearningComparison />
       <AboutMentorSessions />
       <StatsBento label="Culturals & Fun" startupProfiles homeTheme />
-      <CoverFlowCarousel />
       <LearningMethodology />
       <EducationFunding />
       <FAQSection />
