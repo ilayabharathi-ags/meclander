@@ -31,6 +31,7 @@ export default function Home() {
       <AwardsSection />
       <MecStackingJourney />
       <ProgramStack />
+      <CompanyLogoShowcase />
       <TidelineCta
         eyebrow="Your next step"
         headline={<>Your next chapter.<br /><span data-tideline-stop>Starts here.</span></>}
@@ -41,7 +42,6 @@ export default function Home() {
       <Feature showAverageOffer={false} />
       <AiFirstSection theme="home" />
       <CoverFlowCarousel />
-      <CompanyLogoShowcase />
       <CompanyLogoShowcase id="build-with-ai-title" heading="Build what’s next" highlight="with AI." />
       <BlocksSection />
       <AboutLearningComparison />
