@@ -1,15 +1,11 @@
 import { sitePath } from '@/lib/site-path';
 import { SkillLogoGrid } from '@/components/ui/logo-clouds';
-import { DatabaseZap, Factory, Network, Table2, Workflow } from 'lucide-react';
-import { DiMsqlServer } from 'react-icons/di';
 import { FaCss3Alt } from 'react-icons/fa';
 import {
-  SiApachespark, SiBootstrap, SiDatabricks, SiDocker, SiExpress, SiGrafana, SiHelm,
-  SiHtml5, SiJavascript, SiJenkins, SiJson, SiJsonwebtokens, SiKubernetes,
-  SiMongodb, SiNginx, SiNodedotjs, SiPostgresql, SiPostman,
-  SiPrometheus, SiPython, SiReact, SiSnowflake, SiSwagger, SiTerraform, SiYaml,
+  SiDatabricks, SiDocker, SiExpress, SiHtml5, SiJavascript, SiKubernetes,
+  SiMongodb, SiNodedotjs, SiPostgresql, SiPython, SiReact, SiSnowflake,
 } from 'react-icons/si';
-import { TbApi, TbInfinity, TbSql } from 'react-icons/tb';
+import { TbApi, TbInfinity } from 'react-icons/tb';
 import { VscAzure } from 'react-icons/vsc';
 import logoSizes from './company-logo-sizes.json';
 import './company-logo-showcase.css';
@@ -19,41 +15,20 @@ const companyLogos = [["Google","google.svg"],["Microsoft","microsoft-on-white.s
 const skills = [
   ["HTML5", SiHtml5, "#e34f26"],
   ["CSS3", FaCss3Alt, "#1572b6"],
-  ["Bootstrap", SiBootstrap, "#7952b3"],
   ["JavaScript", SiJavascript, "#ba8900"],
   ["React.js", SiReact, "#087ea4"],
   ["Node.js", SiNodedotjs, "#43853d"],
   ["Express.js", SiExpress, "#171717"],
   ["REST API", TbApi, "#137843"],
-  ["JWT", SiJsonwebtokens, "#b02ba4"],
-  ["MongoDB", SiMongodb, "#008c45"],
   ["PostgreSQL", SiPostgresql, "#336791"],
-  ["Microsoft SQL Server", DiMsqlServer, "#b51f29"],
-  ["React Native", SiReact, "#087ea4"],
+  ["MongoDB", SiMongodb, "#008c45"],
   ["Docker", SiDocker, "#1d63ed"],
   ["Kubernetes", SiKubernetes, "#326ce5"],
   ["Microsoft Azure", VscAzure, "#0078d4"],
-  ["Azure Kubernetes Service (AKS)", Network, "#0078d4"],
-  ["Terraform", SiTerraform, "#7b42bc"],
-  ["Jenkins", SiJenkins, "#d33833"],
   ["CI/CD", TbInfinity, "#6d28d9"],
-  ["JSON", SiJson, "#444444"],
-  ["Postman", SiPostman, "#e94e1b"],
-  ["Swagger", SiSwagger, "#598000"],
-  ["YAML", SiYaml, "#cb171e"],
-  ["Nginx", SiNginx, "#009639"],
-  ["Helm", SiHelm, "#277a9f"],
-  ["Prometheus", SiPrometheus, "#e6522c"],
-  ["Grafana", SiGrafana, "#dd6100"],
   ["Snowflake", SiSnowflake, "#0087b9"],
-  ["Snowpipe", Workflow, "#0087b9"],
-  ["SQL and Stored Procedures", TbSql, "#1565a7"],
   ["Python and PySpark", SiPython, "#3776ab"],
-  ["Apache Spark", SiApachespark, "#e25a1c"],
-  ["Delta Live Tables (DLT)", Table2, "#e04436"],
-  ["Azure Data Factory (ADF)", Factory, "#0078d4"],
   ["Azure Databricks", SiDatabricks, "#e04436"],
-  ["Azure Data Engineering", DatabaseZap, "#0078d4"],
 ] as const;
 
 type CompanyLogoShowcaseProps = {
