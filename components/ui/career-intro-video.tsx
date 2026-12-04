@@ -54,13 +54,15 @@ export default function CareerIntroVideo({ paths, outcomeLayout = false }: { pat
               </div>}
               {failed === index && <p role="status" className="absolute inset-x-0 top-0 bg-black/80 p-3 text-center text-sm text-white">Video could not play. Please try again.</p>}
               {outcomeLayout && (
+                  <button className="mec-career-outcome-control" type="button" onClick={() => void toggle(index)} aria-label={`${active ? "Pause" : "Play"} ${path.title.join(" ")}`}>
+                    {active ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
+                  </button>
+              )}
+              {outcomeLayout && (
                 <div className="mec-career-outcome-copy">
                   <p className="mec-career-outcome-label">{path.label}</p>
                   <h3>{path.title.join(" ")}</h3>
                   <p className="mec-career-outcome-description">{path.description}</p>
-                  <button type="button" onClick={() => void toggle(index)} aria-label={`${active ? "Pause" : "Play"} ${path.title.join(" ")}`}>
-                    {active ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
-                  </button>
                 </div>
               )}
               </div>
