@@ -1,4 +1,4 @@
-import { Award, Trophy } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import { sitePath } from '@/lib/site-path';
 import './awards-section.css';
@@ -9,32 +9,44 @@ const awards = [
   { id: 3, title: 'Award of Excellence', issuer: 'Imarticus Learning', year: '2026', dayMonth: '8 August' },
 ];
 
+const timesEmblem = sitePath('/awards/times-education-emblem.png');
+
 export default function AwardsSection({ variant = 'default' }: { variant?: 'default' | 'home' }) {
   if (variant === 'home') {
     return (
       <section className="home-awards" aria-labelledby="awards-title">
         <header className="home-awards-intro">
-          <Trophy className="home-awards-trophy" strokeWidth={1} aria-hidden="true" />
+          <Image
+            unoptimized
+            className="home-awards-trophy"
+            src={sitePath('/awards/gold-trophy.jpg')}
+            alt=""
+            width={942}
+            height={1669}
+            sizes="(max-width: 959px) 135px, 18vw"
+          />
           <div className="home-awards-copy">
-            <p className="home-awards-label">Recognition &amp; achievements</p>
-            <h2 id="awards-title">Our Awards</h2>
-            <p>Recognized for innovation, infrastructure and academic excellence.</p>
+            <h2 id="awards-title">Recognition for<br />design</h2>
+            <a className="home-awards-arrow" href="#home-awards-list" aria-label="View the awards">
+              <ArrowRight aria-hidden="true" />
+            </a>
+            <p className="home-awards-description">
+              These awards recognize our work in engineering education, campus infrastructure, and sustainability.
+            </p>
           </div>
         </header>
-        <ul className="home-awards-list">
+        <ul className="home-awards-list" id="home-awards-list" tabIndex={-1} aria-label="Awards">
           {awards.map(({ id, title, issuer, year, dayMonth }) => (
             <li key={id} className="home-awards-card">
               <div className="home-awards-shield">
-                {dayMonth ? <Award className="home-awards-emblem" strokeWidth={1.25} aria-hidden="true" /> : (
-                  <Image
-                    unoptimized
-                    className="home-awards-emblem"
-                    src={sitePath('/awards/times-education-emblem.png')}
-                    alt=""
-                    width={376}
-                    height={348}
-                  />
-                )}
+                <Image
+                  unoptimized
+                  className="home-awards-emblem"
+                  src={timesEmblem}
+                  alt=""
+                  width={376}
+                  height={348}
+                />
                 <h3>{title}</h3>
                 <p>{issuer} · {[dayMonth, year].filter(Boolean).join(' ')}</p>
               </div>
@@ -59,7 +71,7 @@ export default function AwardsSection({ variant = 'default' }: { variant?: 'defa
                 <Image
                   unoptimized
                   className="awards-medallion-emblem"
-                  src={sitePath('/awards/times-education-emblem.png')}
+                  src={timesEmblem}
                   alt=""
                   width={376}
                   height={348}

@@ -82,6 +82,9 @@
   min-height: auto;
 }
 .mec-home-page > .first-hero { padding-block-end: var(--home-section-inset); }
+.mec-home-page > .first-hero:has(+ .home-awards) { padding-block-end: 0; }
+.mec-home-page > .first-hero + .home-awards { padding-block-start: 16px; }
+
 
 /* Let the final sticky card release at the section boundary. */
 .mec-home-page .mec-stacking-cards { padding-bottom: 0; }
