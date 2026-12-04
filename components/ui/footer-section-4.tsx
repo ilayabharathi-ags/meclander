@@ -65,9 +65,9 @@ const columns = footerLinks.map(({ title, links }) => ({
 }));
 
 const footerPalette: MeadowPaletteOverrides = {
-  sky: ["#F5F7EE", "#F5F7EE"],
+  sky: ["#FFFFFF", "#FFFFFF"],
   haze: "#E7EBE2",
-  glow: "#F5F7EE",
+  glow: "#FFFFFF",
   hills: [
     ["#E1E7DC", "#D4DCD0"],
     ["#CDD7CA", "#B4C1B1"],
