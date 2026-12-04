@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Header1 } from '@/components/ui/header';
 import Footer4 from '@/components/ui/footer-section-4';
-import StudentBuiltStrip from '@/components/student-built-strip';
 import { MessageCircle, Phone } from 'lucide-react';
 
 export const metadata: Metadata = {
@@ -37,7 +36,6 @@ export default function RootLayout({
           <Header1 />
           {children}
           <Footer4 />
-          <StudentBuiltStrip />
           <a
             className="mec-whatsapp"
             href="https://wa.me/917002080020"
