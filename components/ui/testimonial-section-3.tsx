@@ -95,7 +95,7 @@ export default function Testimonial3({
       id={isSample ? "about-testimonials" : "student-testimonials"}
       aria-labelledby={isSample ? "testimonial-heading" : "student-testimonials-heading"}
       className={cn("w-full bg-white flex flex-col items-center justify-center overflow-hidden", isSample ? "py-20" : "py-20 lg:py-28")}
-      style={{ "--color-primary": isSample ? "#003AF9" : "var(--home-highlight, #d8ff80)" } as React.CSSProperties}
+      style={{ "--color-primary": isSample ? "#003AF9" : "var(--lime)" } as React.CSSProperties}
     >
       <div className="text-center mb-12 space-y-2">
         {isSample && <p className="mb-4 text-xs uppercase tracking-[0.2em] text-neutral-500">Sample testimonials</p>}

@@ -102,7 +102,7 @@
 .program-kpi__card--rose { border-color: #f2c9ce; background: #fff4f4; }
 .program-kpi__card--rose .program-kpi__icon { color: #c84b59; }
 .program-kpi__card--dark { border-color: #22251f; background: #191c17; color: #fff; }
-.program-kpi__card--dark .program-kpi__icon { color: #caff3d; }
+.program-kpi__card--dark .program-kpi__icon { color: var(--lime); }
 .program-kpi__card--dark p { color: #c5c7c0; }
 
 .program-kpi__footer {

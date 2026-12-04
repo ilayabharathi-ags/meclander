@@ -31,7 +31,7 @@
   left: -.04em;
   right: -.04em;
   height: .36em;
-  background: #d8ff80;
+  background: var(--lime);
   border-radius: 2px;
   transform: rotate(-2deg);
 }

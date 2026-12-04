@@ -13,7 +13,7 @@
 }
 .awards-intro .home-section-label {
   margin: 0 0 12px;
-  color: #d8ff80;
+  color: var(--lime);
   font-size: .75rem;
   font-weight: 700;
   letter-spacing: .18em;
@@ -28,7 +28,7 @@
   text-wrap: balance;
 }
 .awards-intro em {
-  color: #d8ff80;
+  color: var(--lime);
   font-style: normal;
 }
 .awards-showcase {
@@ -60,7 +60,7 @@
   height: 64px;
   clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
 }
-.awards-podium::before { background: #d8ff80; }
+.awards-podium::before { background: var(--lime); }
 .awards-podium::after {
   bottom: 5px;
   background: linear-gradient(145deg, #4b6037, #24321f);
@@ -71,7 +71,7 @@
   width: clamp(120px, 13vw, 178px);
   height: auto;
   padding: 12px;
-  border: 2px solid #d8ff80;
+  border: 2px solid var(--lime);
   border-radius: 50%;
   background: #fff;
 }

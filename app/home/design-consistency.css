@@ -2,7 +2,7 @@
 .mec-home-page {
   --home-ink: #172014;
   --home-muted: #747b6e;
-  --home-highlight: #d8ff80;
+  --home-highlight: var(--lime);
   --home-heading-size: clamp(40px, 6vw, 88px);
   --home-section-gap: clamp(64px, 7vw, 96px);
   --home-section-inset: calc(var(--home-section-gap) / 2);

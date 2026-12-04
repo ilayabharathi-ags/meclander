@@ -30,7 +30,7 @@
 }
 .mec-can-scroll-words { list-style: none; margin: 0; padding: 0; min-width: 0; }
 .mec-can-scroll-word { display: flex; align-items: center; min-height: var(--word-height); }
-.mec-can-scroll-word span { background: linear-gradient(transparent 64%, #d8ff80 64%, #d8ff80 94%, transparent 94%); }
+.mec-can-scroll-word span { background: linear-gradient(transparent 64%, var(--lime) 64%, var(--lime) 94%, transparent 94%); }
 @media (max-width: 600px) {
   .mec-can-scroll { padding-block: 64px 80px; }
   .mec-can-scroll-header { margin-bottom: 64px; }

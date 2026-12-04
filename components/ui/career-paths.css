@@ -42,7 +42,7 @@
 }
 .mec-career-choice-number { font-size: 12px; font-weight: 500; opacity: .55; letter-spacing: .03em; }
 .mec-career-choice svg { width: 22px; height: 22px; opacity: .35; }
-.mec-career-choice[aria-pressed="true"] svg { color: #caff3d; opacity: 1; }
+.mec-career-choice[aria-pressed="true"] svg { color: var(--lime); opacity: 1; }
 .mec-career-choice:focus-visible { outline: 3px solid #75a800; outline-offset: 4px; }
 .mec-career-detail {
   position: relative;
@@ -214,9 +214,9 @@
 .mec-career-film-chapters button { display: grid; grid-template-columns: 20px minmax(0,1fr); align-content: start; gap: 12px; padding: 0; border: 0; background: transparent; color: #d0d5d0; text-align: left; font-size: 15px; line-height: 1.35; cursor: pointer; }
 .mec-career-film-track { grid-column: 1/-1; height: 3px; width: 100%; background: #ffffff40; border-radius: 3px; }
 .mec-career-film-chapters button[aria-pressed="true"] { color: #fff; }
-.mec-career-film-chapters button[aria-pressed="true"] .mec-career-film-track { background: #caff3d; }
+.mec-career-film-chapters button[aria-pressed="true"] .mec-career-film-track { background: var(--lime); }
 .mec-career-film-chapter-number { font-size: 12px; opacity: .7; padding-top: 2px; }
-.mec-career-film button:focus-visible { outline: 3px solid #caff3d; outline-offset: 5px; }
+.mec-career-film button:focus-visible { outline: 3px solid var(--lime); outline-offset: 5px; }
 @media (max-width: 900px) {
   .mec-career-film { padding: 24px; }
   .mec-career-film-topline { left: 24px; right: 24px; top: 20px; }
@@ -307,7 +307,7 @@
   content: '';
   width: 24px;
   height: 2px;
-  background: #caff3d;
+  background: var(--lime);
 }
 .mec-career-film-copy h3,
 .mec-career-film--panel .mec-career-film-copy h3 {

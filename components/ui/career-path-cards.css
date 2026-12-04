@@ -32,7 +32,7 @@
 .mec-career-opening-copy h2 span{color:#172014}
 .mec-career-opening-copy .mec-career-opening-description{color:#73796d;font-size:17px;line-height:1.75;margin:28px 0;max-width:440px}
 .mec-career-opening-copy .mec-career-explore{display:inline-flex;align-items:center;gap:28px;background:#172014;color:#fff;border-radius:6px;padding:17px 24px;font-size:14px;font-weight:600}
-.mec-career-opening-copy .mec-career-explore svg{color:#d8ff80;width:20px;height:20px}
+.mec-career-opening-copy .mec-career-explore svg{color:var(--lime);width:20px;height:20px}
 @media(max-width:600px){.mec-career-opening-copy h2{font-size:clamp(36px,9vw,48px)}.mec-career-opening-copy .mec-career-opening-description{font-size:16px}}
 /* Keep the introduction close to the video rail on wide screens. */
 .mec-career-opening{grid-template-columns:minmax(0,clamp(340px,32vw,520px)) minmax(0,1fr);gap:32px}
@@ -70,7 +70,7 @@
   margin:0 0 10px;
   padding:3px 9px;
   border-radius:9px;
-  background:#d8ff80;
+  background:var(--lime);
   color:#172014;
   font-size:12px;
   font-weight:600;

@@ -12,7 +12,7 @@
 .ai-home-redesign header { margin:0 auto 52px; text-align:center; }
 .ai-home-redesign h2 { margin:0; font-size:clamp(40px,7vw,96px); font-weight:500; line-height:1.15; letter-spacing:-.06em; }
 .ai-home-redesign h2 span { position:relative; display:inline-block; isolation:isolate; }
-.ai-home-redesign h2 span::after { content:''; position:absolute; z-index:-1; left:0; right:0; bottom:.04em; height:.3em; background:#d8ff80; transform:rotate(-1deg); }
+.ai-home-redesign h2 span::after { content:''; position:absolute; z-index:-1; left:0; right:0; bottom:.04em; height:.3em; background:var(--lime); transform:rotate(-1deg); }
 .ai-home-redesign header > p { margin:24px auto 0; color:#71786b; font-size:18px; line-height:1.65; }
 .ai-home-features {
   display: grid;

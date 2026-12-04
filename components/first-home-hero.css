@@ -4,7 +4,7 @@
 .first-hero-eyebrow>span { width:6px; height:6px; border-radius:50%; background:#6d920f; }
 .first-hero h2 { margin:0; font-size:clamp(55px,7.25vw,106px); line-height:1.13; font-weight:500; letter-spacing:-.065em; text-wrap:balance; }
 .first-hero :is(h1, h2) em { position:relative; z-index:0; display:inline-block; font-style:normal; white-space:nowrap; }
-.first-hero :is(h1, h2) em::after { content:''; position:absolute; z-index:-1; bottom:.055em; left:-.04em; right:-.04em; height:.36em; background:#d8ff80; border-radius:2px; transform:rotate(-2deg); }
+.first-hero :is(h1, h2) em::after { content:''; position:absolute; z-index:-1; bottom:.055em; left:-.04em; right:-.04em; height:.36em; background:var(--lime); border-radius:2px; transform:rotate(-2deg); }
 .first-hero-degree { margin:32px 0 0; font-size:clamp(24.2px,2.53vw,33px); font-weight:500; letter-spacing:-.025em; }
 .first-hero-description { margin:16px auto 0; max-width:610px; font-size:20.24px; line-height:1.7; color:#73796d; }
 .first-hero-actions { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:12px; margin-top:30px; }
@@ -98,7 +98,7 @@
 }
 
 .mec-header:has(+ .mec-home-page .first-hero-stage) :is(span.mec-apply-link, span.mec-mobile-apply) {
-  background: #d8ff80 !important;
+  background: var(--lime) !important;
 }
 
 .mec-header:has(+ .mec-home-page .first-hero-stage) .mec-apply-link:hover {

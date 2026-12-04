@@ -1,7 +1,7 @@
 import StudentBuiltStrip from "@/components/student-built-strip";
 import Image from "next/image";
 import { sitePath } from "@/lib/site-path";
-import MeadowRiseFooter from "@/components/ui/meadow-rise-footer";
+import MeadowRiseFooter, { type MeadowPaletteOverrides } from "@/components/ui/meadow-rise-footer";
 
 const footerLinks = [
   {
@@ -64,10 +64,33 @@ const columns = footerLinks.map(({ title, links }) => ({
   links: links.map(({ label, href }) => ({ label, href: sitePath(href) })),
 }));
 
+const footerPalette: MeadowPaletteOverrides = {
+  sky: ["#F5F7EE", "#F5F7EE"],
+  haze: "#E7EBE2",
+  glow: "#F5F7EE",
+  hills: [
+    ["#E1E7DC", "#D4DCD0"],
+    ["#CDD7CA", "#B4C1B1"],
+    ["#ABB9A7", "#879885"],
+    ["#829481", "#5B6F5D"],
+    ["#536955", "#384D3C"],
+    ["#344A37", "#223426"],
+  ],
+  ground: "#172419",
+  ink: "#171C16",
+  sub: "#435140",
+  pill: "#C6FF35",
+  pillInk: "#171C16",
+  text: "#FFFFFF",
+  muted: "#BEC8BA",
+  line: "#435140",
+};
+
 export default function Footer4() {
   return (
     <MeadowRiseFooter
       id="contact"
+      className="mec-meadow-footer"
       name="Madras Engineering College"
       brandHref={sitePath("/home")}
       logo={<Image unoptimized src={sitePath("/mec-shield.png")} width={30} height={41} alt="" className="brightness-0 invert" />}
@@ -79,6 +102,8 @@ export default function Footer4() {
       newsletter={false}
       socials={[]}
       legal={[]}
+      preset="meadow"
+      palette={footerPalette}
       maxWidth="1440px"
     >
       <StudentBuiltStrip />

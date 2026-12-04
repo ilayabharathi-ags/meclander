@@ -1,7 +1,7 @@
 .mec-expanding-cards { display: grid; grid-template-columns: var(--card-tracks); gap: 7px; height: 500px; width: 100%; min-width: 0; padding: 0; margin: 0; list-style: none; transition: grid-template-columns .5s ease; }
 .mec-expanding-cards li { min-width: 0; min-height: 0; position: relative; overflow: hidden; border-radius: 12px; background: #252525; }
 .mec-expanding-cards button { display: block; width: 100%; height: 100%; border: 0; padding: 0; color: #fff; text-align: left; cursor: pointer; background: transparent; }
-.mec-expanding-cards button:focus-visible { outline: 3px solid #caff3d; outline-offset: -3px; border-radius: 12px; }
+.mec-expanding-cards button:focus-visible { outline: 3px solid var(--lime); outline-offset: -3px; border-radius: 12px; }
 .mec-expanding-cards button > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); transform: scale(1.1); transition: filter .3s, transform .5s; }
 .mec-expanding-cards li[data-active=true] button > img { filter: none; transform: scale(1); }
 .mec-expanding-shade { position: absolute; inset: 0; background: linear-gradient(0deg, #000d, #0004 55%, transparent); pointer-events: none; }

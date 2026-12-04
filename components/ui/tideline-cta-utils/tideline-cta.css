@@ -37,7 +37,7 @@
 .tlc-copy { padding: clamp(60px, 8vw, 124px) var(--tlc-gutter, var(--mec-page-gutter)) 24px; }
 .tlc-eyebrow {
   margin: 0 0 20px;
-  color: #d8ff80;
+  color: var(--lime);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: .16em;
@@ -48,7 +48,7 @@
 .tlc-water {
   position: absolute;
   inset: 0;
-  background: var(--home-highlight, #d8ff80);
+  background: var(--home-highlight, var(--lime));
   color: #172014;
   pointer-events: none;
   clip-path: polygon(

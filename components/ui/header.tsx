@@ -72,7 +72,7 @@ export function Header1() {
                       <NavigationMenuTrigger className="mec-nav-trigger">{item.title}</NavigationMenuTrigger>
                       <NavigationMenuContent className="mec-nav-dropdown w-[500px] p-0 outline-none">
                         <div className="grid grid-cols-[.9fr_1.1fr] bg-[#fbfaf5] text-[#11110f]">
-                          <div className="flex min-h-64 flex-col justify-between bg-[#caff3d] p-6">
+                          <div className="flex min-h-64 flex-col justify-between bg-[var(--lime)] p-6">
                             <div>
                               <p className="text-xs font-black uppercase tracking-[.16em]">{item.title}</p>
                               <p className="mt-3 text-sm leading-6 text-black/70">{item.description}</p>

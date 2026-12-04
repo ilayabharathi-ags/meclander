@@ -13,7 +13,7 @@ const chartData = [
   { value: 68, label: 'Semester 5', className: 'bg-[#25bdb1]', delay: 0.38 },
   { value: null, label: 'Semester 6', className: 'bg-[#48c5db]', delay: 0.42 },
   { value: 80, label: 'Semester 7', className: 'bg-[#52a7ff]', delay: 0.46 },
-  { value: 92, label: 'Semester 8', className: 'bg-[#caff3d] text-[#11110f]', showToolTip: true, delay: 0.54 },
+  { value: 92, label: 'Semester 8', className: 'bg-[var(--lime)] text-[#11110f]', showToolTip: true, delay: 0.54 },
 ];
 
 const candyPattern = {

@@ -965,7 +965,7 @@ const MRF_CSS = `
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: var(--mrf-ground);
+  background: var(--mrf-pill-ink);
   color: var(--mrf-pill);
   overflow: hidden;
   transition: background 450ms ease, color 450ms ease;
@@ -974,10 +974,33 @@ const MRF_CSS = `
 .mrf-cta-arrow .mrf-a2 { transform: translate(-150%, 150%); }
 .mrf-cta:hover, .mrf-cta:focus-visible { color: var(--mrf-text); }
 .mrf-cta:hover::before, .mrf-cta:focus-visible::before { transform: scale(1); }
-.mrf-cta:hover .mrf-cta-arrow, .mrf-cta:focus-visible .mrf-cta-arrow { background: var(--mrf-pill); color: var(--mrf-ground); }
+.mrf-cta:hover .mrf-cta-arrow, .mrf-cta:focus-visible .mrf-cta-arrow { background: var(--mrf-pill); color: var(--mrf-pill-ink); }
 .mrf-cta:hover .mrf-a1, .mrf-cta:focus-visible .mrf-a1 { transform: translate(150%, -150%); }
 .mrf-cta:hover .mrf-a2, .mrf-cta:focus-visible .mrf-a2 { transform: none; }
 .mrf-cta:focus-visible { outline: 2px solid var(--mrf-ink); outline-offset: 3px; }
+
+.mec-meadow-footer .mrf-cta {
+  box-shadow: 0 2px 8px rgb(23 36 25 / 0.12);
+}
+.mec-meadow-footer .mrf-cta::before {
+  background: color-mix(in srgb, var(--mrf-pill) 85%, var(--mrf-ink));
+}
+.mec-meadow-footer .mrf-cta:is(:hover, :focus-visible) {
+  color: var(--mrf-pill-ink);
+}
+.mec-meadow-footer .mrf-link:is(:hover, :focus-visible) {
+  color: var(--mrf-pill);
+}
+.mec-meadow-footer .mrf-link:focus-visible {
+  outline-color: var(--mrf-pill);
+}
+.mec-meadow-footer .mrf-link::before {
+  background: var(--mrf-pill);
+}
+.mec-meadow-footer .mrf-acc .mrf-wi {
+  background: linear-gradient(transparent 80%, var(--mrf-pill) 80%, var(--mrf-pill) 92%, transparent 92%);
+}
+.mec-meadow-footer .mrf-botany { opacity: 0.025; }
 
 .mrf-body {
   position: relative;
