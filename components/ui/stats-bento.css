@@ -14,7 +14,7 @@ section[data-home-theme] .opacity-30{opacity:.12}
 .stats-home-video-bleed{min-width:0;width:calc(100% + 2 * var(--mec-page-gutter));margin-inline:calc(-1 * var(--mec-page-gutter))}
 .stats-home-video-bleed>div{padding-left:var(--mec-page-gutter);scroll-padding-inline:var(--mec-page-gutter)}
 
-.stats-infinite-track{scroll-behavior:auto;overflow-anchor:none;scroll-snap-type:none}
+.stats-infinite-track{gap:10px;scroll-behavior:auto;overflow-anchor:none;scroll-snap-type:none}
 .stats-infinite-track>article{flex-shrink:0}
 
 /* Original portrait card sizes, independent of the full-width track. */
