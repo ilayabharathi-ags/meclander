@@ -26,7 +26,7 @@ export default function CareerPathCards({ outcomeLayout = false }: { outcomeLayo
           <a href="#career-options" className="mec-hero-apply mec-career-explore">Find your path <ArrowRight aria-hidden="true" /></a>
           </>}
         </div>
-        <CareerIntroVideo paths={paths} outcomeLayout={outcomeLayout} />
+        <CareerIntroVideo paths={outcomeLayout ? paths.slice(0, 3) : paths} outcomeLayout={outcomeLayout} />
       </div>
     </section>
   );
