@@ -13,7 +13,7 @@ import CareerPathCards from "@/components/ui/career-path-cards";
 import LearningMethodology from '@/components/learning-methodology';
 import MecStackingJourney from '@/components/ui/mec-stacking-journey';
 import { FAQSection } from '@/components/ui/faq-section-shadcnui';
-import { TestimonialsSection } from '@/components/ui/testimonials-6';
+import Testimonial from '@/components/ui/testimonial';
 import ProgramStack from '@/components/ui/program-stack';
 import AiFirstSection from '@/components/ui/ai-first-section';
 import { TidelineCta } from "@/components/ui/tideline-cta";
@@ -48,7 +48,7 @@ export default function Home() {
       <AboutMentorSessions />
       <StatsBento label="Culturals & Fun" startupProfiles homeTheme />
       <LearningMethodology />
-      <TestimonialsSection />
+      <Testimonial />
       <AdmissionsCta />
       <AiBootcamps />
       <CareerPathCards outcomeLayout />

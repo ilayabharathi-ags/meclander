@@ -1,12 +1,14 @@
 "use client";
 
-import React, { useState, useCallback, useMemo } from "react";
+import React, { useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 
-const testimonials = [
+type TestimonialEntry = { id: string; name: string; role: string; quote: string; description?: string; image?: string };
+
+const sampleTestimonials: TestimonialEntry[] = [
   {
     id: "1",
     name: "Marcus Rodriguez",
@@ -54,19 +56,26 @@ const testimonials = [
   },
 ];
 
-export default function Testimonial3() {
+export default function Testimonial3({
+  entries,
+}: {
+  entries?: [TestimonialEntry, TestimonialEntry, TestimonialEntry, ...TestimonialEntry[]];
+}) {
+  const testimonials = entries ?? sampleTestimonials;
+  const isSample = !entries;
+
   const [failedImages, setFailedImages] = useState<string[]>([]);
   const [currentIndex, setCurrentIndex] = useState(1);
 
-  const handleNext = useCallback(() => {
+  const handleNext = () => {
     setCurrentIndex((prev) => (prev + 1) % testimonials.length);
-  }, []);
+  };
 
-  const handlePrev = useCallback(() => {
+  const handlePrev = () => {
     setCurrentIndex(
       (prev) => (prev - 1 + testimonials.length) % testimonials.length,
     );
-  }, []);
+  };
 
   const reducedMotion = useReducedMotion();
   const handleKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>) => {
@@ -74,31 +83,28 @@ export default function Testimonial3() {
     if (event.key === "ArrowRight") { event.preventDefault(); handleNext(); }
   };
 
-  const visibleItems = useMemo(() => {
-    const total = testimonials.length;
-    return [-2, -1, 0, 1, 2].map((offset) => ({
-      ...testimonials[(currentIndex + offset + total) % total],
-      offset,
-    }));
-  }, [currentIndex]);
+  const total = testimonials.length;
+  const offsets = total < 5 ? [-1, 0, 1] : [-2, -1, 0, 1, 2];
+  const visibleItems = offsets.map((offset) => ({
+    ...testimonials[(currentIndex + offset + total) % total],
+    offset,
+  }));
 
   return (
     <section
-      id="about-testimonials"
-      aria-labelledby="testimonial-heading"
-      className="w-full py-20 bg-white flex flex-col items-center justify-center overflow-hidden"
-      style={{ "--color-primary": "#003AF9" } as React.CSSProperties}
+      id={isSample ? "about-testimonials" : "student-testimonials"}
+      aria-labelledby={isSample ? "testimonial-heading" : "student-testimonials-heading"}
+      className={cn("w-full bg-white flex flex-col items-center justify-center overflow-hidden", isSample ? "py-20" : "py-20 lg:py-28")}
+      style={{ "--color-primary": isSample ? "#003AF9" : "var(--home-highlight, #d8ff80)" } as React.CSSProperties}
     >
       <div className="text-center mb-12 space-y-2">
-        <p className="mb-4 text-xs uppercase tracking-[0.2em] text-neutral-500">Sample testimonials</p>
-        <h2 id="testimonial-heading" className="text-4xl md:text-5xl font-bold tracking-tight text-neutral-900 dark:text-white">
-          Trusted By The
-          <br />
-          Best People
+        {isSample && <p className="mb-4 text-xs uppercase tracking-[0.2em] text-neutral-500">Sample testimonials</p>}
+        <h2 id={isSample ? "testimonial-heading" : "student-testimonials-heading"} className={cn("text-4xl md:text-5xl font-bold tracking-tight text-neutral-900 dark:text-white", !isSample && "lg:text-6xl xl:text-7xl")}>
+          {isSample ? <>Trusted By The<br />Best People</> : <>What our<br />students say</>}
         </h2>
       </div>
 
-      <div className="relative w-full max-w-[1800px] px-4 md:px-8 flex items-stretch justify-center">
+      <div className={cn("relative w-full px-4 md:px-8 flex items-stretch justify-center", isSample ? "max-w-[1800px]" : "max-w-[1440px]")}>
         <div className="flex flex-row items-stretch justify-center w-full">
           {visibleItems.map((item, index) => {
             const isCenter = item.offset === 0;
@@ -107,7 +113,7 @@ export default function Testimonial3() {
               <React.Fragment key={item.id}>
                 {/* Outer cards join the row on wide screens. */}
                 {index > 0 && (
-                  <div className={cn("hidden w-3 relative shrink-0", index === 1 || index === 4 ? "xl:block" : "md:block")}>
+                  <div className={cn("hidden w-3 relative shrink-0", visibleItems.length === 5 && (index === 1 || index === 4) ? "xl:block" : "md:block")}>
                     <div className="absolute inset-0 bg-[repeating-linear-gradient(315deg,currentColor_0,currentColor_1px,transparent_0,transparent_50%)] bg-[length:10px_10px] text-neutral-300 dark:text-neutral-700 opacity-50 h-full w-full" />
                   </div>
                 )}
@@ -122,8 +128,9 @@ export default function Testimonial3() {
                   style={{ willChange: "transform, opacity" }}
                   className={cn(
                     "relative flex flex-col justify-between border p-6 2xl:p-8 min-h-[360px] w-full md:w-0 md:flex-1 min-w-0 shrink-0 rounded-none overflow-hidden",
+                    !isSample && "md:min-h-[380px] lg:p-9 xl:min-h-[400px]",
                     isCenter
-                      ? "bg-(--color-primary) border-(--color-primary) text-white z-20"
+                      ? cn("bg-(--color-primary) border-(--color-primary) z-20", isSample ? "text-white" : "text-[#172014]")
                       : cn("hidden bg-white dark:bg-neutral-950 border-neutral-300 dark:border-neutral-800 text-neutral-600 dark:text-neutral-300 z-0", Math.abs(item.offset) === 2 ? "xl:flex" : "md:flex"),
                   )}
                 >
@@ -138,32 +145,40 @@ export default function Testimonial3() {
                   <div
                     className={cn(
                       "text-xl 2xl:text-2xl font-medium mb-8",
+                      !isSample && "lg:text-3xl",
                       !isCenter && "blur-[1px] opacity-70",
                     )}
                   >
                     “{item.quote}”
                   </div>
 
+                  {item.description && (
+                    <p className={cn("mb-8 max-w-sm text-base leading-relaxed lg:text-lg", isCenter ? (isSample ? "text-blue-100" : "text-[#38462f]") : "text-neutral-600")}>
+                      {item.description}
+                    </p>
+                  )}
+
                   <div className="flex items-center gap-4 mt-auto">
                     <div
                       className={cn(
-                        "relative flex w-12 h-12 shrink-0 items-center justify-center overflow-hidden",
+                        "relative flex size-12 shrink-0 items-center justify-center overflow-hidden",
+                        !isSample && "rounded-full lg:size-16",
                         isCenter
                           ? "border-2 border-black"
                           : "border-2 border-(--color-primary)",
                       )}
                     >
                       <span aria-hidden="true" className="text-sm font-semibold">{item.name.split(" ").map((part) => part[0]).join("")}</span>
-                      {!failedImages.includes(item.id) && <Image
+                      {item.image && !failedImages.includes(item.id) && <Image
                         onError={() => setFailedImages((previous) => previous.includes(item.id) ? previous : [...previous, item.id])}
                         unoptimized
                         src={item.image}
-                        alt={item.name}
+                        alt={isSample ? item.name : ""}
                         width={48}
                         height={48}
                         loading="lazy"
-                        sizes="48px"
-                        className="absolute inset-0 size-full object-cover object-top"
+                        sizes={isSample ? "48px" : "(min-width: 1024px) 64px, 48px"}
+                        className={cn("absolute inset-0 size-full object-cover", isSample && "object-top")}
                       />}
                     </div>
                     <div className="flex flex-col text-left">
@@ -171,7 +186,7 @@ export default function Testimonial3() {
                         className={cn(
                           "font-bold text-lg",
                           isCenter
-                            ? "text-white"
+                            ? "text-inherit"
                             : "text-neutral-900 dark:text-white",
                         )}
                       >
@@ -180,7 +195,7 @@ export default function Testimonial3() {
                       <span
                         className={cn(
                           "text-sm",
-                          isCenter ? "text-blue-100" : "text-neutral-500",
+                          isCenter ? (isSample ? "text-blue-100" : "text-[#38462f]") : "text-neutral-500",
                         )}
                       >
                         {item.role}
