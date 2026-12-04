@@ -96,3 +96,145 @@
   .awards-showcase { grid-template-columns: minmax(0, 1fr); }
   .awards-podium { max-width: 280px; margin-inline: auto; }
 }
+
+.home-awards {
+  display: grid;
+  grid-template-columns: minmax(0, 36fr) minmax(0, 64fr);
+  align-items: stretch;
+  background: #fff;
+  color: #15181c;
+}
+.home-awards-intro {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(360px, 40vw, 650px);
+  padding: 48px 17% 64px var(--mec-page-gutter);
+  overflow: hidden;
+  background: radial-gradient(ellipse at 92% 86%, #705123, transparent 53%),
+    linear-gradient(150deg, #26313d, #101b28 52%, #0c1723);
+  color: #fff;
+  clip-path: polygon(0 0, 71% 0, 100% 21%, 80% 81%, 26% 100%, 0 100%);
+}
+.home-awards-trophy {
+  position: absolute;
+  z-index: -1;
+  bottom: -5%;
+  left: -13%;
+  width: clamp(140px, 17vw, 290px);
+  height: auto;
+  color: #ffc66c;
+  filter: drop-shadow(0 0 18px #edaa524d);
+  opacity: .65;
+}
+.home-awards-copy { padding-left: clamp(40px, 4vw, 72px); }
+.home-awards-label {
+  margin: 0 0 26px;
+  font-size: clamp(.7rem, 1.1vw, 1rem);
+  font-weight: 650;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.home-awards-label::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 4px;
+  margin-top: 16px;
+  border-radius: 4px;
+  background: #a8d923;
+}
+.home-awards h2 {
+  margin: 0 0 16px;
+  font-size: clamp(2.4rem, 4.7vw, 5.2rem);
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -.05em;
+}
+.home-awards-copy > p:last-child {
+  max-width: 25ch;
+  margin: 0;
+  color: #dae1e9;
+  font-size: clamp(1rem, 1.55vw, 1.65rem);
+  line-height: 1.45;
+}
+.home-awards-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(12px, 2vw, 34px);
+  margin: 0;
+  padding: clamp(40px, 7vw, 108px) var(--mec-page-gutter) clamp(44px, 8vw, 120px) 3%;
+  list-style: none;
+}
+.home-awards-card {
+  min-width: 0;
+  filter: drop-shadow(0 15px 12px #20212a25);
+}
+.home-awards-shield {
+  --shield-shape: polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(15px, 2vw, 30px) clamp(10px, 1.2vw, 22px) clamp(64px, 6vw, 104px);
+  border-radius: 20px;
+  background: linear-gradient(130deg, #ffdf8b, #a96c18 40%, #ffcd58 80%, #db952c);
+  clip-path: var(--shield-shape);
+  text-align: center;
+}
+.home-awards-shield::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 2px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #fff, #f6f6f6);
+  clip-path: var(--shield-shape);
+}
+.home-awards-emblem {
+  color: #c78128;
+  width: min(100%, 190px);
+  height: clamp(94px, 11vw, 168px);
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.home-awards-shield h3 {
+  margin: 14px 0 10px;
+  font-size: clamp(1rem, 1.52vw, 1.8rem);
+  font-weight: 700;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.home-awards-shield h3::before {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 1px;
+  margin: 0 auto 14px;
+  background: #d2a450;
+}
+.home-awards-shield p {
+  margin: auto 0 0;
+  color: #434955;
+  font-size: clamp(.875rem, 1.05vw, 1.25rem);
+  line-height: 1.35;
+}
+@media (width < 960px) {
+  .home-awards { grid-template-columns: minmax(0, 1fr); }
+  .home-awards-intro {
+    min-height: 270px;
+    padding: 40px var(--mec-page-gutter) 58px;
+    clip-path: polygon(0 0, 100% 0, 100% 84%, 0 100%);
+  }
+  .home-awards-copy { padding-left: clamp(76px, 16vw, 150px); }
+  .home-awards-trophy { left: -22px; }
+  .home-awards-list { padding: 32px var(--mec-page-gutter) 52px; }
+}
+@media (width < 560px) {
+  .home-awards-list { grid-template-columns: minmax(0, 1fr); gap: 24px; justify-items: center; }
+  .home-awards-card { width: min(100%, 320px); }
+}

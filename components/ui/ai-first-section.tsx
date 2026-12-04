@@ -1,6 +1,45 @@
+import { Anthropic, ClaudeAI, Figma, Github, GoogleCloud, GoogleGemini, Meta, Notion, OpenAI } from "@aliimam/logos";
+import { Bot, FlaskConical, Laptop, Layers } from "lucide-react";
+import { FaAws } from "react-icons/fa";
+import { SiDocker, SiFirebase, SiLangchain, SiStackblitz } from "react-icons/si";
+import type { CSSProperties, ReactNode } from "react";
+import { VscVscode } from "react-icons/vsc";
 import "./ai-first-section.css";
-import { CalendarClock, BrainCircuit, Code2, Monitor, Bot, Zap } from "lucide-react";
-const featureIcons = [CalendarClock, BrainCircuit, Code2, Monitor, Bot, Zap];
+
+type ToolLogo = { name: string } & (
+  | { src: string }
+  | { Logo: (props: { "aria-hidden": true; color?: string }) => ReactNode; color?: string }
+);
+
+const homeFeatures: { index: number; Icon: typeof Laptop; tools: ToolLogo[] }[] = [
+  { index: 0, Icon: Laptop, tools: [
+    { name: "OpenAI", Logo: OpenAI },
+    { name: "Claude", Logo: ClaudeAI },
+    { name: "GitHub Copilot", src: "https://www.madrascollege.ac.in/bucket/copilot.png" },
+    { name: "Gemini", Logo: GoogleGemini },
+  ] },
+  { index: 1, Icon: Layers, tools: [
+    { name: "GitHub", Logo: Github },
+    { name: "Visual Studio Code", Logo: VscVscode, color: "#007acc" },
+    { name: "Figma", Logo: Figma },
+    { name: "Notion", Logo: Notion },
+  ] },
+  { index: 3, Icon: FlaskConical, tools: [
+    { name: "Docker", Logo: SiDocker, color: "#086dd7" },
+    { name: "AWS", Logo: FaAws, color: "#232f3e" },
+    { name: "Google Cloud", Logo: GoogleCloud },
+    { name: "Firebase", Logo: SiFirebase, color: "#ef9300" },
+  ] },
+  { index: 4, Icon: Bot, tools: [
+    { name: "LangChain", Logo: SiLangchain },
+    { name: "Meta", Logo: Meta },
+    { name: "StackBlitz", Logo: SiStackblitz, color: "#7650ef" },
+    { name: "Anthropic", Logo: Anthropic },
+  ] },
+];
+
+const orbitTools = homeFeatures.flatMap(({ tools }) => tools);
+const orbitRings = [orbitTools.slice(0, 4), orbitTools.slice(4, 9), orbitTools.slice(9)];
 
 const features = [
   { icon: "ai-learning.png", title: ["200+ Hours", "AI Learning."], description: "Learn AI & build without limits." },
@@ -20,16 +59,45 @@ export default function AiFirstSection({ theme = "default" }: { theme?: "default
           <p>Learn AI. Build with purpose.<br />Turn your ideas into working products.</p>
         </header>
         <div className="ai-home-features">
-          {features.map(({ icon, title, description }, index) => {
-            const Icon = featureIcons[index];
+          {homeFeatures.map(({ index, Icon }) => {
+            const { icon, title, description } = features[index];
             return (
               <article key={icon}>
-                <div className="ai-home-feature-top"><Icon size={26} aria-hidden="true" /><span>{String(index + 1).padStart(2, "0")}</span></div>
-                <h3>{title.join(" ")}</h3>
-                <p>{description}</p>
+                <div className="ai-home-feature-copy">
+                  <Icon className="ai-home-feature-icon" aria-hidden="true" />
+                  <h3>{title.join(" ")}</h3>
+                  <p>{description}</p>
+                </div>
               </article>
             );
           })}
+          <div className="ai-home-orbit" role="group" aria-label="AI and development tools">
+            <span className="ai-home-orbit-hub" aria-hidden="true">AI</span>
+            {orbitRings.map((ring, ringIndex) => (
+              <ul
+                key={ringIndex}
+                className="ai-home-orbit-ring"
+                style={{
+                  "--ring-index": ringIndex,
+                  "--orbit-duration": `${24 + ringIndex * 9}s`,
+                } as CSSProperties}
+              >
+                {ring.map((tool, index) => (
+                  <li key={tool.name} style={{
+                    "--orbit-angle": `${index * 360 / ring.length + ringIndex * 28}deg`,
+                  } as CSSProperties}>
+                    <span className="ai-home-orbit-logo" role="img" aria-label={tool.name} title={tool.name}>
+                      {"src" in tool ? (
+                        <img src={tool.src} alt="" width={48} height={48} loading="lazy" />
+                      ) : (
+                        <tool.Logo aria-hidden color={tool.color} />
+                      )}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
         </div>
       </section>
     );
