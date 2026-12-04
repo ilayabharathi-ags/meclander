@@ -10,17 +10,23 @@ const paths = [
 ];
 
 
-export default function CareerPathCards() {
+export default function CareerPathCards({ outcomeLayout = false }: { outcomeLayout?: boolean }) {
   return (
-    <section id="career-paths" className="mec-career-combined" aria-labelledby="career-title">
+    <section id="career-paths" className={outcomeLayout ? "mec-career-combined mec-career-outcomes" : "mec-career-combined"} aria-labelledby="career-title">
       <div className="mec-career-opening">
         <div className="mec-career-opening-copy">
+          {outcomeLayout ? <>
+            <p className="mec-career-eyebrow">The outcome</p>
+            <h2 id="career-title">Real Outcomes. Real <span className="home-heading-highlight">Possibilities.</span></h2>
+            <p className="mec-career-opening-description">See how our students turn learning into startups, careers and global opportunities.</p>
+          </> : <>
           <p className="mec-career-eyebrow">YOUR AMBITION. YOUR DIRECTION.</p>
           <h2 id="career-title">Less ordinary.<br /><span className="home-heading-highlight">More possibility.</span></h2>
           <p className="mec-career-opening-description">One education. Four ways to make your mark. Build a company, lead a product, engineer what’s next or take your ambition global.</p>
           <a href="#career-options" className="mec-hero-apply mec-career-explore">Find your path <ArrowRight aria-hidden="true" /></a>
+          </>}
         </div>
-        <CareerIntroVideo paths={paths} />
+        <CareerIntroVideo paths={paths} outcomeLayout={outcomeLayout} />
       </div>
     </section>
   );

@@ -14,8 +14,7 @@
   #learning-comparison-heading, .program-stack-header h2, #mentor-sessions-heading,
   section[data-home-theme] h2, section[aria-roledescription="carousel"] h2,
   #activities-heading, .mec-stacking-journey > header h2,
-  .home-faq-section h2, .home-testimonials-section h2, #bootcamps-heading,
-  #collaborators-heading) {
+  .home-faq-section h2, .home-testimonials-section h2, #bootcamps-heading) {
   font-size: var(--home-heading-size);
   font-weight: 500;
   line-height: 1.13;
@@ -80,6 +79,9 @@
   margin-block: 0;
   padding-block: var(--home-section-inset);
   min-height: auto;
+}
+@media (width >= 900px) {
+  .mec-home-page > section.mec-bootcamps { min-height:75svh; }
 }
 .mec-home-page > .first-hero { padding-block-end: var(--home-section-inset); }
 .mec-home-page > .first-hero:has(+ .home-awards) { padding-block-end: 0; }

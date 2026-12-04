@@ -1,5 +1,9 @@
 "use client";
-import { useEffect, useRef } from "react";
+
+import { ArrowUpRight } from "lucide-react";
+import { useId, useState } from "react";
+import { ExpandingCards } from "@/components/ui/expanding-cards";
+import { sitePath } from "@/lib/site-path";
 import "./ai-bootcamps.css";
 const bootcamps = [
   {
@@ -227,63 +231,41 @@ const bootcamps = [
     ]
   }
 ];
-export function AiBootcamps(_props: {contactHref?:string; audience?:"admissions"|"employers"; secondaryHref?:string}) {
-  const track = useRef<HTMLDivElement>(null);
-  const interacting = useRef(false);
-  const pauseUntil = useRef(0);
-  useEffect(() => {
-    const el = track.current;
-    if (!el) return;
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let period = 0, centerOffset = 0, frame = 0, previous = 0, visible = false;
-    const measure = () => {
-      const cards = el.querySelectorAll<HTMLElement>('article');
-      const next = cards[bootcamps.length].offsetLeft - cards[0].offsetLeft;
-      const progress = period ? ((el.scrollLeft + centerOffset) % period) / period : 0;
-      centerOffset = (el.clientWidth - cards[0].getBoundingClientRect().width) / 2;
-      period = next;
-      el.scrollLeft = period + progress * period - centerOffset;
-    };
-    const wrap = () => {
-      if (!period) return;
-      if (el.scrollLeft < period * .5) el.scrollLeft += period;
-      else if (el.scrollLeft > period * 1.5) el.scrollLeft -= period;
-    };
-    const tick = (now: number) => {
-      const elapsed = Math.min(now - previous, 40);
-      previous = now;
-      if (visible && !document.hidden && !motion.matches && !interacting.current && now > pauseUntil.current) {
-        el.scrollLeft += elapsed * .025;
-        wrap();
-      }
-      frame = requestAnimationFrame(tick);
-    };
-    measure();
-    const resize = new ResizeObserver(measure);
-    resize.observe(el);
-    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; });
-    observer.observe(el);
-    el.addEventListener('scroll', wrap, {passive:true});
-    frame = requestAnimationFrame(tick);
-    return () => { cancelAnimationFrame(frame); resize.disconnect(); observer.disconnect(); el.removeEventListener('scroll', wrap); };
-  }, []);
-  return <section className="mec-bootcamps" aria-labelledby="bootcamps-heading">
-    <header className="mec-bootcamps-intro">
-      <span className="mec-bootcamps-badge">Bootcamps / 08 workshops</span>
-      <h2 id="bootcamps-heading">Build what's next <em className="home-heading-highlight">with AI.</em></h2>
-      <p>MEC shifts engineering education away from passive theory and toward projects, industry context and demonstrable outcomes.</p>
-    </header>
-    <div className="mec-bootcamps-collection" onMouseEnter={()=>{interacting.current=true}} onMouseLeave={()=>{interacting.current=false}} onFocusCapture={()=>{interacting.current=true}} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget)) interacting.current=false}}>
-      <div className="mec-bootcamps-track" ref={track} tabIndex={0} role="region" aria-label="Bootcamp workshops" onTouchStart={()=>{interacting.current=true}} onTouchEnd={()=>{interacting.current=false;pauseUntil.current=performance.now()+2500}} onTouchCancel={()=>{interacting.current=false}} onWheel={()=>{pauseUntil.current=performance.now()+2500}}>
-        {[...bootcamps,...bootcamps,...bootcamps].map((camp,index)=><article className={"mec-bootcamp-feature tone-"+index%4+(index%2 ? " is-reversed" : "")} key={index} aria-hidden={index < bootcamps.length || index >= bootcamps.length * 2}>
-          <div className="mec-bootcamp-feature-copy"><h3>{camp.title}</h3><p>{camp.description}</p></div>
-          <div className="mec-bootcamp-art">
-            
-            <div className="mec-bootcamp-toolbox"><span>Your toolkit</span><div>{camp.logos.map(logo=><span key={logo.name} title={logo.name}><img src={logo.src} alt="" loading="lazy"/><small>{logo.name}</small></span>)}</div></div>
-            <div className="mec-bootcamp-mentor"><span className="mec-bootcamp-avatar" aria-hidden="true">{camp.name.split(' ').map(word=>word[0]).slice(0,2).join('')}</span><div><span>LEARN WITH</span><strong>{camp.name}</strong><p>{camp.role}</p></div></div>
-          </div>
-        </article>)}
+const workshopOrder = [5, 6, 7, 0, 1, 2, 3, 4];
+
+export function AiBootcamps(_props: { contactHref?: string; audience?: "admissions" | "employers"; secondaryHref?: string }) {
+  const [showAll, setShowAll] = useState(false);
+  const collectionId = useId();
+
+  return (
+    <section className="mec-bootcamps" aria-labelledby="bootcamps-heading">
+      <header className="mec-bootcamps-intro">
+        <span className="mec-bootcamps-badge">Bootcamps / {String(bootcamps.length).padStart(2, "0")} workshops</span>
+        <h2 id="bootcamps-heading">Build what&apos;s next <em className="home-heading-highlight">with AI.</em></h2>
+        <p>MEC shifts engineering education away from passive theory and toward projects, industry context and demonstrable outcomes.</p>
+        <button className="mec-bootcamps-toggle" type="button" aria-expanded={showAll} aria-controls={collectionId} onClick={() => setShowAll(!showAll)}>
+          {showAll ? "Show fewer workshops" : "Explore all workshops"} <ArrowUpRight aria-hidden="true" />
+        </button>
+      </header>
+      <div className="mec-bootcamps-collection" id={collectionId}>
+        <ExpandingCards items={(showAll ? workshopOrder : workshopOrder.slice(0, 5)).map((index) => {
+          const camp = bootcamps[index];
+          return {
+            id: camp.title,
+            title: camp.title,
+            description: camp.description,
+            imgSrc: sitePath(`/images/learning-journey/year-${index % 4 + 1}.jpg`),
+            content: (
+              <span className="mec-bootcamp-more">
+                <span>Learn with <b>{camp.name}</b> · {camp.role}</span>
+                <span className="mec-bootcamp-logos" aria-label="Toolkit" role="group">
+                  {camp.logos.map(({ name, src }) => <img key={name} src={src} alt={name} title={name} width={36} height={36} loading="lazy" />)}
+                </span>
+              </span>
+            ),
+          };
+        })} />
       </div>
-    </div>
-  </section>;
+    </section>
+  );
 }

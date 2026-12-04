@@ -56,7 +56,54 @@ export const StatsBento = ({ label = "Internship Outcome", threeColumns = false,
     const observer = new ResizeObserver(measure);
     observer.observe(track);
     track.addEventListener("scroll", wrap, { passive: true });
-    return () => { observer.disconnect(); track.removeEventListener("scroll", wrap); };
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const pointerCanHover = window.matchMedia("(hover: hover)");
+    let visible = false;
+    let frame = 0;
+    let lastTime = 0;
+    let distance = 0;
+    let resumeAfter = 0;
+
+    const delayResume = () => { resumeAfter = performance.now() + 1800; };
+    const advance = (time: number) => {
+      const elapsed = lastTime ? Math.min(time - lastTime, 50) : 0;
+      lastTime = time;
+      if (time >= resumeAfter && !document.hidden &&
+          !track.querySelector(":focus-visible") &&
+          !track.querySelector("video[data-playing]") &&
+          !(pointerCanHover.matches && track.matches(":hover"))) {
+        distance += elapsed * 0.065;
+        const pixels = Math.floor(distance);
+        if (pixels > 0) track.scrollLeft += pixels;
+        distance -= pixels;
+      }
+      frame = requestAnimationFrame(advance);
+    };
+    const syncMotion = () => {
+      cancelAnimationFrame(frame);
+      lastTime = 0;
+      if (visible && !motion.matches) frame = requestAnimationFrame(advance);
+    };
+    const visibility = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      syncMotion();
+    });
+    visibility.observe(track);
+    motion.addEventListener("change", syncMotion);
+    track.addEventListener("pointerdown", delayResume);
+    track.addEventListener("touchmove", delayResume, { passive: true });
+    track.addEventListener("wheel", delayResume, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      visibility.disconnect();
+      cancelAnimationFrame(frame);
+      motion.removeEventListener("change", syncMotion);
+      track.removeEventListener("scroll", wrap);
+      track.removeEventListener("pointerdown", delayResume);
+      track.removeEventListener("touchmove", delayResume);
+      track.removeEventListener("wheel", delayResume);
+    };
   }, [homeTheme]);
 
   const toggleVideo = async (id: string) => {
@@ -158,6 +205,7 @@ export const StatsBento = ({ label = "Internship Outcome", threeColumns = false,
                     poster={item.poster}
                     className="size-full object-cover"
                     playsInline
+                    data-playing={isPlaying || undefined}
                     preload={homeTheme ? "none" : "metadata"}
                     onPlay={() => setPlayingId(videoKey)}
                     onEnded={() => setPlayingId(null)}

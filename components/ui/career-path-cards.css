@@ -40,3 +40,43 @@
 .mec-career-opening-copy .mec-career-opening-description{margin:22px 0}
 @media(max-width:900px){.mec-career-opening{grid-template-columns:minmax(0,40%) minmax(0,1fr);gap:24px}.mec-career-opening-copy h2{font-size:clamp(32px,4.6vw,44px)}}
 @media(max-width:600px){.mec-career-opening{grid-template-columns:minmax(0,1fr);gap:24px}.mec-career-opening-copy h2{font-size:clamp(36px,9vw,48px)}}
+
+.mec-career-outcomes .mec-career-opening { grid-template-columns:minmax(0,1fr); gap:clamp(26px,4vw,54px); }
+.mec-career-outcomes .mec-career-opening-copy { text-align:center; }
+.mec-career-outcomes .mec-career-eyebrow {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  text-transform:uppercase;
+}
+.mec-career-outcomes .mec-career-eyebrow::before,
+.mec-career-outcomes .mec-career-eyebrow::after { content:""; width:32px; height:2px; background:#a8d923; }
+.mec-career-outcomes .mec-career-opening-description { margin:18px auto 0; max-width:66ch; }
+.mec-career-outcome-track {
+  justify-content:safe center;
+  gap:clamp(22px,3vw,64px);
+}
+.mec-career-outcome-card { border-radius:24px; overflow:hidden; }
+.mec-career-outcome-copy {
+  position:absolute;
+  inset:auto 0 0;
+  padding:42px 72px 20px 20px;
+  background:linear-gradient(transparent,#08110dda);
+  color:#fff;
+}
+.mec-career-outcome-label {
+  display:inline-block;
+  margin:0 0 10px;
+  padding:3px 9px;
+  border-radius:9px;
+  background:#d8ff80;
+  color:#172014;
+  font-size:12px;
+  font-weight:600;
+}
+.mec-career-outcome-copy h3 { margin:0; font-size:clamp(21px,2vw,30px); line-height:1.12; font-weight:650; letter-spacing:-.035em; }
+.mec-career-outcome-copy button { position:absolute; right:18px; bottom:20px; display:grid; place-items:center; border-radius:50%; background:#e9f9c7; color:#172014; width:44px; height:44px; cursor:pointer; }
+.mec-career-outcome-copy button svg { width:20px; height:20px; fill:currentColor; }
+.mec-career-outcome-copy button:focus-visible { outline:2px solid #527500; outline-offset:3px; }
+.mec-career-outcome-description { margin:10px 0 0; color:#fff; font-size:14px; line-height:1.5; }

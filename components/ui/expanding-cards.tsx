@@ -9,8 +9,9 @@ export interface CardItem {
   title: string;
   description: string;
   imgSrc: string;
-  icon: React.ReactNode;
-  linkHref: string;
+  icon?: React.ReactNode;
+  linkHref?: string;
+  content?: React.ReactNode;
 }
 
 interface ExpandingCardsProps extends React.HTMLAttributes<HTMLUListElement> {
@@ -35,6 +36,7 @@ export const ExpandingCards = React.forwardRef<HTMLUListElement, ExpandingCardsP
                 {item.icon}
                 <strong>{item.title}</strong>
                 <span>{item.description}</span>
+                {item.content}
               </span>
             </button>
           </li>
