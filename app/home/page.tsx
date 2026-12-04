@@ -10,7 +10,6 @@ import AdmissionsCta from '@/components/admissions-cta';
 import CompanyLogoShowcase, { TechnicalSkillsGrid } from '@/components/company-logo-showcase';
 import { Feature } from "@/components/ui/feature";
 import CareerPathCards from "@/components/ui/career-path-cards";
-import LearningMethodology from '@/components/learning-methodology';
 import MecStackingJourney from '@/components/ui/mec-stacking-journey';
 import { FAQSection } from '@/components/ui/faq-section-shadcnui';
 import Testimonial from '@/components/ui/testimonial';
@@ -47,7 +46,6 @@ export default function Home() {
       <AboutLearningComparison />
       <AboutMentorSessions />
       <StatsBento label="Culturals & Fun" startupProfiles homeTheme />
-      <LearningMethodology />
       <Testimonial />
       <AdmissionsCta />
       <AiBootcamps />

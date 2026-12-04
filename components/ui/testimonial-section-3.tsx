@@ -105,14 +105,14 @@ export default function Testimonial3({
       </div>
 
       <div className={cn("relative w-full px-4 md:px-8 flex items-stretch justify-center", isSample ? "max-w-[1800px]" : "max-w-[1440px]")}>
-        <div className="flex flex-row items-stretch justify-center w-full">
+        <div className={cn("flex flex-row items-stretch justify-center w-full", !isSample && "md:gap-3")}>
           {visibleItems.map((item, index) => {
             const isCenter = item.offset === 0;
 
             return (
               <React.Fragment key={item.id}>
                 {/* Outer cards join the row on wide screens. */}
-                {index > 0 && (
+                {isSample && index > 0 && (
                   <div className={cn("hidden w-3 relative shrink-0", visibleItems.length === 5 && (index === 1 || index === 4) ? "xl:block" : "md:block")}>
                     <div className="absolute inset-0 bg-[repeating-linear-gradient(315deg,currentColor_0,currentColor_1px,transparent_0,transparent_50%)] bg-[length:10px_10px] text-neutral-300 dark:text-neutral-700 opacity-50 h-full w-full" />
                   </div>
