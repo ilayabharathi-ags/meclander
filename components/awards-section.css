@@ -184,3 +184,73 @@
   }
   .home-awards-card-media { flex: none; }
 }
+
+.home-awards-layout { display:grid; grid-template-columns:minmax(0, .8fr) minmax(0, 1.2fr); gap:64px; }
+.home-awards-intro { display:flex; flex-direction:column; align-items:stretch; gap:32px; margin:0; }
+.home-awards-eyebrow { display:block; margin-bottom:16px; color:var(--mec-accent); font-size:12px; font-weight:600; text-transform:uppercase; }
+.home-awards-intro h2 { font-size:var(--type-section); letter-spacing:-.055em; }
+.home-awards-intro .home-awards-feature-image { width:min(100%, 360px); height:320px; object-fit:contain; object-position:left center; border-radius:16px; }
+.home-awards-institutions { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; padding-bottom:24px !important; }
+.home-awards-institutions .award-badge { padding:0; border:0; border-radius:0; gap:16px; }
+.home-awards-institutions .award-badge::after { display:none; }
+.home-awards-institutions .award-badge-copy { display:flex; flex-direction:column-reverse; }
+.home-awards-institutions .award-badge-copy span { color:var(--mec-secondary-text); text-transform:none; letter-spacing:0; font-weight:400; }
+.home-awards-institutions img { mix-blend-mode:normal; }
+.home-awards-list { grid-template-columns:1fr; border:0; }
+.home-awards-card { display:grid; grid-template-columns:80px minmax(0,1fr) auto; align-items:center; gap:24px; padding:24px 0; border:0; border-top:1px solid var(--mec-border); }
+.home-awards-card:last-child { border-bottom:1px solid var(--mec-border); }
+.home-awards-card-media { width:80px; padding:0; border-radius:12px; overflow:hidden; }
+.home-awards-card-media img { width:100%; height:100%; object-fit:contain; mix-blend-mode:normal; }
+.home-awards-card-copy h3 { font-size:20px; font-weight:500; margin-bottom:8px; }
+.home-awards-card-copy p { margin:0; }
+.home-awards-date { color:var(--mec-accent); font-size:14px; white-space:nowrap; }
+@media(width < 1024px) { .home-awards-layout { gap:32px; } .home-awards-card { grid-template-columns:64px 1fr; gap:16px; } .home-awards-date { grid-column:2; } .home-awards-card-media { width:64px; } }
+@media(width < 700px) { .home-awards-layout { grid-template-columns:1fr; } .home-awards-intro .home-awards-feature-image { height:240px; } .home-awards-institutions { gap:16px; } .home-awards-institutions .award-badge { flex-direction:column; align-items:flex-start; } }
+
+.awards-carousel-shell { width:100%; max-width:none; margin:auto; }
+.awards-carousel-heading { text-align:center; margin-bottom:48px; }
+.awards-carousel-heading h2 { font-size:var(--type-section); line-height:1.1; font-weight:500; letter-spacing:-.05em; margin:0 0 24px; }
+.awards-carousel-tabs { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; }
+.awards-carousel-tabs button { min-height:44px; padding:8px 24px; border:1px solid var(--mec-border); border-radius:999px; background:transparent; color:var(--mec-text); cursor:pointer; }
+.awards-carousel-tabs button[aria-pressed="true"] { background:var(--mec-accent); color:#172014; border-color:var(--mec-accent); }
+.awards-carousel-layout { display:grid; grid-template-columns:minmax(240px,.7fr) minmax(0,1.5fr); gap:48px; align-items:center; }
+.awards-carousel-intro h3 { font-size:var(--type-subheading); line-height:1.2; font-weight:500; margin:0 0 24px; }
+.awards-carousel-intro p { color:var(--mec-secondary-text); line-height:1.6; margin:0; }
+.awards-carousel-controls { display:flex; gap:16px; margin-top:48px; }
+.awards-carousel-controls button { display:grid; place-items:center; width:48px; height:48px; border:1px solid var(--mec-border); border-radius:50%; color:var(--mec-accent); background:transparent; cursor:pointer; }
+.awards-carousel-controls button:disabled { opacity:.35; cursor:default; }
+.awards-carousel-cards { display:flex; gap:24px; align-items:center; min-width:0; }
+.awards-carousel-card { flex:1; min-width:0; padding:24px 16px; border:1px solid var(--mec-border); border-radius:16px; text-align:center; }
+.awards-carousel-card.is-featured { flex:1.5; padding-block:48px; }
+.awards-carousel-card img { width:100%; height:100px; object-fit:contain; }
+.awards-carousel-card.is-featured img { height:170px; }
+.awards-carousel-card h3 { margin:24px 0 12px; font-size:18px; line-height:1.3; font-weight:500; }
+.awards-carousel-card p { color:var(--mec-secondary-text); font-size:14px; }
+.awards-carousel-card span { color:var(--mec-accent); font-size:14px; }
+.awards-carousel-affiliations { display:flex; justify-content:center; flex-wrap:wrap; gap:24px; list-style:none; padding:0; margin:48px 0 0; }
+.awards-carousel-affiliations .award-badge { border-color:var(--mec-border); }
+.awards-carousel-affiliations .award-badge-copy span { color:var(--mec-secondary-text); }
+.awards-carousel-affiliations img { mix-blend-mode:normal; }
+@media(width < 1024px) { .awards-carousel-layout { grid-template-columns:1fr; gap:32px; } .awards-carousel-intro { max-width:640px; } .awards-carousel-controls { margin-top:24px; } }
+@media(width < 600px) { .awards-carousel-cards { overflow-x:auto; scroll-snap-type:x mandatory; align-items:stretch; } .awards-carousel-card,.awards-carousel-card.is-featured { flex:0 0 85%; padding:32px 20px; scroll-snap-align:start; } .awards-carousel-card img { height:170px; } .awards-carousel-tabs button { padding-inline:16px; } }
+
+.awards-carousel-shell { position:relative; }
+.awards-carousel-heading { text-align:left; margin-bottom:16px; }
+.awards-carousel-tabs { justify-content:flex-start; padding-right:136px; }
+.awards-carousel-description { max-width:720px; color:var(--mec-secondary-text); line-height:1.6; margin:0 0 32px; }
+.awards-carousel-shell > .awards-carousel-controls { position:absolute; right:0; top:80px; margin:0; }
+.awards-carousel-layout { display:block; }
+.awards-carousel-cards { overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:16px; align-items:stretch; }
+.awards-carousel-card,.awards-carousel-card.is-featured { flex:0 0 min(680px,85%); display:grid; grid-template-columns:minmax(120px,.75fr) minmax(0,1fr); gap:24px; align-items:center; padding:24px; text-align:left; scroll-snap-align:start; }
+.awards-carousel-card img,.awards-carousel-card.is-featured img { width:100%; height:200px; object-fit:contain; }
+.awards-carousel-card h3 { margin:0 0 16px; font-size:24px; }
+.awards-carousel-card p { margin:0 0 16px; }
+@media(width < 600px) {
+  .awards-carousel-shell > .awards-carousel-controls { position:static; margin:0 0 24px; }
+  .awards-carousel-tabs { padding-right:0; }
+  .awards-carousel-card,.awards-carousel-card.is-featured { grid-template-columns:1fr; flex-basis:90%; padding:20px; gap:16px; }
+  .awards-carousel-card img,.awards-carousel-card.is-featured img { height:150px; }
+  .awards-carousel-card h3 { font-size:20px; }
+}
+
+.mec-home-page > .home-awards { padding-inline:var(--mec-page-gutter); }

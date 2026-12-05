@@ -1,6 +1,9 @@
+'use client';
+
+import { useState } from 'react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import { sitePath } from '@/lib/site-path';
-import { AwardBadge } from '@/components/ui/award-badge';
 import './awards-section.css';
 
 const awards = [
@@ -12,43 +15,42 @@ const awards = [
 const timesEmblem = sitePath('/awards/times-education-emblem.png');
 
 export default function AwardsSection({ variant = 'default' }: { variant?: 'default' | 'home' }) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const carouselItems = [
+    ...awards,
+    { id: 4, title: 'Anna University', issuer: 'Affiliated to', year: '', dayMonth: '' },
+    { id: 5, title: 'AICTE', issuer: 'Institutional recognition', year: '', dayMonth: '' },
+  ];
+  const visibleAwards = carouselItems;
   if (variant === 'home') {
     return (
       <section className="home-awards" aria-labelledby="awards-title">
-        <div className="home-awards-layout">
-          <header className="home-awards-intro">
-            <div>
-              <h2 id="awards-title">Awards and recognition</h2>
-              <p>Recognition for engineering education, campus infrastructure, and sustainability.</p>
-            </div>
-            <ul className="home-awards-institutions" aria-label="Institutional recognition">
-              <li>
-                <AwardBadge label="Affiliated to" title="Anna University" logo={sitePath('/awards/anna-university.png')} />
-              </li>
-              <li>
-                <AwardBadge label="Institutional recognition" title="AICTE" logo={sitePath('/awards/aicte.png')} />
-              </li>
-            </ul>
+        <div className="awards-carousel-shell">
+          <header className="awards-carousel-heading">
+            <h2 id="awards-title">Awards and recognition</h2>
           </header>
-          <ul className="home-awards-list" id="home-awards-list" aria-label="Awards">
-            {awards.map(({ id, title, issuer, year, dayMonth }) => (
-              <li key={id} className="home-awards-card">
-                <div className="home-awards-card-media">
-                  <Image
-                    unoptimized
-                    src={id === 3 ? sitePath('/awards/imarticus.png') : timesEmblem}
-                    alt=""
-                    width={id === 3 ? 176 : 376}
-                    height={id === 3 ? 176 : 348}
-                  />
-                </div>
-                <div className="home-awards-card-copy">
-                  <p>{issuer} · {[dayMonth, year].filter(Boolean).join(' ')}</p>
-                  <h3>{title}</h3>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <p className="awards-carousel-description">Recognition for engineering education, campus infrastructure, and sustainability.</p>
+              <div className="awards-carousel-controls">
+                <button type="button" aria-label="Previous award" disabled={visibleAwards.length < 2} onClick={() => setActiveIndex((activeIndex + visibleAwards.length - 1) % visibleAwards.length)}><ArrowLeft aria-hidden="true" /></button>
+                <button type="button" aria-label="Next award" disabled={visibleAwards.length < 2} onClick={() => setActiveIndex((activeIndex + 1) % visibleAwards.length)}><ArrowRight aria-hidden="true" /></button>
+              </div>
+          <div className="awards-carousel-layout">
+            <div className="awards-carousel-cards" aria-live="polite">
+              {visibleAwards.map((_, offset) => {
+                const award = visibleAwards[(activeIndex + offset) % visibleAwards.length];
+                return (
+                  <article key={award.id} className={offset === 0 ? 'awards-carousel-card is-featured' : 'awards-carousel-card'}>
+                    <Image unoptimized src={sitePath(award.id === 4 ? '/awards/anna-university.png' : award.id === 5 ? '/awards/aicte.png' : award.id === 3 ? '/awards/imarticus.png' : '/awards/emerging-engineering.png')} alt="" width={376} height={348} />
+                    <div className="awards-carousel-card-details">
+                    <h3>{award.title}</h3>
+                    <p>{award.issuer}</p>
+                    <span>{[award.dayMonth, award.year].filter(Boolean).join(' ')}</span>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </section>
     );

@@ -23,7 +23,7 @@ function Feature({ showAverageOffer = true, logoPanel }: { showAverageOffer?: bo
     }
   };
   return (
-    <section id="placement-program" className="w-full scroll-mt-24 bg-card px-[var(--mec-page-gutter)] py-20 text-foreground lg:py-40" aria-labelledby="platform-feature-heading">
+    <section id="placement-program" className="w-full scroll-mt-24 bg-card px-[var(--mec-page-gutter)] mec-section text-foreground" aria-labelledby="platform-feature-heading">
       <div className={`grid grid-cols-1 items-start gap-8 lg:grid-cols-3 ${showAverageOffer || logoPanel ? "" : "lg:items-end"}`}>
         <div className="flex flex-col gap-5">
           <div className="flex flex-col gap-4">

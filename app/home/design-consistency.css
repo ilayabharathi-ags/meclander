@@ -5,7 +5,7 @@
   --home-highlight: var(--lime);
   --home-heading-size: var(--type-section);
   --home-section-gap: var(--section-padding);
-  --home-section-inset: calc(var(--home-section-gap) / 2);
+  --home-section-inset: var(--home-section-gap);
   font-family: Arial, Helvetica, sans-serif;
 }
 

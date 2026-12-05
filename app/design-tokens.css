@@ -58,3 +58,13 @@
   margin-inline: auto;
 }
 .mec-section { padding-block: var(--section-padding); }
+
+/* Page sections share responsive vertical rhythm across homepage and interior routes. */
+.mec-landing main section:not(section section, .tlc) {
+  padding-block: var(--section-padding) !important;
+  margin-block: 0 !important;
+}
+
+.mec-landing main section#placement-program {
+  padding-top: calc((var(--section-padding) + var(--space-xl)) * 1.2) !important;
+}
