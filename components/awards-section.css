@@ -98,155 +98,89 @@
 }
 
 .home-awards {
-  display: grid;
-  grid-template-columns: minmax(0, 36fr) minmax(0, 64fr);
-  align-items: stretch;
-  background: #fff;
-  color: #15181c;
+  padding: clamp(48px, 7vw, 112px) var(--mec-page-gutter);
+  background: var(--mec-background);
+  color: var(--mec-text);
+}
+.home-awards-layout {
+  max-width: 1360px;
+  margin-inline: auto;
 }
 .home-awards-intro {
-  position: relative;
-  isolation: isolate;
   display: grid;
-  align-items: start;
-  min-height: clamp(360px, 40vw, 650px);
-  padding: clamp(54px, 6vw, 108px) 17% 64px var(--mec-page-gutter);
-  overflow: hidden;
-  background: radial-gradient(ellipse at 92% 85%, #193e68, transparent 65%),
-    linear-gradient(150deg, #172c46, #0b1b30 55%, #06121f);
-  color: #fff;
-  border-radius: 0 24% 32% 0 / 0 24% 25% 0;
-  clip-path: shape(
-    from 0 0, line to 66% 0,
-    curve to 93% 14% with 76% 0 / 88% 9%,
-    curve to 98% 33% with 99% 19% / 100% 25%,
-    line to 83% 74%,
-    curve to 69% 87% with 80% 81% / 77% 84%,
-    line to 34% 100%, line to 0 100%, close
-  );
+  grid-template-columns: minmax(0, 1fr) minmax(250px, 320px);
+  align-items: end;
+  gap: 28px;
+  margin-block-end: clamp(24px, 4vw, 54px);
 }
-.home-awards-trophy {
-  position: absolute;
-  z-index: -1;
-  bottom: -3%;
-  left: -6%;
-  width: clamp(125px, 12vw, 230px);
-  height: auto;
-  mask-image:
-    linear-gradient(to right, #000 65%, transparent 98%),
-    linear-gradient(to bottom, transparent, #000 14% 86%, transparent);
-  mask-composite: intersect;
-}
-.home-awards-copy {
-  display: grid;
-  justify-items: start;
-  padding-left: clamp(40px, 4vw, 72px);
-}
-.home-awards h2 {
-  margin: 0 0 22px;
-  font-size: clamp(1.7rem, 3.4vw, 4rem);
-  line-height: 1.08;
-  letter-spacing: -.05em;
-}
-.home-awards-arrow {
-  display: inline-grid;
-  justify-self: center;
-  margin-bottom: 18px;
-  width: 48px;
-  height: 48px;
-  place-items: center;
-  border-radius: 50%;
-  color: #d9b5ff;
-}
-.home-awards-arrow svg { width: 36px; height: 36px; }
-.home-awards-description {
-  max-width: 30ch;
+.home-awards-intro h2 {
+  max-width: 12ch;
   margin: 0;
-  color: #dae1e9;
-  font-size: clamp(1rem, 1.35vw, 1.35rem);
-  line-height: 1.5;
+  font-size: clamp(2.625rem, 5.5vw, 5.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.065em;
+  text-wrap: balance;
 }
-.home-awards-arrow:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
+.home-awards-intro p {
+  max-width: 42ch;
+  margin: 20px 0 0;
+  color: var(--mec-secondary-text);
+  line-height: 1.55;
 }
-.home-awards-list {
+.home-awards :is(.home-awards-list, .home-awards-institutions) {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: stretch;
-  gap: clamp(12px, 2vw, 34px);
   margin: 0;
-  padding: clamp(40px, 7vw, 108px) var(--mec-page-gutter) clamp(44px, 8vw, 120px) 3%;
+  padding: 0;
   list-style: none;
 }
+.home-awards-institutions { gap: 8px; }
+.home-awards-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block-start: var(--mec-divider-width) solid var(--mec-card-line);
+  border-inline-start: var(--mec-divider-width) solid var(--mec-card-line);
+}
 .home-awards-card {
-  min-width: 0;
-  filter: drop-shadow(0 15px 12px #20212a25);
-}
-.home-awards-shield {
-  --shield-shape: polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%);
-  position: relative;
-  isolation: isolate;
   display: flex;
-  height: 100%;
+  min-width: 0;
   flex-direction: column;
-  align-items: center;
-  padding: clamp(15px, 2vw, 30px) clamp(10px, 1.2vw, 22px) clamp(64px, 6vw, 104px);
-  border-radius: 20px;
-  background: linear-gradient(130deg, #ffdf8b, #a96c18 40%, #ffcd58 80%, #db952c);
-  clip-path: var(--shield-shape);
-  text-align: center;
+  gap: 24px;
+  padding: clamp(18px, 2.8vw, 40px);
+  border-block-end: var(--mec-divider-width) solid var(--mec-card-line);
+  border-inline-end: var(--mec-divider-width) solid var(--mec-card-line);
 }
-.home-awards-shield::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 2px;
-  border-radius: 18px;
-  background: linear-gradient(145deg, #fff, #f6f6f6);
-  clip-path: var(--shield-shape);
+.home-awards-card-media {
+  display: grid;
+  width: clamp(82px, 9vw, 120px);
+  aspect-ratio: 1;
+  place-items: center;
+  padding: 12px;
+  border-radius: 12px;
+  background: #f4efdf;
 }
-.home-awards-emblem {
-  width: min(100%, 190px);
-  height: clamp(94px, 11vw, 168px);
+.home-awards-card-media img {
+  width: 100%;
+  height: auto;
   object-fit: contain;
   mix-blend-mode: multiply;
 }
-.home-awards-shield h3 {
-  margin: 14px 0 10px;
-  font-size: clamp(1rem, 1.52vw, 1.8rem);
-  font-weight: 700;
-  line-height: 1.15;
+.home-awards-card-copy p {
+  margin: 0 0 8px;
+  color: var(--mec-secondary-text);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.home-awards-card-copy h3 {
+  margin: 0;
+  font-size: clamp(1.2rem, 2vw, 1.75rem);
+  line-height: 1.18;
   text-wrap: balance;
 }
-.home-awards-shield h3::before {
-  content: "";
-  display: block;
-  width: 56px;
-  height: 1px;
-  margin: 0 auto 14px;
-  background: #d2a450;
-}
-.home-awards-shield p {
-  margin: auto 0 0;
-  color: #434955;
-  font-size: clamp(.875rem, 1.05vw, 1.25rem);
-  line-height: 1.35;
-}
-@media (width < 960px) {
-  .home-awards { grid-template-columns: minmax(0, 1fr); }
-  .home-awards-intro {
-    min-height: 270px;
-    padding: 40px var(--mec-page-gutter) 58px;
-    clip-path: none;
-    border-radius: 0 0 22% 0 / 0 0 16% 0;
+@media (width < 700px) {
+  .home-awards-intro, .home-awards-list { grid-template-columns: minmax(0, 1fr); }
+  .home-awards-card {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
   }
-  .home-awards-arrow svg { transform: rotate(90deg); }
-  .home-awards-copy { padding-left: clamp(76px, 16vw, 150px); }
-  .home-awards-trophy { left: -30px; width: clamp(105px, 16vw, 155px); }
-  .home-awards-list { padding: 32px var(--mec-page-gutter) 52px; }
-}
-@media (width < 560px) {
-  .home-awards-list { grid-template-columns: minmax(0, 1fr); gap: 24px; justify-items: center; }
-  .home-awards-card { width: min(100%, 320px); }
+  .home-awards-card-media { flex: none; }
 }

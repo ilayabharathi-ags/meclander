@@ -12,7 +12,7 @@
 .mec-difference-table thead th:first-child { width:25%; font-size:12px; color:var(--mec-secondary-text); letter-spacing:.04em; }
 .mec-difference-table thead th:nth-child(2) { width:35%; }
 .mec-difference-table thead th span { display:block; margin-bottom:10px; font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; }
-.mec-difference-table thead th:last-child { position:relative; border-radius:16px 16px 0 0; background:var(--lime); padding-right:56px; }
+.mec-difference-table thead th:last-child { position:relative; color:var(--mec-accent); padding-right:56px; }
 .mec-difference-table thead th svg { position:absolute; right:24px; bottom:28px; width:24px; height:24px; }
 .mec-difference-table tbody th,.mec-difference-table tbody td { border-bottom:1px solid #e4e8df; font-size:15px; line-height:1.5; vertical-align:middle; }
 .mec-difference-table tbody th { font-weight:500; }
@@ -21,6 +21,7 @@
 .mec-difference-table tbody td:last-child { background:var(--mec-card); font-weight:500; }
 .mec-difference-table tbody td div { display:flex; align-items:flex-start; gap:12px; }
 .mec-difference-table tbody td svg { width:17px; height:17px; flex-shrink:0; margin-top:3px; color:#5d7d2e; }
+.mec-difference-table tbody td:nth-child(2) svg { color:#ff938b; }
 .mec-difference-table tbody tr:last-child td:last-child { border-radius:0 0 16px 16px; }
 .mec-difference-mobile { display:none; }
 .mec-difference-closing { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:8px; margin:32px 0 0; color:var(--mec-secondary-text); font-size:14px; }
@@ -79,7 +80,7 @@
     height:26px;
     margin:0 auto 5px;
   }
-  .mec-difference-mobile thead th:nth-child(2) { background:#dfff9e; border-radius:20px 20px 0 0; }
+  .mec-difference-mobile thead th:nth-child(2) { color:var(--mec-accent); }
   .mec-difference-mobile thead th:last-child { background:var(--mec-card); border-radius:20px 20px 0 0; }
   .mec-difference-mobile tbody tr > * { height:46px; border-bottom:1px solid #e5e8e3; background:var(--mec-background); }
   .mec-difference-mobile tbody th { text-align:left; font-weight:700; padding-left:clamp(9px, 3vw, 18px); border-left:1px solid #e5e8e3; }

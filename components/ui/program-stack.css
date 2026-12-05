@@ -8,7 +8,6 @@
 .program-table-wrap { width:100%; max-width:1040px; margin-inline:auto; }
 .program-table { width:100%; border-collapse:collapse; text-align:left; table-layout:fixed; }
 .program-table th,.program-table td { padding:28px 0; vertical-align:middle; }
-.program-table tbody tr { border-bottom:1px solid #e4e8df; }
 .program-table-course { display:flex; align-items:baseline; gap:28px; padding-right:24px; }
 .program-table-number { flex:0 0 24px; color:var(--mec-secondary-text); font-size:12px; font-weight:400; font-variant-numeric:tabular-nums; }
 .program-table-name { color:var(--mec-text); font-size:clamp(18px,1.65vw,24px); font-weight:400; line-height:1.45; letter-spacing:-.035em; text-wrap:pretty; }

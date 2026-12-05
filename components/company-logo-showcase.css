@@ -36,14 +36,12 @@
   transform: rotate(-2deg);
 }
 .company-showcase-grid {
-  --company-grid-line: var(--mec-card-line);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--mec-card-line-width, 0.5px);
+  gap: var(--mec-divider-width, 1px);
   margin: 0;
-  padding: var(--mec-card-line-width, 0.5px);
+  padding: 0;
   list-style: none;
-  background: var(--company-grid-line);
 }
 .company-showcase-logo {
   position: relative;
@@ -66,18 +64,6 @@
   .company-showcase-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .company-showcase-logo { min-height: clamp(110px, 11vw, 152px); padding-inline: clamp(12px, 2vw, 32px); }
   .company-showcase-logo img { max-width: min(100%, 141px); max-height: 62px; }
-  .company-showcase-logo:nth-child(n + 7):not(:nth-child(6n + 1))::before {
-    content: "";
-    position: absolute;
-    z-index: 1;
-    top: -7px;
-    left: -7px;
-    width: 13px;
-    height: 13px;
-    background: linear-gradient(var(--company-grid-line), var(--company-grid-line)) center / var(--mec-card-line-width, 0.5px) 100% no-repeat,
-      linear-gradient(var(--company-grid-line), var(--company-grid-line)) center / 100% var(--mec-card-line-width, 0.5px) no-repeat;
-    pointer-events: none;
-  }
 }
 
 @media (max-width: 600px) {
@@ -200,9 +186,8 @@
 .placement-skills {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--mec-card-line-width, 0.5px);
+  gap: var(--mec-divider-width, 1px);
   overflow: hidden;
-  background: var(--mec-border);
 }
 .placement-skill {
   display: flex;
@@ -233,9 +218,4 @@
 }
 .company-showcase-logo img:is([alt="LinkedIn"], [alt="Red Hat"], [alt="Autodesk"], [alt="ServiceNow"], [alt="HPE"], [alt="VMware"], [alt="PayPal"]) {
   filter: drop-shadow(0 0 1px rgb(255 255 255 / 90%));
-}
-
-.placement-skills {
-  outline: var(--mec-card-line-width, 0.5px) solid var(--mec-card-line);
-  outline-offset: calc(-1 * var(--mec-card-line-width, 0.5px));
 }

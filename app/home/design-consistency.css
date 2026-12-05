@@ -85,7 +85,6 @@
 }
 .mec-home-page > .first-hero { padding-block-end: var(--home-section-inset); }
 .mec-home-page > .first-hero:has(+ .home-awards) { padding-block-end: 0; }
-.mec-home-page > .first-hero + .home-awards { padding-block-start: 16px; }
 
 
 /* Let the final sticky card release at the section boundary. */
@@ -146,13 +145,13 @@
   }
 }
 
-/* The hero and FAQ sit outside the dark run of homepage sections. */
+/* The hero has its own palette. */
 .mec-home-page {
   --home-dark: var(--mec-background);
 }
 
 .mec-home-page > .career-next-step-section {
-  background: linear-gradient(to bottom, var(--home-dark) 72%, #fff 72%);
+  background-image: linear-gradient(to bottom, var(--home-dark) 0 52%, #fff 52% 100%);
 }
 
 .mec-home-page > .first-hero ~ section:has(~ .career-next-step-section) {
@@ -264,11 +263,6 @@
 /* Neutral surfaces frame the homepage journey and outcomes media. */
 .mec-home-page .mec-stacking-journey .mec-journey-card {
   background-color: var(--home-dark);
-  border-color: rgb(255 255 255 / 35%);
-}
-
-.mec-home-page .mec-career-outcomes .mec-career-outcome-card {
-  border: 1px solid rgb(255 255 255 / 35%);
 }
 
 .mec-home-page .mec-career-outcomes :is(.mec-career-outcome-control, .mec-career-outcome-label) {
@@ -285,7 +279,7 @@
   background: transparent;
 }
 
-.mec-home-page > .career-next-step-section + .home-faq-section {
+.mec-home-page > section.home-faq-section {
   color-scheme: light;
   --home-ink: #171c16;
   --home-muted: #525b50;
@@ -293,11 +287,35 @@
   --muted-foreground: var(--home-muted);
   --mec-background: #fff;
   --mec-text: var(--home-ink);
-  --mec-elevated: #edf0ea;
-  --card-bg: #f5f7f3;
-  background: #fff;
+  background: var(--mec-background);
   color: var(--home-ink);
+  min-height: 100svh;
+  padding-block: clamp(64px, 7vw, 144px);
 }
+
 .mec-home-page .home-faq-section .home-heading-highlight { color: var(--home-ink); }
 .mec-home-page .home-faq-section .home-heading-highlight::after { background: var(--lime); }
-.mec-home-page .home-faq-section button:focus-visible { --tw-ring-color: var(--home-ink); }
+
+.mec-home-page .home-faq-list [data-slot="accordion-item"] {
+  border-bottom: 0;
+}
+
+.mec-home-page .home-faq-list button {
+  gap: 16px;
+  min-height: clamp(60px, 5vw, 88px);
+  padding: clamp(14px, 1.4vw, 24px) 4px;
+  font-size: clamp(1.0625rem, 1.45vw, 1.375rem);
+  line-height: 1.4;
+}
+
+.mec-home-page .home-faq-list button:focus-visible {
+  outline: 2px solid var(--home-ink);
+  outline-offset: -2px;
+}
+
+.mec-home-page .home-faq-list [data-slot="accordion-content"] > div {
+  padding: 0 32px clamp(20px, 2vw, 32px) 4px;
+  color: var(--home-muted);
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  line-height: 1.6;
+}

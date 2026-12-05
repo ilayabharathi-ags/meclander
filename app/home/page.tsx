@@ -11,7 +11,7 @@ import CompanyLogoShowcase, { TechnicalSkillsGrid } from '@/components/company-l
 import { Feature } from "@/components/ui/feature";
 import CareerPathCards from "@/components/ui/career-path-cards";
 import MecStackingJourney from '@/components/ui/mec-stacking-journey';
-import { FAQSection } from '@/components/ui/faq-section-shadcnui';
+import FAQSection from '@/components/ui/faq1';
 import Testimonial from '@/components/ui/testimonial';
 import ProgramStack from '@/components/ui/program-stack';
 import AiFirstSection from '@/components/ui/ai-first-section';

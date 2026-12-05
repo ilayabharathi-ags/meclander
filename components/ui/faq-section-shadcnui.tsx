@@ -5,43 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, HelpCircle } from "lucide-react";
 import { useId, useState } from "react";
 
-const faqs = [
-  {
-    question: "How do I get started?",
-    answer:
-      "Simply install the library using npm or yarn, import the components you need, and start building amazing interfaces!",
-  },
-  {
-    question: "Is this library free to use?",
-    answer:
-      "Yes, the library is completely free and open source. You can use it in both personal and commercial projects.",
-  },
-  {
-    question: "Can I customize the animations?",
-    answer:
-      "Absolutely! All components are fully customizable. You can modify colors, durations, easing functions, and more.",
-  },
-  {
-    question: "Does it work with Next.js?",
-    answer:
-      "Yes, all components are fully compatible with Next.js, including both App Router and Pages Router.",
-  },
-  {
-    question: "Is TypeScript supported?",
-    answer:
-      "Yes! The entire library is written in TypeScript and includes comprehensive type definitions.",
-  },
-  {
-    question: "Can I use these components in a commercial project?",
-    answer:
-      "Yes. You can use and customize the components for both personal and commercial projects.",
-  },
-  {
-    question: "Where can I get help if I run into an issue?",
-    answer:
-      "You can review the documentation and examples or contact the support team for additional guidance.",
-  },
-];
+import { faqs } from "./faq-content";
 
 export function FAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -113,19 +77,18 @@ export function FAQSection() {
 
                   <AnimatePresence initial={false}>
                     {openIndex === index && (
-                      <motion.div
+                      <motion.section
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
                         transition={{ duration: 0.3, ease: "easeInOut" }}
-                        role="region"
                         id={answerId}
                         aria-labelledby={questionId}
                       >
                         <CardContent className="pt-0">
                           <p className="text-[var(--foreground)]/70">{faq.answer}</p>
                         </CardContent>
-                      </motion.div>
+                      </motion.section>
                     )}
                   </AnimatePresence>
                 </Card>

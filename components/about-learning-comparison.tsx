@@ -32,7 +32,7 @@ export default function AboutLearningComparison() {
             {comparisons.map(({ label, classroom, mec }, index) => (
               <tr key={label}>
                 <th scope="row"><span className="mec-difference-number">{String(index + 1).padStart(2, '0')}</span>{label}</th>
-                <td>{classroom}</td>
+                <td><div><X aria-hidden="true" /><span>{classroom}</span></div></td>
                 <td><div><Check aria-hidden="true" /><span>{mec}</span></div></td>
               </tr>
             ))}

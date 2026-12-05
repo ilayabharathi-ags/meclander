@@ -153,32 +153,39 @@ html { scrollbar-color: var(--mec-muted-text) var(--mec-background); }
   background-color: var(--mec-background);
 }
 
-/* Share hairline borders across cards and grids without changing card dimensions. */
+/* Use the same neutral border palette for cards, controls, and dividers. */
 .mec-landing {
-  --mec-card-line: #61665d;
-  --mec-card-line-width: 0.5px;
+  --mec-card-line: #2b2b2b;
+  --mec-card-line-width: 2px;
+  --mec-divider-width: 1px;
+  --mec-control-line: #424242;
 }
 
 .mec-landing :is(
   [data-slot="card"], .rounded-2xl.bg-card, .rounded-3xl.bg-card,
   .tile, .step, .apply-card, .enquiry-panel, .lime-panel,
   .cl-club-tile, .cl-festival-card, .cl-testimonial-quote, .cl-testimonial-video,
-  .home-awards-card, .mec-admissions-cta-panel, .mec-ai-story-panel, .mec-funding-panel,
-  .mec-journey-card, .mec-career-outcome-card, .mec-path-card, .mec-loan-card,
+  .mec-admissions-cta-panel, .mec-ai-story-panel, .mec-funding-panel,
+  .mec-career-outcome-card, .mec-path-card, .mec-loan-card,
   .mentor-session-card, .program-card, .program-curriculum-panel,
   .program-entrepreneurship-panel, .program-profile-panel, .sprint-card,
   .stacking-card-surface:not(:has(.mec-journey-card)), .startup-explore-card, .startup-idea-card,
   .study-destination-card, .study-profile-card, .skill-logo-badge,
-  .ai-first-section article, .career-next-step-section > div
+  .ai-first-section article
 ):not(:focus-visible) {
   outline: var(--mec-card-line-width) solid var(--mec-card-line);
   outline-offset: calc(-1 * var(--mec-card-line-width));
 }
 
-.mec-landing :is(.company-showcase-grid, .placement-skills) {
-  background: var(--mec-card-line);
+.mec-landing :is([role="tab"], [data-slot="tabs-trigger"]):not(:focus-visible, [aria-selected="true"], [data-active]) {
+  outline: var(--mec-card-line-width) solid var(--mec-control-line);
+  outline-offset: calc(-1 * var(--mec-card-line-width));
 }
 
-.mec-landing .home-faq-section {
-  --mec-card-line: #535b51;
+.mec-landing :is(hr, [data-slot="separator"]) {
+  border-color: var(--mec-card-line);
+}
+
+.mec-landing [data-slot="separator"] {
+  background-color: var(--mec-card-line);
 }
