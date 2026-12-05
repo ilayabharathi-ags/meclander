@@ -39,9 +39,9 @@
   --company-grid-line: var(--mec-card-line);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
+  gap: var(--mec-card-line-width, 0.5px);
   margin: 0;
-  padding: 1px;
+  padding: var(--mec-card-line-width, 0.5px);
   list-style: none;
   background: var(--company-grid-line);
 }
@@ -74,8 +74,8 @@
     left: -7px;
     width: 13px;
     height: 13px;
-    background: linear-gradient(var(--company-grid-line), var(--company-grid-line)) center / 1px 100% no-repeat,
-      linear-gradient(var(--company-grid-line), var(--company-grid-line)) center / 100% 1px no-repeat;
+    background: linear-gradient(var(--company-grid-line), var(--company-grid-line)) center / var(--mec-card-line-width, 0.5px) 100% no-repeat,
+      linear-gradient(var(--company-grid-line), var(--company-grid-line)) center / 100% var(--mec-card-line-width, 0.5px) no-repeat;
     pointer-events: none;
   }
 }
@@ -200,7 +200,7 @@
 .placement-skills {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
+  gap: var(--mec-card-line-width, 0.5px);
   overflow: hidden;
   background: var(--mec-border);
 }
@@ -236,6 +236,6 @@
 }
 
 .placement-skills {
-  outline: 1px solid var(--mec-card-line);
-  outline-offset: -1px;
+  outline: var(--mec-card-line-width, 0.5px) solid var(--mec-card-line);
+  outline-offset: calc(-1 * var(--mec-card-line-width, 0.5px));
 }

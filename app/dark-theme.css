@@ -153,9 +153,10 @@ html { scrollbar-color: var(--mec-muted-text) var(--mec-background); }
   background-color: var(--mec-background);
 }
 
-/* Use a one-pixel inset outline so card dimensions and grid gaps stay intact. */
+/* Share hairline borders across cards and grids without changing card dimensions. */
 .mec-landing {
-  --mec-card-line: #dfe5d8;
+  --mec-card-line: #61665d;
+  --mec-card-line-width: 0.5px;
 }
 
 .mec-landing :is(
@@ -168,10 +169,10 @@ html { scrollbar-color: var(--mec-muted-text) var(--mec-background); }
   .program-entrepreneurship-panel, .program-profile-panel, .sprint-card,
   .stacking-card-surface:not(:has(.mec-journey-card)), .startup-explore-card, .startup-idea-card,
   .study-destination-card, .study-profile-card, .skill-logo-badge,
-  .ai-home-features > article, .ai-first-section article, .career-next-step-section > div
+  .ai-first-section article, .career-next-step-section > div
 ):not(:focus-visible) {
-  outline: 1px solid var(--mec-card-line);
-  outline-offset: -1px;
+  outline: var(--mec-card-line-width) solid var(--mec-card-line);
+  outline-offset: calc(-1 * var(--mec-card-line-width));
 }
 
 .mec-landing :is(.company-showcase-grid, .placement-skills) {
@@ -179,5 +180,5 @@ html { scrollbar-color: var(--mec-muted-text) var(--mec-background); }
 }
 
 .mec-landing .home-faq-section {
-  --mec-card-line: #626c60;
+  --mec-card-line: #535b51;
 }
