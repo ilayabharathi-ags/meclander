@@ -18,7 +18,6 @@
   display: grid;
   position: relative;
   isolation: isolate;
-  overflow: hidden;
   container-type: inline-size;
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
@@ -56,11 +55,14 @@
 .ai-home-features article:nth-child(n + 3) { grid-row: 2; }
 .ai-home-orbit {
   --orbit-scale: 1.1;
+  --orbit-logo-size: calc(clamp(30px, 4cqw, 70px) * var(--orbit-scale));
   --orbit-center: 50%;
   --orbit-step: 3.8cqw;
   --orbit-start: 6.2cqw;
   position: absolute;
+  z-index: 2;
   inset: 0;
+  pointer-events: none;
 }
 .ai-home-orbit-hub,
 .ai-home-orbit-ring {
@@ -99,9 +101,10 @@
 }
 .ai-home-orbit-logo {
   display: grid;
-  width: calc(clamp(30px, 4cqw, 70px) * var(--orbit-scale));
+  width: var(--orbit-logo-size);
   aspect-ratio: 1;
   place-items: center;
+  pointer-events: auto;
   translate: -50% -50%;
   border-radius: 50%;
   background: #fff;
@@ -120,11 +123,10 @@
   .ai-home-orbit {
     --orbit-center: 50%;
     --orbit-start: clamp(44px, 14cqw, 100px);
-    --orbit-step: clamp(24px, 10cqw, 63px);
+    --orbit-step: min(clamp(24px, 10cqw, 63px), ((50cqw - var(--orbit-logo-size) / 2) / var(--orbit-scale) - var(--orbit-start)) / 2);
     position: relative;
     grid-column: 1 / -1;
     min-height: calc(clamp(300px, 88cqw, 550px) * var(--orbit-scale));
-    overflow: hidden;
   }
 }
 @media (width < 600px) {
