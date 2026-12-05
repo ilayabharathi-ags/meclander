@@ -68,10 +68,10 @@ export function SkillLogoMarquee({ logos, rowCount, animated = true, label = "Sk
       {tracks}
       <div className="skill-logo-controls">
         <button type="button" aria-label={`Scroll ${label.toLowerCase()} left`} aria-controls={viewportId} onClick={() => scroll(-1)}>
-          <ChevronLeft size={20} aria-hidden="true" />
+          <ChevronLeft data-icon-size="default" aria-hidden="true" />
         </button>
         <button type="button" aria-label={`Scroll ${label.toLowerCase()} right`} aria-controls={viewportId} onClick={() => scroll(1)}>
-          <ChevronRight size={20} aria-hidden="true" />
+          <ChevronRight data-icon-size="default" aria-hidden="true" />
         </button>
       </div>
     </div>
@@ -87,7 +87,7 @@ function LogoItem({ logo }: { logo: LogoEntry }) {
         {logo.icon}
       </span>
       {logo.name && (
-        <span className="select-none whitespace-nowrap text-[10px] font-medium tracking-wide text-muted-foreground sm:text-[11px]">
+        <span className="select-none whitespace-nowrap text-muted-foreground">
           {logo.name}
         </span>
       )}
@@ -106,11 +106,11 @@ export default function LogoCloudSwap({
       className={cn("w-full bg-background px-4 py-12 sm:py-16", className)}
     >
       <header className="mx-auto mb-14 max-w-3xl text-center">
-        <h2 className="text-4xl font-semibold leading-[1.02] tracking-[-0.04em] text-neutral-950 md:text-6xl">
+        <h2 className="text-neutral-950">
           {title}
         </h2>
         {subtitle && (
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-neutral-600 md:text-lg">{subtitle}</p>
+          <p className="mx-auto mt-5 max-w-2xl text-neutral-600">{subtitle}</p>
         )}
       </header>
 

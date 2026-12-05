@@ -72,7 +72,7 @@ export function TidelineCta({ eyebrow, headline, sub, action, href = "#", taken,
       {copy()}
       <div className="tlc-water tlc-water-back" aria-hidden="true" />
       <div className="tlc-water" aria-hidden="true" inert>{copy(true)}</div>
-      <a className="tlc-action" href={href}>{action}<ArrowRight size={19} aria-hidden="true" /></a>
+      <a className="tlc-action" href={href}>{action}<ArrowRight data-icon-size="default" aria-hidden="true" /></a>
     </section>
   );
 }

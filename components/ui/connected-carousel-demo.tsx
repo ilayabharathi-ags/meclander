@@ -76,7 +76,7 @@ const STORIES_DATA: CarouselItem[] = [
 
 export default function CarouselDemo() {
   return (
-    <section aria-label="Featured stories" className=" w-full flex flex-col items-center justify-center px-4 py-20 bg-gradient-to-br from-indigo-100/40 via-background to-orange-100/40 dark:from-background dark:via-background dark:to-background">
+    <section aria-label="Featured stories" className="w-full flex flex-col items-center justify-center px-4 py-20 bg-gradient-to-br from-indigo-100/40 via-background to-orange-100/40 dark:from-background dark:via-background dark:to-background">
       <CalendlyCarousel
         items={STORIES_DATA}
         autoPlayInterval={6000}

@@ -29,8 +29,8 @@ export function TestimonialsSection() {
       <div className="mx-auto max-w-5xl">
         <div className="mx-auto flex max-w-5xl flex-col items-center justify-center gap-4">
           <p className="home-section-label">Testimonials</p>
-          <h2 className="text-3xl font-semibold tracking-[-0.04em] lg:text-4xl">What our<br /><span className="home-heading-highlight">users say</span></h2>
-          <p className="text-center text-sm text-muted-foreground">See what our customers have to say about us.</p>
+          <h2 className="">What our<br /><span className="home-heading-highlight">users say</span></h2>
+          <p className="text-center text-muted-foreground">See what our customers have to say about us.</p>
         </div>
         <div className={cn("mt-10 flex max-h-160 justify-center gap-6 overflow-hidden", "mask-[linear-gradient(to_bottom,transparent,black_25%,black_75%,transparent)]")}>
           <InfiniteSlider direction="vertical" speed={30} speedOnHover={15}>{firstColumn.map((testimonial) => <TestimonialsCard key={testimonial.name} testimonial={testimonial} />)}</InfiniteSlider>
@@ -49,7 +49,7 @@ function TestimonialsCard({ testimonial, className, ...props }: React.ComponentP
       <blockquote>{quote}</blockquote>
       <figcaption className="mt-5 flex items-center gap-2">
         <Avatar className="size-8 rounded-full"><AvatarImage alt={`${name}'s profile picture`} src={image} /><AvatarFallback>{name.charAt(0)}</AvatarFallback></Avatar>
-        <div className="flex flex-col"><cite className="font-semibold not-italic leading-5 tracking-tight">{name}</cite><span className="text-sm leading-5 tracking-tight text-muted-foreground">{role} {company && `, ${company}`}</span></div>
+        <div className="flex flex-col"><cite className="not-italic">{name}</cite><span className="text-muted-foreground">{role} {company && `, ${company}`}</span></div>
       </figcaption>
     </figure>
   );

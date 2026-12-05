@@ -35,7 +35,7 @@ export const TimelineContent = <T extends keyof HTMLElementTagNameMap = "div">({
   };
 
   const isInView = useInView(timelineRef, { once });
-  const MotionComponent = motion[as || "div"] as React.ElementType;
+  const MotionComponent = motion[as || "div"] as React.ComponentType<React.PropsWithChildren<Record<string, unknown>>>;
 
   return (
     <MotionComponent

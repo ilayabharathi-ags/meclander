@@ -1,5 +1,7 @@
 "use client"
 
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+
 import type React from "react"
 
 import { useState, useEffect, useRef } from "react"
@@ -71,7 +73,7 @@ export function Testimonial() {
       <div ref={containerRef} className="relative w-full max-w-5xl" onMouseMove={handleMouseMove} onMouseLeave={() => { mouseX.set(0); mouseY.set(0); }}>
         {/* Oversized index number - positioned to bleed off left edge */}
         <motion.div
-          className="absolute -left-8 top-1/2 -translate-y-1/2 text-[15rem] md:text-[28rem] font-bold text-foreground/[0.03] select-none pointer-events-none leading-none tracking-tighter"
+          className="absolute -left-8 top-1/2 -translate-y-1/2 text-foreground/[0.03] select-none pointer-events-none"
           style={{ x: numberX, y: numberY, color: "rgba(28, 33, 23, 0.045)" }}
         >
           <AnimatePresence mode="wait">
@@ -93,7 +95,7 @@ export function Testimonial() {
           {/* Left column - vertical text */}
           <div className="flex flex-col items-center justify-center pr-5 md:pr-16 border-r border-border">
             <motion.span
-              className="text-xs font-mono text-muted-foreground tracking-widest uppercase"
+              className="text-muted-foreground uppercase"
               style={{ writingMode: "vertical-rl", textOrientation: "mixed" }}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -126,7 +128,7 @@ export function Testimonial() {
                 transition={{ duration: 0.4 }}
                 className="mb-8"
               >
-                <span className="inline-flex items-center gap-2 text-xs font-mono text-muted-foreground border border-border rounded-full px-3 py-1">
+                <span className="inline-flex items-center gap-2 text-muted-foreground border border-border rounded-full px-3 py-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#c5ff39]" />
                   {current.company}
                 </span>
@@ -138,7 +140,7 @@ export function Testimonial() {
               <AnimatePresence mode="wait">
                 <motion.blockquote
                   key={activeIndex}
-                  className="text-3xl md:text-5xl font-light text-foreground leading-[1.15] tracking-tight"
+                  className="text-foreground"
                   initial={reducedMotion ? false : "hidden"}
                   animate="visible"
                   exit="exit"
@@ -193,14 +195,14 @@ export function Testimonial() {
                     style={{ originX: 0 }}
                   />
                   <div>
-                    <p className="text-base font-medium text-foreground">{current.author}</p>
-                    <p className="text-sm text-muted-foreground">{current.role}</p>
+                    <p className="text-foreground">{current.author}</p>
+                    <p className="text-muted-foreground">{current.role}</p>
                   </div>
                 </motion.div>
               </AnimatePresence>
 
               {/* Navigation */}
-              <button type="button" className="text-xs text-neutral-500 underline underline-offset-4" onClick={() => setPaused(!paused)} disabled={!!reducedMotion} aria-label={paused ? 'Play testimonials' : 'Pause testimonials'}>{reducedMotion ? 'Manual playback' : paused ? 'Play' : 'Pause'}</button>
+              <button type="button" className="text-muted-foreground underline underline-offset-4" onClick={() => setPaused(!paused)} disabled={!!reducedMotion} aria-label={paused ? 'Play testimonials' : 'Pause testimonials'}>{reducedMotion ? 'Manual playback' : paused ? 'Play' : 'Pause'}</button>
               <div className="flex items-center gap-4">
                 <motion.button
                   type="button" aria-label="Previous review" onClick={() => { setPaused(true); goPrev(); }}
@@ -212,21 +214,7 @@ export function Testimonial() {
                     initial={{ x: "-100%" }}
                     transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                   />
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    className="relative z-10 text-foreground group-hover:text-foreground/30 transition-colors"
-                  >
-                    <path
-                      d="M10 12L6 8L10 4"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
+                  <ChevronLeft className="relative z-10" aria-hidden="true" />
                 </motion.button>
 
                 <motion.button
@@ -239,21 +227,7 @@ export function Testimonial() {
                     initial={{ x: "100%" }}
                     transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                   />
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    className="relative z-10 text-foreground group-hover:text-foreground/30 transition-colors"
-                  >
-                    <path
-                      d="M6 4L10 8L6 12"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
+                  <ChevronRight className="relative z-10" aria-hidden="true" />
                 </motion.button>
               </div>
             </div>
@@ -263,7 +237,7 @@ export function Testimonial() {
         {/* Bottom ticker - subtle repeating company names */}
         <div className="absolute -bottom-20 left-0 right-0 overflow-hidden opacity-[0.08] pointer-events-none">
           <motion.div
-            className="flex whitespace-nowrap text-6xl font-bold tracking-tight"
+            className="flex whitespace-nowrap"
             animate={{ x: paused || reducedMotion ? 0 : [0, -1000] }}
             transition={{ duration: 20, repeat: Number.POSITIVE_INFINITY, ease: "linear" }}
           >

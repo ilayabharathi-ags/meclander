@@ -108,7 +108,7 @@ html { scrollbar-color: var(--mec-muted-text) var(--mec-background); }
 /* These accent panels use the dark foreground intended for solid lime. */
 .mec-landing :is(.lime-panel, .startup-idea-card, .sprint-finale, .mec-funding-panel, .cl-visit-main,
   .startup-mindset-note, .study-closing) :is(h2, h3, p, .eyebrow),
-.mec-landing :is(.mec-funding-cta, .cl-visit-main .cl-text-link, .startup-mindset-actions a:last-child) {
+.mec-landing :is(.cl-visit-main .cl-text-link, .startup-mindset-actions a:last-child) {
   color: var(--mec-button-text);
 }
 

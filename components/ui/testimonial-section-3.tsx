@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ChevronLeft as ArrowLeft, ChevronRight as ArrowRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
@@ -98,8 +98,8 @@ export default function Testimonial3({
       style={{ "--color-primary": "var(--mec-accent)" } as React.CSSProperties}
     >
       <div className="text-center mb-12 space-y-2">
-        {isSample && <p className="mb-4 text-xs uppercase tracking-[0.2em] text-muted-foreground">Sample testimonials</p>}
-        <h2 id={isSample ? "testimonial-heading" : "student-testimonials-heading"} className={cn("text-4xl md:text-5xl font-bold tracking-tight text-foreground dark:text-white", !isSample && "lg:text-6xl xl:text-7xl")}>
+        {isSample && <p className="mb-4 uppercase text-muted-foreground">Sample testimonials</p>}
+        <h2 id={isSample ? "testimonial-heading" : "student-testimonials-heading"} className={cn("    text-foreground dark:text-white", !isSample && " ")}>
           {isSample ? <>Trusted By The<br />Best People</> : <>What our<br />students say</>}
         </h2>
       </div>
@@ -144,8 +144,8 @@ export default function Testimonial3({
 
                   <div
                     className={cn(
-                      "text-xl 2xl:text-2xl font-medium mb-8",
-                      !isSample && "lg:text-3xl",
+                      "   mb-8",
+                      !isSample && "",
                       !isCenter && "blur-[1px] opacity-70",
                     )}
                   >
@@ -153,7 +153,7 @@ export default function Testimonial3({
                   </div>
 
                   {item.description && (
-                    <p className={cn("mb-8 max-w-sm text-base leading-relaxed lg:text-lg", isCenter ? "text-primary-foreground" : "text-muted-foreground")}>
+                    <p className={cn("mb-8 max-w-sm   ", isCenter ? "text-primary-foreground" : "text-muted-foreground")}>
                       {item.description}
                     </p>
                   )}
@@ -168,7 +168,7 @@ export default function Testimonial3({
                           : "border-2 border-(--color-primary)",
                       )}
                     >
-                      <span aria-hidden="true" className="text-sm font-semibold">{item.name.split(" ").map((part) => part[0]).join("")}</span>
+                      <span aria-hidden="true" className="">{item.name.split(" ").map((part) => part[0]).join("")}</span>
                       {item.image && !failedImages.includes(item.id) && <Image
                         onError={() => setFailedImages((previous) => previous.includes(item.id) ? previous : [...previous, item.id])}
                         unoptimized
@@ -184,7 +184,7 @@ export default function Testimonial3({
                     <div className="flex flex-col text-left">
                       <span
                         className={cn(
-                          "font-bold text-lg",
+                          " ",
                           isCenter
                             ? "text-inherit"
                             : "text-foreground dark:text-white",
@@ -194,7 +194,7 @@ export default function Testimonial3({
                       </span>
                       <span
                         className={cn(
-                          "text-sm",
+                          "",
                           isCenter ? "text-primary-foreground" : "text-muted-foreground",
                         )}
                       >

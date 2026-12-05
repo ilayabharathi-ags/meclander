@@ -17,10 +17,10 @@ function Hero() {
               <Badge variant="outline" className="ai-tools-badge h-auto px-3 py-1">Admissions 2026</Badge>
             </div>
             <div className="flex flex-col gap-4">
-              <h2 id="mec-image-hero-title" className="max-w-lg text-left text-5xl font-normal tracking-tighter md:text-7xl">
+              <h2 id="mec-image-hero-title" className="max-w-lg text-left">
                 Build what&apos;s next<br /><span className="ai-tools-highlight">with AI.</span>
               </h2>
-              <p className="max-w-md text-left text-xl leading-relaxed tracking-tight text-neutral-600">
+              <p className="max-w-md text-left text-neutral-600">
                 MEC shifts engineering education away from passive theory and toward projects, industry context and demonstrable outcomes.
               </p>
             </div>
@@ -39,7 +39,7 @@ function Hero() {
                 <span className="flex size-10 items-center justify-center">
                   <Icon className="size-8" style={{ color }} aria-hidden="true" />
                 </span>
-                <span className="text-xs font-medium leading-snug">{name}</span>
+                <span className="">{name}</span>
               </li>
             ))}
           </ul>

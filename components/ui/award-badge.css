@@ -32,9 +32,5 @@
 }
 .award-badge-copy { display: grid; gap: 3px; }
 .award-badge-copy span {
-  font-size: 0.75rem;
-  font-weight: 650;
-  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
-.award-badge-copy strong { font-size: 1.125rem; line-height: 1.2; }

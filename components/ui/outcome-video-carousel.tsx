@@ -1,5 +1,7 @@
 "use client";
 
+import { VideoPlayButton } from '@/components/ui/video-play-button';
+
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
@@ -13,6 +15,7 @@ export default function OutcomeVideoCarousel({ videos }: { videos: VideoItem[] }
   const visible = useRef(false);
   const selected = useRef(1);
   const [active, setActive] = useState(1);
+  const [playingIndex, setPlayingIndex] = useState<number | null>(null);
 
   const pauseAll = useCallback(() => {
     videoRefs.current.forEach((video) => video?.pause());
@@ -80,10 +83,10 @@ export default function OutcomeVideoCarousel({ videos }: { videos: VideoItem[] }
       <div
         ref={trackRef}
         onScroll={onScroll}
-        className="relative -ml-[21.428571%] flex w-[142.857143%] snap-x snap-mandatory gap-[2%] overflow-x-auto overscroll-x-contain px-[21.428571%] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="relative flex w-full snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-[max(0px,calc((100%_-_var(--video-frame-width))/2))] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {videos.map((item, index) => (
-          <div key={item.id} className="relative w-full shrink-0 snap-center snap-always">
+          <div key={item.id} className="mec-video-frame relative snap-center snap-always overflow-hidden rounded-3xl bg-black">
             <video
               ref={(node) => { videoRefs.current[index] = node; }}
               src={item.video}
@@ -96,17 +99,21 @@ export default function OutcomeVideoCarousel({ videos }: { videos: VideoItem[] }
               aria-label={item.title}
               onPlay={(event) => {
                 if (selected.current !== index || moving.current || !visible.current) event.currentTarget.pause();
+                else setPlayingIndex(index);
               }}
-              className="block aspect-video w-full rounded-3xl bg-black object-contain"
+              onPause={() => setPlayingIndex(current => current === index ? null : current)}
+              onEnded={() => setPlayingIndex(current => current === index ? null : current)}
+              className="absolute inset-0 size-full object-contain"
             />
+            {active === index && playingIndex !== index && <VideoPlayButton label={item.title} onClick={() => { void videoRefs.current[index]?.play().catch(() => {}); }} />}
             {active !== index && <button type="button" onClick={() => goTo(index)} className="absolute inset-0 rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white" aria-label={`Watch ${item.title}`} />}
           </div>
         ))}
       </div>
       <div className="mt-6 flex items-center justify-between gap-3">
-        <button type="button" onClick={() => goTo(active - 1)} disabled={active === 0} className="inline-flex min-h-11 items-center gap-1 rounded-full border border-neutral-300 px-3 text-sm disabled:opacity-30" aria-label="Previous video"><ChevronLeft className="size-5" /><span className="hidden sm:inline">Previous</span></button>
-        <p className="text-center text-sm text-neutral-600" aria-live="polite">{videos[active].title} · {active + 1} / {videos.length}</p>
-        <button type="button" onClick={() => goTo(active + 1)} disabled={active === videos.length - 1} className="inline-flex min-h-11 items-center gap-1 rounded-full border border-neutral-300 px-3 text-sm disabled:opacity-30" aria-label="Next video"><span className="hidden sm:inline">Next</span><ChevronRight className="size-5" /></button>
+        <button type="button" onClick={() => goTo(active - 1)} disabled={active === 0} className="inline-flex min-h-11 items-center gap-1 rounded-full border border-neutral-300 px-3 disabled:opacity-30" aria-label="Previous video"><ChevronLeft className="size-5" /><span className="hidden sm:inline">Previous</span></button>
+        <p className="text-center text-neutral-600" aria-live="polite">{videos[active].title} · {active + 1} / {videos.length}</p>
+        <button type="button" onClick={() => goTo(active + 1)} disabled={active === videos.length - 1} className="inline-flex min-h-11 items-center gap-1 rounded-full border border-neutral-300 px-3 disabled:opacity-30" aria-label="Next video"><span className="hidden sm:inline">Next</span><ChevronRight className="size-5" /></button>
       </div>
     </section>
   );

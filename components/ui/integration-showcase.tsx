@@ -41,7 +41,7 @@ export interface IntegrationShowcaseProps {
 const HighlightedTitle = ({ text }: { text: string }) => {
   const parts = text.split(/~/);
   return (
-    <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+    <h2 className="text-foreground">
       {parts.map((part, index) =>
         index % 2 === 1 ? (
           <span key={index} className="relative whitespace-nowrap">
@@ -100,7 +100,7 @@ export const IntegrationShowcase = React.forwardRef<
         <div className="grid grid-cols-1 items-start gap-x-12 gap-y-10 lg:grid-cols-2">
           <div className="max-w-xl">
             <HighlightedTitle text={title} />
-            <p className="mt-4 text-base text-muted-foreground sm:text-lg">
+            <p className="mt-4 text-muted-foreground">
               {subtitle}
             </p>
           </div>
@@ -135,8 +135,8 @@ export const IntegrationShowcase = React.forwardRef<
                 />
               </div>
               <div>
-                <h3 className="text-sm font-semibold text-foreground">{item.name}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">{item.description}</p>
+                <h3 className="text-foreground">{item.name}</h3>
+                <p className="mt-1 text-muted-foreground">{item.description}</p>
               </div>
             </motion.div>
           ))}

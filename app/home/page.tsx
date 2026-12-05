@@ -65,10 +65,10 @@ export default function Home() {
             <div className="absolute right-[12%] top-[32%] size-20 rotate-45 rounded-2xl border border-current lg:size-28" />
           </div>
           <div className="relative max-w-xl md:w-3/5">
-            <h2 id="career-next-step" className="text-balance text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+            <h2 id="career-next-step" className="text-balance">
               Ready to build what comes next?
             </h2>
-            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-semibold">
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
               <a className="inline-flex min-h-11 items-center rounded-lg bg-[#172419] px-5 !text-white transition-colors hover:bg-[#304330] focus-visible:outline-2 focus-visible:outline-offset-4" href="#program-stack-title">
                 Explore programs
               </a>

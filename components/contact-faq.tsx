@@ -46,7 +46,7 @@ export default function ContactFaq() {
         ))}
       </div>
       <div className="mt-8 flex flex-col items-center gap-4">
-        <p className="text-sm text-neutral-500" role="status">Showing {showAll ? 20 : 10} of 20 questions</p>
+        <p className="text-neutral-500" role="status">Showing {showAll ? 20 : 10} of 20 questions</p>
         <button ref={toggleButton} type="button" className="contact-faq-toggle" aria-controls="contact-faq-list" aria-expanded={showAll} onClick={() => {
           setShowAll(!showAll);
           requestAnimationFrame(() => {

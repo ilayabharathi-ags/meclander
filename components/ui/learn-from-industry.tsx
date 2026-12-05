@@ -105,9 +105,9 @@ export default function LearnFromIndustry() {
   return (
     <section id="learn-from-industry" aria-labelledby="industry-heading" className="flex min-h-svh scroll-mt-24 flex-col justify-center overflow-hidden bg-card px-[var(--mec-page-gutter)] py-12 text-foreground md:py-16">
       <div className="mx-auto mb-14 max-w-4xl text-center">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">Industry perspective</p>
-        <h2 id="industry-heading" className="text-4xl font-semibold tracking-[-0.04em] md:text-6xl">Learn from the <em className="font-normal">Industry</em></h2>
-        <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-muted-foreground md:text-lg">
+        <p className="mb-3 uppercase text-muted-foreground">Industry perspective</p>
+        <h2 id="industry-heading" className="">Learn from the <em className="">Industry</em></h2>
+        <p className="mx-auto mt-5 max-w-3xl text-muted-foreground">
           Bring real-world thinking into your learning. Explore how ideas become products, how teams solve problems and what it takes to build with purpose.
         </p>
       </div>
@@ -123,9 +123,9 @@ export default function LearnFromIndustry() {
               <div className="flex size-11 shrink-0 items-center justify-center rounded-[0.7rem] bg-card p-2 shadow-md ring-1 ring-black/5">
                 <img src={placementLogos[member.logoIndex].src} alt={`${placementLogos[member.logoIndex].name} logo`} loading="lazy" className="h-full w-full object-contain" />
               </div>
-              <div className="min-w-0 leading-tight">
-                <h3 className="truncate text-base font-semibold tracking-[-0.01em] text-white">{member.name}</h3>
-                <p className="mt-0.5 truncate text-sm text-white/80">{member.role}</p>
+              <div className="min-w-0">
+                <h3 className="type-h4 text-white">{member.name}</h3>
+                <p className="type-body mt-0.5 text-white/80">{member.role}</p>
               </div>
             </div>
           </article>

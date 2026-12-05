@@ -1,9 +1,10 @@
 "use client";
+import { VideoPlayGlyph } from '@/components/ui/video-play-button';
 
 /* oxlint-disable jsx-a11y/media-has-caption -- Existing campus videos have no supplied caption tracks. */
 
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, Play } from "lucide-react";
+import { ChevronLeft as ArrowLeft, ChevronRight as ArrowRight } from "lucide-react";
 import { useRef, useState } from "react";
 import { campusVideos } from "@/lib/campus-videos";
 
@@ -31,15 +32,15 @@ export default function StartupSection() {
       <div className="mx-auto grid max-w-[1480px] gap-10 xl:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] xl:gap-16">
         <div className="flex flex-col justify-between">
           <div>
-            <p className="mb-7 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500"><span className="h-px w-8 bg-neutral-950" aria-hidden="true" />Startup Section</p>
-            <h2 id="startup-heading" className="text-4xl font-semibold leading-[1.02] tracking-[-0.055em] sm:text-5xl xl:text-[clamp(40px,4vw,64px)]">More than<br />a degree.<br /><span className="text-neutral-400">A launchpad.</span></h2>
-            <p className="mt-6 max-w-lg text-base leading-relaxed text-neutral-600">Learn through industry-led programs, ambitious projects and a campus experience designed to turn potential into real-world impact.</p>
+            <p className="mb-7 flex items-center gap-3 uppercase text-neutral-500"><span className="h-px w-8 bg-neutral-950" aria-hidden="true" />Startup Section</p>
+            <h2 id="startup-heading" className="">More than<br />a degree.<br /><span className="text-neutral-400">A launchpad.</span></h2>
+            <p className="mt-6 max-w-lg text-neutral-600">Learn through industry-led programs, ambitious projects and a campus experience designed to turn potential into real-world impact.</p>
           </div>
           <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-7 border-t border-neutral-200 pt-7">
             {metrics.map((metric) => (
               <div key={metric.label} className="flex flex-col gap-2">
-                <dt className="order-2 text-sm text-neutral-500">{metric.label}</dt>
-                <dd className="text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">{metric.value}</dd>
+                <dt className="order-2 text-neutral-500">{metric.label}</dt>
+                <dd className="">{metric.value}</dd>
               </div>
             ))}
           </dl>
@@ -47,8 +48,8 @@ export default function StartupSection() {
 
         <div className="min-w-0 overflow-hidden rounded-3xl bg-[#141414] p-3 text-white sm:p-5">
           <div className="mb-4 flex items-center justify-between gap-4 px-2 pt-2">
-            <h3 className="text-sm font-medium" aria-live="polite">{item.title}</h3>
-            <span className="text-xs tabular-nums text-white/45">{String(active + 1).padStart(2, "0")} / {String(campusVideos.length).padStart(2, "0")}</span>
+            <h3 className="" aria-live="polite">{item.title}</h3>
+            <span className="tabular-nums text-white/45">{String(active + 1).padStart(2, "0")} / {String(campusVideos.length).padStart(2, "0")}</span>
           </div>
           <video
             key={item.id}
@@ -62,7 +63,7 @@ export default function StartupSection() {
             className="block aspect-[4/3] w-full rounded-2xl bg-black object-contain"
           />
           <div className="mt-5 flex items-center justify-between gap-3 px-2">
-            <p className="text-xs font-medium uppercase tracking-[0.15em] text-white/50">Life at MEC</p>
+            <p className="uppercase text-white/50">Life at MEC</p>
             <div className="flex gap-2">
               <button type="button" onClick={() => select(active - 1)} disabled={active === 0} aria-label="Previous video" className="grid size-11 place-items-center rounded-full border border-white/20 transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-white disabled:opacity-25"><ArrowLeft className="size-4" /></button>
               <button type="button" onClick={() => select(active + 1)} disabled={active === campusVideos.length - 1} aria-label="Next video" className="grid size-11 place-items-center rounded-full bg-[var(--lime)] text-neutral-950 transition hover:bg-lime-200 focus-visible:outline-2 focus-visible:outline-white disabled:opacity-25"><ArrowRight className="size-4" /></button>
@@ -81,9 +82,9 @@ export default function StartupSection() {
               >
                 <div className={`relative overflow-hidden rounded-lg border-2 ${active === index ? "border-[var(--lime)]" : "border-transparent"}`}>
                   <Image src={video.poster} alt="" width={160} height={100} unoptimized className="aspect-[8/5] w-full object-cover" />
-                  <span className="absolute inset-0 grid place-items-center bg-black/20"><Play className="size-4 fill-white text-white" aria-hidden="true" /></span>
+                  <span className="absolute inset-0 grid place-items-center"><VideoPlayGlyph /></span>
                 </div>
-                <span className="mt-2 block truncate px-1 text-xs font-medium">{video.title}</span>
+                <span className="mt-2 block truncate px-1">{video.title}</span>
               </button>
             ))}
           </div>

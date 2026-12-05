@@ -32,10 +32,10 @@ export function FAQSection() {
             <HelpCircle className="h-8 w-8 text-[var(--muted-foreground)]" aria-hidden="true" />
           </motion.div>
           <p className="home-section-label">Questions & answers</p>
-          <h2 className="mb-4 text-3xl font-semibold tracking-[-0.04em] sm:text-4xl md:text-5xl">
+          <h2 className="mb-4">
             Frequently Asked<br /><span className="home-heading-highlight">Questions</span>
           </h2>
-          <p className="home-intro-description text-sm text-[var(--foreground)]/70 sm:text-base md:text-lg">
+          <p className="home-intro-description text-[var(--foreground)]/70">
             Everything you need to know about our library
           </p>
         </motion.div>
@@ -64,7 +64,7 @@ export function FAQSection() {
                       aria-controls={answerId}
                       id={questionId}
                     >
-                      <span className="text-lg font-semibold">{faq.question}</span>
+                      <span className="">{faq.question}</span>
                       <motion.div
                         animate={{ rotate: openIndex === index ? 180 : 0 }}
                         transition={{ duration: 0.3 }}

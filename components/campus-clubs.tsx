@@ -34,7 +34,7 @@ export default function CampusClubs() {
         <p className="club-editorial-eyebrow">STUDENT CLUBS AT MEC</p>
         <div className="club-editorial-title-row"><h2>Life beyond<br />the <span>lecture.</span></h2><p>For the things you love.<br />And the people who get it.</p></div>
         <nav className="club-editorial-nav" aria-label="Explore student clubs">
-          {clubs.map((club,index) => <a key={club.name} href={sitePath(`#${clubIds[index]}`)}>{club.name.replace(' Club','')}<ArrowUpRight size={15} aria-hidden="true" /></a>)}
+          {clubs.map((club,index) => <a key={club.name} href={sitePath(`#${clubIds[index]}`)}>{club.name.replace(' Club','')}<ArrowUpRight data-icon-size="small" aria-hidden="true" /></a>)}
         </nav>
       </header>
       {clubs.map((club,index) => <section className={`club-editorial-section club-editorial-${index}`} key={club.name} id={clubIds[index]} aria-labelledby={`${clubIds[index]}-heading`}>

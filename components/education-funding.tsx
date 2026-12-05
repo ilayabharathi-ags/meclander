@@ -19,7 +19,7 @@ export default function EducationFunding() {
         <div className="mec-funding-panel">
           <span className="mec-funding-panel-label">PLAN YOUR NEXT CHAPTER</span>
           <p>Your future.<br /><span>Within reach.</span></p>
-          <Link className="mec-funding-cta" href={sitePath("/contact-us?interest=Education%20Loan")}>Let’s talk funding <ArrowUpRight size={24}/></Link>
+          <Link className="mec-funding-cta" href={sitePath("/contact-us?interest=Education%20Loan")}>Let’s talk funding <ArrowUpRight data-icon-size="feature"/></Link>
         </div>
       </div>
       <div className="mec-funding-companies">

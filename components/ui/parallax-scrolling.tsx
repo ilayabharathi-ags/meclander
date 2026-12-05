@@ -1,7 +1,8 @@
 'use client';
+import { VideoPlayGlyph } from '@/components/ui/video-play-button';
 
 import { useEffect, useRef, useState } from 'react';
-import { Play } from 'lucide-react';
+
 import { campusVideos } from '@/lib/campus-videos';
 import './parallax-scrolling.css';
 
@@ -55,7 +56,7 @@ export function ParallaxComponent() {
         onClick={togglePlayback}
         aria-label={playing ? 'Pause campus video' : 'Play campus video'}
       >
-        {!playing && <span className="mec-campus-play-disc"><Play size={32} aria-hidden="true" /></span>}
+        {!playing && <VideoPlayGlyph />}
       </button>}
     </section>
   );

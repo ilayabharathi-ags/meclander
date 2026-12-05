@@ -93,11 +93,23 @@ export default function Footer4() {
       className="mec-meadow-footer"
       name="Madras Engineering College"
       brandHref={sitePath("/home")}
-      logo={<Image unoptimized src={sitePath("/mec-shield.png")} width={30} height={41} alt="" className="brightness-0 invert" />}
+      logo={<Image unoptimized src={sitePath("/footer-logo.png")} width={289} height={156} alt="" className="mec-footer-lockup" />}
       heading={"Take the *first step*\nwith MEC."}
       subheading="Talk to our admissions team about programs and applying."
       cta={{ label: "Contact admissions", href: sitePath("/contact-us?interest=Admissions") }}
       tagline="Build what's next with AI."
+      brandDetails={(
+        <ul className="mec-footer-institutions" aria-label="Affiliation and approval">
+          <li>
+            <span>Affiliated to</span>
+            <Image unoptimized src={sitePath("/awards/anna-university.png")} alt="Anna University" width={90} height={90} />
+          </li>
+          <li>
+            <span>Approved by</span>
+            <Image unoptimized src={sitePath("/awards/aicte.png")} alt="AICTE" width={90} height={90} />
+          </li>
+        </ul>
+      )}
       columns={columns}
       newsletter={false}
       socials={[]}

@@ -39,7 +39,7 @@ const jobs: Job[] = [
   {
     company: "Northstar Studio",
     title: "Frontend Engineer",
-    logo: <span className="text-2xl font-semibold text-violet-600">N</span>,
+    logo: <span className="text-violet-600">N</span>,
     job_description:
       "Build responsive, accessible web experiences with React and TypeScript. Collaborate with designers, improve application performance and turn product ideas into polished interfaces.",
     salary: "$90,000 - $110,000",
@@ -50,7 +50,7 @@ const jobs: Job[] = [
   {
     company: "Orbit Labs",
     title: "Product Designer",
-    logo: <span className="text-2xl font-semibold text-blue-600">O</span>,
+    logo: <span className="text-blue-600">O</span>,
     job_description:
       "Shape digital products through user research, prototyping and thoughtful interaction design. Work with engineers to test ideas and deliver clear, intuitive experiences.",
     salary: "$80,000 - $100,000",
@@ -62,7 +62,7 @@ const jobs: Job[] = [
 
 export default function AboutJobListings() {
   return <div className="w-full max-w-2xl">
-    <p className="mb-4 text-xs uppercase tracking-widest text-muted-foreground">Sample opportunities</p>
+    <p className="mb-4 uppercase text-muted-foreground">Sample opportunities</p>
     <JobListingComponent jobs={jobs} />
   </div>;
 }

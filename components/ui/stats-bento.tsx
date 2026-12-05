@@ -1,10 +1,11 @@
 "use client";
+import { VideoPlayGlyph } from '@/components/ui/video-play-button';
 
 import OutcomeVideoCarousel from "@/components/ui/outcome-video-carousel";
 
 import "./stats-bento.css";
 
-import { Pause, Play } from "lucide-react";
+
 import { useEffect, useRef, useState } from "react";
 
 import { campusVideos } from "@/lib/campus-videos";
@@ -129,13 +130,13 @@ export const StatsBento = ({ label = "Internship Outcome", threeColumns = false,
       : "flex min-h-screen flex-col justify-center bg-card px-[var(--mec-page-gutter)] py-24 text-foreground"}>
       <div className={threeColumns ? "col-start-2 min-w-0" : "w-full"}>
       <div className="mb-10 flex w-full flex-col items-center text-center md:mb-14">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+        <p className="mb-3 uppercase text-muted-foreground">
           {label}
         </p>
-        <h2 className="max-w-5xl text-4xl font-semibold tracking-[-0.04em] text-foreground md:text-6xl">
+        <h2 className="max-w-5xl text-foreground">
           More than a degree.<br /><span className={homeTheme ? "stats-home-highlight" : undefined}>A launchpad</span>
         </h2>
-        <p className="mt-5 max-w-3xl text-base leading-relaxed text-muted-foreground md:text-lg">
+        <p className="mt-5 max-w-3xl text-muted-foreground">
           Learn through industry-led programs, ambitious projects and a campus experience designed to turn potential into real-world impact.
         </p>
       </div>
@@ -143,25 +144,25 @@ export const StatsBento = ({ label = "Internship Outcome", threeColumns = false,
       {threeColumns ? (
         <OutcomeVideoCarousel videos={campusVideos} />
       ) : (
-      <div className={homeTheme ? "w-full" : "grid w-full grid-cols-1 gap-8 md:grid-cols-[400px_minmax(0,1fr)]"}>
-        {!homeTheme && <div className={threeColumns ? "grid min-w-0 w-full grid-cols-1 gap-4 sm:grid-cols-6" : "grid w-full grid-cols-1 gap-4 sm:grid-cols-6 md:w-[400px]"}>
+      <div className={homeTheme ? "w-full" : "grid w-full grid-cols-1 gap-8 lg:grid-cols-[400px_minmax(0,1fr)]"}>
+        {!homeTheme && <div className={threeColumns ? "grid min-w-0 w-full grid-cols-1 gap-4 sm:grid-cols-6" : "grid w-full grid-cols-1 gap-4 sm:grid-cols-6 lg:w-[400px]"}>
         <div className="relative flex min-h-80 flex-col justify-between overflow-hidden rounded-3xl border border-border bg-card p-8 sm:col-span-6 md:p-10">
           <div className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(45deg,#808080_0px_1px,transparent_1px_10px)] opacity-30 mask-[radial-gradient(ellipse_80%_50%_at_100%_0%,#000_70%,transparent_110%)]" />
           <div className="relative">
-            <span className="mb-6 inline-block rounded-full bg-secondary px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
+            <span className="mb-6 inline-block rounded-full bg-secondary px-3 py-1 uppercase text-muted-foreground">
               Project-Based Learning
             </span>
-            <h3 className="text-6xl font-medium tracking-tighter text-primary">64+</h3>
+            <h3 className="text-primary">64+</h3>
           </div>
-          <p className="relative max-w-xs text-sm text-muted-foreground">
+          <p className="relative max-w-xs text-muted-foreground">
             Industry-aligned projects that help students build, test and ship ideas from their first year.
           </p>
         </div>
 
         <div className="flex min-h-48 items-center justify-between rounded-3xl border border-border bg-card p-8 sm:col-span-6">
           <div>
-            <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-muted-foreground">Placement Growth</p>
-            <p className="text-3xl font-medium text-foreground">+240%</p>
+            <p className="mb-1 uppercase text-muted-foreground">Placement Growth</p>
+            <p className="text-foreground">+240%</p>
           </div>
           <div className="flex h-8 items-end gap-1">
             {[10, 20, 40, 30, 60, 50, 80, 70, 90, 100, 110].map((height, index) => (
@@ -171,15 +172,15 @@ export const StatsBento = ({ label = "Internship Outcome", threeColumns = false,
         </div>
 
         <div className="flex min-h-48 flex-col justify-center rounded-3xl border border-border bg-card p-6 text-center sm:col-span-2">
-          <p className="text-2xl font-medium text-foreground">12</p>
-          <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Industry Awards</p>
+          <p className="text-foreground">12</p>
+          <p className="uppercase text-muted-foreground">Industry Awards</p>
         </div>
 
         <div className="flex min-h-48 items-center gap-4 rounded-3xl border border-border bg-card p-6 sm:col-span-4">
-          <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary text-2xl font-semibold text-foreground shadow-sm">★</div>
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary text-foreground shadow-sm">★</div>
           <div>
-            <p className="text-sm leading-none text-foreground">4.9 / 5.0</p>
-            <p className="mt-1 text-xs font-semibold text-muted-foreground">Student Experience</p>
+            <p className="text-foreground">4.9 / 5.0</p>
+            <p className="mt-1 text-muted-foreground">Student Experience</p>
           </div>
         </div>
         </div>}
@@ -197,13 +198,13 @@ export const StatsBento = ({ label = "Internship Outcome", threeColumns = false,
               return (
                 <article
                   key={videoKey}
-                  className={`group relative aspect-[9/16] min-w-[250px] snap-start overflow-hidden rounded-3xl bg-neutral-900 sm:min-w-[280px] md:min-w-[360px] lg:min-w-[400px] ${homeTheme ? "md:h-auto" : "md:h-full md:aspect-auto"}`}
+                  className="mec-video-frame group relative snap-start overflow-hidden rounded-3xl bg-neutral-900"
                 >
                   <video
                     ref={(node) => { videoRefs.current[videoKey] = node; }}
                     src={item.video}
                     poster={item.poster}
-                    className="size-full object-cover"
+                    className="absolute inset-0 size-full object-cover"
                     playsInline
                     data-playing={isPlaying || undefined}
                     preload={homeTheme ? "none" : "metadata"}
@@ -218,25 +219,23 @@ export const StatsBento = ({ label = "Internship Outcome", threeColumns = false,
                     className="absolute inset-0 flex items-center justify-center"
                     aria-label={`${isPlaying ? "Pause" : "Play"} ${item.title}`}
                   >
-                    <span className="flex size-20 items-center justify-center rounded-full bg-white/90 text-neutral-950 shadow-lg transition-transform group-hover:scale-105 md:size-24">
-                      {isPlaying ? <Pause className="size-8 fill-current" /> : <Play className="ml-1 size-8 fill-current" />}
-                    </span>
+                    <VideoPlayGlyph playing={isPlaying} />
                   </button>
                   {startupProfiles ? (
-                    <div hidden={isPlaying} className="pointer-events-none absolute inset-x-4 bottom-4 p-5 text-white">
+                    <div hidden={isPlaying} className="startup-video-caption hidden min-[761px]:block pointer-events-none absolute inset-x-4 bottom-4 p-5 text-white">
                       <div className="flex items-center gap-3">
-                        <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-xl text-sm font-black tracking-[-0.06em] text-neutral-950" style={{ backgroundColor: sampleStartups[index].color }}>
+                        <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-xl text-neutral-950" style={{ backgroundColor: sampleStartups[index].color }}>
                           {sampleStartups[index].mark}
                         </span>
-                        <h3 className="text-2xl font-semibold leading-tight tracking-[-0.035em]">{sampleStartups[index].name}</h3>
+                        <h3 className="type-h4">{sampleStartups[index].name}</h3>
                       </div>
-                      <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-white/75">
+                      <p className="mt-2 line-clamp-2 text-white/75">
                         {sampleStartups[index].description}
                       </p>
 
                     </div>
                   ) : (
-                    <h3 className="pointer-events-none absolute inset-x-6 bottom-6 text-xl font-semibold text-white">
+                    <h3 className="pointer-events-none absolute inset-x-6 bottom-6 text-white">
                       {item.title}
                     </h3>
                   )}

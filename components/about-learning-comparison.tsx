@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check, GraduationCap, Layers, X } from 'lucide-react';
+import { ArrowUpRight, Check, X } from 'lucide-react';
 import './about-learning-comparison.css';
 
 const comparisons = [
@@ -20,45 +20,21 @@ export default function AboutLearningComparison() {
           <p className="mec-difference-intro">Learn the fundamentals. Then make something with them.<br /> Turn classroom knowledge into work you can show.</p>
         </header>
         <table className="mec-difference-table">
+          <colgroup><col className="mec-difference-category" /><col /><col /></colgroup>
           <caption className="sr-only">Classroom foundations and how you apply them at MEC</caption>
           <thead>
             <tr>
               <th scope="col">Your learning</th>
               <th scope="col"><span>The foundation</span>Learn the concepts.</th>
-              <th scope="col"><span>At MEC</span>Put them to work.<ArrowUpRight aria-hidden="true" /></th>
+              <th scope="col"><span>At MEC</span><div className="mec-difference-header-line">Put them to work.<ArrowUpRight aria-hidden="true" /></div></th>
             </tr>
           </thead>
           <tbody>
             {comparisons.map(({ label, classroom, mec }, index) => (
               <tr key={label}>
-                <th scope="row"><span className="mec-difference-number">{String(index + 1).padStart(2, '0')}</span>{label}</th>
-                <td><div><X aria-hidden="true" /><span>{classroom}</span></div></td>
-                <td><div><Check aria-hidden="true" /><span>{mec}</span></div></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <table className="mec-difference-mobile">
-          <caption className="sr-only">How MEC puts classroom learning into practice</caption>
-          <thead>
-            <tr>
-              <th scope="col"><span className="sr-only">Learning topic</span></th>
-              <th scope="col"><Layers aria-hidden="true" />At MEC</th>
-              <th scope="col"><GraduationCap aria-hidden="true" />The Foundation</th>
-            </tr>
-          </thead>
-          <tbody>
-            {comparisons.map(({ label, classroom, mec }) => (
-              <tr key={label}>
-                <th scope="row">{label}</th>
-                <td>
-                  <span className="mec-difference-check"><Check aria-hidden="true" /></span>
-                  <span className="sr-only">{mec}</span>
-                </td>
-                <td>
-                  <span className="mec-difference-cross"><X aria-hidden="true" /></span>
-                  <span className="sr-only">{classroom}</span>
-                </td>
+                <th scope="row" aria-label={label}><div className="mec-difference-row-label"><span className="mec-difference-number">{String(index + 1).padStart(2, '0')}</span><span>{label}</span></div></th>
+                <td aria-label={classroom}><div><X aria-hidden="true" /><span>{classroom}</span></div></td>
+                <td aria-label={mec}><div><Check aria-hidden="true" /><span>{mec}</span></div></td>
               </tr>
             ))}
           </tbody>

@@ -8,7 +8,7 @@ import './hero-section.css';
 export default function HeroSection({ announcement = 'New announcement on your inbox', applyHref = '#apply', brochureHref = '#brochure', heading = 'Build apps faster with ui components', punchline, description = 'Build sleek, consistent UIs without wrestling with design systems, our components handle the heavy lifting so you can ship faster.', primaryLabel = 'Apply Now', secondaryLabel = 'Download Brochure', children, showDescription = true, showActions = true, showHeading = true, showAnnouncement = true }: { announcement?: string; applyHref?: string; brochureHref?: string; heading?: string; punchline?: string; description?: ReactNode; primaryLabel?: string; secondaryLabel?: string; children?: ReactNode; showDescription?: boolean; showActions?: boolean; showHeading?: boolean; showAnnouncement?: boolean }) {
   return (
     <section
-      className="relative flex min-h-screen w-full flex-col justify-center overflow-hidden bg-white px-4 py-24 text-sm text-[#050040]"
+      className="relative flex min-h-screen w-full flex-col justify-center overflow-hidden bg-white px-4 py-24 text-[#050040]"
       style={{
         backgroundImage:
           'linear-gradient(rgba(5, 0, 64, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(5, 0, 64, 0.06) 1px, transparent 1px)',
@@ -22,7 +22,7 @@ export default function HeroSection({ announcement = 'New announcement on your i
           <span>{announcement}</span>
           <a href={sitePath(applyHref)}>
             <span>Read more</span>
-            <span aria-hidden="true">→</span>
+            <ArrowRight aria-hidden="true" />
           </a>
         </div>}
 

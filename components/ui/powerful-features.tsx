@@ -24,9 +24,9 @@ export default function FeatureSections() {
   return (
     <section className="w-full bg-white px-[var(--mec-page-gutter)] py-16 text-neutral-950" aria-labelledby="powerful-features-heading">
       <div className="mx-auto mb-12 max-w-5xl text-center">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-neutral-600">Employment Readiness Program</p>
-        <h2 id="powerful-features-heading" className="text-4xl font-semibold tracking-[-0.04em] md:text-6xl">We don&apos;t just talk.</h2>
-        <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-neutral-600 md:text-lg">
+        <p className="mb-3 uppercase text-neutral-600">Employment Readiness Program</p>
+        <h2 id="powerful-features-heading" className="">We don&apos;t just talk.</h2>
+        <p className="mx-auto mt-5 max-w-3xl text-neutral-600">
           MEC shifts engineering education away from passive theory and toward projects, industry context and demonstrable outcomes.
         </p>
       </div>
@@ -34,15 +34,15 @@ export default function FeatureSections() {
         {features.map((feature) => (
           <div key={feature.title} className="w-full transition duration-300 hover:-translate-y-0.5">
             <img className="w-full rounded-xl" src={feature.image} alt={`${feature.title} interface preview`} loading="lazy" />
-            <h3 className="mt-4 text-base font-semibold text-slate-700">{feature.title}</h3>
-            <p className="mt-1 text-sm text-slate-600">
+            <h3 className="mt-4 text-slate-700">{feature.title}</h3>
+            <p className="mt-1 text-slate-600">
               {feature.description ?? "Get instant insights into your finances with live dashboards."}
             </p>
           </div>
         ))}
       </div>
       <div className="mt-16 w-full">
-        <h3 className="mb-8 text-center text-xs font-semibold uppercase tracking-[0.18em] text-neutral-600">Placement Assisted Program</h3>
+        <h3 className="mb-8 text-center uppercase text-neutral-600">Placement Assisted Program</h3>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6">
           {placementLogos.map((logo) => (
             <div key={logo.src} className="flex h-24 items-center justify-center rounded-xl border border-neutral-100 bg-white p-5">

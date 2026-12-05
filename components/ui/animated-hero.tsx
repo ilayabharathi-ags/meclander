@@ -24,7 +24,7 @@ function Hero() {
 
   return (
     <section
-      className="relative flex min-h-screen w-full flex-col justify-center overflow-hidden bg-white px-4 py-24 text-sm text-[#050040]"
+      className="relative flex min-h-screen w-full flex-col justify-center overflow-hidden bg-white px-4 py-24 text-[#050040]"
       aria-label="This is something amazing"
       style={{
         backgroundImage:
@@ -42,14 +42,14 @@ function Hero() {
             </button>
           </div>
           <div className="flex flex-col items-center">
-            <h2 className="mx-auto mt-8 max-w-[850px] text-center text-4xl font-semibold tracking-[-0.04em] md:text-6xl">
+            <h2 className="mx-auto mt-8 max-w-[850px] text-center">
               <span className="text-inherit">This is something</span>
               <span className="relative flex w-full justify-center overflow-hidden text-center md:pb-4 md:pt-1">
                 &nbsp;
                 {titles.map((title, index) => (
                   <motion.span
                     key={index}
-                    className="absolute font-semibold"
+                    className="absolute"
                     initial={{ opacity: 0, y: -100 }}
                     transition={{ type: "spring", stiffness: 50 }}
                     animate={
@@ -70,7 +70,7 @@ function Hero() {
               </span>
             </h2>
 
-            <p className="mx-auto mt-6 max-w-2xl text-center text-sm md:text-base">
+            <p className="mx-auto mt-6 max-w-2xl text-center">
               Managing a small business today is already tough. Avoid further
               complications by ditching outdated, tedious trade methods. Our
               goal is to streamline SMB trade, making it easier and faster than

@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react';
 import { sitePath } from '@/lib/site-path';
 import Image from 'next/image';
 import type { Program } from '@/lib/programs';
@@ -18,7 +19,7 @@ export default function ProgramDetailPage({ program, hero, belowHero }: { progra
           <p className="lead">{program.intro}</p>
           <div className="program-detail-actions">
             <a className="mec-hero-apply" href="#highlights">Explore highlights <span aria-hidden="true">↓</span></a>
-            <a href={sitePath(admissionsHref)}>Admissions &amp; fees <span aria-hidden="true">↗</span></a>
+            <a href={sitePath(admissionsHref)}>Admissions &amp; fees <ArrowUpRight aria-hidden="true" /></a>
           </div>
         </div>
         <Image className="photo" src={sitePath("/hero-poster.webp")} alt={`Madras Engineering College students exploring ${program.title}`} width={960} height={720} priority />

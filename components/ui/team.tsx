@@ -94,10 +94,10 @@ export default function TeamPortraits() {
                     src={member.image}
                   />
                   <div className="absolute bottom-0 w-full rounded-lg bg-neutral-100/85 p-2 dark:bg-neutral-800/80">
-                    <h3 className="font-semibold text-neutral-900 dark:text-neutral-100">
+                    <h3 className="text-neutral-900 dark:text-neutral-100">
                       {member.name}
                     </h3>
-                    <p className="text-neutral-600 text-sm dark:text-neutral-400">
+                    <p className="text-neutral-600 dark:text-neutral-400">
                       {member.role}
                     </p>
                   </div>

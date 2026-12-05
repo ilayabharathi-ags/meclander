@@ -1,7 +1,8 @@
 'use client';
+import { VideoPlayGlyph } from '@/components/ui/video-play-button';
 
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Play } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { campusVideos } from '@/lib/campus-videos';
 import './career-paths.css';
 
@@ -85,7 +86,7 @@ function CareerFilm({ selected, choosePath, detailId, panel = false }: { selecte
           disabled={failed} onClick={() => {
             if (playing) { setPaused(true); videoRef.current?.pause(); }
             else { setPaused(false); void videoRef.current?.play().catch(() => setPlaying(false)); }
-          }}>{!playing && <span className="mec-career-play-disc"><Play aria-hidden="true" /></span>}</button>
+          }}>{!playing && <VideoPlayGlyph />}</button>
       </div>
       {!panel && <div className="mec-career-film-chapters" role="group" aria-label="Choose a video chapter">
         {paths.map((chapter, index) => (

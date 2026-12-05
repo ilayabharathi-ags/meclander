@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ChevronLeft as ArrowLeft, ChevronRight as ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
@@ -101,12 +101,12 @@ export const TestimonialSlider = ({
         <div className="md:col-span-2 flex flex-col justify-between order-2 md:order-1">
           <div className="flex flex-row md:flex-col justify-between md:justify-start space-x-4 md:space-x-0 md:space-y-4">
             {/* Pagination */}
-            <span className="text-sm text-muted-foreground font-mono">
+            <span className="text-muted-foreground">
               {String(currentIndex + 1).padStart(2, "0")} /{" "}
               {String(reviews.length).padStart(2, "0")}
             </span>
             {/* Vertical "Reviews" Text */}
-            <h2 className="text-sm font-medium tracking-widest uppercase [writing-mode:vertical-rl] md:rotate-180 hidden md:block">
+            <h2 className="uppercase [writing-mode:vertical-rl] md:rotate-180 hidden md:block">
               Reviews
             </h2>
           </div>
@@ -168,13 +168,13 @@ export const TestimonialSlider = ({
                 exit="exit"
                 transition={{ duration: reducedMotion ? 0 : 0.6, ease: [0.4, 0, 0.2, 1] }}
               >
-                <p className="text-sm font-medium text-muted-foreground">
+                <p className="text-muted-foreground">
                   {activeReview.affiliation}
                 </p>
-                <h3 className="text-xl font-semibold mt-1">
+                <h3 className="mt-1">
                   {activeReview.name}
                 </h3>
-                <blockquote className="mt-6 text-2xl md:text-3xl font-medium leading-snug">
+                <blockquote className="mt-6">
                   &ldquo;{activeReview.quote}&rdquo;
                 </blockquote>
               </motion.div>

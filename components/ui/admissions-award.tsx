@@ -15,10 +15,10 @@ export default function AdmissionsAward() {
               <Badge variant="outline" className="h-auto px-3 py-1">Admissions 2026</Badge>
             </div>
             <div className="flex flex-col gap-4">
-              <h2 id="mec-award-title" className="max-w-lg text-left text-5xl font-normal tracking-tighter md:text-7xl">
+              <h2 id="mec-award-title" className="max-w-lg text-left">
                 Build what&apos;s next with AI.
               </h2>
-              <p className="max-w-md text-left text-xl leading-relaxed tracking-tight text-muted-foreground">
+              <p className="max-w-md text-left text-muted-foreground">
                 MEC shifts engineering education away from passive theory and toward projects, industry context and demonstrable outcomes.
               </p>
             </div>

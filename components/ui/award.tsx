@@ -65,7 +65,7 @@ export function Awards({
           </text>
           <circle cx="29" cy="99" r="1.5" fill="#b99a51" />
           <circle cx="163" cy="99" r="1.5" fill="#b99a51" />
-          {showIcon && <Star x="86" y="65" width="20" height="20" fill="#b99a51" stroke="#b99a51" strokeWidth="0.8" />}
+          {showIcon && <Star x="86" y="65" width="20" height="20" fill="#b99a51" stroke="#b99a51" />}
           <text x="96" y="110" textAnchor="middle" fill="#443923" fontSize="16" fontWeight="500" fontFamily="Georgia, serif">{recipient}</text>
           <text x="96" y="130" textAnchor="middle" fill="#8b7b59" fontSize="7" letterSpacing="1">{date}</text>
         </svg>
@@ -92,14 +92,14 @@ export function Awards({
       <div className={cn("relative isolate aspect-[892.77/688.08] w-full text-neutral-950 [container-type:inline-size]", className)}>
         <LaurelWreath />
         <div className="absolute inset-x-[27%] top-[12%] flex flex-col items-center text-center">
-          <span className={cn("rounded-[2cqw] px-[4.5cqw] py-[1.5cqw] text-[4.5cqw] leading-none", level === "gold" ? "bg-[#f5f3f8] text-[#82778f]" : `bg-gradient-to-r ${levelColors[level]} text-white`)}>
+          <span className={cn("rounded-[2cqw] px-[4.5cqw] py-[1.5cqw]  ", level === "gold" ? "bg-[#f5f3f8] text-[#82778f]" : `bg-gradient-to-r ${levelColors[level]} text-white`)}>
             {level.toUpperCase()}
           </span>
-          <h3 className="mt-[3cqw] text-[9.5cqw] font-black leading-none tracking-tight">{title}</h3>
+          <h3 className="mt-[3cqw]">{title}</h3>
           <div className="my-[4cqw] h-px w-full bg-neutral-900" />
-          <p className="text-[5.2cqw] leading-[1.35] tracking-tight">{subtitle}</p>
-          {recipient && <p className="mt-[5.5cqw] text-[4.5cqw] leading-tight italic text-neutral-500">{recipient}</p>}
-          <p className="mt-[1.5cqw] text-[5.5cqw] font-bold leading-tight">{date}</p>
+          <p className="">{subtitle}</p>
+          {recipient && <p className="mt-[5.5cqw] italic text-neutral-500">{recipient}</p>}
+          <p className="mt-[1.5cqw]">{date}</p>
         </div>
       </div>
     )
@@ -129,32 +129,32 @@ export function Awards({
           <Badge />
           <h1
             className={cn(
-              "mt-4 grid text-3xl leading-7 font-bold tracking-tighter uppercase"
+              "mt-4 grid     uppercase"
             )}
           >
             Certificate
-            <span className="text-sm font-light tracking-tight">
+            <span className="">
               {" "}
               of {title}
             </span>
           </h1>
 
-          <p className="text-muted-foreground mt-4 mb-1 text-xs">
+          <p className="text-muted-foreground mt-4 mb-1">
             This is to certify that
           </p>
           <h1
             className={cn(
-              "text-primary mb-2 border-b text-xl font-semibold tracking-tight"
+              "text-primary mb-2 border-b   "
             )}
           >
             {recipient}
           </h1>
 
-          <p className="text-muted-foreground mb-1 text-xs">{subtitle}</p>
+          <p className="text-muted-foreground mb-1">{subtitle}</p>
           <div className="mt-6 flex justify-center">
-            <Award strokeWidth={1} className="h-4 w-4" />
+            <Award className="h-4 w-4" />
           </div>
-          <div className={cn("mt-2 text-xs")}>Awarded on: {date}</div>
+          <div className={cn("mt-2 ")}>Awarded on: {date}</div>
         </div>
       </div>
     )
@@ -181,15 +181,15 @@ export function Awards({
           <Badge />
           <div className={cn("border-l px-3")}>
             <h1
-              className={cn("text-primary text-4xl font-bold tracking-tight")}
+              className={cn("text-primary   ")}
             >
               {title}
             </h1>
-            <h2 className={cn("text-muted-foreground text-md font-light")}>
+            <h2 className={cn("text-muted-foreground text-md ")}>
               {subtitle}
             </h2>
 
-            <div className="mt-1 flex items-center gap-4 text-xs">
+            <div className="mt-1 flex items-center gap-4">
               {recipient && <p className={cn("italic")}>by {recipient}</p>}•
               <div className={cn("")}>{date}</div>
             </div>
@@ -210,7 +210,7 @@ export function Awards({
       >
         <div className="relative text-center">
           <span
-            className="absolute hidden text-7xl font-black tracking-tighter dark:block"
+            className="absolute hidden dark:block"
             style={{
               transform: "translate(10px, 10px)",
               WebkitTextStroke: "10px white",
@@ -220,7 +220,7 @@ export function Awards({
           </span>
 
           <span
-            className="absolute block text-7xl font-black tracking-tighter dark:hidden"
+            className="absolute block dark:hidden"
             style={{
               transform: "translate(10px, 10px)",
               WebkitTextStroke: "10px black",
@@ -230,7 +230,7 @@ export function Awards({
           </span>
 
           <span
-            className="absolute hidden text-7xl font-black tracking-tighter dark:block"
+            className="absolute hidden dark:block"
             style={{
               transform: "translate(8px, 8px)",
               WebkitTextStroke: "10px white",
@@ -240,7 +240,7 @@ export function Awards({
           </span>
 
           <span
-            className="absolute block text-7xl font-black tracking-tighter dark:hidden"
+            className="absolute block dark:hidden"
             style={{
               transform: "translate(8px, 8px)",
               WebkitTextStroke: "10px black",
@@ -250,7 +250,7 @@ export function Awards({
           </span>
 
           <span
-            className="absolute hidden text-7xl font-black tracking-tighter dark:block"
+            className="absolute hidden dark:block"
             style={{
               transform: "translate(6px, 6px)",
               WebkitTextStroke: "10px white",
@@ -260,7 +260,7 @@ export function Awards({
           </span>
 
           <span
-            className="absolute block text-7xl font-black tracking-tighter dark:hidden"
+            className="absolute block dark:hidden"
             style={{
               transform: "translate(6px, 6px)",
               WebkitTextStroke: "10px black",
@@ -270,7 +270,7 @@ export function Awards({
           </span>
 
           <span
-            className="absolute hidden text-7xl font-black tracking-tighter dark:block"
+            className="absolute hidden dark:block"
             style={{
               transform: "translate(4px, 4px)",
               WebkitTextStroke: "10px white",
@@ -280,7 +280,7 @@ export function Awards({
           </span>
 
           <span
-            className="absolute block text-7xl font-black tracking-tighter dark:hidden"
+            className="absolute block dark:hidden"
             style={{
               transform: "translate(4px, 4px)",
               WebkitTextStroke: "10px black",
@@ -290,7 +290,7 @@ export function Awards({
           </span>
 
           <span
-            className="absolute hidden text-7xl font-black tracking-tighter dark:block"
+            className="absolute hidden dark:block"
             style={{
               transform: "translate(2px, 2px)",
               WebkitTextStroke: "10px white",
@@ -300,7 +300,7 @@ export function Awards({
           </span>
 
           <span
-            className="absolute block text-7xl font-black tracking-tighter dark:hidden"
+            className="absolute block dark:hidden"
             style={{
               transform: "translate(2px, 2px)",
               WebkitTextStroke: "10px black",
@@ -310,7 +310,7 @@ export function Awards({
           </span>
 
           <span
-            className="absolute hidden text-7xl font-black tracking-tighter dark:block"
+            className="absolute hidden dark:block"
             style={{
               WebkitTextStroke: "10px white",
               textShadow: `
@@ -329,7 +329,7 @@ export function Awards({
           </span>
 
           <span
-            className="absolute block text-7xl font-black tracking-tighter dark:hidden"
+            className="absolute block dark:hidden"
             style={{
               WebkitTextStroke: "10px black",
               textShadow: `
@@ -348,7 +348,7 @@ export function Awards({
           </span>
 
           <span
-            className="text-primary absolute hidden text-7xl font-black tracking-tighter dark:block"
+            className="text-primary absolute hidden dark:block"
             style={{
               WebkitTextStroke: "0px black",
               textShadow: `
@@ -367,7 +367,7 @@ export function Awards({
           </span>
 
           <span
-            className="text-primary absolute block text-7xl font-black tracking-tighter dark:hidden"
+            className="text-primary absolute block dark:hidden"
             style={{
               WebkitTextStroke: "0px white",
               textShadow: `
@@ -386,7 +386,7 @@ export function Awards({
           </span>
 
           <span
-            className="text-primary relative text-7xl font-black tracking-tighter"
+            className="text-primary relative"
             style={{
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
@@ -405,7 +405,7 @@ export function Awards({
       <div className={cn("flex bg-card items-center rounded-md border shadow-lg p-1 justify-center", className)}>
         <div className="relative h-100 w-72 rounded-sm overflow-hidden border-4">
 
-          <span className="absolute top-8 right-8 flex h-4 w-4  items-center  justify-center">
+          <span className="absolute top-8 right-8 flex h-4 w-4 items-center justify-center">
             <span className="bg-primary absolute inline-flex h-full w-full animate-ping rounded-full opacity-75"></span>
             <span className="bg-primary relative inline-flex h-3 w-3 rounded-full"></span>
           </span>
@@ -413,21 +413,21 @@ export function Awards({
           <div className="mt-24 px-6">
             <div
               className={cn(
-                "bg-secondary mb-4 w-fit rounded-md border px-4 py-2 text-xs"
+                "bg-secondary mb-4 w-fit rounded-md border px-4 py-2 "
               )}
             >
               {date}
             </div>
-            <h1 className="text-5xl leading-tight font-bold">{title}</h1>
-            <p className="text-muted-foreground -mt-2 text-md font-light tracking-wider">
+            <h1 className="">{title}</h1>
+            <p className="text-muted-foreground -mt-2 text-md">
               {subtitle}
             </p>
           </div>
           <div className="absolute bottom-6 w-full border-t">
             <div className="mt-6 flex justify-between px-6">
               <div>
-                <div className="text-xs">VIRTUAL</div>
-                <div className="text-primary text-lg font-semibold">
+                <div className="">VIRTUAL</div>
+                <div className="text-primary">
                   {description}
                 </div>
               </div>

@@ -12,10 +12,10 @@ export default function LogoCloudGridSection() {
     <section className="w-full bg-white px-[var(--mec-page-gutter)] py-24">
       <div className="w-full">
         <header className="mx-auto mb-14 max-w-3xl text-center">
-        <h2 className="text-4xl font-semibold leading-[1.02] tracking-[-0.04em] text-neutral-950 md:text-6xl">
+        <h2 className="text-neutral-950">
           We build results.
         </h2>
-        <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-neutral-600 md:text-lg">
+        <p className="mx-auto mt-5 max-w-2xl text-neutral-600">
           MEC shifts engineering education away from passive theory and toward projects, industry context and demonstrable outcomes.
         </p>
         </header>

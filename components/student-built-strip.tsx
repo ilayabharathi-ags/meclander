@@ -18,7 +18,7 @@ export default function StudentBuiltStrip() {
             />
           ))}
         </div>
-        <p className="text-center text-sm font-medium tracking-[-0.02em] sm:text-base">
+        <p className="text-center">
           Built with ❤️ while learning - by our first-year students
         </p>
       </div>

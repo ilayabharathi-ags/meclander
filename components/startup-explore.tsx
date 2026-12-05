@@ -14,9 +14,9 @@ export default function StartupExplore() {
    {steps.map((step, index) => <article className={`startup-explore-card explore-${step.color}`} key={step.title}>
     <div className="startup-explore-art" aria-hidden="true">
      <span className="startup-explore-number">0{index + 1}</span>
-     {index === 0 && <div className="explore-question"><span>What could work better?</span><strong>What if<span>?</span></strong><Search size={42} strokeWidth={1.5} /></div>}
-     {index === 1 && <div className="explore-window"><div className="explore-window-bar"><i /><i /><i /><span>your-first-idea.app</span></div><div className="explore-window-body"><span /><span /><b>Version 0.1 <ArrowUpRight size={16}/></b><MousePointer2 className="explore-cursor" size={40} /></div></div>}
-     {index === 2 && <div className="explore-feedback"><div><MessageCircle size={20} /><span>“What if we tried…”</span></div><div><Check size={20} /><span>Listen. Learn. Improve.</span></div></div>}
+     {index === 0 && <div className="explore-question"><span>What could work better?</span><strong>What if<span>?</span></strong><Search data-icon-size="large" /></div>}
+     {index === 1 && <div className="explore-window"><div className="explore-window-bar"><i /><i /><i /><span>your-first-idea.app</span></div><div className="explore-window-body"><span /><span /><b>Version 0.1 <ArrowUpRight data-icon-size="small"/></b><MousePointer2 data-icon-size="large" className="explore-cursor" /></div></div>}
+     {index === 2 && <div className="explore-feedback"><div><MessageCircle data-icon-size="default" /><span>“What if we tried…”</span></div><div><Check data-icon-size="default" /><span>Listen. Learn. Improve.</span></div></div>}
     </div>
     <div className="startup-explore-copy"><span>{step.label}</span><h3>{step.title}</h3><p>{step.text}</p></div>
    </article>)}

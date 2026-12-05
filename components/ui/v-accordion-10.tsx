@@ -63,18 +63,18 @@ const updates = [
 
 export default function ProgramUpdates() {
   return (
-    <section className="bg-white px-[var(--mec-page-gutter)] py-24 font-sans text-neutral-950">
+    <section className="bg-white px-[var(--mec-page-gutter)] py-24 text-neutral-950">
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
         <header>
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-neutral-600">What&apos;s new</p>
-          <h2 className="text-4xl font-semibold leading-[1.02] tracking-[-0.04em] md:text-6xl">Program updates.</h2>
-          <p className="mt-5 max-w-md text-base leading-relaxed text-neutral-600 md:text-lg">A concise view of the experiences, pathways and outcomes being built into the MEC program.</p>
+          <p className="mb-3 uppercase text-neutral-600">What&apos;s new</p>
+          <h2 className="">Program updates.</h2>
+          <p className="mt-5 max-w-md text-neutral-600">A concise view of the experiences, pathways and outcomes being built into the MEC program.</p>
         </header>
 
         <div className="w-full">
           <div className="mb-4 flex items-center justify-between border-b border-neutral-300 pb-4">
-            <h3 className="text-sm font-semibold">Latest developments</h3>
-            <span className="text-xs text-neutral-500">{updates.length} updates</span>
+            <h3 className="">Latest developments</h3>
+            <span className="text-neutral-500">{updates.length} updates</span>
           </div>
 
           <Accordion defaultValue={["ai-native"]} multiple>
@@ -82,9 +82,9 @@ export default function ProgramUpdates() {
               <AccordionItem key={update.value} value={update.value} className="border-neutral-200">
                 <AccordionTrigger className="py-5 hover:no-underline">
                   <div className="flex min-w-0 flex-wrap items-center gap-2.5 pr-4 text-left">
-                    <span className="text-sm font-semibold md:text-base">{update.title}</span>
+                    <span className="">{update.title}</span>
                     {update.latest && <Badge className="border-transparent bg-emerald-100 text-emerald-700">Latest</Badge>}
-                    <span className="text-xs font-normal text-neutral-500">{update.date}</span>
+                    <span className="text-neutral-500">{update.date}</span>
                   </div>
                 </AccordionTrigger>
                 <AccordionContent className="pb-5">
@@ -92,7 +92,7 @@ export default function ProgramUpdates() {
                     {update.changes.map((change) => (
                       <li className="flex items-start gap-3" key={change.text}>
                         <Badge variant="outline" className={`mt-px shrink-0 capitalize ${badgeStyle[change.label]}`}>{change.label}</Badge>
-                        <span className="text-sm leading-relaxed text-neutral-700">{change.text}</span>
+                        <span className="text-neutral-700">{change.text}</span>
                       </li>
                     ))}
                   </ul>

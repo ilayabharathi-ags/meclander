@@ -7,17 +7,16 @@
   padding:88px var(--mec-page-gutter);
   background:var(--mec-background);
   color:var(--mec-text);
-  font-family:Arial,Helvetica,sans-serif;
 }
 .mec-bootcamps-intro { max-width:520px; }
-.mec-bootcamps-badge { display:block; color:var(--mec-secondary-text); font-size:12px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; margin-bottom:24px; }
-.mec-bootcamps .mec-bootcamps-intro h2 { margin:0; font-size:clamp(38px,4.6vw,76px); font-weight:600; line-height:1.09; letter-spacing:-.06em; }
-.mec-bootcamps-intro h2 em { font-style:normal; white-space:nowrap; }
-.mec-bootcamps-intro > p { margin:22px 0 24px; font-size:clamp(15px,1.35vw,21px); line-height:1.55; color:var(--mec-secondary-text); }
-.mec-bootcamps-toggle { display:inline-flex; align-items:center; gap:12px; border-radius:12px; background:#172014; color:#fff; padding:12px 16px; font-weight:600; cursor:pointer; }
+.mec-bootcamps-badge { display:block; color:var(--mec-secondary-text); text-transform:uppercase; margin-bottom:24px; }
+.mec-bootcamps .mec-bootcamps-intro h2 { margin:0; }
+.mec-bootcamps-intro h2 em { white-space:nowrap; }
+.mec-bootcamps-intro > p { margin:22px 0 24px; color:var(--mec-secondary-text); }
+.mec-bootcamps-toggle { display:inline-flex; align-items:center; gap:12px; border-radius:12px; background:#172014; color:#fff; padding:12px 16px; cursor:pointer; }
 .mec-bootcamps-toggle svg { width:18px; height:18px; }
 .mec-bootcamps-collection { min-width:0; }
-.mec-bootcamp-more { color:#edf2e8; font-size:14px; line-height:1.5; }
+.mec-bootcamp-more { color:#edf2e8; }
 .mec-bootcamp-logos { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
 .mec-bootcamp-logos img { width:34px; height:34px; padding:5px; border-radius:8px; background:#fff; object-fit:contain; }
 @media (width < 900px) {

@@ -74,16 +74,16 @@ export function Header1() {
                         <div className="grid grid-cols-[.9fr_1.1fr] bg-popover text-popover-foreground">
                           <div className="flex min-h-64 flex-col justify-between bg-primary p-6 text-primary-foreground">
                             <div>
-                              <p className="text-xs font-black uppercase tracking-[.16em]">{item.title}</p>
-                              <p className="mt-3 text-sm leading-6">{item.description}</p>
+                              <p className="uppercase">{item.title}</p>
+                              <p className="mt-3">{item.description}</p>
                             </div>
-                            <a className="flex items-center gap-2 text-xs font-black uppercase" href={sitePath("/contact-us?interest=Admissions")}>
+                            <a className="flex items-center gap-2 uppercase" href={sitePath("/contact-us?interest=Admissions")}>
                               Start your application <ArrowRight className="size-4" />
                             </a>
                           </div>
                           <div className="flex flex-col justify-center p-4">
                             {item.items?.map((subItem) => (
-                              <NavigationMenuLink href={sitePath(subItem.href)} key={subItem.title} className="group flex justify-between rounded-none border-b border-border px-3 py-4 font-bold">
+                              <NavigationMenuLink href={sitePath(subItem.href)} key={subItem.title} className="group flex justify-between rounded-none border-b border-border px-3 py-4">
                                 <span>{subItem.title}</span><MoveRight className="size-4 transition-transform group-hover:translate-x-1" />
                               </NavigationMenuLink>
                             ))}

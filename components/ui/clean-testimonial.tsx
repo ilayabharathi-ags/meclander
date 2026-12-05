@@ -88,7 +88,7 @@ export function Testimonial() {
   return (
     <div
       ref={containerRef}
-      className="relative w-full max-w-xl mx-auto py-20 px-6 sm:px-8 "
+      className="relative w-full max-w-xl mx-auto py-20 px-6 sm:px-8"
       style={{ cursor: isHovered && !reducedMotion ? "none" : "pointer" }}
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovered(true)}
@@ -126,7 +126,7 @@ export function Testimonial() {
           transition={{ type: "spring", damping: 20, stiffness: 200 }}
         >
           <motion.span
-            className="text-white text-xs font-medium tracking-wider uppercase"
+            className="text-white uppercase"
             animate={{ opacity: isHovered ? 1 : 0 }}
             transition={{ delay: 0.1 }}
           >
@@ -137,13 +137,13 @@ export function Testimonial() {
 
       {/* Floating index indicator */}
       <motion.div
-        className="absolute top-8 right-8 flex items-baseline gap-1 font-mono text-xs"
+        className="absolute top-8 right-8 flex items-baseline gap-1"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.5 }}
       >
         <motion.span
-          className="text-2xl font-light text-foreground"
+          className="text-foreground"
           key={activeIndex}
           initial={{ y: 10, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
@@ -183,7 +183,7 @@ export function Testimonial() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, transition: { duration: 0.2 } }}
-            className="text-xl md:text-2xl font-light leading-relaxed tracking-tight text-foreground"
+            className="text-foreground"
           >
             <SplitText text={currentTestimonial.quote} />
           </motion.blockquote>
@@ -233,10 +233,10 @@ export function Testimonial() {
                   transition={{ duration: 0.4, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
                   style={{ originY: 0 }}
                 />
-                <span className="block text-sm font-medium text-foreground tracking-wide">
+                <span className="block text-foreground">
                   {currentTestimonial.author}
                 </span>
-                <span className="block text-xs text-muted-foreground mt-0.5 font-mono uppercase tracking-widest">
+                <span className="block text-muted-foreground mt-0.5 uppercase">
                   {currentTestimonial.role} — {currentTestimonial.company}
                 </span>
               </motion.div>
@@ -262,7 +262,7 @@ export function Testimonial() {
         animate={{ opacity: isHovered ? 0.4 : 0.2 }}
         transition={{ duration: 0.3 }}
       >
-        <span className="text-[10px] text-muted-foreground uppercase tracking-widest font-mono">Click, tap or press Enter</span>
+        <span className="text-muted-foreground uppercase">Click, tap or press Enter</span>
       </motion.div>
     </div>
   )

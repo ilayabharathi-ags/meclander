@@ -56,49 +56,59 @@ const features = [
 export default function AiFirstSection({ theme = "default" }: { theme?: "default" | "startup" | "home" }) {
   if (theme === "home") {
     return (
-      <section className="ai-home-redesign" aria-labelledby="mec-ai-first-title">
-        <header>
-          <div><p className="home-section-label">AI-powered learning</p><h2 id="mec-ai-first-title">AI-First Approach.<br /><span>Product-First Execution.</span></h2></div>
-          <p>Learn AI. Build with purpose.<br />Turn your ideas into working products.</p>
-        </header>
-        <div className="ai-home-features">
-          {homeFeatures.map(({ index, Icon }) => {
-            const { icon, title, description } = features[index];
-            return (
-              <article key={icon}>
-                <div className="ai-home-feature-copy">
-                  <Icon className="ai-home-feature-icon" aria-hidden="true" />
-                  <h3>{title.join(" ")}</h3>
-                  <p>{description}</p>
-                </div>
-              </article>
-            );
-          })}
-          <div className="ai-home-orbit" role="group" aria-label="AI and development tools">
-            <span className="ai-home-orbit-hub" aria-hidden="true">AI</span>
-            {orbitRings.map((ring, ringIndex) => (
-              <ul
-                key={ringIndex}
-                className="ai-home-orbit-ring"
-                style={{
-                  "--ring-index": ringIndex,
-                  "--orbit-duration": `${24 + ringIndex * 9}s`,
-                } as CSSProperties}
-              >
-                {ring.map((tool, index) => (
-                  <li key={tool.name} style={{
-                    "--orbit-angle": `${index * 360 / ring.length + ringIndex * 28}deg`,
-                  } as CSSProperties}>
-                    <span className="ai-home-orbit-logo" role="img" aria-label={tool.name} title={tool.name}>
-                      {"src" in tool ? (
-                        <img src={tool.src} alt="" width={48} height={48} loading="lazy" />
-                      ) : (
-                        <tool.Logo aria-hidden color={tool.color} />
-                      )}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+      <section className="ai-home-redesign mec-section" aria-labelledby="mec-ai-first-title">
+        <div className="mec-container ai-home-container">
+          <header>
+            <p className="home-section-label">AI-powered learning</p>
+            <h2 id="mec-ai-first-title">AI-First Approach. <span>Product-First Execution.</span></h2>
+            <p className="ai-home-intro">
+              <span>Learn AI. Build with purpose.</span>{" "}
+              <span>Turn your ideas into working products.</span>
+            </p>
+          </header>
+          <div className="ai-home-features">
+            <div className="ai-home-orbit" role="group" aria-label="AI and development tools">
+              <span className="ai-home-orbit-hub" aria-hidden="true">AI</span>
+              {orbitRings.map((ring, ringIndex) => (
+                <ul
+                  key={ringIndex}
+                  className="ai-home-orbit-ring"
+                  style={{
+                    "--ring-index": ringIndex,
+                    "--orbit-duration": `${24 + ringIndex * 9}s`,
+                  } as CSSProperties}
+                >
+                  {ring.map((tool, index) => (
+                    <li key={tool.name} style={{
+                      "--orbit-angle": `${index * 360 / ring.length + ringIndex * 28}deg`,
+                    } as CSSProperties}>
+                      <span className="ai-home-orbit-logo" role="img" aria-label={tool.name} title={tool.name}>
+                        {"src" in tool ? (
+                          <img src={tool.src} alt="" width={48} height={48} loading="lazy" />
+                        ) : (
+                          <tool.Logo aria-hidden color={tool.color} />
+                        )}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+            {[homeFeatures.slice(0, 2), homeFeatures.slice(2)].map((row, rowIndex) => (
+              <div className="ai-home-feature-row" key={rowIndex}>
+                {row.map(({ index, Icon }) => {
+                  const { icon, title, description } = features[index];
+                  return (
+                    <article key={icon}>
+                      <div className="ai-home-feature-copy">
+                        <Icon className="ai-home-feature-icon" aria-hidden="true" />
+                        <h3 className="type-h4">{title.join(" ")}</h3>
+                        <p>{description}</p>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
             ))}
           </div>
         </div>
@@ -109,8 +119,8 @@ export default function AiFirstSection({ theme = "default" }: { theme?: "default
     <section data-theme={theme} className="ai-first-section w-full bg-white px-[var(--mec-page-gutter)] py-24" aria-labelledby="mec-ai-first-title">
       <div className="w-full overflow-hidden rounded-3xl bg-[linear-gradient(135deg,#8176db_40%,#000_100%)] p-6 text-white md:p-10 lg:p-[60px]">
         <header>
-          <p className="mb-3 text-sm font-medium text-white/90">#aistartup #aicurriculum #newage</p>
-          <h2 id="mec-ai-first-title" className="text-[clamp(28px,3.2vw,48px)] font-semibold leading-[1.2] tracking-[-0.02em]">
+          <p className="mb-3 text-white/90">#aistartup #aicurriculum #newage</p>
+          <h2 id="mec-ai-first-title" className="">
             AI-First Approach.<br /><span className="ai-first-highlight">Product-First Execution.</span>
           </h2>
         </header>
@@ -118,14 +128,14 @@ export default function AiFirstSection({ theme = "default" }: { theme?: "default
           {features.map(({ icon, title, description }) => (
             <article key={icon} className="rounded-2xl border border-white/10 bg-white/10 p-4 shadow-[0_4px_20px_rgba(0,0,0,0.07)] backdrop-blur-[12px]">
               <img src={`https://www.madrascollege.ac.in/bucket/${icon}`} alt="" width={28} height={28} loading="lazy" className="mb-6 size-7 object-contain" />
-              <h3 className="mb-3 text-lg font-semibold leading-[1.2]">{title[0]}<br />{title[1]}</h3>
-              <p className="text-sm leading-[1.4] text-white/80">{description}</p>
+              <h3 className="mb-3">{title[0]}<br />{title[1]}</h3>
+              <p className="text-white/80">{description}</p>
             </article>
           ))}
         </div>
         <div className="flex items-center gap-3">
           <img src="https://www.madrascollege.ac.in/bucket/short-logo.png" alt="" width={25} height={36} loading="lazy" className="h-9 w-auto shrink-0 object-contain" />
-          <p className="text-base leading-[1.3] text-white/70">Not your Typical Engineering College<br />Madras Engineering College</p>
+          <p className="text-white/70">Not your Typical Engineering College<br />Madras Engineering College</p>
         </div>
       </div>
     </section>

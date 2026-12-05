@@ -49,14 +49,14 @@ export default function Testimonial1() {
       <div className="max-w-6xl mx-auto">
         {/* Community Badge */}
         <div className="flex justify-center mb-8">
-          <div className="bg-[#f1efec] text-black px-4 py-1 rounded-full text-xs uppercase tracking-wider font-medium">
+          <div className="bg-[#f1efec] text-black px-4 py-1 rounded-full uppercase">
             Our Community
           </div>
         </div>
 
         {/* Main Heading with Images */}
         <div className="text-center max-w-screen-xl mx-auto relative text-neutral-900">
-          <h2 className="text-2xl md:text-3xl lg:text-5xl font-semibold  leading-tight">
+          <h2 className="">
             We make it easy for <br className="sm:hidden" />
             <TooltipProvider>
               <Tooltip>
@@ -76,19 +76,19 @@ export default function Testimonial1() {
                   side="bottom"
                   className="max-w-xs bg-white text-black p-4 rounded-lg shadow-lg border-none"
                 >
-                  <p className="mb-2 text-sm">
+                  <p className="mb-2">
                     "It's great to have a good sense of where my money is going
                     and be able to adjust as necessary. I love the
                     transparency."
                   </p>
-                  <p className="font-medium text-sm">John Doe</p>
+                  <p className="">John Doe</p>
                 </TooltipContent>
               </Tooltip>
             </TooltipProvider>
             companies and
           </h2>
 
-          <h2 className="text-2xl md:text-3xl lg:text-5xl font-bold  leading-tight">
+          <h2 className="">
             their
             <TooltipProvider>
               <Tooltip>
@@ -107,18 +107,18 @@ export default function Testimonial1() {
                   side="bottom"
                   className="max-w-xs bg-white text-black p-4 rounded-lg shadow-lg border-none"
                 >
-                  <p className="mb-2 text-sm">
+                  <p className="mb-2">
                     "It's great to have a good sense of where my money is going
                     and be able to adjust as necessary. I love the
                     transparency."
                   </p>
-                  <p className="font-medium text-sm">John Doe</p>
+                  <p className="">John Doe</p>
                 </TooltipContent>
               </Tooltip>
             </TooltipProvider>
             employees to contribute and
           </h2>
-          <h2 className="text-2xl md:text-3xl lg:text-5xl font-bold text-[#333333] leading-tight">
+          <h2 className="text-[#333333]">
             manage compensation
           </h2>
         </div>
@@ -126,16 +126,16 @@ export default function Testimonial1() {
           {stats.map((stat, index) => (
             <div
               key={stat?.label}
-              className="flex-1 flex gap-4 pl-10 relative  "
+              className="flex-1 flex gap-4 pl-10 relative"
             >
               {index !== 0 && (
                 <div className="w-0.5 h-9 border border-dashed border-neutral-200 absolute left-0" />
               )}
-              <div className=" w-full h-full group">
+              <div className="w-full h-full group">
                 <img
                   src={`https://pro-section.ui-layouts.com/${stat?.logo}`}
                   alt={stat.logo.split("/").pop()?.replace(".png", "") ?? "Company"}
-                  className="w-[85%] h-10  object-contain grayscale mx-auto translate-y-0 group-hover:-translate-y-12 opacity-100 group-hover:opacity-0 transition-all duration-300 ease-out"
+                  className="w-[85%] h-10 object-contain grayscale mx-auto translate-y-0 group-hover:-translate-y-12 opacity-100 group-hover:opacity-0 transition-all duration-300 ease-out"
                 />
                 <div className="absolute left-0 top-8 opacity-0 flex flex-col items-center justify-center w-full group-hover:-top-3.5 group-hover:opacity-100 transition-all duration-300 ease-out">
                   <div className="flex items-center justify-center gap-2 relative">
@@ -144,11 +144,11 @@ export default function Testimonial1() {
                     ) : (
                       <ArrowDown className="md:w-6 md:h-6 w-4 h-4 text-gray-800" />
                     )}
-                    <span className="md:text-4xl text-2xl font-semibold text-gray-800">
+                    <span className="text-gray-800">
                       {stat.percentage}
                     </span>
                   </div>
-                  <p className="text-gray-800 md:text-sm text-xs text-center capitalize">
+                  <p className="text-gray-800 text-center capitalize">
                     {stat.label}
                   </p>
                 </div>

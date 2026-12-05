@@ -1,6 +1,7 @@
 'use client';
+import { VideoPlayGlyph } from '@/components/ui/video-play-button';
 import React, { useState, useRef, useEffect, useId } from 'react';
-import { Eye, EyeOff, Mail, Lock, Globe as Chrome, MessageCircle as Twitter, Gamepad2, Play, Pause } from 'lucide-react';
+import { Eye, EyeOff, Mail, Lock, Globe as Chrome, MessageCircle as Twitter, Gamepad2 } from 'lucide-react';
 
 interface LoginFormProps {
     onSubmit: (email: string, password: string, remember: boolean) => void;
@@ -105,7 +106,7 @@ const VideoBackground: React.FC<VideoBackgroundProps> = ({ videoUrl }) => {
                 <source src={videoUrl} type="video/mp4" />
                 Your browser does not support the video tag.
             </video>
-            <button type="button" aria-label={playing ? "Pause video" : "Play video"} className="absolute bottom-24 right-[var(--mec-page-gutter)] z-30 flex h-12 w-12 items-center justify-center rounded-full border border-white/40 bg-black/40 text-white backdrop-blur-md transition-colors hover:bg-black/65 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" onClick={() => { const video = videoRef.current; if (!video) return; if (playing) { video.pause(); setPlaying(false); } else { void video.play().then(() => setPlaying(true)).catch(() => setPlaying(false)); } }}>{playing ? <Pause size={20} fill="currentColor" aria-hidden="true" /> : <Play size={20} fill="currentColor" aria-hidden="true" />}</button>
+            <button type="button" aria-label={playing ? "Pause video" : "Play video"} className="absolute inset-0 z-30 grid place-items-center" onClick={() => { const video = videoRef.current; if (!video) return; if (playing) { video.pause(); setPlaying(false); } else { void video.play().then(() => setPlaying(true)).catch(() => setPlaying(false)); } }}><VideoPlayGlyph playing={playing} /></button>
         </div>
     );
 };
@@ -129,9 +130,9 @@ const LoginForm: React.FC<LoginFormProps> = ({ onSubmit }) => {
     return (
         <div className="p-8 rounded-2xl backdrop-blur-sm bg-black/50 border border-white/10">
             <div className="mb-8 text-center">
-                <h2 className="text-3xl font-bold mb-2 relative group">
+                <h2 className="mb-2 relative group">
                     <span className="absolute -inset-1 bg-gradient-to-r from-purple-600/30 via-pink-500/30 to-blue-500/30 blur-xl opacity-75 group-hover:opacity-100 transition-all duration-500 animate-pulse"></span>
-                    <span className="relative inline-block text-3xl font-bold mb-2 text-white">
+                    <span className="relative inline-block mb-2 text-white">
                         NexusGate
                     </span>
                     <span className="absolute -inset-0.5 bg-gradient-to-r from-purple-500/20 to-pink-500/20 blur-sm opacity-0 group-hover:opacity-100 transition-all duration-300"></span>
@@ -141,10 +142,10 @@ const LoginForm: React.FC<LoginFormProps> = ({ onSubmit }) => {
                         <span className="absolute -inset-1 bg-gradient-to-r from-purple-600/20 to-pink-600/20 blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-500"></span>
                         <span className="relative inline-block animate-pulse">Your gaming universe awaits</span>
                     </span>
-                    <span className="text-xs text-white/50 animate-pulse">
+                    <span className="text-white/50 animate-pulse">
                         DESIGN DEMO · SIGN-IN NOT CONNECTED
                     </span>
-                    <div className="flex space-x-2 text-xs text-white/40">
+                    <div className="flex space-x-2 text-white/40">
                         <span className="animate-pulse">⚔️</span>
                         <span className="animate-bounce">🎮</span>
                         <span className="animate-pulse">🏆</span>
@@ -154,7 +155,7 @@ const LoginForm: React.FC<LoginFormProps> = ({ onSubmit }) => {
 
             <form onSubmit={handleSubmit} className="space-y-6">
                 <FormInput
-                    icon={<Mail className="text-white/60" size={18} />}
+                    icon={<Mail data-icon-size="default" className="text-white/60" />}
                     type="email"
                     placeholder="Email address"
                     value={email}
@@ -164,7 +165,7 @@ const LoginForm: React.FC<LoginFormProps> = ({ onSubmit }) => {
 
                 <div className="relative">
                     <FormInput
-                        icon={<Lock className="text-white/60" size={18} />}
+                        icon={<Lock data-icon-size="default" className="text-white/60" />}
                         type={showPassword ? "text" : "password"}
                         placeholder="Password"
                         value={password}
@@ -177,7 +178,7 @@ const LoginForm: React.FC<LoginFormProps> = ({ onSubmit }) => {
                         onClick={() => setShowPassword(!showPassword)}
                         aria-label={showPassword ? "Hide password" : "Show password"}
                     >
-                        {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                        {showPassword ? <EyeOff data-icon-size="default" /> : <Eye data-icon-size="default" />}
                     </button>
                 </div>
 
@@ -192,43 +193,43 @@ const LoginForm: React.FC<LoginFormProps> = ({ onSubmit }) => {
                         </div>
                         <label
                             htmlFor={rememberId}
-                            className="text-sm text-white/80 cursor-pointer hover:text-white transition-colors"
+                            className="text-white/80 cursor-pointer hover:text-white transition-colors"
                         >
                             Remember me
                         </label>
                     </div>
-                    <button type="button" onClick={() => setNotice("Password recovery is not connected in this demo.")} className="text-sm text-white/80 hover:text-white transition-colors">
+                    <button type="button" onClick={() => setNotice("Password recovery is not connected in this demo.")} className="text-white/80 hover:text-white transition-colors">
                         Forgot password?
                     </button>
                 </div>
 
                 <button
                     type="submit"
-                    className="w-full rounded-lg bg-purple-600 py-3 font-medium text-white transition-colors hover:bg-purple-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    className="w-full rounded-lg bg-purple-600 py-3 text-white transition-colors hover:bg-purple-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                     Preview sign in
                 </button>
-                {notice && <output className="block text-sm leading-relaxed text-white/80">{notice}</output>}
+                {notice && <output className="block text-white/80">{notice}</output>}
             </form>
 
             <div className="mt-8">
                 <div className="relative flex items-center justify-center">
                     <div className="border-t border-white/10 absolute w-full"></div>
-                    <div className="bg-transparent px-4 relative text-white/60 text-sm">
+                    <div className="bg-transparent px-4 relative text-white/60">
                         quick access via
                     </div>
                 </div>
 
                 <div className="mt-6 grid grid-cols-3 gap-3">
-                    <SocialButton icon={<Chrome size={18} />} name="Chrome" />
-                    <SocialButton icon={<Twitter size={18} />} name="X" />
-                    <SocialButton icon={<Gamepad2 size={18} />} name="Steam" />
+                    <SocialButton icon={<Chrome data-icon-size="default" />} name="Chrome" />
+                    <SocialButton icon={<Twitter data-icon-size="default" />} name="X" />
+                    <SocialButton icon={<Gamepad2 data-icon-size="default" />} name="Steam" />
                 </div>
             </div>
 
-            <p className="mt-8 text-center text-sm text-white/60">
+            <p className="mt-8 text-center text-white/60">
                 Don&apos;t have an account?{' '}
-                <button type="button" onClick={() => setNotice("Account creation is not connected in this demo.")} className="font-medium text-white hover:text-purple-300 transition-colors">
+                <button type="button" onClick={() => setNotice("Account creation is not connected in this demo.")} className="text-white hover:text-purple-300 transition-colors">
                     Create Account
                 </button>
             </p>

@@ -136,11 +136,11 @@ export default function JobListingComponent({ jobs, className, onJobClick }: Job
               onClick={() => { setActiveItem(role); onJobClick?.(role); }}
               className="flex w-full cursor-pointer items-center gap-4 rounded-xl border border-border bg-card p-4 text-left shadow-xs transition-colors hover:border-neutral-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950 sm:p-5"
             >
-              <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-neutral-50 text-3xl">{role.logo}</span>
+              <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-neutral-50">{role.logo}</span>
               <span className="flex min-w-0 flex-col gap-1">
-                <span className="font-medium text-foreground">{role.company}</span>
-                <span className="text-sm text-muted-foreground">{role.title} / {role.salary}</span>
-                <span className="text-xs leading-relaxed text-muted-foreground">{details(role)}</span>
+                <span className="text-foreground">{role.company}</span>
+                <span className="text-muted-foreground">{role.title} / {role.salary}</span>
+                <span className="text-muted-foreground">{details(role)}</span>
               </span>
             </motion.button>
           </li>
@@ -156,16 +156,16 @@ export default function JobListingComponent({ jobs, className, onJobClick }: Job
         {activeItem && (
           <div className="relative p-6 sm:p-8">
             <button type="button" aria-label="Close job details" onClick={() => dialogRef.current?.close()} className="absolute right-3 top-3 flex size-9 items-center justify-center rounded-full hover:bg-neutral-100 focus-visible:outline-2"><X className="size-5" /></button>
-            <p className="mb-5 text-xs uppercase tracking-widest text-muted-foreground">Sample listing</p>
+            <p className="mb-5 uppercase text-muted-foreground">Sample listing</p>
             <div className="flex items-center gap-4 pr-4">
-              <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center text-4xl">{activeItem.logo}</span>
+              <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center">{activeItem.logo}</span>
               <div>
-                <h3 id={headingId} className="text-xl font-medium">{activeItem.company}</h3>
-                <p className="mt-1 text-sm">{activeItem.title} / {activeItem.salary}</p>
-                <p className="mt-1 text-xs text-muted-foreground">{details(activeItem)}</p>
+                <h3 id={headingId} className="">{activeItem.company}</h3>
+                <p className="mt-1">{activeItem.title} / {activeItem.salary}</p>
+                <p className="mt-1 text-muted-foreground">{details(activeItem)}</p>
               </div>
             </div>
-            <p className="mt-6 text-sm leading-relaxed text-muted-foreground">{activeItem.job_description}</p>
+            <p className="mt-6 text-muted-foreground">{activeItem.job_description}</p>
           </div>
         )}
       </dialog>

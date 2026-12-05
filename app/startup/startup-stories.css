@@ -1,10 +1,10 @@
-.mec-interior .startup-outcomes h2{font-size:36px;font-weight:600;line-height:1;letter-spacing:-.04em;margin:0}
-.mec-interior .startup-stories h2{font-size:48px;font-weight:900;line-height:.95;letter-spacing:-.055em;margin:0}
-@media(min-width:640px){.mec-interior .startup-stories h2{font-size:72px}}
-@media(min-width:768px){.mec-interior .startup-outcomes h2{font-size:60px}}
+.mec-interior .startup-outcomes h2{margin:0}
+.mec-interior .startup-stories h2{margin:0}
+@media(min-width:640px){}
+@media(min-width:768px){}
 
-.mec-interior #platform-feature-heading{font-size:48px;font-weight:400;line-height:1;letter-spacing:-.05em;margin:0}
-@media(min-width:768px){.mec-interior #platform-feature-heading{font-size:72px}}
+.mec-interior #platform-feature-heading{margin:0}
+@media(min-width:768px){}
 
-.mec-interior #bootcamps-heading{font-size:48px;font-weight:400;line-height:1;letter-spacing:-.05em;margin:0}
-@media(min-width:768px){.mec-interior #bootcamps-heading{font-size:72px}}
+.mec-interior #bootcamps-heading{margin:0}
+@media(min-width:768px){}

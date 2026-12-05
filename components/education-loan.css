@@ -1,26 +1,25 @@
 .mec-loan{display:grid;grid-template-columns:.85fr 1.4fr;gap:6%;align-items:center;padding:90px var(--mec-page-gutter);background:var(--mec-background);color:var(--mec-text)}
-.mec-loan-eyebrow{font-size:11px;letter-spacing:.15em;font-weight:650;display:block;margin-bottom:26px}
-.mec-loan-intro h2{font-size:clamp(42px,4.6vw,72px);font-weight:650;line-height:1.04;letter-spacing:-.055em;margin:0 0 26px}
-.mec-loan-intro h2 em{font-family:Georgia,serif;color:#637823;font-weight:400}
-.mec-loan-intro>p{font-size:16px;line-height:1.8;color:var(--mec-secondary-text);max-width:365px;margin:0 0 25px}
-.mec-loan-link{display:inline-flex;align-items:center;gap:30px;font-size:14px;border-bottom:1px solid #889174;padding:10px 0;text-decoration:none}
+.mec-loan-eyebrow{display:block;margin-bottom:26px}
+.mec-loan-intro h2{margin:0 0 26px}
+.mec-loan-intro h2 em{color:#637823}
+.mec-loan-intro>p{color:var(--mec-secondary-text);max-width:365px;margin:0 0 25px}
+.mec-loan-link{display:inline-flex;align-items:center;gap:30px;border-bottom:1px solid #889174;padding:10px 0;text-decoration:none}
 .mec-loan-visual{position:relative;min-height:590px;padding:0 23% 80px 0}
 .mec-loan-photo{position:absolute;right:0;bottom:0;width:75%;height:80%;overflow:hidden;border-radius:20px;background:#dfe6d6}
 .mec-loan-photo img{object-fit:cover;object-position:65% center}
 .mec-loan-photo:after{content:'';position:absolute;inset:65% 0 0;background:linear-gradient(transparent,#122010bc)}
-.mec-loan-photo>span{position:absolute;bottom:24px;right:25px;color:white;font-size:12px;z-index:1}
+.mec-loan-photo>span{position:absolute;bottom:24px;right:25px;color:white;z-index:1}
 .mec-loan-card{position:relative;z-index:2;padding:34px;background:#c5ff39;border-radius:18px;box-shadow:0 18px 45px #15220c0d}
 .mec-loan-card-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:38px}
-.mec-loan-card-top>span{font-size:9px;font-weight:600;letter-spacing:.12em;max-width:170px}
-.mec-loan-card h3{font-size:clamp(36px,3.6vw,58px);line-height:1.04;letter-spacing:-.055em;font-weight:650;margin:0 0 24px}
-.mec-loan-card h3 em{font-family:Georgia,serif;font-weight:400}
-.mec-loan-card>p{font-size:14px;line-height:1.65;margin:0 0 30px}
-.mec-loan-card>a{border-top:1px solid #1c211733;padding-top:22px;display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:13px;font-weight:600;text-decoration:none}
+.mec-loan-card-top>span{max-width:170px}
+.mec-loan-card h3{margin:0 0 24px}
+.mec-loan-card>p{margin:0 0 30px}
+.mec-loan-card>a{border-top:1px solid #1c211733;padding-top:22px;display:flex;align-items:center;justify-content:space-between;gap:15px;text-decoration:none}
 .mec-loan-card>a svg{flex-shrink:0}
-.mec-loan-sticker{position:absolute;z-index:3;right:0;top:32px;padding:16px 20px;background:#e6d7fa;border:5px solid white;border-radius:12px;transform:rotate(7deg);font-size:12px;font-weight:700;line-height:1.3;letter-spacing:-.025em}
+.mec-loan-sticker{position:absolute;z-index:3;right:0;top:32px;padding:16px 20px;background:#e6d7fa;border:5px solid white;border-radius:12px;transform:rotate(7deg)}
 .mec-loan a:focus-visible{outline:2px solid #637823;outline-offset:5px}
-@media(max-width:1000px){.mec-loan{gap:4%;grid-template-columns:1fr 1.2fr}.mec-loan-visual{padding-right:12%;min-height:550px}.mec-loan-card{padding:27px}.mec-loan-sticker{top:-24px;right:-4px;font-size:10px}}
-@media(max-width:760px){.mec-loan{grid-template-columns:1fr;gap:48px;padding-top:60px;padding-bottom:60px}.mec-loan-intro>p{max-width:520px}.mec-loan-visual{min-height:540px;padding-right:16%;padding-bottom:90px}.mec-loan-card h3{font-size:46px}.mec-loan-card-top{margin-bottom:30px}.mec-loan-photo{width:80%;height:80%}.mec-loan-photo>span{font-size:10px;right:16px;bottom:20px}.mec-loan-sticker{right:0;top:-18px}}
-@media(max-width:380px){.mec-loan-card{padding:23px}.mec-loan-card h3{font-size:39px}.mec-loan-card>a{font-size:12px}}
+@media(max-width:1000px){.mec-loan{gap:4%;grid-template-columns:1fr 1.2fr}.mec-loan-visual{padding-right:12%;min-height:550px}.mec-loan-card{padding:27px}.mec-loan-sticker{top:-24px;right:-4px}}
+@media(max-width:760px){.mec-loan{grid-template-columns:1fr;gap:48px;padding-top:60px;padding-bottom:60px}.mec-loan-intro>p{max-width:520px}.mec-loan-visual{min-height:540px;padding-right:16%;padding-bottom:90px}.mec-loan-card-top{margin-bottom:30px}.mec-loan-photo{width:80%;height:80%}.mec-loan-photo>span{right:16px;bottom:20px}.mec-loan-sticker{right:0;top:-18px}}
+@media(max-width:380px){.mec-loan-card{padding:23px}}
 
-.mec-loan-card .mec-loan-rate{display:flex;align-items:flex-start;font-size:clamp(120px,14vw,210px);line-height:.85;letter-spacing:-.08em;margin:35px 0 25px}.mec-loan-rate>span{font-size:.3em;letter-spacing:-.04em;margin:10px 0 0 12px}.mec-loan-rate-label{font-size:clamp(23px,2.6vw,38px);font-weight:650;letter-spacing:.15em;line-height:1.35;margin-bottom:22px}.mec-loan-card .mec-loan-sample{font-size:11px;line-height:1.5;margin-bottom:22px}
+.mec-loan-card .mec-loan-rate{display:flex;align-items:flex-start;margin:35px 0 25px}.mec-loan-rate>span{margin:10px 0 0 12px}.mec-loan-rate-label{margin-bottom:22px}.mec-loan-card .mec-loan-sample{margin-bottom:22px}

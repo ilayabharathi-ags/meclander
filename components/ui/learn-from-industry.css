@@ -25,5 +25,5 @@
   .industry-marquee-group { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 16px; }
 }
 
-.mec-interior #industry-heading{font-size:36px;font-weight:600;line-height:1;letter-spacing:-.04em;margin:0}
-@media(min-width:768px){.mec-interior #industry-heading{font-size:60px}}
+.mec-interior #industry-heading{margin:0}
+@media(min-width:768px){}

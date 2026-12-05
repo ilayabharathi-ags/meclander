@@ -174,7 +174,7 @@ export function LogoOrbit({
                 data-slot="logo-orbit-label"
                 aria-hidden="true"
                 className={cn(
-                  "pointer-events-none absolute top-full left-1/2 mt-1 -translate-x-1/2 rounded-full bg-foreground px-2 py-0.5 text-xs font-medium whitespace-nowrap text-background transition-[opacity,translate] duration-150 ease-out",
+                  "pointer-events-none absolute top-full left-1/2 mt-1 -translate-x-1/2 rounded-full bg-foreground px-2 py-0.5   whitespace-nowrap text-background transition-[opacity,translate] duration-150 ease-out",
                   on ? "translate-y-0 opacity-100" : "-translate-y-1 opacity-0",
                 )}
               >

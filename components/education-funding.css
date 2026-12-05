@@ -1,20 +1,19 @@
-.mec-funding{position:relative;display:grid;grid-template-columns:.8fr 1.2fr;gap:40px 56px;max-width:1360px;margin:100px auto;padding:32px var(--mec-page-gutter);color:var(--mec-text);font-family:Arial,Helvetica,sans-serif}
+.mec-funding{position:relative;display:grid;grid-template-columns:.8fr 1.2fr;gap:40px 56px;max-width:1360px;margin:100px auto;padding:32px var(--mec-page-gutter);color:var(--mec-text)}
 .mec-funding-copy{align-self:center;max-width:390px}
-.mec-funding-eyebrow{display:block;font-size:11px;font-weight:600;letter-spacing:.16em;color:var(--mec-secondary-text);margin-bottom:28px}
-.mec-funding-copy h2{font-size:clamp(40px,4.2vw,64px);font-weight:500;letter-spacing:-.065em;line-height:1.1;margin:0 0 28px}
-.mec-funding-copy h2 em{font-style:normal;font-weight:inherit}
-.mec-funding-copy>p{font-size:15px;line-height:1.8;color:var(--mec-secondary-text);margin:0;max-width:330px}
+.mec-funding-eyebrow{display:block;color:var(--mec-secondary-text);margin-bottom:28px}
+.mec-funding-copy h2{margin:0 0 28px}
+.mec-funding-copy>p{color:var(--mec-secondary-text);margin:0;max-width:330px}
 .mec-funding-visual{position:relative;min-height:540px}
 .mec-funding-photo{position:absolute;right:0;bottom:0;width:74%;height:78%;overflow:hidden;border-radius:3px}
 .mec-funding-photo img{object-fit:cover;object-position:left center}
 .mec-funding-panel{position:absolute;top:0;left:0;z-index:1;width:70%;height:80%;padding:40px;background:var(--lime);display:flex;flex-direction:column;justify-content:center;border-radius:3px;box-shadow:0 14px 32px #1720140a}
-.mec-funding-panel-label{font-size:10px;letter-spacing:.18em;font-weight:600;margin-bottom:36px;color:#4b5e32}
-.mec-funding-panel>p{font-size:clamp(36px,4.2vw,64px);line-height:1.06;letter-spacing:-.065em;font-weight:500;margin:0}.mec-funding-panel>p span{color:#526a31}
-.mec-funding-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;color:var(--mec-text);border-top:1px solid #17201426;padding-top:18px;margin-top:auto;font-size:13px;font-weight:600;text-decoration:none}
+.mec-funding-panel-label{margin-bottom:36px;color:#4b5e32}
+.mec-funding-panel>p{margin:0}.mec-funding-panel>p span{color:#526a31}
+.mec-funding-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;color:var(--mec-text);border-top:1px solid #17201426;padding-top:18px;margin-top:auto;text-decoration:none}
 .mec-funding-cta:hover{color:#536c2d}.mec-funding a:focus-visible{outline:2px solid #527500;outline-offset:5px}
-@media(max-width:1000px){.mec-funding{gap:32px}.mec-funding-visual{min-height:460px}.mec-funding-panel{padding:28px}.mec-funding-panel>p{font-size:42px}}
-@media(max-width:700px){.mec-funding{grid-template-columns:1fr;margin:48px auto;padding-block:24px;gap:32px}.mec-funding-copy{max-width:100%}.mec-funding-copy h2{font-size:46px;margin-bottom:20px}.mec-funding-copy>p{max-width:440px}.mec-funding-visual{min-height:440px}.mec-funding-panel{width:80%;height:76%;padding:28px}.mec-funding-panel>p{font-size:42px}.mec-funding-panel-label{font-size:9px;margin-bottom:28px}}
-@media(max-width:380px){.mec-funding-panel{padding:22px}.mec-funding-panel>p{font-size:36px}}
+@media(max-width:1000px){.mec-funding{gap:32px}.mec-funding-visual{min-height:460px}.mec-funding-panel{padding:28px}}
+@media(max-width:700px){.mec-funding{grid-template-columns:1fr;margin:48px auto;padding-block:24px;gap:32px}.mec-funding-copy{max-width:100%}.mec-funding-copy h2{margin-bottom:20px}.mec-funding-copy>p{max-width:440px}.mec-funding-visual{min-height:440px}.mec-funding-panel{width:80%;height:76%;padding:28px}.mec-funding-panel-label{margin-bottom:28px}}
+@media(max-width:380px){.mec-funding-panel{padding:22px}}
 @media(max-width:700px){.mec-funding-visual{min-height:560px}.mec-funding-panel{width:90%;height:53%}.mec-funding-photo{width:90%;height:52%}.mec-funding-photo img{object-position:right center}}
 
 .mec-funding-companies {

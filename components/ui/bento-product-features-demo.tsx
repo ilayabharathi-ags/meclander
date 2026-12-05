@@ -26,7 +26,7 @@ const IntegrationCard = () => (
   <Card className="flex h-full flex-col">
     <CardHeader>
       <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-orange-100 dark:bg-orange-900/50">
-        <span className="text-3xl" role="img" aria-label="sparkles">
+        <span className="" role="img" aria-label="sparkles">
           ✳️
         </span>
       </div>
@@ -54,7 +54,7 @@ const TrackersCard = () => (
   <Card className="h-full">
     <CardContent className="flex h-full flex-col justify-between p-6">
       <div>
-        <CardTitle className="text-base font-medium">
+        <CardTitle className="">
           Trackers Connected
         </CardTitle>
         <CardDescription>03 Active Integrations</CardDescription>
@@ -85,7 +85,7 @@ const FocusCard = () => (
     <CardContent className="flex h-full flex-col justify-between p-6">
       <div className="flex items-start justify-between">
         <div>
-          <CardTitle className="text-base font-medium">Focusing</CardTitle>
+          <CardTitle className="">Focusing</CardTitle>
           <CardDescription>Productivity Analytics</CardDescription>
         </div>
         <Badge variant="outline" className="border-orange-300 text-orange-600">
@@ -93,9 +93,9 @@ const FocusCard = () => (
         </Badge>
       </div>
       <div>
-        <span className="text-6xl font-bold">42%</span>
+        <span className="">42%</span>
       </div>
-      <div className="flex justify-between text-xs text-muted-foreground">
+      <div className="flex justify-between text-muted-foreground">
         <span>Maximum of focus</span>
         <span>Monthly Focus</span>
       </div>
@@ -114,7 +114,7 @@ const StatisticCard = () => (
       }}
     />
     <CardContent className="relative z-10 flex h-full items-center justify-center p-6">
-      <span className="text-8xl font-bold text-foreground/90">10X</span>
+      <span className="text-foreground/90">10X</span>
     </CardContent>
   </Card>
 );
@@ -122,7 +122,7 @@ const StatisticCard = () => (
 const ProductivityCard = () => (
   <Card className="h-full">
     <CardContent className="flex h-full flex-col justify-end p-6">
-      <CardTitle className="text-base font-medium">
+      <CardTitle className="">
         Team's Productivity
       </CardTitle>
       <CardDescription>
@@ -136,19 +136,19 @@ const ShortcutsCard = () => (
   <Card className="h-full">
     <CardContent className="flex h-full flex-wrap items-center justify-between gap-4 p-6">
       <div>
-        <CardTitle className="text-base font-medium">Shortcut Keys</CardTitle>
+        <CardTitle className="">Shortcut Keys</CardTitle>
         <CardDescription>
           Faster easier way to access the features.
         </CardDescription>
       </div>
       <div className="flex items-center gap-2">
         {/* Styled div replacing Kbd */}
-        <div className="flex h-7 w-7 items-center justify-center rounded-md border bg-background font-mono text-xs font-medium text-muted-foreground">
+        <div className="flex h-7 w-7 items-center justify-center rounded-md border bg-background text-muted-foreground">
           <Command className="h-3 w-3" />
         </div>
         <Plus className="h-3 w-3 text-muted-foreground" />
         {/* Styled div replacing Kbd */}
-        <div className="flex h-7 w-7 items-center justify-center rounded-md border bg-background font-mono text-xs font-medium text-muted-foreground">
+        <div className="flex h-7 w-7 items-center justify-center rounded-md border bg-background text-muted-foreground">
           M
         </div>
       </div>
@@ -161,10 +161,10 @@ export default function BentoGridShowcaseDemo() {
   return (
     <div className="w-full bg-white px-[var(--mec-page-gutter)] py-24 text-neutral-950">
       <div className="mb-8">
-        <h2 className="text-center text-4xl font-bold tracking-tight">
+        <h2 className="text-center">
           Product Features
         </h2>
-        <p className="text-center text-lg text-muted-foreground">
+        <p className="text-center text-muted-foreground">
           Organize, prioritize and control track your tasks more
           <br />
           efficiently in our trusted platform

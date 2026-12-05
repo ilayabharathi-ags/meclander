@@ -63,7 +63,7 @@ export default function AiScrollingStory() {
             <p>{slide.description}</p>
           </div>)}
         </div>
-        <a className="mec-ai-story-cta" href={sitePath("/contact-us?interest=Admissions")}>Talk to admissions <ArrowRight size={20} aria-hidden="true" /></a>
+        <a className="mec-ai-story-cta" href={sitePath("/contact-us?interest=Admissions")}>Talk to admissions <ArrowRight data-icon-size="default" aria-hidden="true" /></a>
       </div>
       <div className="mec-ai-story-visual">
         <div className="mec-ai-story-images">

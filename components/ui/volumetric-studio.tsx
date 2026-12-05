@@ -316,7 +316,7 @@ export const VolumetricStudio = ({
     return () => { mounted = false; };
   }, []);
   return (
-    <section className={cn("relative w-full h-full min-h-[600px] bg-black overflow-hidden font-sans", className)}>
+    <section className={cn("relative w-full h-full min-h-[600px] bg-black overflow-hidden ", className)}>
       <Room
         lightsOn={lightsOn}
         intensity={1}

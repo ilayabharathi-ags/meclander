@@ -14,7 +14,7 @@ const logos = [
 export default function PartnerLogoSection() {
   return (
     <section aria-labelledby="partner-logo-heading" className="w-full space-y-5 py-16 md:py-24">
-      <h3 id="partner-logo-heading" className="text-center text-lg font-medium tracking-tight md:text-2xl md:font-semibold">
+      <h3 id="partner-logo-heading" className="text-center">
         <span className="text-primary">Learn from engineers at</span>
       </h3>
       <LogoCloud logos={logos} />

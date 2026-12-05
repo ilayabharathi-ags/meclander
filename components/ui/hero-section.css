@@ -21,18 +21,12 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-weight: 600;
 }
 
 .mec-grid-hero__content h2 {
   width: 100%;
   max-width: 850px;
   margin: 32px auto 0;
-  font-family: inherit;
-  font-size: clamp(36px, 4.1vw, 64px);
-  font-weight: 600;
-  line-height: 1.02;
-  letter-spacing: -.04em;
   text-align: center;
 }
 
@@ -40,8 +34,6 @@
   width: 100%;
   max-width: 672px;
   margin: 24px auto 0;
-  font-size: 16px;
-  line-height: 1.55;
   text-align: center;
 }
 
@@ -56,13 +48,6 @@
 }
 
 @media (max-width: 640px) {
-  .mec-grid-hero__content h2 {
-    font-size: clamp(36px, 10vw, 48px);
-  }
-
-  .mec-grid-hero__announcement {
-    font-size: 12px;
-  }
 
   .mec-grid-hero__actions {
     flex-direction: column;
@@ -71,8 +56,4 @@
 
 .mec-grid-hero__content > .mec-grid-hero__punchline {
   margin-top: 16px;
-  font-size: clamp(22px, 2.4vw, 32px);
-  font-weight: 700;
-  letter-spacing: -.025em;
-  line-height: 1.2;
 }

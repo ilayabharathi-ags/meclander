@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { startupToolLogos } from '@/lib/startup-tool-logos';
@@ -11,7 +12,7 @@ export default function StartupTools() {
    <p>Get access to 20+ developer tools with free student credits to build, test, and deploy real-world projects while gaining hands-on experience from day one.</p>
    <div className="startup-tools-actions">
     <Link href="/contact-us?interest=Startup%20and%20entrepreneurship">Talk to our expert</Link>
-    <Link href="/contact-us?interest=Admissions">Apply Now <span aria-hidden="true">→</span></Link>
+    <Link href="/contact-us?interest=Admissions">Apply Now <ArrowRight aria-hidden="true" /></Link>
    </div>
   </div>
   <ul className="startup-tools-grid" aria-label="Developer tools">

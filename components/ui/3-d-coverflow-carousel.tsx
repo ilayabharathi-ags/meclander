@@ -1,26 +1,14 @@
 "use client";
+import { VideoPlayGlyph } from '@/components/ui/video-play-button';
 
 // Keep the supplied CDN images directly rendered without an image optimization service.
 /* eslint-disable @next/next/no-img-element */
 
 import { sampleStartups } from "@/lib/sample-startups";
 
-import { Play, X } from "lucide-react";
+import { X, ChevronLeft as ChevronLeftIcon, ChevronRight as ChevronRightIcon } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
 import React, { useState, useEffect, useCallback, useRef } from "react";
-
-// Inline Icons (Zero external dependencies)
-const ChevronLeftIcon = () => (
-  <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-  </svg>
-);
-
-const ChevronRightIcon = () => (
-  <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-  </svg>
-);
 
 export interface CarouselItem {
   tag?: string;
@@ -168,16 +156,16 @@ export function CoverFlowCarousel({
     >
       <div className="relative w-full mx-auto px-[var(--mec-page-gutter)] z-10 flex flex-col items-center">
         <header className="mx-auto mb-16 max-w-3xl text-center text-foreground">
-          {sectionLabel && <p className="mb-4 text-xs font-black uppercase tracking-[.18em] text-primary">{sectionLabel}</p>}
-          <h2 className="text-5xl font-black leading-[.95] tracking-[-.055em] sm:text-7xl">We don&apos;t<br /><span className="home-heading-highlight">just talk.</span></h2>
-          <p className="home-intro-description mx-auto mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">MEC shifts engineering education away from passive theory and toward projects, industry context and demonstrable outcomes.</p>
+          {sectionLabel && <p className="mb-4 uppercase text-primary">{sectionLabel}</p>}
+          <h2 className="">We don&apos;t<br /><span className="home-heading-highlight">just talk.</span></h2>
+          <p className="home-intro-description mx-auto mt-6 max-w-2xl text-muted-foreground">MEC shifts engineering education away from passive theory and toward projects, industry context and demonstrable outcomes.</p>
         </header>
 
         <div className="relative w-full" style={{ containerType: "inline-size" }}>
         {/* 3D Coverflow Stage */}
         <div
           className="relative w-full flex justify-center items-center mb-8 select-none"
-          style={{ perspective: "1400px", height: "calc(clamp(600px, 45.6cqw, 792px) + 20px)" }}
+          style={{ perspective: "1400px", height: "calc(min(100cqw, var(--video-frame-width)) / (var(--video-frame-ratio)) + 20px)" }}
         >
           {items.map((item, idx) => {
             const startup = sampleStartups[idx % sampleStartups.length];
@@ -230,11 +218,11 @@ export function CoverFlowCarousel({
             return (
               <div
                 key={idx}
+                className="mec-video-frame"
 
                 style={{
                   position: "absolute",
-                  width: "min(clamp(280px, 25cqw, 440px), 100cqw)",
-                  height: "clamp(600px, 45.6cqw, 792px)",
+                  alignSelf: "center",
                   borderRadius: "18px",
                   overflow: "hidden",
                   backgroundColor: "#171311",
@@ -272,9 +260,9 @@ export function CoverFlowCarousel({
                     title={item.videoUrl ? "Play video" : "Video not added yet"}
                     disabled={!item.videoUrl}
                     onClick={() => onCtaClick ? onCtaClick(item) : setPlayingIndex(idx)}
-                    className="absolute left-1/2 top-1/2 z-30 flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/60 bg-white/20 text-white shadow-lg backdrop-blur-sm enabled:cursor-pointer enabled:hover:bg-white/30 disabled:cursor-default focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                    className="absolute inset-0 z-30 grid place-items-center disabled:cursor-default"
                   >
-                    <Play className="ml-1 size-7 fill-current" aria-hidden="true" />
+                    <VideoPlayGlyph />
                   </button>
                 )}
                 {isCenter && playingIndex === idx && item.videoUrl && (
@@ -289,14 +277,14 @@ export function CoverFlowCarousel({
                 )}
 
                 {/* Startup details stay hidden during video playback. */}
-                <div hidden={playingIndex === idx} className="pointer-events-none absolute inset-x-4 bottom-4 z-20 p-5 text-left text-white">
+                <div hidden={playingIndex === idx} className="startup-video-caption hidden min-[761px]:block pointer-events-none absolute inset-x-4 bottom-4 z-20 p-5 text-left text-white">
                   <div className="flex items-center gap-3">
-                    <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-xl text-sm font-black tracking-[-0.06em] text-neutral-950" style={{ backgroundColor: startup.color }}>
+                    <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-xl text-neutral-950" style={{ backgroundColor: startup.color }}>
                       {startup.mark}
                     </span>
-                    <h3 className="text-2xl font-semibold leading-tight tracking-[-0.035em]">{startup.name}</h3>
+                    <h3 className="type-h4">{startup.name}</h3>
                   </div>
-                  <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-white/75">{startup.description}</p>
+                  <p className="mt-2 line-clamp-2 text-white/75">{startup.description}</p>
                 </div>
               </div>
             );

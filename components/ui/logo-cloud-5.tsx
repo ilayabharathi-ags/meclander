@@ -38,7 +38,7 @@ export function LogoCloud({ logos, className, ...props }: LogoCloudProps) {
             width={logo.width}
           />
           )}
-          {logo.name && <span className="text-center text-sm font-medium leading-snug">{logo.name}</span>}
+          {logo.name && <span className="text-center">{logo.name}</span>}
         </div>
       ))}
     </div>

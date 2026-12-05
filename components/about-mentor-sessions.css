@@ -1,13 +1,10 @@
-#mentor-sessions .mentor-home-heading { margin:0; color:#172014; font-family:Arial,Helvetica,sans-serif; font-size:clamp(48px,7.25vw,106px); font-weight:500; line-height:1.13; letter-spacing:-.065em; }
+#mentor-sessions .mentor-home-heading { margin:0; color:#172014; }
 #mentor-sessions > header { max-width:1280px; }
-.mentor-home-highlight { position:relative; display:inline-block; z-index:0; font-style:normal; }
+.mentor-home-highlight { position:relative; display:inline-block; z-index:0; }
 .mentor-home-highlight::after { content:''; position:absolute; z-index:-1; left:-.03em; right:-.03em; bottom:.055em; height:.36em; border-radius:2px; background:var(--lime); transform:rotate(-2deg); }
-#mentor-sessions h3 { color:#172014; font-weight:500; letter-spacing:-.035em; }
-@media(max-width:600px) { #mentor-sessions .mentor-home-heading { font-size:clamp(40px,10vw,62px); } }
-
-#mentor-sessions { font-family:Arial,Helvetica,sans-serif; }
+#mentor-sessions h3 { color:#172014; }
+@media(max-width:600px) { }
 #mentor-sessions .mentor-session-card { border-color:#e4e8df; border-radius:16px; }
-#mentor-sessions .mentor-session-card h3 { font-size:clamp(24px,2vw,30px); line-height:1.18; letter-spacing:-.045em; }
 #mentor-sessions .mentor-session-card p { color:#71786b; }
-.mentor-session-category { display:inline-block; max-width:100%; padding:7px 10px; border:1px solid #dce8c4; border-radius:5px; background:#eef6de; color:#344329; font-size:10px; font-weight:600; line-height:1.5; letter-spacing:.07em; text-transform:uppercase; }
-@media(max-width:600px) { #mentor-sessions .mentor-session-card > div:first-child { width:78%; padding:24px; } #mentor-sessions .mentor-session-card h3 { font-size:26px; } }
+.mentor-session-category { display:inline-block; max-width:100%; padding:7px 10px; border:1px solid #dce8c4; border-radius:5px; background:#eef6de; color:#344329; text-transform:uppercase; }
+@media(max-width:600px) { #mentor-sessions .mentor-session-card > div:first-child { width:78%; padding:24px; } }

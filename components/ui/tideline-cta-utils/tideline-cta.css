@@ -38,13 +38,10 @@
 .tlc-eyebrow {
   margin: 0 0 20px;
   color: var(--lime);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .16em;
   text-transform: uppercase;
 }
-.tlc h2 { max-width: 13ch; margin: 0; font-size: clamp(46px, 7vw, 110px); line-height: 1.06; }
-.tlc-description { max-width: 46ch; margin: 22px 0 0; font-size: clamp(16px, 1.6vw, 22px); line-height: 1.55; }
+.tlc h2 { max-width: 13ch; margin: 0; }
+.tlc-description { max-width: 46ch; margin: 22px 0 0; }
 .tlc-water {
   position: absolute;
   inset: 0;
@@ -118,7 +115,6 @@
   border-radius: 999px;
   background: #fff;
   color: #172014;
-  font-weight: 700;
   box-shadow: 0 8px 24px #17201433;
 }
 .tlc-action:focus-visible { outline: 2px solid #526a2b; outline-offset: 4px; }

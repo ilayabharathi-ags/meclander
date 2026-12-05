@@ -1,56 +1,53 @@
-'use client';
-
-import { useState } from 'react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import { sitePath } from '@/lib/site-path';
 import './awards-section.css';
 
+const featuredAward = {
+  id: 2,
+  title: 'Excellence in Infrastructure & Sustainable Campus',
+  issuer: 'Times Education Icons',
+  year: '2026',
+  dayMonth: '',
+};
+const excellenceAward = { id: 3, title: 'Award of Excellence', issuer: 'Imarticus Learning', year: '2026', dayMonth: '8 August' };
+const emergingAward = { id: 1, title: 'Emerging Engineering College Award', issuer: 'The Times of India', year: '2026', dayMonth: '' };
 const awards = [
-  { id: 1, title: 'Emerging Engineering College Award', issuer: 'The Times of India', year: '2026', dayMonth: '' },
-  { id: 2, title: 'Excellence in Infrastructure & Sustainable Campus', issuer: 'Times Education Icons', year: '2026', dayMonth: '' },
-  { id: 3, title: 'Award of Excellence', issuer: 'Imarticus Learning', year: '2026', dayMonth: '8 August' },
+  emergingAward,
+  featuredAward,
+  excellenceAward,
 ];
 
 const timesEmblem = sitePath('/awards/times-education-emblem.png');
 
 export default function AwardsSection({ variant = 'default' }: { variant?: 'default' | 'home' }) {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const carouselItems = [
-    ...awards,
-    { id: 4, title: 'Anna University', issuer: 'Affiliated to', year: '', dayMonth: '' },
-    { id: 5, title: 'AICTE', issuer: 'Institutional recognition', year: '', dayMonth: '' },
-  ];
-  const visibleAwards = carouselItems;
   if (variant === 'home') {
     return (
       <section className="home-awards" aria-labelledby="awards-title">
-        <div className="awards-carousel-shell">
-          <header className="awards-carousel-heading">
-            <h2 id="awards-title">Awards and recognition</h2>
+        <div className="home-awards-banner">
+          <header className="home-awards-banner-copy">
+            <p className="type-eyebrow">Awards &amp; Recognition</p>
+            <h2 id="awards-title">Emerging Engineering <span>College Award</span></h2>
+            <p className="home-awards-banner-credit">{emergingAward.issuer} <span>{emergingAward.year}</span></p>
+            <p className="home-awards-banner-description">
+              Madras Engineering College is proud to be recognized by The Times of India for our commitment to innovation-led education, nurturing the next generation of founders and market disruptors.
+            </p>
+            <ul className="home-awards-badges" aria-label="Times Education Icons awards">
+              {[emergingAward, featuredAward].map(({ id, title, year }) => (
+                <li key={id}>
+                  <span className="home-awards-badge-emblem">
+                    <Image unoptimized src={sitePath('/awards/times-recognitions.png')} alt="" width={1350} height={750} />
+                  </span>
+                  <strong>{title}</strong>
+                  <span className="home-awards-badge-year">{year}</span>
+                </li>
+              ))}
+            </ul>
           </header>
-          <p className="awards-carousel-description">Recognition for engineering education, campus infrastructure, and sustainability.</p>
-              <div className="awards-carousel-controls">
-                <button type="button" aria-label="Previous award" disabled={visibleAwards.length < 2} onClick={() => setActiveIndex((activeIndex + visibleAwards.length - 1) % visibleAwards.length)}><ArrowLeft aria-hidden="true" /></button>
-                <button type="button" aria-label="Next award" disabled={visibleAwards.length < 2} onClick={() => setActiveIndex((activeIndex + 1) % visibleAwards.length)}><ArrowRight aria-hidden="true" /></button>
-              </div>
-          <div className="awards-carousel-layout">
-            <div className="awards-carousel-cards" aria-live="polite">
-              {visibleAwards.map((_, offset) => {
-                const award = visibleAwards[(activeIndex + offset) % visibleAwards.length];
-                return (
-                  <article key={award.id} className={offset === 0 ? 'awards-carousel-card is-featured' : 'awards-carousel-card'}>
-                    <Image unoptimized src={sitePath(award.id === 4 ? '/awards/anna-university.png' : award.id === 5 ? '/awards/aicte.png' : award.id === 3 ? '/awards/imarticus.png' : '/awards/emerging-engineering.png')} alt="" width={376} height={348} />
-                    <div className="awards-carousel-card-details">
-                    <h3>{award.title}</h3>
-                    <p>{award.issuer}</p>
-                    <span>{[award.dayMonth, award.year].filter(Boolean).join(' ')}</span>
-                    </div>
-                  </article>
-                );
-              })}
+          <figure className="home-awards-banner-photo">
+            <div className="home-awards-photo-frame">
+              <Image unoptimized fill src={sitePath('/awards/infrastructure-award.jpg')} sizes="(min-width: 1024px) 48vw, 100vw" alt="MEC receiving the Times Education Icons award for infrastructure and sustainability" />
             </div>
-          </div>
+          </figure>
         </div>
       </section>
     );

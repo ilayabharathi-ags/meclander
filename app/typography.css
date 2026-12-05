@@ -1,0 +1,169 @@
+/* Shared type roles. Layout, colour, and motion remain with each component. */
+:root {
+  --font-primary: 'Inter', Arial, sans-serif;
+  --type-hero: 80px;
+  --type-section: 56px;
+  --type-subheading: 32px;
+  --type-card: 24px;
+  --type-h5: 20px;
+  --type-h6: 16px;
+  --type-description: 18px;
+  --type-body: 16px;
+  --type-small: 14px;
+  --type-button: 15px;
+  --type-nav: 15px;
+  --type-footer-link: 15px;
+  --leading-copy: 1.6;
+  --leading-display: 1.1;
+  --leading-heading: 1.2;
+  --weight-display: 650;
+  --weight-heading: 600;
+  --type-eyebrow: 12px;
+  --type-caption: 12px;
+  --icon-small: 16px;
+  --icon-default: 20px;
+  --icon-feature: 24px;
+  --icon-large: 32px;
+  --control-radius: 999px;
+  --field-radius: 8px;
+  --control-height: 44px;
+  --play-size: 64px;
+  --play-icon-size: 26px;
+  --media-control-background: #fff;
+  --media-control-foreground: #111;
+}
+@media (width < 1024px) {
+  :root {
+    --type-hero: 60px;
+    --type-section: 44px;
+    --type-subheading: 28px;
+    --type-card: 22px;
+    --type-h5: 18px;
+    --type-description: 17px;
+    --type-body: 15px;
+    --type-nav: 14px;
+    --type-footer-link: 14px;
+  }
+}
+@media (width < 600px) {
+  :root {
+    --type-hero: 40px;
+    --type-section: 32px;
+    --type-subheading: 24px;
+    --type-card: 20px;
+    --type-description: 16px;
+    --type-body: 14px;
+    --type-button: 14px;
+    --type-eyebrow: 11px;
+    --play-size: 48px;
+    --play-icon-size: 20px;
+  }
+}
+html { font-family: var(--font-primary); font-synthesis: none; }
+body, button, input, select, textarea, optgroup { font-family: var(--font-primary); }
+body { font-size: var(--type-body); font-weight: 400; line-height: var(--leading-copy); letter-spacing: normal; }
+h1, h2, h3, h4, h5, h6 { text-wrap: balance; overflow-wrap: anywhere; }
+h1, .type-h1 { font-size: var(--type-hero); font-weight: var(--weight-display); line-height: var(--leading-display); letter-spacing: -.05em; }
+h2, .type-h2 { font-size: var(--type-section); font-weight: var(--weight-display); line-height: var(--leading-display); letter-spacing: -.04em; }
+h3, .type-h3 { font-size: var(--type-subheading); font-weight: var(--weight-heading); line-height: var(--leading-heading); letter-spacing: -.025em; }
+h4, .type-h4 { font-size: var(--type-card); font-weight: var(--weight-heading); line-height: var(--leading-heading); letter-spacing: -.015em; }
+h5, .type-h5 { font-size: var(--type-h5); font-weight: var(--weight-heading); line-height: var(--leading-heading); letter-spacing: -.015em; }
+h6, .type-h6 { font-size: var(--type-h6); font-weight: var(--weight-heading); line-height: var(--leading-heading); letter-spacing: -.015em; }
+:is(h1,h2,h3,h4,h5,h6) :is(em,span,strong,b) { font: inherit; letter-spacing: inherit; }
+p, .type-description { font-size: var(--type-description); font-weight: 400; line-height: var(--leading-copy); letter-spacing: normal; overflow-wrap: anywhere; }
+:is(.type-body, .type-secondary, p.text-muted-foreground:not(.home-intro-description, .home-section-description, .type-description)) { font-size: var(--type-body); }
+:is(.type-description, .home-section-description, .home-intro-description, .first-hero-description, .awards-carousel-description, [class$='-section-description']) { font-size: var(--type-description); font-weight: 400; line-height: var(--leading-copy); letter-spacing: normal; }
+:is(.type-eyebrow, [class*='eyebrow'], [class$='-kicker'], .home-section-label, .home-section-kicker, .mec-bootcamps-badge) { font-size: var(--type-eyebrow); font-weight: 600; line-height: 1.4; letter-spacing: .12em; text-transform: uppercase; }
+small, figcaption, caption, .type-caption, [class$='-caption'] { font-size: var(--type-caption); font-weight: 400; line-height: var(--leading-copy); letter-spacing: normal; }
+button, [role='button'], .button, [data-slot='button'], [class$='-button'], a[class$='-cta'], [class$='-apply'], .mec-hero-apply { font-size: var(--type-button); font-weight: 600; line-height: 1.4; letter-spacing: normal; }
+nav, nav a, nav button, .mec-nav-link, .mec-nav-trigger, .mec-mobile-menu a { font-size: var(--type-nav); font-weight: 500; line-height: 1.4; letter-spacing: normal; }
+input, textarea, select, option, label { font-size: var(--type-body); line-height: var(--leading-copy); }
+input::placeholder, textarea::placeholder { font: inherit; color: var(--mec-secondary-text); opacity: 1; }
+strong, b { font-weight: 700; }
+.type-stat, dd, [class$='-stat-value'] { font-size: var(--type-subheading); font-weight: var(--weight-heading); line-height: var(--leading-heading); letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
+[data-slot='accordion-header'], [data-slot='accordion-trigger'], h3:has(> button) { font-size: var(--type-body); line-height: var(--leading-copy); font-weight: 600; letter-spacing: normal; }
+/* Lucide UI icons inherit their control's colour. Brand artwork is untouched. */
+svg.lucide { width: var(--icon-default); height: var(--icon-default); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; vertical-align: middle; }
+svg.lucide[data-icon-size='small'] { width: var(--icon-small); height: var(--icon-small); }
+svg.lucide[data-icon-size='feature'] { width: var(--icon-feature); height: var(--icon-feature); }
+svg.lucide[data-icon-size='large'] { width: var(--icon-large); height: var(--icon-large); }
+:where(button, a, input, select, textarea, summary, [tabindex]):focus-visible { outline: 2px solid var(--mec-accent); outline-offset: 4px; }
+:where(button, [role='button']) { cursor: pointer; }
+:where(button:disabled, [aria-disabled='true']) { cursor: not-allowed; opacity: .5; }
+:where([data-slot='input'], [data-slot='textarea'], .enquiry-form input, .enquiry-form select, .enquiry-form textarea) { min-height: var(--control-height); border: 1px solid var(--mec-border); border-radius: var(--field-radius); padding: 10px 12px; background: var(--mec-card); color: var(--mec-text); }
+/* Headings used as section labels keep their HTML level and share the H2 role. */
+.company-showcase > h3, .mentor-home-heading, .awards-heading { font-size: var(--type-section); font-weight: var(--weight-display); line-height: var(--leading-display); letter-spacing: -.04em; }
+/* Large playback targets remain centred even when captions sit at the bottom. */
+.cl-round-play { position: absolute; inset: 0; display: grid; place-items: center; width: auto; height: auto; transform: none; border: 0; background: transparent; }
+.mec-career-outcome-control { inset: 0; width: 100%; height: 100%; display: grid; place-items: center; background: transparent; border: 0; transform: none; }
+.mec-career-film-controls { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.mec-career-film-controls button { pointer-events: auto; width: var(--play-size); height: var(--play-size); border: 0; padding: 0; background: transparent; }
+/* Shared action and field styles use the existing MEC colour tokens. */
+:is(.mec-hero-apply, .study-apply, .cl-dark-button, .cl-light-button, .enquiry-submit, .first-hero-primary, .first-hero-secondary) {
+  min-height: var(--control-height);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: var(--control-radius);
+  border: 1px solid var(--mec-border);
+  font-size: var(--type-button);
+  font-weight: 600;
+  line-height: 1.4;
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+:is(.mec-hero-apply, .study-apply, .cl-dark-button, .enquiry-submit, .first-hero-primary) { background: var(--mec-accent); color: var(--mec-button-text); }
+:is(.first-hero-secondary, .cl-light-button) { background: var(--mec-card); color: var(--mec-text); }
+:is(.mec-hero-apply, .study-apply, .cl-dark-button, .cl-light-button, .enquiry-submit, .first-hero-primary, .first-hero-secondary):hover { opacity: .88; }
+[data-slot='badge'], [class$='-badge'] { font-size: var(--type-caption); font-weight: 600; line-height: 1.4; }
+[data-slot='tabs-trigger'], [role='tab'] { font-size: var(--type-button); font-weight: 600; line-height: 1.4; }
+.mrf-col h3 { font-size: var(--type-h6); font-weight: var(--weight-heading); line-height: var(--leading-heading); letter-spacing: -.015em; }
+code, pre, kbd, samp { font-family: var(--font-primary); }
+/* Explicit roles outrank legacy section icon sizes without affecting logo SVGs. */
+.mec-landing svg.lucide { width: var(--icon-default); height: var(--icon-default); stroke-width: 1.75; }
+.mec-landing svg.lucide[data-icon-size='small'] { width: var(--icon-small); height: var(--icon-small); }
+.mec-landing svg.lucide[data-icon-size='feature'] { width: var(--icon-feature); height: var(--icon-feature); }
+.mec-landing svg.lucide[data-icon-size='large'] { width: var(--icon-large); height: var(--icon-large); }
+.mec-landing .mec-video-play-disc > svg.mec-video-play-icon { width: var(--play-icon-size); height: var(--play-icon-size); stroke-width: 0; }
+.mec-landing .cl-page .cl-round-play {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  display: grid; place-items: center; transform: none;
+  border: 0; border-radius: 0; background: transparent; box-shadow: none;
+}
+.mec-landing .mec-home-page .mec-career-outcomes .mec-career-outcome-control {
+  position: absolute; inset: 0; z-index: 2;
+  display: grid; place-items: center; width: 100%; height: 100%;
+  transform: none; border: 0; background: transparent;
+}
+/* Local foreground tokens describe the authored light/lime surfaces. */
+.first-hero { --mec-text: var(--mec-button-text); --mec-secondary-text: #485346; }
+.mec-landing .study-closing, .mec-landing .cl-visit {
+  --mec-text: var(--mec-button-text);
+  --mec-secondary-text: #435140;
+  --cl-ink: var(--mec-button-text);
+  --cl-muted: #435140;
+  color: var(--mec-text);
+}
+.mec-landing .mec-funding-cta { color: var(--mec-text); }
+.program-kpi__eyebrow { color: var(--mec-secondary-text); }
+
+:is(.section-head, .study-section-heading, .startup-explore > header, .startup-mindset > header) > p:not([class*='eyebrow'],[class*='kicker'],[class*='label']) { font-size: var(--type-description); line-height: var(--leading-copy); font-weight: 400; }
+
+.mec-landing button:hover .mec-video-play-disc { transform: scale(1.08); }
+[data-slot="tooltip-content"] { font-size: var(--type-caption); line-height: var(--leading-copy); }
+
+[data-slot="button"] { min-height: var(--control-height); border-radius: var(--control-radius); font-size: var(--type-button); font-weight: 600; line-height: 1.4; }
+
+/* Component headings and links use their visual roles while retaining semantic levels. */
+:is(.mentor-session-card, .mec-career-outcome-card, .program-card, .cl-feature-card, .mec-expanding-cards) h3 {
+  font-size: var(--type-card);
+  line-height: var(--leading-heading);
+}
+.mrf-root .mrf-link { font-size: var(--type-footer-link); line-height: var(--leading-copy); }
+.tlc-eyebrow, .mec-bootcamps-badge { font-size: var(--type-eyebrow); }
+.mec-apply-link, .mec-mobile-apply, .tlc-action, .mrf-cta, .mec-bootcamps-toggle {
+  font-size: var(--type-button);
+  font-weight: 600;
+  line-height: 1.4;
+}

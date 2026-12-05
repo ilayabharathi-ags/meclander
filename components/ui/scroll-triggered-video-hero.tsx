@@ -2,7 +2,7 @@
 
 import { sitePath } from '@/lib/site-path';
 import React, { useRef, useState, useEffect } from 'react';
-import { motion, useScroll, useSpring, AnimatePresence } from 'framer-motion';
+import { motion, useScroll, useSpring, AnimatePresence, stagger, type Variants, type MotionValue } from 'framer-motion';
 import { ChevronRight, PlayCircle } from 'lucide-react';
 
 // --- Types & Data ---
@@ -43,14 +43,14 @@ const chapters: Chapter[] = [
 ];
 
 // --- Animation Variants ---
-const textContainer = {
+const textContainer: Variants = {
   hidden: {},
   visible: {
-    transition: { staggerChildren: 0.1 }
+    transition: { delayChildren: stagger(0.1) }
   }
 };
 
-const textReveal = {
+const textReveal: Variants = {
   hidden: { y: "100%", opacity: 0 },
   visible: { 
     y: "0%", 
@@ -59,7 +59,7 @@ const textReveal = {
   }
 };
 
-const fadeIn = {
+const fadeIn: Variants = {
   hidden: { opacity: 0, y: 20 },
   visible: { 
     opacity: 1, 
@@ -119,7 +119,7 @@ const DynamicNav = ({
   progress
 }: {
   activeIndex: number,
-  progress: any
+  progress: MotionValue<number>
 }) => {
   const smoothProgress = useSpring(progress, { stiffness: 100, damping: 30 });
 
@@ -131,7 +131,7 @@ const DynamicNav = ({
       transition={{ delay: 0.5 }}
     >
       <div className="flex flex-col">
-        <span className="text-[10px] uppercase tracking-widest text-white/50">
+        <span className="uppercase text-white/50">
           Chapter {chapters[activeIndex].id}
         </span>
         <AnimatePresence mode="wait">
@@ -140,7 +140,7 @@ const DynamicNav = ({
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="text-xs font-bold text-white min-w-[100px]"
+            className="text-white min-w-[100px]"
           >
             {chapters[activeIndex].title}
           </motion.span>
@@ -160,7 +160,7 @@ const DynamicNav = ({
           />
         </svg>
         <div className="absolute inset-0 flex items-center justify-center text-white">
-          <PlayCircle size={16} fill="white" className="text-black" />
+          <PlayCircle data-icon-size="small" fill="white" className="text-black" />
         </div>
       </div>
     </motion.div>
@@ -215,7 +215,7 @@ export default function CinematicScrol() {
               {/* Header Line */}
               <motion.div variants={fadeIn} className="flex items-center gap-4 mb-6">
                 <div className="h-0.5 w-12 bg-indigo-500" />
-                <span className="text-xs font-bold uppercase tracking-[0.3em] text-indigo-400">
+                <span className="uppercase text-indigo-400">
                   Chapter {chapter.id}
                 </span>
               </motion.div>
@@ -225,7 +225,7 @@ export default function CinematicScrol() {
                 <motion.h2 
                   variants={textReveal}
                   // UPDATED: Reduced size to 7xl and relaxed leading to 'none'
-                  className="text-4xl md:text-7xl font-black text-white tracking-tighter leading-none"
+                  className="text-white"
                 >
                   {chapter.subtitle}
                 </motion.h2>
@@ -236,7 +236,7 @@ export default function CinematicScrol() {
                 variants={fadeIn}
                 className="max-w-md p-6 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-md shadow-2xl"
               >
-                <p className="text-lg text-white/80 leading-relaxed font-light">
+                <p className="text-white/80">
                   {chapter.description}
                 </p>
               </motion.div>
@@ -246,13 +246,13 @@ export default function CinematicScrol() {
                 variants={fadeIn}
                 whileHover={{ scale: 1.05, x: 10 }}
                 whileTap={{ scale: 0.95 }}
-                className="mt-10 group flex items-center gap-4 text-white font-semibold"
+                className="mt-10 group flex items-center gap-4 text-white"
               >
                 <div className="relative h-12 w-12 rounded-full border border-white/30 flex items-center justify-center overflow-hidden">
                   <div className="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
-                  <ChevronRight size={20} className="relative z-10 group-hover:text-black transition-colors duration-300" />
+                  <ChevronRight data-icon-size="default" className="relative z-10 group-hover:text-black transition-colors duration-300" />
                 </div>
-                <span className="tracking-widest uppercase text-xs">Explore Sequence</span>
+                <span className="uppercase">Explore Sequence</span>
               </motion.button>
             </motion.div>
           </div>

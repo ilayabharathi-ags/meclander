@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import './dark-theme.css';
 import './design-tokens.css';
+import './typography.css';
 import { Header1 } from '@/components/ui/header';
 import Footer4 from '@/components/ui/footer-section-4';
 import { MessageCircle, Phone } from 'lucide-react';
@@ -33,6 +34,10 @@ export default function RootLayout({
       '--mec-hero-poster': `url(${sitePath('/hero-poster.webp')})`,
       '--mec-og-image': `url(${sitePath('/og.png')})`,
     } as React.CSSProperties}>
+      <head>
+        <style>{`@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url("${sitePath('/fonts/inter-variable.ttf')}") format("truetype")}`}</style>
+        <link rel="preload" href={sitePath('/fonts/inter-variable.ttf')} as="font" type="font/ttf" crossOrigin="anonymous" />
+      </head>
       <body>
         <div className="mec-landing min-h-screen bg-background text-foreground">
           <Header1 />

@@ -7,11 +7,12 @@ import { ArrowUpRight, MessageCircle, MapPin, Phone } from 'lucide-react';
 export const metadata={title:'Contact Us | Madras Engineering College'};
 export default function ContactPage(){return <><PageShell>
 
+<h1 className="sr-only">Contact Madras Engineering College</h1>
 <ContactFaq />
 <section className="page-wrap contact-connect" id="get-in-touch" aria-labelledby="connect-heading">
   <header className="connect-heading">
     <span className="connect-kicker">A conversation starts here</span>
-    <h1 id="connect-heading">Your next chapter.<br /><span>Let’s talk.</span></h1>
+    <h2 id="connect-heading">Your next chapter.<br /><span>Let’s talk.</span></h2>
     <p>Questions about a program, admissions or life at MEC?<br className="hidden sm:block" /> We’re here to help you take the next step.</p>
   </header>
   <div className="connect-grid">

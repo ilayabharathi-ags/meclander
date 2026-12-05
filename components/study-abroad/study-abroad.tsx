@@ -6,7 +6,7 @@ import EducationFunding from '@/components/education-funding';
 import { LogoCloud } from '@/components/ui/logo-cloud-2';
 import Image from 'next/image';
 import Link from 'next/link';
-import { BriefcaseBusiness, GitBranch, Rocket, Zap, Code2, Trophy, HeartHandshake, Flag, ArrowUpRight, ArrowLeft, ArrowRight, Globe2, FileText, Wallet, Plane, UserRound, GraduationCap, Landmark, ClipboardPen, MessagesSquare, MessageCircle, BadgeCheck, BookOpenCheck, Luggage } from 'lucide-react';
+import { Plus, BriefcaseBusiness, GitBranch, Rocket, Zap, Code2, Trophy, HeartHandshake, Flag, ArrowUpRight, ArrowLeft, ArrowRight, Globe2, FileText, Wallet, Plane, UserRound, GraduationCap, Landmark, ClipboardPen, MessagesSquare, MessageCircle, BadgeCheck, BookOpenCheck, Luggage } from 'lucide-react';
 import './study-abroad.css';
 
 const destinations = [
@@ -76,13 +76,13 @@ export default function StudyAbroad() {
  const selectRegion = (next: string) => setRegion(next);
  return <main className="study-page">
   <section className="study-hero study-wrap">
-   <div className="study-hero-copy"><span className="study-eyebrow"><Globe2 size={15} /> MEC / STUDY ABROAD</span>
+   <div className="study-hero-copy"><span className="study-eyebrow"><Globe2 data-icon-size="small" /> MEC / STUDY ABROAD</span>
     <h1>Your ambition.<br />A world of<br /><em>possibilities.</em></h1>
     <p>Start at MEC. See where you could go next. Explore international higher studies and make a plan that feels right for you.</p>
     <div className="study-hero-foot"><span>MS / MSc</span><span>MBA</span><span>Research</span></div>
-    <div className="study-actions"><Link className="study-button" href={enquiry}>Plan my next step <ArrowUpRight size={19} /></Link><a className="study-text-link" href="#destinations">Explore destinations <ArrowRight size={18}/></a></div>
+    <div className="study-actions"><Link className="study-button" href={enquiry}>Plan my next step <ArrowUpRight data-icon-size="default" /></Link><a className="study-text-link" href="#destinations">Explore destinations <ArrowRight data-icon-size="default"/></a></div>
    </div>
-   <div className="study-hero-visual"><Image src={photo(destinations[0].image,1400)} alt="London skyline beside the River Thames" fill unoptimized priority sizes="(max-width: 800px) 100vw, 50vw" /><span className="study-photo-tag"><Globe2 size={14}/> THINK BEYOND BORDERS</span><div className="study-boarding"><div><span>YOUR NEXT CHAPTER</span><Plane size={24}/></div><strong>MAA <span>············→</span> WORLD</strong><div className="study-boarding-bottom"><span>From curiosity to possibility</span><ArrowUpRight size={20}/></div></div><span className="study-visual-caption">A new place. A wider perspective.</span></div>
+   <div className="study-hero-visual"><Image src={photo(destinations[0].image,1400)} alt="London skyline beside the River Thames" fill unoptimized priority sizes="(max-width: 800px) 100vw, 50vw" /><span className="study-photo-tag"><Globe2 data-icon-size="small"/> THINK BEYOND BORDERS</span><div className="study-boarding"><div><span>YOUR NEXT CHAPTER</span><Plane data-icon-size="feature"/></div><strong>MAA <span>············→</span> WORLD</strong><div className="study-boarding-bottom"><span>From curiosity to possibility</span><ArrowUpRight data-icon-size="default"/></div></div><span className="study-visual-caption">A new place. A wider perspective.</span></div>
   </section>
   <section className="study-universities study-wrap" aria-labelledby="study-universities-heading">
    <header><p className="study-universities-label">Study Abroad</p><h2 id="study-universities-heading">We don&apos;t just talk.</h2><p>MEC shifts engineering education away from passive theory and toward projects, industry context and demonstrable outcomes.</p></header>
@@ -96,12 +96,12 @@ export default function StudyAbroad() {
    </div>
    <div className="study-destination-viewport" ref={carouselRef} id="destination-gallery"><div className="study-destination-gallery">
     {filteredDestinations.map(item => <Link className="study-destination-card" key={item.code} href={`/contact-us?interest=${encodeURIComponent('Study Abroad — '+item.name)}`} aria-label={`Discuss studying in ${item.name}`}>
-     <div className="study-destination-card-photo"><Image src={photo(item.image,700)} alt={item.city} fill unoptimized sizes="(max-width: 600px) 50vw, (max-width: 1000px) 50vw, 25vw"/><span className="study-destination-card-code">{item.code}</span><span className="study-destination-card-arrow"><ArrowUpRight size={21}/></span></div>
+     <div className="study-destination-card-photo"><Image src={photo(item.image,700)} alt={item.city} fill unoptimized sizes="(max-width: 600px) 50vw, (max-width: 1000px) 50vw, 25vw"/><span className="study-destination-card-code">{item.code}</span><span className="study-destination-card-arrow"><ArrowUpRight data-icon-size="default"/></span></div>
      <div className="study-destination-card-caption"><span>{item.name === 'Dubai' ? 'United Arab Emirates' : item.region}</span><h3>{item.name}</h3></div>
     </Link>)}
    </div>
    </div>
-   <div className="study-gallery-footer"><span aria-live="polite">{String(activeSlide + 1).padStart(2, '0')} / {String(filteredDestinations.length).padStart(2, '0')} destinations</span><div className="study-gallery-controls"><button type="button" aria-label="Previous destination" aria-controls="destination-gallery" disabled={filteredDestinations.length < 2} onClick={() => carouselApi?.scrollPrev()}><ArrowLeft size={20}/></button><button type="button" aria-label="Next destination" aria-controls="destination-gallery" disabled={filteredDestinations.length < 2} onClick={() => carouselApi?.scrollNext()}><ArrowRight size={20}/></button></div></div>
+   <div className="study-gallery-footer"><span aria-live="polite">{String(activeSlide + 1).padStart(2, '0')} / {String(filteredDestinations.length).padStart(2, '0')} destinations</span><div className="study-gallery-controls"><button type="button" aria-label="Previous destination" aria-controls="destination-gallery" disabled={filteredDestinations.length < 2} onClick={() => carouselApi?.scrollPrev()}><ArrowLeft data-icon-size="default"/></button><button type="button" aria-label="Next destination" aria-controls="destination-gallery" disabled={filteredDestinations.length < 2} onClick={() => carouselApi?.scrollNext()}><ArrowRight data-icon-size="default"/></button></div></div>
   </section>
 
   <section className="study-wrap study-section" id="planning"><div className="study-section-heading"><div><span className="study-eyebrow">SMALL STEPS. A BIGGER PICTURE.</span><h2>A big move.<br /><em>A thoughtful plan.</em></h2></div><p>Bring your questions. Build your shortlist.<br />Take the journey one decision at a time.</p></div>
@@ -122,7 +122,7 @@ export default function StudyAbroad() {
   </section>
   <section className="study-wrap study-section" id="build-your-profile">
    <div className="study-profile">
-    <header className="study-profile-heading"><div><span className="study-eyebrow">MORE THAN YOUR GRADES</span><h2>Build a profile<br /><em>that’s yours.</em></h2></div><div><p>Real experience. Things you’ve built. People you’ve helped. Make your time at MEC a story worth sharing.</p><Link className="study-text-link" href="/startup">Explore learning at MEC <ArrowUpRight size={18}/></Link></div></header>
+    <header className="study-profile-heading"><div><span className="study-eyebrow">MORE THAN YOUR GRADES</span><h2>Build a profile<br /><em>that’s yours.</em></h2></div><div><p>Real experience. Things you’ve built. People you’ve helped. Make your time at MEC a story worth sharing.</p><Link className="study-text-link" href="/startup">Explore learning at MEC <ArrowUpRight data-icon-size="default"/></Link></div></header>
     <div className="study-profile-grid">{[
      { icon: BriefcaseBusiness, title: 'Internships', tag: 'EXPERIENCE', text: 'Work with real teams. Turn industry experience into lessons you can share.' },
      { icon: GitBranch, title: 'Git & open source', tag: 'CONTRIBUTE', text: 'Make meaningful commits. Document your progress and contribute to shared code.' },
@@ -137,8 +137,8 @@ export default function StudyAbroad() {
    </div>
   </section>
   <EducationFunding />
-  <section className="study-wrap study-section study-faq" id="study-faq"><div><span className="study-eyebrow">LET’S CLEAR A FEW THINGS UP</span><h2>Big questions.<br /><em>Start here.</em></h2><p>Still figuring it out? That’s a good place to begin.</p><Link className="study-text-link" href={enquiry}>Ask the MEC team <ArrowUpRight size={18}/></Link></div><div>{faqs.map(([q,a])=><details key={q}><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div></section>
-  <section className="study-wrap study-closing"><div><span className="study-eyebrow">FROM MEC TO WHAT’S NEXT</span><h2>The world is open.<br /><em>Where do you want to go?</em></h2><div><p>You bring the ambition.<br />Let’s talk about your next step.</p><Link className="study-button" href={enquiry}>Let’s start a conversation <ArrowUpRight size={20}/></Link></div></div></section>
+  <section className="study-wrap study-section study-faq" id="study-faq"><div><span className="study-eyebrow">LET’S CLEAR A FEW THINGS UP</span><h2>Big questions.<br /><em>Start here.</em></h2><p>Still figuring it out? That’s a good place to begin.</p><Link className="study-text-link" href={enquiry}>Ask the MEC team <ArrowUpRight data-icon-size="default"/></Link></div><div>{faqs.map(([q,a])=><details key={q}><summary>{q}<Plus aria-hidden="true" /></summary><p>{a}</p></details>)}</div></section>
+  <section className="study-wrap study-closing"><div><span className="study-eyebrow">FROM MEC TO WHAT’S NEXT</span><h2>The world is open.<br /><em>Where do you want to go?</em></h2><div><p>You bring the ambition.<br />Let’s talk about your next step.</p><Link className="study-button" href={enquiry}>Let’s start a conversation <ArrowUpRight data-icon-size="default"/></Link></div></div></section>
  </main>;
 }
 

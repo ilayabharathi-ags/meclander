@@ -10,7 +10,8 @@
     "build": "vinext build",
     "start": "wrangler dev --config dist/server/wrangler.json",
     "lint": "oxlint",
-    "format": "oxfmt"
+    "format": "oxfmt",
+    "audit:design": "node scripts/audit-design-system.mjs"
   },
   "dependencies": {
     "@aliimam/icons": "^1.1.3",

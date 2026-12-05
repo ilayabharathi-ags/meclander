@@ -1,5 +1,7 @@
 "use client"
 
+import { ArrowUpRight, Mail, LoaderCircle, Check } from 'lucide-react';
+
 // Meadow Rise Footer — a closing call-to-action and site footer set in a range
 // of soft green hills. A serif-italic headline floats in a pale sky; below it
 // six ridges of grass roll away into haze, and the nearest hill darkens into
@@ -90,6 +92,8 @@ export interface MeadowRiseFooterProps {
   cta?: { label: string; href?: string } | null
   /** The line under the brand. "" hides it. */
   tagline?: string
+  /** Additional content under the brand and tagline. */
+  brandDetails?: React.ReactNode
   /** Show the email signup. Defaults to true. */
   newsletter?: boolean
   /** Placeholder for the email field. */
@@ -259,8 +263,8 @@ const SOCIAL_NAMES: MeadowSocialNameMap = {
   youtube: "YouTube",
 }
 
-const SANS_STACK = '"Inter Tight", "Inter", "Inter Variable", "Geist", "Helvetica Neue", Arial, system-ui, sans-serif'
-const SERIF_STACK = '"Instrument Serif", "Cormorant Garamond", "Playfair Display", "Iowan Old Style", "Palatino Linotype", Georgia, serif'
+const SANS_STACK = 'var(--font-primary)'
+const SERIF_STACK = 'var(--font-primary)'
 
 // #region scene
 // Everything the scene and the form compute, kept free of the DOM so the test
@@ -816,11 +820,7 @@ function PetalMark() {
 }
 
 function Arrow({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
-      <path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
+  return <ArrowUpRight className={className} data-icon-size="small" aria-hidden="true" />
 }
 
 const MRF_CSS = `
@@ -833,7 +833,7 @@ const MRF_CSS = `
   overflow: hidden;
   background: var(--mrf-ground);
   color: var(--mrf-text);
-  font-family: var(--mrf-sans);
+
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -867,11 +867,11 @@ const MRF_CSS = `
 .mrf-h {
   margin: 0;
   max-width: 15ch;
-  font-family: var(--mrf-sans);
-  font-weight: 450;
-  font-size: clamp(38px, 6.3vw, 92px);
-  line-height: 1.02;
-  letter-spacing: -0.042em;
+
+
+
+
+
   color: var(--mrf-ink);
   text-wrap: balance;
 }
@@ -887,39 +887,39 @@ const MRF_CSS = `
   display: inline-block;
   transform: translate3d(0, 108%, 0) rotate(4deg);
   transform-origin: 0 100%;
-  transition: transform 1150ms cubic-bezier(.16, 1, .3, 1);
-  transition-delay: calc(var(--d, 0) * 1ms);
+  transition: transform 300ms cubic-bezier(.16, 1, .3, 1);
+  transition-delay: calc(var(--d, 0) * .06ms);
 }
 .mrf-acc .mrf-wi {
-  font-family: var(--mrf-serif);
-  font-style: italic;
-  font-weight: 400;
-  font-size: 1.07em;
-  letter-spacing: -0.02em;
+
+
+
+
+
   padding-right: 0.04em;
   transform: translate3d(-0.08em, 0, 0) skewX(-10deg);
   clip-path: inset(-20% 100% -30% -5%);
   filter: blur(6px);
   opacity: 0.2;
-  transition: clip-path 1400ms cubic-bezier(.65, 0, .25, 1), transform 1600ms cubic-bezier(.16, 1, .3, 1), filter 1100ms ease, opacity 900ms ease;
-  transition-delay: calc(var(--d, 0) * 1ms);
+  transition: clip-path 350ms cubic-bezier(.65, 0, .25, 1), transform 350ms cubic-bezier(.16, 1, .3, 1), filter 300ms ease, opacity 250ms ease;
+  transition-delay: calc(var(--d, 0) * .06ms);
 }
 .mrf-in .mrf-wi { transform: none; }
 .mrf-in .mrf-acc .mrf-wi { clip-path: inset(-20% -10% -30% -5%); filter: blur(0); opacity: 1; }
 .mrf-sub {
   margin: clamp(16px, 2.2vw, 26px) 0 0;
   max-width: 44ch;
-  font-size: clamp(13px, 1.1vw, 15px);
-  line-height: 1.5;
-  letter-spacing: -0.005em;
+
+
+
   color: var(--mrf-sub);
 }
 .mrf-r {
   opacity: 0;
   transform: translate3d(0, 14px, 0);
   filter: blur(4px);
-  transition: opacity 900ms ease, transform 1100ms cubic-bezier(.16, 1, .3, 1), filter 900ms ease;
-  transition-delay: calc(var(--d, 0) * 1ms);
+  transition: opacity 250ms ease, transform 300ms cubic-bezier(.16, 1, .3, 1), filter 250ms ease;
+  transition-delay: calc(var(--d, 0) * .06ms);
 }
 .mrf-in .mrf-r { opacity: 1; transform: none; filter: blur(0); }
 .mrf-cta-wrap { margin-top: clamp(20px, 2.6vw, 30px); }
@@ -935,9 +935,9 @@ const MRF_CSS = `
   border-radius: 999px;
   background: var(--mrf-pill);
   color: var(--mrf-pill-ink);
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+
+
+
   text-decoration: none;
   overflow: hidden;
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 10px 30px -12px rgba(20, 30, 10, 0.45), 0 2px 6px -2px rgba(20, 30, 10, 0.25);
@@ -1039,8 +1039,8 @@ const MRF_CSS = `
   stroke-linejoin: round;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  transition: stroke-dashoffset 2400ms cubic-bezier(.45, 0, .2, 1);
-  transition-delay: calc(var(--d, 0) * 1ms);
+  transition: stroke-dashoffset 450ms cubic-bezier(.45, 0, .2, 1);
+  transition-delay: calc(var(--d, 0) * .06ms);
 }
 .mrf-botany .mrf-draw { vector-effect: non-scaling-stroke; stroke-width: 1.15; }
 .mrf-in .mrf-draw { stroke-dashoffset: 0; }
@@ -1071,9 +1071,9 @@ const MRF_CSS = `
   gap: 11px;
   color: var(--mrf-text);
   text-decoration: none;
-  font-size: 19px;
-  font-weight: 500;
-  letter-spacing: -0.025em;
+
+
+
   border-radius: 8px;
 }
 .mrf-logo:focus-visible { outline: 2px solid var(--mrf-text); outline-offset: 4px; }
@@ -1081,15 +1081,87 @@ const MRF_CSS = `
 .mrf-mark .mrf-draw { stroke-width: 1.1; }
 .mrf-petals {
   transform-origin: 16px 16px;
-  transition: transform 1100ms cubic-bezier(.16, 1, .3, 1);
+  transition: transform 300ms cubic-bezier(.16, 1, .3, 1);
 }
 .mrf-logo:hover .mrf-petals { transform: rotate(45deg) scale(1.08); }
 .mrf-tag {
   margin: 18px 0 0;
-  font-size: 13px;
-  line-height: 1.55;
+
+
   color: var(--mrf-muted);
   max-width: 30ch;
+}
+.mec-meadow-footer .mrf-grid { grid-template-columns: minmax(0, 1fr); }
+.mec-meadow-footer .mrf-brand {
+  display: grid;
+  grid-template-areas: 'logo marks' 'tagline marks';
+  grid-template-columns: minmax(0, max-content) minmax(0, max-content);
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-sm) clamp(24px, 5vw, 72px);
+  min-width: 0;
+  max-width: none;
+  padding: clamp(16px, 3vw, 32px);
+  color: var(--mrf-text);
+}
+.mec-meadow-footer .mrf-brand > :is(.mrf-logo, .mrf-tag) {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+.mec-meadow-footer .mrf-logo {
+  grid-area: logo;
+  position: relative;
+  justify-self: start;
+  width: min(100%, clamp(172px, 21vw, 289px));
+}
+.mec-meadow-footer .mrf-logo > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.mec-meadow-footer .mec-footer-lockup {
+  width: 100%;
+  height: auto;
+  filter: grayscale(1) invert(1) brightness(1.35);
+}
+.mec-meadow-footer .mrf-tag {
+  grid-area: tagline;
+  margin: 0;
+  color: var(--mrf-muted);
+}
+.mec-footer-institutions {
+  grid-area: marks;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(16px, 3vw, 40px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mec-footer-institutions li {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-sm);
+  min-width: 90px;
+}
+.mec-footer-institutions img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+}
+@media (width < 540px) {
+  .mec-meadow-footer .mrf-brand {
+    grid-template-areas: 'logo' 'tagline' 'marks';
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    row-gap: var(--space-standard);
+    text-align: center;
+  }
+  .mec-meadow-footer .mrf-logo { justify-self: center; }
 }
 .mrf-form {
   position: relative;
@@ -1132,9 +1204,9 @@ const MRF_CSS = `
   padding: 0;
   background: transparent;
   color: var(--mrf-text);
-  font: inherit;
-  font-size: 13px;
-  letter-spacing: -0.005em;
+
+
+
 }
 .mrf-input::placeholder { color: var(--mrf-muted); opacity: 0.75; }
 .mrf-input:disabled { opacity: 1; }
@@ -1175,8 +1247,8 @@ const MRF_CSS = `
   left: 0;
   top: calc(100% + 9px);
   margin: 0;
-  font-size: 12px;
-  line-height: 1.4;
+
+
   color: var(--mrf-muted);
   opacity: 0;
   transform: translateY(-4px);
@@ -1206,9 +1278,9 @@ const MRF_CSS = `
 }
 .mrf-col h3 {
   margin: 0 0 18px;
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+
+
+
   color: var(--mrf-text);
 }
 .mrf-col ul {
@@ -1222,8 +1294,8 @@ const MRF_CSS = `
   position: relative;
   display: inline-flex;
   align-items: center;
-  font-size: 13px;
-  line-height: 1.35;
+
+
   color: var(--mrf-muted);
   text-decoration: none;
   border-radius: 4px;
@@ -1268,7 +1340,7 @@ const MRF_CSS = `
   align-items: center;
   justify-content: space-between;
   gap: 12px 24px;
-  font-size: 12px;
+
   color: var(--mrf-muted);
 }
 .mrf-rule {
@@ -1280,12 +1352,12 @@ const MRF_CSS = `
   background: var(--mrf-line);
   transform: scaleX(0);
   transform-origin: 0 50%;
-  transition: transform 1800ms cubic-bezier(.65, 0, .25, 1) 1500ms;
+  transition: transform 350ms cubic-bezier(.65, 0, .25, 1) 90ms;
 }
 .mrf-in .mrf-rule { transform: none; }
 .mrf-bottom p { margin: 0; }
 .mrf-legal { list-style: none; margin: 0; padding: 0; display: flex; gap: 28px; }
-.mrf-legal .mrf-link { font-size: 12px; }
+.mrf-legal .mrf-link { font-size: var(--type-caption); }
 .mrf-spacer { flex: 1 0 clamp(48px, 9vw, 120px); }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1307,6 +1379,7 @@ export default function MeadowRiseFooter({
   subheading = "Confidential, compassionate support is just one click away.",
   cta = { label: "Contact Support", href: "#" },
   tagline = "Join our community for mindful insights and gentle guidance.",
+  brandDetails,
   newsletter = true,
   placeholder = "Enter your email",
   onSubscribe,
@@ -1552,7 +1625,7 @@ export default function MeadowRiseFooter({
       // The light: a soft sun (or a moon) that drifts toward the pointer.
       const ox = W * ((night ? 0.84 : 0.7) + px * 0.3)
       const oy = H * (night ? 0.1 : 0.14) + py * H * 0.08
-      const dawn = dt < 0 ? 0 : mrfSmooth(0, 1600, dt)
+      const dawn = dt < 0 ? 0 : mrfSmooth(0, 350, dt)
       if (night) {
         for (let i = 0; i < stars.length; i += 4) {
           const tw = reduced ? 0.8 : 0.55 + 0.45 * Math.sin(now * 0.0013 + stars[i + 3])
@@ -1603,7 +1676,7 @@ export default function MeadowRiseFooter({
       for (let i = 0; i < (dt < 0 ? 0 : n); i++) {
         const L = layers[i]
         if (!L) continue
-        const e = dt < 0 ? 0 : mrfEase((dt - 150 - i * 120) / 1700)
+        const e = dt < 0 ? 0 : mrfEase((dt - 30 - i * 25) / 350)
         const rise = (1 - e) * H * (0.2 + 0.07 * i)
         const sy = par * (10 + i * 22)
         const lx = -px * (2 + i * 5)
@@ -1615,7 +1688,7 @@ export default function MeadowRiseFooter({
           const speed = (i === 1 ? 7 : 11) * o.drift
           const off = reduced ? 0 : ((now * speed) / 1000) % bw
           const y = H * specs[i + 1].base - bh * 0.62 + rise * 0.6 + sy
-          ctx.globalAlpha = o.mist * (i === 1 ? 0.9 : 0.65) * (dt < 0 ? 0 : mrfSmooth(900, 2600, dt))
+          ctx.globalAlpha = o.mist * (i === 1 ? 0.9 : 0.65) * (dt < 0 ? 0 : mrfSmooth(180, 550, dt))
           ctx.drawImage(mistC, -off + lx * 1.4, y, bw, bh)
           ctx.drawImage(mistC, bw - off + lx * 1.4, y, bw, bh)
           ctx.globalAlpha = 1
@@ -1656,7 +1729,7 @@ export default function MeadowRiseFooter({
       // Painting carries on off-screen, so the footer is ready by the time it is reached.
       const busy = building < n
       if (busy) work(revealAt.current === null ? 14 : visible ? 8 : 6)
-      if (revealAt.current === null && seenAt !== null && building >= n && (reduced || now - seenAt > 650)) {
+      if (revealAt.current === null && seenAt !== null && building >= n && (reduced || now - seenAt > 60)) {
         revealAt.current = reduced ? -1e9 : now
         setInView(true)
       }
@@ -1677,7 +1750,7 @@ export default function MeadowRiseFooter({
         root.style.setProperty("--mrf-k", k.toFixed(4))
       }
       const easing = Math.abs((live ? tx : 0) - px) > 0.001 || Math.abs((live ? ty : 0) - py) > 0.001 || Math.abs(kT - k) > 0.001
-      const intro = (revealAt.current === null && seenAt !== null) || (revealAt.current !== null && now - revealAt.current < 3000)
+      const intro = (revealAt.current === null && seenAt !== null) || (revealAt.current !== null && now - revealAt.current < 700)
       const ambient = !reduced && ((o.mist > 0 && o.drift > 0) || night)
       if (busy || intro || easing || now - last > 33) {
         draw(now)
@@ -1725,7 +1798,7 @@ export default function MeadowRiseFooter({
         if (e.isIntersecting && e.intersectionRatio >= 0.12 && seenAt === null) seenAt = performance.now()
         if (visible) wake()
       },
-      { threshold: [0, 0.12, 0.3] },
+      { rootMargin: "240px 0px", threshold: [0, 0.12, 0.3] },
     )
     io.observe(root)
     wake()
@@ -1884,15 +1957,13 @@ export default function MeadowRiseFooter({
                   {tagline}
                 </p>
               ) : null}
+              {brandDetails}
               {newsletter ? (
                 <form className="mrf-form mrf-r" style={{ "--d": 1500 } as React.CSSProperties} data-state={formState} onSubmit={submit} noValidate>
                   <label className="mrf-sr" htmlFor={inputId}>
                     Email address
                   </label>
-                  <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
-                    <rect x="3.5" y="5.5" width="17" height="13" rx="2.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
-                    <path d="M4.5 7.5l7.5 5.5 7.5-5.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-                  </svg>
+                  <Mail data-icon-size="small" aria-hidden="true" />
                   <input
                     id={inputId}
                     className="mrf-input"
@@ -1915,12 +1986,8 @@ export default function MeadowRiseFooter({
                   <button className="mrf-send" type="submit" aria-label={formState === "done" ? "Subscribed" : "Subscribe"}>
                     <Arrow className="mrf-a1" />
                     <Arrow className="mrf-a2" />
-                    <svg className="mrf-spin" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
-                      <path d="M8 2.2a5.8 5.8 0 1 1-5.6 4.3" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-                    </svg>
-                    <svg className="mrf-check" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
-                      <path d="M3.5 8.4l3 3 6-6.6" pathLength={1} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
+                    <LoaderCircle className="mrf-spin" data-icon-size="small" aria-hidden="true" />
+                    <Check className="mrf-check" data-icon-size="small" aria-hidden="true" />
                   </button>
                   <p id={inputId + "-msg"} className="mrf-msg" data-show={message ? "true" : "false"} aria-live="polite">
                     {message}
@@ -1932,7 +1999,7 @@ export default function MeadowRiseFooter({
             <nav className="mrf-cols" aria-label="Footer">
               {columns.map((col, ci) => (
                 <div className="mrf-col" key={col.title + ci}>
-                  <h3 className="mrf-r" style={{ "--d": 1300 + ci * 90 } as React.CSSProperties}>
+                  <h3 className="mrf-r type-h6" style={{ "--d": 1300 + ci * 90 } as React.CSSProperties}>
                     {col.title}
                   </h3>
                   <ul>
@@ -1949,7 +2016,7 @@ export default function MeadowRiseFooter({
               {socials.length ? (
                 <div className="mrf-col">
                   {socialTitle ? (
-                    <h3 className="mrf-r" style={{ "--d": 1300 + columns.length * 90 } as React.CSSProperties}>
+                    <h3 className="mrf-r type-h6" style={{ "--d": 1300 + columns.length * 90 } as React.CSSProperties}>
                       {socialTitle}
                     </h3>
                   ) : null}

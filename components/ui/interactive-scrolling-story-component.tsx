@@ -51,7 +51,7 @@ export function ScrollingFeatureShowcase({ applyHref = "/contact-us?interest=Adm
     };
   }, []);
   return (
-    <section ref={sectionRef} className="scrolling-feature-showcase relative h-[400svh] bg-background font-sans" aria-label="The MEC learning journey">
+    <section ref={sectionRef} className="scrolling-feature-showcase relative h-[400svh] bg-background" aria-label="The MEC learning journey">
       <div className="sticky top-0 h-svh min-h-[680px] w-full overflow-hidden transition-colors duration-700" style={{ backgroundColor: colors[activeIndex] }}>
         <div className="mx-auto grid h-full w-full max-w-[1600px] md:grid-cols-2">
           <div className="relative flex flex-col justify-center border-border px-[var(--mec-page-gutter)] py-24 md:border-r">
@@ -63,15 +63,15 @@ export function ScrollingFeatureShowcase({ applyHref = "/contact-us?interest=Adm
             <div className="relative h-[300px] w-full md:h-[320px]">
               {slides.map((slide, index) => (
                 <div key={slide.title} className={`absolute inset-0 flex flex-col justify-end transition-all duration-700 ${index === activeIndex ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-10 opacity-0"}`} aria-hidden={index !== activeIndex}>
-                  <p className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">{slide.eyebrow}</p>
-                  <h2 className="scrolling-feature-showcase__title max-w-2xl text-5xl font-semibold leading-[0.95] tracking-[-0.055em] text-foreground md:text-7xl">{slide.title.split(" ").slice(0, -2).join(" ")} <em>{slide.title.split(" ").slice(-2).join(" ")}</em></h2>
-                  <p className="mt-7 max-w-xl text-base leading-relaxed text-muted-foreground md:text-xl">{slide.description}</p>
+                  <p className="mb-5 uppercase text-muted-foreground">{slide.eyebrow}</p>
+                  <h2 className="scrolling-feature-showcase__title max-w-2xl text-foreground">{slide.title.split(" ").slice(0, -2).join(" ")} <em>{slide.title.split(" ").slice(-2).join(" ")}</em></h2>
+                  <p className="mt-7 max-w-xl text-muted-foreground">{slide.description}</p>
                 </div>
               ))}
             </div>
             <div className="mt-4 flex flex-wrap gap-3">
-              <a href={sitePath(applyHref)} className="journey-original-primary inline-flex min-h-14 items-center justify-center gap-4 rounded-md border px-7 text-sm font-semibold transition">Apply Now <ArrowRight className="size-5" /></a>
-              <a href={sitePath(brochureHref)} className="journey-original-secondary inline-flex min-h-14 items-center justify-center gap-3 rounded-md border border-border bg-card px-7 text-sm font-semibold transition hover:bg-accent"><Download className="size-5" /> Download Brochure</a>
+              <a href={sitePath(applyHref)} className="journey-original-primary inline-flex min-h-14 items-center justify-center gap-4 rounded-md border px-7 transition">Apply Now <ArrowRight className="size-5" /></a>
+              <a href={sitePath(brochureHref)} className="journey-original-secondary inline-flex min-h-14 items-center justify-center gap-3 rounded-md border border-border bg-card px-7 transition hover:bg-accent"><Download className="size-5" /> Download Brochure</a>
             </div>
           </div>
           <div className="relative hidden md:block" style={{ backgroundImage: "linear-gradient(to right,rgba(0,0,0,.1) 1px,transparent 1px),linear-gradient(to bottom,rgba(0,0,0,.1) 1px,transparent 1px)", backgroundSize: "3.5rem 3.5rem" }} aria-hidden="true" />
