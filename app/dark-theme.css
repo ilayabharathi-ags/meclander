@@ -152,3 +152,32 @@ html { scrollbar-color: var(--mec-muted-text) var(--mec-background); }
 .mec-landing main > section:not(.first-hero, .tlc) {
   background-color: var(--mec-background);
 }
+
+/* Use a one-pixel inset outline so card dimensions and grid gaps stay intact. */
+.mec-landing {
+  --mec-card-line: #dfe5d8;
+}
+
+.mec-landing :is(
+  [data-slot="card"], .rounded-2xl.bg-card, .rounded-3xl.bg-card,
+  .tile, .step, .apply-card, .enquiry-panel, .lime-panel,
+  .cl-club-tile, .cl-festival-card, .cl-testimonial-quote, .cl-testimonial-video,
+  .home-awards-card, .mec-admissions-cta-panel, .mec-ai-story-panel, .mec-funding-panel,
+  .mec-journey-card, .mec-career-outcome-card, .mec-path-card, .mec-loan-card,
+  .mentor-session-card, .program-card, .program-curriculum-panel,
+  .program-entrepreneurship-panel, .program-profile-panel, .sprint-card,
+  .stacking-card-surface:not(:has(.mec-journey-card)), .startup-explore-card, .startup-idea-card,
+  .study-destination-card, .study-profile-card, .skill-logo-badge,
+  .ai-home-features > article, .ai-first-section article, .career-next-step-section > div
+):not(:focus-visible) {
+  outline: 1px solid var(--mec-card-line);
+  outline-offset: -1px;
+}
+
+.mec-landing :is(.company-showcase-grid, .placement-skills) {
+  background: var(--mec-card-line);
+}
+
+.mec-landing .home-faq-section {
+  --mec-card-line: #626c60;
+}

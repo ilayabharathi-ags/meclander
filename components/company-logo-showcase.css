@@ -36,7 +36,7 @@
   transform: rotate(-2deg);
 }
 .company-showcase-grid {
-  --company-grid-line: rgb(255 255 255 / 24%);
+  --company-grid-line: var(--mec-card-line);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1px;
@@ -74,8 +74,8 @@
     left: -7px;
     width: 13px;
     height: 13px;
-    background: linear-gradient(#767676, #767676) center / 1px 100% no-repeat,
-      linear-gradient(#767676, #767676) center / 100% 1px no-repeat;
+    background: linear-gradient(var(--company-grid-line), var(--company-grid-line)) center / 1px 100% no-repeat,
+      linear-gradient(var(--company-grid-line), var(--company-grid-line)) center / 100% 1px no-repeat;
     pointer-events: none;
   }
 }
@@ -233,4 +233,9 @@
 }
 .company-showcase-logo img:is([alt="LinkedIn"], [alt="Red Hat"], [alt="Autodesk"], [alt="ServiceNow"], [alt="HPE"], [alt="VMware"], [alt="PayPal"]) {
   filter: drop-shadow(0 0 1px rgb(255 255 255 / 90%));
+}
+
+.placement-skills {
+  outline: 1px solid var(--mec-card-line);
+  outline-offset: -1px;
 }
