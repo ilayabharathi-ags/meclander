@@ -1,0 +1,60 @@
+:root {
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-compact: 12px;
+  --space-standard: 16px;
+  --space-medium: 24px;
+  --space-large: 32px;
+  --space-xl: 48px;
+  --space-component: 64px;
+  --space-section: 96px;
+  --space-major: 120px;
+  --content-width: 1440px;
+  --mec-page-gutter: 64px;
+  --section-padding: 96px;
+  --card-padding: 32px;
+  --grid-gap: 24px;
+  --type-hero: 88px;
+  --type-section: 64px;
+  --type-subheading: 32px;
+  --type-card: 24px;
+  --type-description: 18px;
+  --type-body: 16px;
+  --type-small: 14px;
+  --type-eyebrow: 12px;
+}
+@media (width < 1440px) {
+  :root { --mec-page-gutter: 40px; }
+}
+@media (width < 1024px) {
+  :root {
+    --mec-page-gutter: 24px;
+    --section-padding: 64px;
+    --card-padding: 24px;
+    --type-hero: 64px;
+    --type-section: 48px;
+    --type-subheading: 28px;
+    --type-card: 22px;
+    --type-description: 16px;
+  }
+}
+@media (width < 600px) {
+  :root {
+    --mec-page-gutter: 20px;
+    --section-padding: 48px;
+    --card-padding: 20px;
+    --grid-gap: 16px;
+    --type-hero: 44px;
+    --type-section: 36px;
+    --type-subheading: 24px;
+    --type-card: 20px;
+    --type-body: 14px;
+    --type-small: 12px;
+    --type-eyebrow: 11px;
+  }
+}
+.mec-container {
+  width: min(var(--content-width), calc(100% - 2 * var(--mec-page-gutter)));
+  margin-inline: auto;
+}
+.mec-section { padding-block: var(--section-padding); }

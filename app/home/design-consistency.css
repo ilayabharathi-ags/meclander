@@ -3,8 +3,8 @@
   --home-ink: var(--mec-text);
   --home-muted: var(--mec-secondary-text);
   --home-highlight: var(--lime);
-  --home-heading-size: clamp(40px, 6vw, 88px);
-  --home-section-gap: clamp(64px, 7vw, 96px);
+  --home-heading-size: var(--type-section);
+  --home-section-gap: var(--section-padding);
   --home-section-inset: calc(var(--home-section-gap) / 2);
   font-family: Arial, Helvetica, sans-serif;
 }
@@ -34,11 +34,11 @@
   line-height: 1.5;
   letter-spacing: .18em;
   margin-top: 0;
-  margin-bottom: 20px;
+  margin-bottom: var(--space-standard);
 }
 .mec-home-page :is(.home-section-description, .home-intro-description) {
   font-family: inherit;
-  font-size: 18px;
+  font-size: var(--type-description);
   font-weight: 400;
   line-height: 1.7;
   letter-spacing: normal;
@@ -124,7 +124,7 @@
 
 /* Give both logo grids the same breathing room below their introductions. */
 .mec-home-page .company-showcase > .home-section-description {
-  margin-bottom: clamp(48px, 6.25vw, 88px);
+  margin-bottom: var(--space-xl);
 }
 
 
@@ -151,7 +151,7 @@
 }
 
 .mec-home-page > .career-next-step-section {
-  background-image: linear-gradient(to bottom, var(--home-dark) 0 52%, #fff 52% 100%);
+  background: transparent;
 }
 
 .mec-home-page > .first-hero ~ section:has(~ .career-next-step-section) {
@@ -198,7 +198,7 @@
   }
 
   & .mec-difference-table tbody :is(td, th) {
-    background: var(--mec-card);
+    background: transparent;
     color: var(--home-ink);
   }
 
@@ -280,17 +280,17 @@
 }
 
 .mec-home-page > section.home-faq-section {
-  color-scheme: light;
-  --home-ink: #171c16;
-  --home-muted: #525b50;
+  color-scheme: dark;
+  --home-ink: #f5f5f2;
+  --home-muted: #b0b5aa;
   --foreground: var(--home-ink);
   --muted-foreground: var(--home-muted);
-  --mec-background: #fff;
+  --mec-background: #0c0d0b;
   --mec-text: var(--home-ink);
   background: var(--mec-background);
   color: var(--home-ink);
   min-height: 100svh;
-  padding-block: clamp(64px, 7vw, 144px);
+  padding-block: var(--section-padding);
 }
 
 .mec-home-page .home-faq-section .home-heading-highlight { color: var(--home-ink); }
@@ -318,4 +318,8 @@
   color: var(--home-muted);
   font-size: clamp(1rem, 1.2vw, 1.125rem);
   line-height: 1.6;
+}
+
+.mec-home-page .mec-admissions-cta .mec-admissions-cta-copy :is(h2, .mec-admissions-cta-accent, .home-section-description) {
+  color: var(--mec-text);
 }

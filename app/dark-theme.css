@@ -3,7 +3,7 @@
   --mec-background: #0c0d0b;
   --mec-secondary: var(--mec-background);
   --mec-card: var(--mec-background);
-  --mec-elevated: #252a20;
+  --mec-elevated: var(--mec-background);
   --mec-text: #f5f5f2;
   --mec-secondary-text: #b0b5aa;
   --mec-muted-text: #858d80;
@@ -189,3 +189,31 @@ html { scrollbar-color: var(--mec-muted-text) var(--mec-background); }
 .mec-landing [data-slot="separator"] {
   background-color: var(--mec-card-line);
 }
+
+/* Content surfaces share the page background. Media and interactive controls retain their own styling. */
+.mec-landing main :is(
+  section, [data-slot="card"], .tile, .step, .apply-card, .enquiry-panel,
+  .lime-panel, .page-cta, .cl-club-tile, .cl-festival-card,
+  .cl-testimonial-quote, .cl-testimonial-video, .cl-visit-main,
+  .mec-admissions-cta-panel, .mec-funding-panel, .mec-ai-story-panel,
+  .mec-journey-card, .mec-career-outcome-card, .mec-path-card,
+  .mec-loan-card, .mentor-session-card, .program-card,
+  .program-curriculum-panel, .program-entrepreneurship-panel,
+  .program-profile-panel, .sprint-card, .sprint-finale,
+  .startup-explore-card, .startup-idea-card, .startup-mindset-note,
+  .study-destination-card, .study-profile-card, .study-closing,
+  .home-awards-card, .home-awards-card-media, .award-badge,
+  .ai-home-features article, .career-next-step-section > div
+) {
+  background-color: transparent;
+  background-image: none;
+}
+.mec-landing main :is(
+  .lime-panel, .page-cta, .cl-visit-main, .mec-funding-panel,
+  .mec-admissions-cta-copy, .sprint-finale, .startup-idea-card,
+  .startup-mindset-note, .study-closing, .award-badge,
+  .career-next-step-section
+) :is(h2, h3, p, strong, .eyebrow, .mec-admissions-cta-accent) {
+  color: var(--mec-text);
+}
+.mec-landing .career-next-step-section > div { color: var(--mec-text); }
