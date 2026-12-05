@@ -7,7 +7,7 @@ import { Component as AwardStamp } from "@/components/ui/stamp";
 
 export default function AdmissionsAward() {
   return (
-    <section className="w-full bg-white px-[var(--mec-page-gutter)] py-20 text-neutral-950 lg:py-40" aria-labelledby="mec-award-title">
+    <section className="w-full bg-card px-[var(--mec-page-gutter)] py-20 text-foreground lg:py-40" aria-labelledby="mec-award-title">
       <div className="mx-auto w-full overflow-hidden rounded-3xl">
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
           <div className="flex flex-col justify-center gap-4 p-6 md:p-10">
@@ -18,7 +18,7 @@ export default function AdmissionsAward() {
               <h2 id="mec-award-title" className="max-w-lg text-left text-5xl font-normal tracking-tighter md:text-7xl">
                 Build what&apos;s next with AI.
               </h2>
-              <p className="max-w-md text-left text-xl leading-relaxed tracking-tight text-neutral-600">
+              <p className="max-w-md text-left text-xl leading-relaxed tracking-tight text-muted-foreground">
                 MEC shifts engineering education away from passive theory and toward projects, industry context and demonstrable outcomes.
               </p>
             </div>
@@ -26,7 +26,7 @@ export default function AdmissionsAward() {
               <Button size="lg" className="h-11 gap-4 px-8" variant="outline" nativeButton={false} render={<a href="#contact" aria-label="Talk to admissions" />}>
                 Talk to admissions <PhoneCall className="size-4" />
               </Button>
-              <Button size="lg" className="h-11 gap-4 bg-[var(--lime)] px-8 text-neutral-950 hover:bg-[#b9f02c]" nativeButton={false} render={<a href="https://wa.me/917002080020" aria-label="Enquire now" />}>
+              <Button size="lg" className="h-11 gap-4 bg-[var(--lime)] px-8 text-primary-foreground hover:bg-primary/90" nativeButton={false} render={<a href="https://wa.me/917002080020" aria-label="Enquire now" />}>
                 Enquire now <MoveRight className="size-4" />
               </Button>
             </div>

@@ -62,12 +62,12 @@ export default function TableSubscriptions() {
 
   return (
     <div className="mx-auto w-full max-w-[820px] text-left">
-      <fieldset className="mb-5 flex min-w-0 gap-1 overflow-x-auto border-b border-neutral-200 sm:gap-5">
+      <fieldset className="mb-5 flex min-w-0 gap-1 overflow-x-auto border-b border-border sm:gap-5">
         <legend className="sr-only">Filter activities by type</legend>
         {modes.map((mode) => (
           <button key={mode} type="button" aria-pressed={activeMode === mode}
             onClick={() => setActiveMode(mode)}
-            className={`min-h-12 shrink-0 border-b-2 px-2 py-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-neutral-950 sm:px-3 ${activeMode === mode ? "border-neutral-950 text-neutral-950" : "border-transparent text-neutral-500 hover:border-neutral-300 hover:text-neutral-950"}`}
+            className={`min-h-12 shrink-0 border-b-2 px-2 py-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-neutral-950 sm:px-3 ${activeMode === mode ? "border-neutral-950 text-foreground" : "border-transparent text-muted-foreground hover:border-border hover:text-foreground"}`}
           >
             {mode}
           </button>
@@ -75,18 +75,18 @@ export default function TableSubscriptions() {
       </fieldset>
       <ol className="m-0 grid list-none gap-3 p-0" aria-label="Activities">
         {filteredActivities.map((item, index) => (
-          <li key={item.activity} className="flex gap-4 rounded-2xl border border-neutral-200 bg-white p-5 transition-colors hover:border-neutral-300 hover:bg-neutral-50 sm:gap-5 sm:p-6">
-            <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-neutral-100 text-xs font-semibold tabular-nums text-neutral-500">
+          <li key={item.activity} className="flex gap-4 rounded-2xl border border-border bg-card p-5 transition-colors hover:border-border hover:bg-secondary sm:gap-5 sm:p-6">
+            <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-secondary text-xs font-semibold tabular-nums text-muted-foreground">
               {String(index + 1).padStart(2, "0")}
             </span>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                <h3 className="text-base font-semibold tracking-tight text-neutral-950">{item.activity}</h3>
-                <span className={`inline-flex whitespace-nowrap rounded-full px-3 py-1 text-xs font-medium ${durationColors[item.duration] ?? "bg-neutral-100 text-neutral-800"}`}>
+                <h3 className="text-base font-semibold tracking-tight text-foreground">{item.activity}</h3>
+                <span className={`inline-flex whitespace-nowrap rounded-full px-3 py-1 text-xs font-medium ${durationColors[item.duration] ?? "bg-secondary text-foreground"}`}>
                   {item.duration}
                 </span>
               </div>
-              <p className="mt-2 text-sm leading-relaxed text-neutral-500">{item.description}</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.description}</p>
             </div>
           </li>
         ))}

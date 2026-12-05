@@ -48,7 +48,7 @@ export function FAQSection() {
   const baseId = useId();
 
   return (
-    <section className="home-faq-section flex min-h-screen w-full items-center bg-white px-4 py-24">
+    <section className="home-faq-section flex min-h-screen w-full items-center bg-card px-4 py-24">
       <div className="mx-auto w-full max-w-4xl">
         <motion.div
           initial={{ opacity: 0, y: 30 }}

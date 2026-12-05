@@ -1,11 +1,11 @@
-.startup-mindset{padding:88px var(--mec-page-gutter) 64px;background:#fff;color:#172016;overflow:hidden}
+.startup-mindset{padding:88px var(--mec-page-gutter) 64px;background:var(--mec-background);color:var(--mec-text);overflow:hidden}
 .startup-mindset-heading{text-align:center;max-width:850px;margin:0 auto 56px}
 .startup-mindset-kicker{font-size:11px;font-weight:650;letter-spacing:.16em;color:#637345;margin:0 0 22px}
 .mec-interior .startup-mindset h2{font-size:clamp(46px,6vw,92px);font-weight:650;letter-spacing:-.06em;line-height:1.02;margin:0 0 26px}
 .startup-mindset h2>span{position:relative;display:inline-block;background:linear-gradient(transparent 70%,var(--lime) 70%,var(--lime) 96%,transparent 96%)}
 .startup-mindset h2 em{font-family:Georgia,serif;font-weight:400}
 .startup-mindset h2 svg{position:absolute;width:42px;height:42px;right:-52px;top:0;color:#e98155;transform:rotate(12deg)}
-.startup-mindset-description{font-size:clamp(15px,1.4vw,19px);line-height:1.7;color:#68715f;max-width:650px;margin:0 auto}
+.startup-mindset-description{font-size:clamp(15px,1.4vw,19px);line-height:1.7;color:var(--mec-secondary-text);max-width:650px;margin:0 auto}
 .startup-mindset-actions{display:flex;justify-content:center;gap:12px;margin-top:28px}
 .startup-mindset-actions a{display:flex;align-items:center;justify-content:center;gap:24px;padding:16px 24px;border:1px solid #dce2d3;border-radius:999px;font-size:14px;font-weight:600}
 .startup-mindset-actions a:first-child{background:#1c2617;color:#fff;border-color:#1c2617}.startup-mindset-actions a:last-child{background:var(--lime);border-color:var(--lime)}

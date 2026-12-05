@@ -103,11 +103,11 @@ const indianTeamMembers = [
 
 export default function LearnFromIndustry() {
   return (
-    <section id="learn-from-industry" aria-labelledby="industry-heading" className="flex min-h-svh scroll-mt-24 flex-col justify-center overflow-hidden bg-white px-[var(--mec-page-gutter)] py-12 text-neutral-950 md:py-16">
+    <section id="learn-from-industry" aria-labelledby="industry-heading" className="flex min-h-svh scroll-mt-24 flex-col justify-center overflow-hidden bg-card px-[var(--mec-page-gutter)] py-12 text-foreground md:py-16">
       <div className="mx-auto mb-14 max-w-4xl text-center">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-neutral-600">Industry perspective</p>
+        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">Industry perspective</p>
         <h2 id="industry-heading" className="text-4xl font-semibold tracking-[-0.04em] md:text-6xl">Learn from the <em className="font-normal">Industry</em></h2>
-        <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-neutral-600 md:text-lg">
+        <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-muted-foreground md:text-lg">
           Bring real-world thinking into your learning. Explore how ideas become products, how teams solve problems and what it takes to build with purpose.
         </p>
       </div>
@@ -116,11 +116,11 @@ export default function LearnFromIndustry() {
         {[teamMembers, indianTeamMembers].map((members, rowIndex) => (
           <div key={rowIndex} className="industry-marquee-group">
         {members.map((member) => (
-          <article key={`${rowIndex}-${member.name}`} className="group relative h-[460px] w-[320px] shrink-0 snap-start overflow-hidden rounded-2xl bg-neutral-100 shadow-sm ring-1 ring-black/5">
+          <article key={`${rowIndex}-${member.name}`} className="group relative h-[460px] w-[320px] shrink-0 snap-start overflow-hidden rounded-2xl bg-secondary shadow-sm ring-1 ring-black/5">
             <img src={member.image} alt={member.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]" />
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/90 via-black/55 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 flex items-center gap-3.5 px-4 pb-4">
-              <div className="flex size-11 shrink-0 items-center justify-center rounded-[0.7rem] bg-white p-2 shadow-md ring-1 ring-black/5">
+              <div className="flex size-11 shrink-0 items-center justify-center rounded-[0.7rem] bg-card p-2 shadow-md ring-1 ring-black/5">
                 <img src={placementLogos[member.logoIndex].src} alt={`${placementLogos[member.logoIndex].name} logo`} loading="lazy" className="h-full w-full object-contain" />
               </div>
               <div className="min-w-0 leading-tight">

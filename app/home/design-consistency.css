@@ -1,7 +1,7 @@
 /* Home-only type and spacing tokens. Keep component layouts and motion independent. */
 .mec-home-page {
-  --home-ink: #172014;
-  --home-muted: #747b6e;
+  --home-ink: var(--mec-text);
+  --home-muted: var(--mec-secondary-text);
   --home-highlight: var(--lime);
   --home-heading-size: clamp(40px, 6vw, 88px);
   --home-section-gap: clamp(64px, 7vw, 96px);
@@ -145,3 +145,159 @@
     object-fit: cover;
   }
 }
+
+/* The hero and FAQ sit outside the dark run of homepage sections. */
+.mec-home-page {
+  --home-dark: var(--mec-background);
+}
+
+.mec-home-page > .career-next-step-section {
+  background: linear-gradient(to bottom, var(--home-dark) 72%, #fff 72%);
+}
+
+.mec-home-page > .first-hero ~ section:has(~ .career-next-step-section) {
+  --muted-foreground: var(--home-muted);
+  --primary: var(--lime);
+  background: var(--home-dark) !important;
+  color: var(--home-ink) !important;
+
+  & :is(.home-section-label, .home-section-description,
+    .home-intro-description, .mec-career-eyebrow, .mec-career-opening-description,
+    .mec-bootcamps-badge, .admissions-cta-content p, .ai-home-redesign header > p,
+    .mec-difference-intro, p.text-neutral-600:where(#placement-program *)) {
+    color: var(--home-muted);
+  }
+
+  & :is(.mec-career-opening-copy h2, .mec-career-opening-copy h2 span,
+    .program-table-name, .mec-difference-closing strong, .mec-difference-closing svg) {
+    color: var(--home-ink);
+  }
+
+  & :is(.home-heading-highlight, .stats-home-highlight, .awards-heading em,
+    .company-showcase h3 em, .mec-difference-heading h2 em, .program-stack-header h2 em,
+    .mec-stacking-journey > header em, .mentor-home-highlight, .ai-home-redesign h2 span,
+    .mec-career-opening-copy h2 span) {
+    color: var(--lime);
+  }
+
+  & :is(.home-heading-highlight, .stats-home-highlight, .awards-heading em,
+    .company-showcase h3 em, .mec-difference-heading h2 em, .program-stack-header h2 em,
+    .mec-stacking-journey > header em, .mentor-home-highlight, .ai-home-redesign h2 span)::after {
+    background: transparent;
+  }
+
+  & .mec-admissions-cta-copy .home-heading-highlight {
+    color: #172014;
+  }
+
+  &#placement-program p.text-muted-foreground {
+    color: var(--home-muted);
+  }
+
+  & .mec-difference-table :is(td, th) {
+    border-color: var(--mec-border);
+  }
+
+  & .mec-difference-table tbody :is(td, th) {
+    background: var(--mec-card);
+    color: var(--home-ink);
+  }
+
+  & .mec-difference-table thead th:first-child {
+    color: var(--home-muted);
+  }
+}
+
+.mec-home-page > #placement-program:has(~ .career-next-step-section)
+  .text-muted-foreground {
+  color: var(--home-muted);
+
+  & .mec-bootcamps-intro > p {
+    color: var(--home-muted);
+  }
+
+  & :is(.mec-journey-card, .mentor-session-card) {
+    background: var(--mec-card);
+    border-color: var(--mec-border);
+    color: var(--home-ink);
+  }
+
+  & :is(.mec-journey-card-stage, .mec-journey-card-description, .mec-journey-card-stats dt),
+  &#mentor-sessions .mentor-session-card p {
+    color: var(--home-muted);
+  }
+
+  &#mentor-sessions .mentor-session-card h3 {
+    color: var(--home-ink);
+  }
+
+  & .mentor-session-card .bg-gradient-to-r {
+    background: linear-gradient(to right, var(--mec-card), color-mix(in srgb, var(--mec-card) 35%, transparent), transparent);
+  }
+
+  &#student-testimonials h2 {
+    color: var(--home-ink);
+  }
+
+  &#student-testimonials [aria-hidden="true"].border-border {
+    background: var(--mec-card);
+    border-color: var(--mec-border);
+  }
+
+  &#student-testimonials [aria-hidden="true"].border-border .absolute.inset-0:not(img) {
+    display: none;
+  }
+
+  &#student-testimonials [aria-hidden="true"].border-border :is(.text-foreground, .text-muted-foreground) {
+    color: var(--home-muted);
+  }
+}
+
+
+.mec-home-page :is(.home-section-label, .home-section-description, .home-faq-section header p) {
+  color: var(--home-muted);
+}
+.mec-home-page .home-section-label:where(.first-hero *) {
+  color: var(--mec-secondary-text);
+}
+
+/* Neutral surfaces frame the homepage journey and outcomes media. */
+.mec-home-page .mec-stacking-journey .mec-journey-card {
+  background-color: var(--home-dark);
+  border-color: rgb(255 255 255 / 35%);
+}
+
+.mec-home-page .mec-career-outcomes .mec-career-outcome-card {
+  border: 1px solid rgb(255 255 255 / 35%);
+}
+
+.mec-home-page .mec-career-outcomes :is(.mec-career-outcome-control, .mec-career-outcome-label) {
+  background: #171717;
+  color: #fff;
+  border: 1px solid rgb(255 255 255 / 65%);
+}
+
+.mec-home-page .mec-stacking-journey .mec-journey-card h3 em {
+  color: var(--lime);
+}
+
+.mec-home-page .mec-stacking-journey .mec-journey-card h3 em::after {
+  background: transparent;
+}
+
+.mec-home-page > .career-next-step-section + .home-faq-section {
+  color-scheme: light;
+  --home-ink: #171c16;
+  --home-muted: #525b50;
+  --foreground: var(--home-ink);
+  --muted-foreground: var(--home-muted);
+  --mec-background: #fff;
+  --mec-text: var(--home-ink);
+  --mec-elevated: #edf0ea;
+  --card-bg: #f5f7f3;
+  background: #fff;
+  color: var(--home-ink);
+}
+.mec-home-page .home-faq-section .home-heading-highlight { color: var(--home-ink); }
+.mec-home-page .home-faq-section .home-heading-highlight::after { background: var(--lime); }
+.mec-home-page .home-faq-section button:focus-visible { --tw-ring-color: var(--home-ink); }

@@ -10,7 +10,7 @@
 }
 .company-showcase h3 {
   margin: 0 0 32px;
-  color: #172014;
+  color: var(--mec-text);
   font-size: clamp(55px, 7.25vw, 106px);
   font-weight: 500;
   line-height: 1.13;
@@ -36,7 +36,7 @@
   transform: rotate(-2deg);
 }
 .company-showcase-grid {
-  --company-grid-line: #dedfdb;
+  --company-grid-line: rgb(255 255 255 / 24%);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1px;
@@ -52,7 +52,7 @@
   min-width: 0;
   min-height: 86px;
   padding: 14px clamp(12px, 3vw, 48px);
-  background: #fff;
+  background: var(--mec-background);
 }
 .company-showcase-logo img {
   display: block;
@@ -61,17 +61,11 @@
   max-height: 52px;
   object-fit: contain;
 }
-@media (width < 700px) {
-  .company-showcase-logo:is(:nth-child(4n + 1), :nth-child(4n)) { background: #f7f7f6; }
-}
 @media (width >= 700px) {
   .company-showcase { width: 84%; }
   .company-showcase-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .company-showcase-logo { min-height: clamp(110px, 11vw, 152px); padding-inline: clamp(12px, 2vw, 32px); }
   .company-showcase-logo img { max-width: min(100%, 141px); max-height: 62px; }
-  .company-showcase-logo:is(:nth-child(12n + 1), :nth-child(12n + 3), :nth-child(12n + 5), :nth-child(12n + 8), :nth-child(12n + 10), :nth-child(12n + 12)) {
-    background: #f7f7f6;
-  }
   .company-showcase-logo:nth-child(n + 7):not(:nth-child(6n + 1))::before {
     content: "";
     position: absolute;
@@ -80,8 +74,8 @@
     left: -7px;
     width: 13px;
     height: 13px;
-    background: linear-gradient(#172014, #172014) center / 1px 100% no-repeat,
-      linear-gradient(#172014, #172014) center / 100% 1px no-repeat;
+    background: linear-gradient(#767676, #767676) center / 1px 100% no-repeat,
+      linear-gradient(#767676, #767676) center / 100% 1px no-repeat;
     pointer-events: none;
   }
 }
@@ -95,7 +89,7 @@
   grid-template-areas: "copy" "logos";
   gap: 24px;
   align-items: center;
-  background: #fff;
+  background: var(--mec-background);
 }
 .skills-showcase .skills-showcase-copy {
   grid-area: copy;
@@ -149,7 +143,7 @@
   flex: none;
   place-items: center;
   border-radius: 12px;
-  background: white;
+  background: var(--mec-background);
   box-shadow: 0 2px 5px #1720140d;
 }
 .skill-logo-badge > svg {
@@ -166,7 +160,7 @@
   padding: 10px 8px;
 }
 .skill-logo-name {
-  color: #172014;
+  color: var(--mec-text);
   font: 400 .875rem / 1.25 Arial, Helvetica, sans-serif;
   text-align: center;
 }
@@ -196,11 +190,11 @@
   place-items: center;
   border: 1px solid #cdd4c8;
   border-radius: 50%;
-  background: #fff;
-  color: #172014;
+  background: var(--mec-background);
+  color: var(--mec-text);
   cursor: pointer;
 }
-.skill-logo-controls button:hover { background: #eef4e7; }
+.skill-logo-controls button:hover { background: var(--mec-hover); }
 .skill-logo-controls button:focus-visible { outline: 2px solid #527500; outline-offset: 2px; }
 
 .placement-skills {
@@ -208,7 +202,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1px;
   overflow: hidden;
-  background: #edf0eb;
+  background: var(--mec-border);
 }
 .placement-skill {
   display: flex;
@@ -219,8 +213,8 @@
   justify-content: center;
   gap: 8px;
   padding: 8px 4px;
-  background: #fff;
-  color: #172014;
+  background: var(--mec-background);
+  color: var(--mec-text);
   font-size: .8125rem;
   line-height: 1.2;
   text-align: center;
@@ -232,4 +226,11 @@
 
 @media (width >= 1024px) {
   .placement-skills { height: 100%; grid-auto-rows: minmax(0, 1fr); }
+}
+
+.company-showcase-logo img[alt="GitHub"] {
+  filter: brightness(0) invert(1);
+}
+.company-showcase-logo img:is([alt="LinkedIn"], [alt="Red Hat"], [alt="Autodesk"], [alt="ServiceNow"], [alt="HPE"], [alt="VMware"], [alt="PayPal"]) {
+  filter: drop-shadow(0 0 1px rgb(255 255 255 / 90%));
 }

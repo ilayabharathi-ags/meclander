@@ -151,8 +151,8 @@ export function CoverFlowCarousel({
     <section
       className={`relative w-full min-h-[760px] flex items-center justify-center overflow-hidden py-12 ${className}`}
       style={{
-        backgroundColor: "#ffffff",
-        color: "#111111",
+        backgroundColor: "var(--mec-background)",
+        color: "var(--mec-text)",
         fontFamily: "inherit",
       }}
       aria-label={sectionLabel || "Featured carousel"}
@@ -167,10 +167,10 @@ export function CoverFlowCarousel({
       onTouchEnd={handleTouchEnd}
     >
       <div className="relative w-full mx-auto px-[var(--mec-page-gutter)] z-10 flex flex-col items-center">
-        <header className="mx-auto mb-16 max-w-3xl text-center text-[#11110f]">
-          {sectionLabel && <p className="mb-4 text-xs font-black uppercase tracking-[.18em] text-[#668000]">{sectionLabel}</p>}
+        <header className="mx-auto mb-16 max-w-3xl text-center text-foreground">
+          {sectionLabel && <p className="mb-4 text-xs font-black uppercase tracking-[.18em] text-primary">{sectionLabel}</p>}
           <h2 className="text-5xl font-black leading-[.95] tracking-[-.055em] sm:text-7xl">We don&apos;t<br /><span className="home-heading-highlight">just talk.</span></h2>
-          <p className="home-intro-description mx-auto mt-6 max-w-2xl text-lg leading-8 text-black/55">MEC shifts engineering education away from passive theory and toward projects, industry context and demonstrable outcomes.</p>
+          <p className="home-intro-description mx-auto mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">MEC shifts engineering education away from passive theory and toward projects, industry context and demonstrable outcomes.</p>
         </header>
 
         <div className="relative w-full" style={{ containerType: "inline-size" }}>

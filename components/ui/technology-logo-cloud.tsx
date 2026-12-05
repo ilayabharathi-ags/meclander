@@ -26,7 +26,7 @@ export function TechnologyLogoCloud({ className, ...props }: React.ComponentProp
       {additionalLogos.map(({ name, Icon, color }) => (
         <div key={name} className="flex min-h-28 min-w-0 items-center justify-center gap-2 px-3 py-8">
           <Icon aria-hidden="true" className="size-6 shrink-0" style={{ color }} />
-          <span className="text-sm font-semibold leading-tight text-neutral-950">{name}</span>
+          <span className="text-sm font-semibold leading-tight text-foreground">{name}</span>
         </div>
       ))}
     </div>

@@ -23,7 +23,7 @@ export default function TopicPage({ content, hero, closingSection, exploreSectio
     <PageShell>
       {hero ?? <section className="page-wrap split">
         <div>
-          <a className="mb-6 inline-flex text-sm font-semibold text-neutral-600 hover:text-neutral-950" href={sitePath("/programs")}>← All programs</a>
+          <a className="mb-6 inline-flex text-sm font-semibold text-muted-foreground hover:text-foreground" href={sitePath("/programs")}>← All programs</a>
           <p className="eyebrow">{content.label}</p>
           <h1>{content.heading}<br /><span className="muted">{content.accent}</span></h1>
           <p className="lead">{content.intro}</p>
@@ -36,7 +36,7 @@ export default function TopicPage({ content, hero, closingSection, exploreSectio
         <h2>{content.sectionTitle}</h2>
         <div className="cards">
           {content.cards.map((item, index) => (
-            <article className="tile" key={item.title} style={{ background: ['#f5f6f0', '#f2f6ff', '#fff7e4'][index % 3] }}>
+            <article className="tile" key={item.title} style={{ background: ['var(--mec-card)', 'var(--mec-elevated)', 'var(--mec-card)'][index % 3] }}>
               <span className="tag">0{index + 1} / Focus area</span>
               <h3>{item.title}</h3><p>{item.body}</p>
             </article>

@@ -8,24 +8,24 @@
 .program-section-nav{position:sticky;top:72px;z-index:20;border-block:1px solid var(--program-line);background:rgba(255,255,255,.94);backdrop-filter:blur(14px)}
 .program-section-nav>div{display:flex;gap:clamp(18px,3vw,42px);width:100%;padding:0 var(--mec-page-gutter);overflow-x:auto;scrollbar-width:none}
 .program-section-nav>div::-webkit-scrollbar{display:none}
-.program-section-nav a{display:inline-flex;min-height:54px;align-items:center;white-space:nowrap;color:#53574f;font-size:13px;font-weight:650;text-decoration:none}
-.program-section-nav a:hover{color:#111}
+.program-section-nav a{display:inline-flex;min-height:54px;align-items:center;white-space:nowrap;color:var(--mec-text);font-size:13px;font-weight:650;text-decoration:none}
+.program-section-nav a:hover{color:var(--mec-text)}
 .program-anchor-section{scroll-margin-top:148px}
-.program-curriculum-panel{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,7vw,100px);padding:clamp(28px,5vw,64px);border-radius:28px;background:#f0f6e7}
+.program-curriculum-panel{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,7vw,100px);padding:clamp(28px,5vw,64px);border-radius:28px;background:var(--mec-card)}
 .program-curriculum-panel h2,.program-entrepreneurship-panel h2,.program-profile-panel h2{margin-bottom:18px}
-.program-curriculum-panel>div>p:last-child,.program-entrepreneurship-panel>div>p,.program-profile-panel>div>p{max-width:580px;margin:0;color:#596052;font-size:16px;line-height:1.7}
+.program-curriculum-panel>div>p:last-child,.program-entrepreneurship-panel>div>p,.program-profile-panel>div>p{max-width:580px;margin:0;color:var(--mec-secondary-text);font-size:16px;line-height:1.7}
 .program-curriculum-panel ul{display:grid;align-content:center;gap:0;margin:0;padding:0;list-style:none}
 .program-curriculum-panel li{display:flex;gap:14px;align-items:center;padding:18px 0;border-bottom:1px solid #d5dfc8;font-size:16px;font-weight:600}
 .program-curriculum-panel li:first-child{border-top:1px solid #d5dfc8}
 .program-curriculum-panel li span{color:#648d1d}
 .program-info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:30px}
-.program-info-grid article{min-height:210px;padding:30px;border:1px solid var(--program-line);border-radius:20px;background:#fff}
+.program-info-grid article{min-height:210px;padding:30px;border:1px solid var(--program-line);border-radius:20px;background:var(--mec-card)}
 .program-info-grid .tag{display:block;margin-bottom:24px;color:#63714e}
 .program-info-grid h3{margin:0 0 12px;font-size:23px;font-weight:650;letter-spacing:-.03em}
 .program-info-grid p{max-width:480px;margin:0;color:var(--program-muted);font-size:15px;line-height:1.7}
 .program-contact-button{margin-top:22px;gap:12px}
 .program-detail-page .steps{margin-top:34px}
-.program-note{margin:22px 0 0;color:#74786f;font-size:13px;line-height:1.6}
+.program-note{margin:22px 0 0;color:var(--mec-secondary-text);font-size:13px;line-height:1.6}
 .program-entrepreneurship-panel{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:32px;padding:clamp(28px,5vw,64px);border-radius:28px;background:#151a14;color:#fff}
 .program-entrepreneurship-panel .eyebrow{color:var(--lime)}
 .program-entrepreneurship-panel h2{margin-bottom:0;color:#fff}
@@ -34,14 +34,14 @@
 .program-entrepreneurship-panel a:hover{text-decoration:underline;text-underline-offset:5px}
 .program-career-list{border-top:1px solid var(--program-line)}
 .program-career-list>div{display:grid;grid-template-columns:55px 1fr 30px;align-items:center;gap:16px;min-height:82px;border-bottom:1px solid var(--program-line)}
-.program-career-list>div>span:first-child{color:#777d70;font-size:12px;font-weight:700;letter-spacing:.12em}
+.program-career-list>div>span:first-child{color:var(--mec-secondary-text);font-size:12px;font-weight:700;letter-spacing:.12em}
 .program-career-list h3{margin:0;font-size:clamp(18px,2vw,24px);font-weight:550;letter-spacing:-.025em}
 .program-career-list>div>span:last-child{color:#668d21;text-align:right}
 .program-text-link{display:inline-flex;gap:9px;margin-top:24px}
-.program-profile-panel{display:grid;grid-template-columns:1.1fr .9fr;gap:28px 8vw;padding:clamp(28px,5vw,64px);border:1px solid var(--program-line);border-radius:28px;background:#f8f9f6}
+.program-profile-panel{display:grid;grid-template-columns:1.1fr .9fr;gap:28px 8vw;padding:clamp(28px,5vw,64px);border:1px solid var(--program-line);border-radius:28px;background:var(--mec-card)}
 .program-profile-panel .program-note{grid-column:1/-1;margin:0}
 .program-interest-list{display:flex;align-content:center;align-items:center;justify-content:flex-start;gap:10px;flex-wrap:wrap}
-.program-interest-list span{padding:11px 15px;border:1px solid #dce2d4;border-radius:999px;background:white;color:#3f4938;font-size:13px;font-weight:600}
+.program-interest-list span{padding:11px 15px;border:1px solid #dce2d4;border-radius:999px;background:var(--mec-background);color:var(--mec-text);font-size:13px;font-weight:600}
 @media(max-width:760px){.program-detail-page .program-detail-hero{padding-top:38px}.program-curriculum-panel,.program-entrepreneurship-panel,.program-profile-panel{grid-template-columns:1fr}.program-info-grid{grid-template-columns:1fr}.program-info-grid article{min-height:0}.program-profile-panel .program-note{grid-column:auto}.program-section-nav{top:64px}.program-section-nav a{min-height:48px;font-size:12px}}
 @media(max-width:520px){.program-detail-actions{align-items:flex-start;flex-direction:column;gap:18px}.program-detail-actions>a:last-child{padding-left:2px}.program-career-list>div{grid-template-columns:36px 1fr 20px;gap:10px;min-height:72px}.program-curriculum-panel li{font-size:14px}}
 .mec-interior .home-faq-section h2 {

@@ -1,6 +1,7 @@
 import { sitePath } from '@/lib/site-path';
 import type { Metadata } from 'next';
 import './globals.css';
+import './dark-theme.css';
 import { Header1 } from '@/components/ui/header';
 import Footer4 from '@/components/ui/footer-section-4';
 import { MessageCircle, Phone } from 'lucide-react';
@@ -32,7 +33,7 @@ export default function RootLayout({
       '--mec-og-image': `url(${sitePath('/og.png')})`,
     } as React.CSSProperties}>
       <body>
-        <div className="mec-landing min-h-screen bg-white">
+        <div className="mec-landing min-h-screen bg-background text-foreground">
           <Header1 />
           {children}
           <Footer4 />

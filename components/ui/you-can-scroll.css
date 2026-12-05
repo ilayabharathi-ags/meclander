@@ -1,6 +1,6 @@
 .mec-can-scroll {
-  background: #fff;
-  color: #172014;
+  background:var(--mec-background);
+  color:var(--mec-text);
   padding: 100px var(--mec-page-gutter) 120px;
   font-family: Arial, Helvetica, sans-serif;
 }

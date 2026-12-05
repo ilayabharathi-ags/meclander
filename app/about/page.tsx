@@ -35,7 +35,7 @@ export default function AboutPage() {
     </section>
 
     </div></div>
-    <section id="about-logo-cloud" aria-labelledby="about-logo-cloud-heading" className="overflow-hidden bg-white px-[var(--mec-page-gutter)] py-16 md:py-20">
+    <section id="about-logo-cloud" aria-labelledby="about-logo-cloud-heading" className="overflow-hidden bg-background px-[var(--mec-page-gutter)] py-16 md:py-20">
       <div className="relative mx-auto max-w-6xl">
         <TeamSectionHeading id="about-logo-cloud-heading" description="Companies shaping technology." />
         <TechnologyLogoCloud />

@@ -62,7 +62,7 @@ const jobs: Job[] = [
 
 export default function AboutJobListings() {
   return <div className="w-full max-w-2xl">
-    <p className="mb-4 text-xs uppercase tracking-widest text-neutral-500">Sample opportunities</p>
+    <p className="mb-4 text-xs uppercase tracking-widest text-muted-foreground">Sample opportunities</p>
     <JobListingComponent jobs={jobs} />
   </div>;
 }

@@ -1,6 +1,6 @@
 .mec-career-paths {
   padding: 96px var(--mec-page-gutter);
-  background: #fff;
+  background:var(--mec-background);
   scroll-margin-top: 110px;
 }
 .mec-career-explorer {
@@ -25,8 +25,8 @@
   padding: 24px;
   border: 1px solid #e5e7e1;
   border-radius: 16px;
-  background: #f7f8f5;
-  color: #363c32;
+  background:var(--mec-card);
+  color:var(--mec-text);
   text-align: left;
   font-size: clamp(18px, 1.4vw, 22px);
   font-weight: 600;
@@ -51,21 +51,21 @@
   min-height: 500px;
   border-radius: 24px;
   background: #edf5dd;
-  color: #192318;
+  color:var(--mec-text);
 }
 .mec-career-detail-copy { position: relative; z-index: 2; padding: 44px; }
-.mec-career-label { margin: 0 0 32px; font-size: 12px; font-weight: 600; line-height: 1.5; letter-spacing: .14em; text-transform: uppercase; color: #57624f; }
+.mec-career-label { margin: 0 0 32px; font-size: 12px; font-weight: 600; line-height: 1.5; letter-spacing: .14em; text-transform: uppercase; color:var(--mec-secondary-text); }
 .mec-career-detail h3 { margin: 0 0 22px; font-size: clamp(30px, 3.2vw, 48px); line-height: 1.06; letter-spacing: -.045em; font-weight: 600; overflow-wrap: anywhere; }
-.mec-career-description { max-width: 380px; margin: 0; font-size: 17px; line-height: 1.6; color: #596352; }
+.mec-career-description { max-width: 380px; margin: 0; font-size: 17px; line-height: 1.6; color:var(--mec-secondary-text); }
 .mec-career-detail-number { position: absolute; bottom: 22px; left: 40px; font-size: 96px; line-height: 1; letter-spacing: -.08em; opacity: .12; }
 .mec-career-detail-art { position: absolute; bottom: 0; right: 0; width: 48%; height: 210px; }
 .mec-career-detail-art img { width: 100%; height: 100%; object-fit: contain; object-position: bottom right; }
 .mec-career-detail--leadership { background: #f5ecdf; }
-.mec-career-detail--software { background: #e7eff5; }
-.mec-career-detail--study { background: #eeebf8; }
+.mec-career-detail--software { background:var(--mec-card); }
+.mec-career-detail--study { background:var(--mec-card); }
 .mec-career-detail--leadership .mec-career-detail-art { right: 24px; width: 34%; }
 @media (hover: hover) {
-  .mec-career-choice:not([aria-pressed="true"]):hover { background: #ecf0e6; }
+  .mec-career-choice:not([aria-pressed="true"]):hover { background:var(--mec-card); }
 }
 @media (max-width: 900px) {
   .mec-career-explorer { grid-template-columns: minmax(0, 1fr); gap: 20px; }
@@ -93,7 +93,7 @@
   max-width: 768px;
   margin: 0 auto 56px;
   text-align: center;
-  color: #0a0a0a;
+  color:var(--mec-text);
 }
 .mec-career-eyebrow {
   margin: 0 0 12px;
@@ -102,7 +102,7 @@
   line-height: 16px;
   letter-spacing: .18em;
   text-transform: uppercase;
-  color: #525252;
+  color:var(--mec-text);
 }
 .mec-career-heading h2 {
   margin: 0;
@@ -116,7 +116,7 @@
   margin: 20px auto 0;
   font-size: 16px;
   line-height: 1.625;
-  color: #525252;
+  color:var(--mec-text);
 }
 @media (min-width: 768px) {
   .mec-career-heading h2 { font-size: 60px; }
@@ -137,7 +137,7 @@
   display: flex;
   flex-direction: column;
   padding: clamp(24px, 4vh, 44px) var(--mec-page-gutter) 20px;
-  background: #fff;
+  background:var(--mec-background);
 }
 .mec-career-viewport .mec-career-heading { flex: none; margin-bottom: clamp(20px, 3vh, 40px); }
 .mec-career-viewport .mec-career-explorer { flex: 1; min-height: 0; width: 100%; }
@@ -150,7 +150,7 @@
 .mec-career-scroll-hint {
   flex: none;
   margin: 16px auto 0;
-  color: #687161;
+  color:var(--mec-secondary-text);
   font-size: 12px;
   line-height: 18px;
   text-align: center;
@@ -272,7 +272,7 @@
   font-weight: 500;
   backdrop-filter: blur(8px);
 }
-.mec-career-pills li:first-child { background: #d5fa8c; border-color: #d5fa8c; color: #1b2817; }
+.mec-career-pills li:first-child { background: #d5fa8c; border-color: #d5fa8c; color:var(--mec-text); }
 .mec-career-film-copy > .mec-career-salary-note {
   margin: 12px 0 0;
   max-width: 600px;
@@ -357,7 +357,7 @@
   border-color: #d9f6ac;
 }
 .mec-career-pills li:first-child > span { color: #435333; }
-.mec-career-pills li:first-child > strong { color: #1b2817; font-weight: 600; }
+.mec-career-pills li:first-child > strong { color:var(--mec-text); font-weight: 600; }
 @media (max-width: 600px) {
   .mec-career-film-copy h3,
   .mec-career-film--panel .mec-career-film-copy h3 { font-size: 28px; }
@@ -428,7 +428,7 @@
   border: 0;
   border-radius: 50%;
   background: rgb(255 255 255 / 90%);
-  color: #090909;
+  color:var(--mec-text);
   backdrop-filter: blur(2px);
   transition: background .2s ease, transform .2s ease;
 }
@@ -472,7 +472,7 @@
   height: 96px;
   border-radius: 50%;
   background: rgb(255 255 255 / 90%);
-  color: #090909;
+  color:var(--mec-text);
   backdrop-filter: blur(2px);
 }
 .mec-career-film-copy, .mec-career-film-chapters { position: relative; z-index: 2; }

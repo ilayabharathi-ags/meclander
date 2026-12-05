@@ -46,7 +46,7 @@ const teamMembers = [
 
 export default function TeamPortraits() {
   return (
-    <section id="team-portraits" aria-label="Team portrait design preview" className="relative w-full overflow-hidden bg-white py-12 md:py-24 dark:bg-background">
+    <section id="team-portraits" aria-label="Team portrait design preview" className="relative w-full overflow-hidden bg-background py-12 md:py-24">
       <div>
         <svg
           className="absolute right-0 bottom-0 text-neutral-200 dark:text-neutral-800"

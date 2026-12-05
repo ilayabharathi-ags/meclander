@@ -299,3 +299,10 @@
     margin-top: 16px;
   }
 }
+
+/* The homepage header sits on the light hero and uses light navigation pills. */
+.mec-landing .mec-header:has(+ .mec-home-page .first-hero-stage) .mec-header-brand,
+.mec-landing .mec-header:has(+ .mec-home-page .first-hero-stage)
+  :is(.mec-nav-link, .mec-nav-trigger, .mec-menu-button, .mec-call-link) {
+  color: var(--mec-button-text) !important;
+}

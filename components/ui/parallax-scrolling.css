@@ -4,7 +4,7 @@
 .mec-parallax-title h1{margin:0;font-size:clamp(70px,13vw,230px);font-weight:700;letter-spacing:-.065em;line-height:1;white-space:nowrap;color:#fff;text-shadow:0 2px 30px #0003}
 .mec-parallax-fade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#0003,#0002 50%,#0006);pointer-events:none}
 .mec-campus-video-toggle{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;border:0;background:transparent;cursor:pointer}
-.mec-campus-play-disc{display:flex;align-items:center;justify-content:center;width:96px;height:96px;border-radius:50%;background:rgba(255,255,255,.9);color:#0a0a0a;transition:transform .2s}
+.mec-campus-play-disc{display:flex;align-items:center;justify-content:center;width:96px;height:96px;border-radius:50%;background:rgba(255,255,255,.9);color:var(--mec-text);transition:transform .2s}
 .mec-campus-play-disc:hover{transform:scale(1.05)}
 .mec-campus-play-disc svg{width:32px;height:32px;margin-left:4px;fill:currentColor}
 .mec-campus-video-toggle:focus-visible{outline:2px solid white;outline-offset:-4px}

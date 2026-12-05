@@ -20,7 +20,7 @@ export default function ProgramsPage() {
       <p className="eyebrow">Our program stack / 06 pathways</p>
       <h2>Choose what you want to build.</h2>
       <div className="cards">
-        {programs.map((program, index) => <article className="tile" key={program.slug} style={{ background: ['#f5f6f0', '#f2f6ff', '#fff7e4'][index % 3] }}>
+        {programs.map((program, index) => <article className="tile" key={program.slug} style={{ background: ['var(--mec-card)', 'var(--mec-elevated)', 'var(--mec-card)'][index % 3] }}>
           <span className="tag">0{index + 1} / {program.degree}</span>
           <h3>{program.title}</h3>
           <p>{program.intro}</p>

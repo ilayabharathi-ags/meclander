@@ -25,7 +25,7 @@ const thirdColumn = testimonials.slice(6, 9);
 
 export function TestimonialsSection() {
   return (
-    <section className="home-testimonials-section relative min-h-screen bg-white py-24">
+    <section className="home-testimonials-section relative min-h-screen bg-card py-24">
       <div className="mx-auto max-w-5xl">
         <div className="mx-auto flex max-w-5xl flex-col items-center justify-center gap-4">
           <p className="home-section-label">Testimonials</p>

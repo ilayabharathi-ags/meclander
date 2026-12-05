@@ -94,12 +94,12 @@ export default function Testimonial3({
     <section
       id={isSample ? "about-testimonials" : "student-testimonials"}
       aria-labelledby={isSample ? "testimonial-heading" : "student-testimonials-heading"}
-      className={cn("w-full bg-white flex flex-col items-center justify-center overflow-hidden", isSample ? "py-20" : "py-20 lg:py-28")}
-      style={{ "--color-primary": isSample ? "#003AF9" : "var(--lime)" } as React.CSSProperties}
+      className={cn("w-full bg-card flex flex-col items-center justify-center overflow-hidden", isSample ? "py-20" : "py-20 lg:py-28")}
+      style={{ "--color-primary": "var(--mec-accent)" } as React.CSSProperties}
     >
       <div className="text-center mb-12 space-y-2">
-        {isSample && <p className="mb-4 text-xs uppercase tracking-[0.2em] text-neutral-500">Sample testimonials</p>}
-        <h2 id={isSample ? "testimonial-heading" : "student-testimonials-heading"} className={cn("text-4xl md:text-5xl font-bold tracking-tight text-neutral-900 dark:text-white", !isSample && "lg:text-6xl xl:text-7xl")}>
+        {isSample && <p className="mb-4 text-xs uppercase tracking-[0.2em] text-muted-foreground">Sample testimonials</p>}
+        <h2 id={isSample ? "testimonial-heading" : "student-testimonials-heading"} className={cn("text-4xl md:text-5xl font-bold tracking-tight text-foreground dark:text-white", !isSample && "lg:text-6xl xl:text-7xl")}>
           {isSample ? <>Trusted By The<br />Best People</> : <>What our<br />students say</>}
         </h2>
       </div>
@@ -114,7 +114,7 @@ export default function Testimonial3({
                 {/* Outer cards join the row on wide screens. */}
                 {isSample && index > 0 && (
                   <div className={cn("hidden w-3 relative shrink-0", visibleItems.length === 5 && (index === 1 || index === 4) ? "xl:block" : "md:block")}>
-                    <div className="absolute inset-0 bg-[repeating-linear-gradient(315deg,currentColor_0,currentColor_1px,transparent_0,transparent_50%)] bg-[length:10px_10px] text-neutral-300 dark:text-neutral-700 opacity-50 h-full w-full" />
+                    <div className="absolute inset-0 bg-[repeating-linear-gradient(315deg,currentColor_0,currentColor_1px,transparent_0,transparent_50%)] bg-[length:10px_10px] text-neutral-300 dark:text-muted-foreground opacity-50 h-full w-full" />
                   </div>
                 )}
 
@@ -130,16 +130,16 @@ export default function Testimonial3({
                     "relative flex flex-col justify-between border p-6 2xl:p-8 min-h-[360px] w-full md:w-0 md:flex-1 min-w-0 shrink-0 rounded-none overflow-hidden",
                     !isSample && "md:min-h-[380px] lg:p-9 xl:min-h-[400px]",
                     isCenter
-                      ? cn("bg-(--color-primary) border-(--color-primary) z-20", isSample ? "text-white" : "text-[#172014]")
-                      : cn("hidden bg-white dark:bg-neutral-950 border-neutral-300 dark:border-neutral-800 text-neutral-600 dark:text-neutral-300 z-0", Math.abs(item.offset) === 2 ? "xl:flex" : "md:flex"),
+                      ? cn("bg-(--color-primary) border-(--color-primary) z-20", "text-primary-foreground")
+                      : cn("hidden bg-card dark:bg-neutral-950 border-border dark:border-neutral-800 text-muted-foreground dark:text-neutral-300 z-0", Math.abs(item.offset) === 2 ? "xl:flex" : "md:flex"),
                   )}
                 >
                   {/* Overlay for side divs */}
                   {!isCenter && item.offset < 0 && (
-                    <div className="absolute inset-0 bg-gradient-to-r from-white/90 via-white/40 to-transparent dark:from-black/90 dark:via-black/40 dark:to-transparent z-10 pointer-events-none transition-all duration-300" />
+                    <div className="absolute inset-0 bg-gradient-to-r from-card/90 via-card/40 to-transparent dark:from-black/90 dark:via-black/40 dark:to-transparent z-10 pointer-events-none transition-all duration-300" />
                   )}
                   {!isCenter && item.offset > 0 && (
-                    <div className="absolute inset-0 bg-gradient-to-l from-white/90 via-white/40 to-transparent dark:from-black/90 dark:via-black/40 dark:to-transparent z-10 pointer-events-none transition-all duration-300" />
+                    <div className="absolute inset-0 bg-gradient-to-l from-card/90 via-card/40 to-transparent dark:from-black/90 dark:via-black/40 dark:to-transparent z-10 pointer-events-none transition-all duration-300" />
                   )}
 
                   <div
@@ -153,7 +153,7 @@ export default function Testimonial3({
                   </div>
 
                   {item.description && (
-                    <p className={cn("mb-8 max-w-sm text-base leading-relaxed lg:text-lg", isCenter ? (isSample ? "text-blue-100" : "text-[#38462f]") : "text-neutral-600")}>
+                    <p className={cn("mb-8 max-w-sm text-base leading-relaxed lg:text-lg", isCenter ? "text-primary-foreground" : "text-muted-foreground")}>
                       {item.description}
                     </p>
                   )}
@@ -187,7 +187,7 @@ export default function Testimonial3({
                           "font-bold text-lg",
                           isCenter
                             ? "text-inherit"
-                            : "text-neutral-900 dark:text-white",
+                            : "text-foreground dark:text-white",
                         )}
                       >
                         {item.name}
@@ -195,7 +195,7 @@ export default function Testimonial3({
                       <span
                         className={cn(
                           "text-sm",
-                          isCenter ? (isSample ? "text-blue-100" : "text-[#38462f]") : "text-neutral-500",
+                          isCenter ? "text-primary-foreground" : "text-muted-foreground",
                         )}
                       >
                         {item.role}
@@ -218,7 +218,7 @@ export default function Testimonial3({
           type="button"
           onKeyDown={handleKeyDown}
           onClick={handlePrev}
-          className="group p-2 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+          className="group p-2 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 hover:bg-secondary dark:hover:bg-neutral-800 transition-colors"
           aria-label="Previous testimonial"
         >
           <ArrowLeft className="w-6 h-6 text-neutral-400 dark:text-neutral-400 group-hover:text-(--color-primary) transition-colors" />
@@ -227,7 +227,7 @@ export default function Testimonial3({
           type="button"
           onKeyDown={handleKeyDown}
           onClick={handleNext}
-          className="group p-2 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
+          className="group p-2 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 hover:bg-secondary dark:hover:bg-neutral-800 transition-colors"
           aria-label="Next testimonial"
         >
           <ArrowRight className="w-6 h-6 text-neutral-400 dark:text-neutral-400 group-hover:text-(--color-primary) transition-colors" />

@@ -2,10 +2,10 @@
   position: relative;
   overflow: hidden;
   padding: clamp(72px, 9vw, 132px) var(--mec-page-gutter);
-  background-color: #fff;
+  background-color:var(--mec-background);
   background-image: linear-gradient(rgba(5, 0, 64, .055) 1px, transparent 1px), linear-gradient(90deg, rgba(5, 0, 64, .055) 1px, transparent 1px);
   background-size: 32px 32px;
-  color: #11110f;
+  color:var(--mec-text);
 }
 
 .program-kpi__inner {
@@ -40,7 +40,7 @@
 .program-kpi__description {
   max-width: 650px;
   margin: 20px auto 0;
-  color: #5f625a;
+  color:var(--mec-secondary-text);
   font-size: clamp(16px, 1.5vw, 20px);
   line-height: 1.55;
 }
@@ -86,20 +86,20 @@
 
 .program-kpi__card p {
   margin: 8px 0 0;
-  color: #666960;
+  color:var(--mec-secondary-text);
   font-size: 14px;
   line-height: 1.5;
 }
 
-.program-kpi__card--lime { border-color: #d4ec9c; background: #f4f9e9; }
+.program-kpi__card--lime { border-color: #d4ec9c; background:var(--mec-card); }
 .program-kpi__card--lime .program-kpi__icon { color: #60811d; }
-.program-kpi__card--blue { border-color: #c8ddf6; background: #f1f6fc; }
+.program-kpi__card--blue { border-color: #c8ddf6; background:var(--mec-card); }
 .program-kpi__card--blue .program-kpi__icon { color: #3974bb; }
-.program-kpi__card--violet { border-color: #ddd0f6; background: #f7f3fc; }
+.program-kpi__card--violet { border-color: #ddd0f6; background:var(--mec-card); }
 .program-kpi__card--violet .program-kpi__icon { color: #8158bb; }
-.program-kpi__card--orange { border-color: #f2d1aa; background: #fff8ef; }
+.program-kpi__card--orange { border-color: #f2d1aa; background:var(--mec-card); }
 .program-kpi__card--orange .program-kpi__icon { color: #c46a1a; }
-.program-kpi__card--rose { border-color: #f2c9ce; background: #fff4f4; }
+.program-kpi__card--rose { border-color: #f2c9ce; background:var(--mec-card); }
 .program-kpi__card--rose .program-kpi__icon { color: #c84b59; }
 .program-kpi__card--dark { border-color: #22251f; background: #191c17; color: #fff; }
 .program-kpi__card--dark .program-kpi__icon { color: var(--lime); }
@@ -111,7 +111,7 @@
   justify-content: space-between;
   gap: 20px;
   margin-top: 24px;
-  color: #777a72;
+  color:var(--mec-secondary-text);
   font-size: 12px;
 }
 
@@ -119,7 +119,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #171917;
+  color:var(--mec-text);
   font-size: 14px;
   font-weight: 700;
 }

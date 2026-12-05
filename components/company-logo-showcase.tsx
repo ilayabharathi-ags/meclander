@@ -14,7 +14,7 @@ import { VscAzure } from 'react-icons/vsc';
 import logoSizes from './company-logo-sizes.json';
 import './company-logo-showcase.css';
 
-const companyLogos = [["Google","google.svg"],["Microsoft","microsoft-on-white.svg"],["Amazon","amazon-on-white.svg"],["Meta","meta.svg"],["Adobe","adobe.webp"],["Intel","intel.webp"],["Salesforce","salesforce.webp"],["Cisco","cisco.webp"],["Oracle","oracle.webp"],["Atlassian","atlassian.webp"],["PayPal","paypal.webp"],["LinkedIn","linkedin.webp"],["Dell","dell.png"],["SAP","sap.webp"],["Qualcomm","qualcomm.webp"],["VMware","vmware.webp"],["Red Hat","redhat.webp"],["Siemens","siemens.webp"],
+const companyLogos = [["Google","google.svg"],["Microsoft","microsoft.svg"],["Amazon","amazon.svg"],["Meta","meta.svg"],["Adobe","adobe.webp"],["Intel","intel.webp"],["Salesforce","salesforce.webp"],["Cisco","cisco.webp"],["Oracle","oracle.webp"],["Atlassian","atlassian.webp"],["PayPal","paypal.webp"],["LinkedIn","linkedin.webp"],["Dell","dell.png"],["SAP","sap.webp"],["Qualcomm","qualcomm.webp"],["VMware","vmware.webp"],["Red Hat","redhat.webp"],["Siemens","siemens.webp"],
   ["IBM","ibm.svg"],["GitHub","github.svg"],["Autodesk","autodesk.svg"],["Figma","figma.svg"],
   ["ServiceNow","service-now.webp"],["HPE","hpe.webp"],
 ];

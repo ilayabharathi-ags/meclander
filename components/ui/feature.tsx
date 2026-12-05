@@ -23,14 +23,14 @@ function Feature({ showAverageOffer = true, logoPanel }: { showAverageOffer?: bo
     }
   };
   return (
-    <section id="placement-program" className="w-full scroll-mt-24 bg-white px-[var(--mec-page-gutter)] py-20 text-neutral-950 lg:py-40" aria-labelledby="platform-feature-heading">
+    <section id="placement-program" className="w-full scroll-mt-24 bg-card px-[var(--mec-page-gutter)] py-20 text-foreground lg:py-40" aria-labelledby="platform-feature-heading">
       <div className={`grid grid-cols-1 items-start gap-8 lg:grid-cols-3 ${showAverageOffer || logoPanel ? "" : "lg:items-end"}`}>
         <div className="flex flex-col gap-5">
           <div className="flex flex-col gap-4">
             <div><Badge variant="outline" className="h-auto px-3 py-1">Admissions 2026</Badge></div>
             <div className="flex flex-col gap-4">
               <h2 id="platform-feature-heading" className="max-w-lg text-left text-5xl font-normal tracking-tighter md:text-7xl">Placement<br /><span className="home-heading-highlight">Program</span></h2>
-              <p className="max-w-md text-left text-xl leading-relaxed tracking-tight text-neutral-600">
+              <p className="max-w-md text-left text-xl leading-relaxed tracking-tight text-muted-foreground">
                 MEC shifts engineering education away from passive theory and toward projects, industry context and demonstrable outcomes.
               </p>
             </div>
@@ -47,8 +47,8 @@ function Feature({ showAverageOffer = true, logoPanel }: { showAverageOffer?: bo
             ))}
           </ul>
           {showAverageOffer ? (
-            <p className="mt-3 flex w-full flex-wrap items-baseline justify-center gap-x-2 rounded-2xl bg-[#f1ffd3] px-4 py-6 text-center text-xl text-neutral-600">
-              Average <strong className="text-4xl font-semibold tracking-tight text-neutral-950">₹8 LPA*</strong> offer
+            <p className="mt-3 flex w-full flex-wrap items-baseline justify-center gap-x-2 rounded-2xl bg-card px-4 py-6 text-center text-xl text-muted-foreground">
+              Average <strong className="text-4xl font-semibold tracking-tight text-foreground">₹8 LPA*</strong> offer
             </p>
           ) : (
             <dl aria-label="Placement statistics" className="mt-2 grid grid-cols-2 gap-2 sm:gap-3">
@@ -58,9 +58,9 @@ function Feature({ showAverageOffer = true, logoPanel }: { showAverageOffer?: bo
                 { label: "Highest offer", value: "₹24 LPA" },
                 { label: "Placement rate", value: "92%" },
               ].map(({ label, value }) => (
-                <div key={label} className="flex min-w-0 flex-col-reverse justify-end gap-2 rounded-2xl border border-[#dce9c6] bg-[#f1ffd3] px-3 py-4 sm:px-4">
-                  <dt className="text-sm leading-snug text-[#4b5746]">{label}</dt>
-                  <dd className="text-2xl font-semibold leading-tight tracking-tight tabular-nums text-[#172014] sm:text-3xl">{value}</dd>
+                <div key={label} className="flex min-w-0 flex-col-reverse justify-end gap-2 rounded-2xl border border-border bg-card px-3 py-4 sm:px-4">
+                  <dt className="text-sm leading-snug text-muted-foreground">{label}</dt>
+                  <dd className="text-2xl font-semibold leading-tight tracking-tight tabular-nums text-primary sm:text-3xl">{value}</dd>
                 </div>
               ))}
             </dl>
@@ -109,14 +109,14 @@ function Feature({ showAverageOffer = true, logoPanel }: { showAverageOffer?: bo
           )}
         </div>
         <div className={logoPanel ? "min-w-0 lg:self-stretch" : "min-w-0"}>
-        {logoPanel ?? <ul className="grid min-w-0 grid-cols-3 gap-px overflow-hidden rounded-2xl bg-neutral-100" aria-label="Placement program company logos">
+        {logoPanel ?? <ul className="grid min-w-0 grid-cols-3 gap-px overflow-hidden rounded-2xl bg-secondary" aria-label="Placement program company logos">
           {placementLogos.slice(0, 21).map((logo, index) => (
             <li key={logo.src} className={`flex justify-center bg-white px-4 ${index < 3 ? "h-[66px] items-start pb-5" : "h-24 items-center py-5"}`}>
               <img src={logo.src} alt={logo.name} loading="lazy" className="h-9 w-24 max-w-full object-contain" />
             </li>
           ))}
-          <li className="col-span-3 flex h-24 items-center justify-center gap-2 bg-white text-neutral-600">
-            <span className="text-2xl font-semibold tracking-tight text-neutral-950">100+</span>
+          <li className="col-span-3 flex h-24 items-center justify-center gap-2 bg-card text-muted-foreground">
+            <span className="text-2xl font-semibold tracking-tight text-foreground">100+</span>
             <span className="text-sm">companies hiring</span>
           </li>
         </ul>}

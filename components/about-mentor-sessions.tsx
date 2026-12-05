@@ -11,22 +11,22 @@ const sessions = [
 
 export default function AboutMentorSessions() {
   return (
-    <section id="mentor-sessions" aria-labelledby="mentor-sessions-heading" className="relative isolate overflow-hidden bg-white px-[var(--mec-page-gutter)] py-20 text-neutral-950 md:py-28">
+    <section id="mentor-sessions" aria-labelledby="mentor-sessions-heading" className="relative isolate overflow-hidden bg-card px-[var(--mec-page-gutter)] py-20 text-foreground md:py-28">
       <header className="mx-auto mb-12 max-w-4xl text-center md:mb-16">
         <p className="home-section-label">Technology verticals</p><h2 id="mentor-sessions-heading" className="mentor-home-heading">Technology Vertical<br /><em className="mentor-home-highlight">learning.</em></h2>
-        <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-neutral-600 md:text-lg">A fresh perspective on what you build. Explore ideas, get feedback and connect classroom learning with practical challenges.</p>
+        <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">A fresh perspective on what you build. Explore ideas, get feedback and connect classroom learning with practical challenges.</p>
       </header>
       <div className="mx-auto grid max-w-[1600px] gap-5 md:grid-cols-2 xl:grid-cols-3 xl:grid-rows-2">
         {sessions.map((session, index) => (
-          <article key={session.title} className={`mentor-session-card relative isolate overflow-hidden rounded-2xl border border-[#e4e8df] bg-[#f7f8f5] ${index === 0 ? "min-h-[460px] md:col-span-2 xl:col-span-1 xl:row-span-2" : "min-h-[300px]"}`}>
+          <article key={session.title} className={`mentor-session-card relative isolate overflow-hidden rounded-2xl border border-border bg-card ${index === 0 ? "min-h-[460px] md:col-span-2 xl:col-span-1 xl:row-span-2" : "min-h-[300px]"}`}>
             <div className={`relative z-10 flex h-full flex-col p-7 lg:p-8 ${index === 0 ? "w-[75%] pb-12" : "w-[67%]"}`}>
               <h3 className="text-2xl font-medium leading-tight tracking-tight">{session.title.slice(0, -session.highlight.length)}<span className="mentor-home-highlight">{session.highlight}</span></h3>
-              <p className="mt-5 text-sm leading-relaxed text-neutral-600">{session.description}</p>
+              <p className="mt-5 text-sm leading-relaxed text-muted-foreground">{session.description}</p>
               <div className={`mt-auto ${index === 0 ? "pt-24" : "pt-7"}`}><span className="mentor-session-category">{session.category}</span></div>
             </div>
             <div className={`absolute inset-y-0 right-0 -z-10 ${index === 0 ? "top-[30%] w-[70%]" : "w-[45%]"}`}>
               <Image unoptimized src={`https://cdn.21st.dev/assets/mirror/${session.image}`} alt="" fill sizes="(min-width: 1280px) 20vw, (min-width: 768px) 35vw, 50vw" className="object-cover object-top" />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#f7f8f5] via-[#f7f8f5]/35 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-r from-card via-card/35 to-transparent" />
             </div>
           </article>
         ))}

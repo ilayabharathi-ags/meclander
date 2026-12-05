@@ -1,7 +1,7 @@
 import { Anthropic, ClaudeAI, Figma, Github, GoogleCloud, GoogleGemini, Meta, Notion, OpenAI } from "@aliimam/logos";
 import { Bot, FlaskConical, Laptop, Layers } from "lucide-react";
 import { FaAws } from "react-icons/fa";
-import { SiDocker, SiFirebase, SiLangchain, SiStackblitz } from "react-icons/si";
+import { SiDocker, SiFirebase, SiGooglecolab, SiHuggingface, SiLangchain, SiStackblitz, SiVercel } from "react-icons/si";
 import type { CSSProperties, ReactNode } from "react";
 import { VscVscode } from "react-icons/vsc";
 import "./ai-first-section.css";
@@ -17,17 +17,20 @@ const homeFeatures: { index: number; Icon: typeof Laptop; tools: ToolLogo[] }[] 
     { name: "Claude", Logo: ClaudeAI },
     { name: "GitHub Copilot", src: "https://www.madrascollege.ac.in/bucket/copilot.png" },
     { name: "Gemini", Logo: GoogleGemini },
+    { name: "Hugging Face", Logo: SiHuggingface, color: "#805600" },
   ] },
   { index: 1, Icon: Layers, tools: [
     { name: "GitHub", Logo: Github },
     { name: "Visual Studio Code", Logo: VscVscode, color: "#007acc" },
     { name: "Figma", Logo: Figma },
     { name: "Notion", Logo: Notion },
+    { name: "Vercel", Logo: SiVercel },
   ] },
   { index: 3, Icon: FlaskConical, tools: [
     { name: "Docker", Logo: SiDocker, color: "#086dd7" },
     { name: "AWS", Logo: FaAws, color: "#232f3e" },
     { name: "Google Cloud", Logo: GoogleCloud },
+    { name: "Google Colab", Logo: SiGooglecolab, color: "#a95a00" },
     { name: "Firebase", Logo: SiFirebase, color: "#ef9300" },
   ] },
   { index: 4, Icon: Bot, tools: [
@@ -39,7 +42,7 @@ const homeFeatures: { index: number; Icon: typeof Laptop; tools: ToolLogo[] }[] 
 ];
 
 const orbitTools = homeFeatures.flatMap(({ tools }) => tools);
-const orbitRings = [orbitTools.slice(0, 4), orbitTools.slice(4, 9), orbitTools.slice(9)];
+const orbitRings = [orbitTools.slice(0, 5), orbitTools.slice(5, 11), orbitTools.slice(11)];
 
 const features = [
   { icon: "ai-learning.png", title: ["200+ Hours", "AI Learning."], description: "Learn AI & build without limits." },

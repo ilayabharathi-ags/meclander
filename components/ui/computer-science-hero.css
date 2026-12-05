@@ -15,7 +15,7 @@
 .cse-program-hero-actions a{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}
 .cse-program-hero-actions a{min-height:52px;padding:0 22px;border-radius:999px;font-size:14px;font-weight:700}
 .cse-program-hero-actions svg{width:17px;height:17px}
-.cse-program-hero-primary{background:#fff;color:#11150f;transition:background .2s,transform .2s}
+.cse-program-hero-primary{background:var(--mec-background);color:var(--mec-text);transition:background .2s,transform .2s}
 .cse-program-hero-primary:hover{transform:translateY(-2px);background:#e9f4dc}
 .cse-program-hero-secondary{border:1px solid rgba(255,255,255,.8);color:#fff;background:rgba(0,0,0,.12)}
 .cse-program-hero-secondary:hover{background:rgba(255,255,255,.14)}

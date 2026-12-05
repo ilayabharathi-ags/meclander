@@ -1,4 +1,4 @@
-.mec-stacking-journey { padding:100px var(--mec-page-gutter) 120px; color:#172014; background:#fff; }
+.mec-stacking-journey { padding:100px var(--mec-page-gutter) 120px; color:var(--mec-text); background:var(--mec-background); }
 .mec-stacking-journey > header { text-align:center; margin-bottom:64px; }
 .mec-stacking-journey h2 { margin:0; font-size:clamp(48px,7.25vw,106px); font-weight:500; line-height:1.13; letter-spacing:-.065em; }
 .mec-stacking-journey em { position:relative; display:inline-block; z-index:0; font-style:normal; }
@@ -12,12 +12,12 @@
     padding-inline: calc(var(--mec-page-gutter) + clamp(12px, 1.6vw, 34px));
   }
 }
-.mec-journey-card { display:grid; grid-template-columns:1.15fr 1fr; min-height:599px; overflow:hidden; border:1px solid #e4e8df; border-radius:18px; background:#fff; box-shadow:0 8px 32px #17201408; }
+.mec-journey-card { display:grid; grid-template-columns:1.15fr 1fr; min-height:599px; overflow:hidden; border:1px solid #e4e8df; border-radius:18px; background:var(--mec-card); box-shadow:0 8px 32px #17201408; }
 .mec-journey-card-copy { display:flex; flex-direction:column; justify-content:center; padding:48px; }
-.mec-journey-card-stage { display:flex; gap:18px; margin:0 0 32px; color:#73796d; font-size:12px; letter-spacing:.1em; text-transform:uppercase; }
+.mec-journey-card-stage { display:flex; gap:18px; margin:0 0 32px; color:var(--mec-secondary-text); font-size:12px; letter-spacing:.1em; text-transform:uppercase; }
 .mec-stacking-journey h3 { margin:0; font-size:clamp(30px,3.4vw,48px); font-weight:500; line-height:1.15; letter-spacing:-.055em; }
-.mec-journey-card-description { margin:24px 0 30px; color:#73796d; font-size:17px; line-height:1.7; max-width:460px; }
-.mec-stacking-journey .mec-journey-card a { align-self:flex-start; display:inline-flex; align-items:center; gap:18px; background:transparent; color:#172014; border-radius:24px; padding:0; min-height:44px; font-size:14px; font-weight:600; text-decoration:none; }
+.mec-journey-card-description { margin:24px 0 30px; color:var(--mec-secondary-text); font-size:17px; line-height:1.7; max-width:460px; }
+.mec-stacking-journey .mec-journey-card a { align-self:flex-start; display:inline-flex; align-items:center; gap:18px; background:transparent; color:var(--mec-text); border-radius:24px; padding:0; min-height:44px; font-size:14px; font-weight:600; text-decoration:none; }
 .mec-journey-cta-icon { display:grid; place-items:center; width:40px; height:40px; border-radius:50%; background:#172014; transition:background .2s; }
 .mec-journey-cta svg { transition:transform .2s; }
 .mec-journey-card a svg { width:18px; height:18px; color:var(--lime); }
@@ -27,15 +27,15 @@
 .mec-journey-cta:hover svg { transform:translateX(2px); }
 @media(prefers-reduced-motion:reduce){.mec-journey-cta-icon,.mec-journey-cta svg{transition:none}}
 .mec-journey-card a:focus-visible { outline:2px solid #527500; outline-offset:4px; }
-.mec-journey-card-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:0 0 24px; padding:20px; border:1px solid #e4e8df; border-radius:14px; background:#f5f8ef; }
+.mec-journey-card-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:0 0 24px; padding:20px; border:1px solid #e4e8df; border-radius:14px; background:var(--mec-card); }
 .mec-journey-card-stats > div { display:grid; grid-template-rows:auto 1fr; gap:10px; }
 .mec-journey-card-stats dt { grid-row:1; }
 .mec-journey-card-stats dd { grid-row:2; }
 .mec-journey-card-stats > div + div { border-left:1px solid #dce4d2; padding-left:16px; }
-.mec-journey-card-stats dt { font-size:12px; line-height:1.4; color:#73796d; }
+.mec-journey-card-stats dt { font-size:12px; line-height:1.4; color:var(--mec-secondary-text); }
 .mec-journey-card-stats dd { margin:0; font-size:32px; line-height:1; letter-spacing:-.05em; font-weight:500; }
 .mec-journey-card-stage { align-items:center; }
-.mec-journey-card-stage .mec-journey-card-number { display:grid; place-items:center; width:32px; height:32px; border-radius:50%; background:#edf5dd; color:#172014; letter-spacing:0; }
+.mec-journey-card-stage .mec-journey-card-number { display:grid; place-items:center; width:32px; height:32px; border-radius:50%; background:#edf5dd; color:var(--mec-text); letter-spacing:0; }
 .mec-journey-card-copy .mec-journey-card-stage { margin-bottom:20px; }
 .mec-journey-card-copy .mec-journey-card-description { margin:18px 0; }
 .mec-journey-card-photo { position:relative; min-height:300px; }
@@ -92,14 +92,14 @@
 }
 
 /* Inset photography and an open, number-led content layout. */
-.mec-journey-card { padding:12px; gap:0; border-radius:28px; background:#fafbf7; border-color:#e5e9df; box-shadow:0 16px 48px #1720140a; }
+.mec-journey-card { padding:12px; gap:0; border-radius:28px; background:var(--mec-card); border-color:var(--mec-border); box-shadow:0 16px 48px #1720140a; }
 .mec-journey-card-photo { overflow:hidden; border-radius:18px; }
 .mec-journey-card-photo::after { content:''; position:absolute; inset:55% 0 0; background:linear-gradient(transparent,#0d180db3); pointer-events:none; }
 .mec-journey-photo-caption { position:absolute; z-index:1; bottom:24px; left:24px; right:24px; display:flex; align-items:center; justify-content:space-between; gap:12px; color:#fff; font-size:10px; letter-spacing:.15em; }
 .mec-journey-photo-caption > span:first-child { border-left:3px solid var(--lime); padding-left:10px; }
 .mec-journey-card-copy { padding:32px 40px; justify-content:flex-start; min-width:0; }
 .mec-journey-card-copy .mec-journey-card-stage { margin:0 0 30px; gap:12px; font-size:10px; letter-spacing:.16em; }
-.mec-journey-card-stage .mec-journey-card-number { width:30px; height:26px; border:1px solid #dce5d1; border-radius:6px; background:#eef4e5; font-size:11px; }
+.mec-journey-card-stage .mec-journey-card-number { width:30px; height:26px; border:1px solid #dce5d1; border-radius:6px; background:var(--mec-card); font-size:11px; }
 .mec-stacking-journey .mec-journey-card h3 { font-size:clamp(30px,3.15vw,46px); letter-spacing:-.055em; line-height:1.14; }
 .mec-journey-card-copy .mec-journey-card-description { margin:24px 0 28px; font-size:16px; line-height:1.65; max-width:480px; }
 .mec-journey-card-stats { margin:auto 0 4px; padding:24px 0 0; border:0; border-top:1px solid #dde3d5; border-radius:0; background:transparent; gap:20px; }

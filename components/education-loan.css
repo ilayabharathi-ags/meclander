@@ -1,8 +1,8 @@
-.mec-loan{display:grid;grid-template-columns:.85fr 1.4fr;gap:6%;align-items:center;padding:90px var(--mec-page-gutter);background:#fff;color:#1c2117}
+.mec-loan{display:grid;grid-template-columns:.85fr 1.4fr;gap:6%;align-items:center;padding:90px var(--mec-page-gutter);background:var(--mec-background);color:var(--mec-text)}
 .mec-loan-eyebrow{font-size:11px;letter-spacing:.15em;font-weight:650;display:block;margin-bottom:26px}
 .mec-loan-intro h2{font-size:clamp(42px,4.6vw,72px);font-weight:650;line-height:1.04;letter-spacing:-.055em;margin:0 0 26px}
 .mec-loan-intro h2 em{font-family:Georgia,serif;color:#637823;font-weight:400}
-.mec-loan-intro>p{font-size:16px;line-height:1.8;color:#69705f;max-width:365px;margin:0 0 25px}
+.mec-loan-intro>p{font-size:16px;line-height:1.8;color:var(--mec-secondary-text);max-width:365px;margin:0 0 25px}
 .mec-loan-link{display:inline-flex;align-items:center;gap:30px;font-size:14px;border-bottom:1px solid #889174;padding:10px 0;text-decoration:none}
 .mec-loan-visual{position:relative;min-height:590px;padding:0 23% 80px 0}
 .mec-loan-photo{position:absolute;right:0;bottom:0;width:75%;height:80%;overflow:hidden;border-radius:20px;background:#dfe6d6}

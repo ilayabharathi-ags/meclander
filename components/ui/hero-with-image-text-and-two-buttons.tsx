@@ -9,7 +9,7 @@ import './hero-with-image-text-and-two-buttons.css';
 
 function Hero() {
   return (
-    <section className="home-feature-hero w-full bg-white px-[var(--mec-page-gutter)] py-20 text-neutral-950 lg:py-40" aria-labelledby="mec-image-hero-title">
+    <section className="home-feature-hero w-full bg-background px-[var(--mec-page-gutter)] py-20 text-neutral-950 lg:py-40" aria-labelledby="mec-image-hero-title">
       <div className="mx-auto w-full overflow-hidden rounded-3xl">
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
           <div className="flex flex-col justify-center gap-4 p-6 md:p-10">

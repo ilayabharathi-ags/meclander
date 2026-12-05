@@ -1,0 +1,154 @@
+:root {
+  color-scheme: dark;
+  --mec-background: #0c0d0b;
+  --mec-secondary: var(--mec-background);
+  --mec-card: var(--mec-background);
+  --mec-elevated: #252a20;
+  --mec-text: #f5f5f2;
+  --mec-secondary-text: #b0b5aa;
+  --mec-muted-text: #858d80;
+  --mec-accent: #c6ff35;
+  --mec-border: #30352c;
+  --mec-button-text: #10120d;
+  --mec-hover: var(--mec-elevated);
+}
+
+body { background: var(--mec-background); color: var(--mec-text); }
+.mec-landing :focus-visible { outline: 2px solid var(--mec-accent); outline-offset: 3px; }
+.mec-landing :is(input, textarea, select)::placeholder { color: var(--mec-muted-text); }
+.mec-landing :is(input, textarea, select)[aria-invalid="true"] { border-color: #ff938b; }
+.mec-landing :is(button, input, select, textarea):disabled { color: var(--mec-muted-text); }
+.mec-landing ::selection { background: var(--mec-accent); color: var(--mec-button-text); }
+html { scrollbar-color: var(--mec-muted-text) var(--mec-background); }
+
+.mec-landing :is(.mec-header, .mec-header-brand, .mec-menu-button, .mec-call-link) {
+  color: var(--mec-text);
+}
+.mec-landing :is(.mec-mobile-menu, .mec-nav-dropdown) {
+  background: var(--mec-card);
+  border-color: var(--mec-border);
+  color: var(--mec-text);
+}
+.mec-landing :is(.mec-mobile-menu, .mec-nav-dropdown) a:not(.mec-mobile-apply):hover {
+  background: var(--mec-hover);
+  color: var(--mec-accent);
+}
+.mec-interior .enquiry-submit { color: var(--mec-button-text); }
+
+.mec-landing :is(.mec-interior, .cl-page) {
+  background: var(--mec-background);
+  color: var(--mec-text);
+}
+.cl-page {
+  --cl-ink: var(--mec-text);
+  --cl-muted: var(--mec-secondary-text);
+  --cl-line: var(--mec-border);
+}
+.cl-page .cl-testimonial-quote {
+  background: var(--mec-card);
+  border-color: var(--mec-border);
+  color: var(--mec-text);
+}
+.cl-page .cl-testimonial-video-label {
+  background: var(--mec-card);
+  color: var(--mec-text);
+}
+.mec-landing .mec-call-link:hover { color: var(--mec-accent); }
+.mec-landing .mec-nav-dropdown :is(a, button):focus-visible { outline-color: var(--mec-accent); }
+.mec-landing .home-heading-highlight { color: var(--mec-accent); }
+.mec-landing .home-heading-highlight::after { background: transparent; }
+.mec-landing :is(.first-hero, .mec-admissions-cta-copy, .tlc-water) .home-heading-highlight {
+  color: var(--mec-button-text);
+}
+
+.mec-landing :is(.home-faq-section, .home-testimonials-section, .home-feature-hero,
+  .scrolling-feature-showcase, .ab-intro, .ab-purpose, .ab-contact) {
+  background-color: var(--mec-background);
+  color: var(--mec-text);
+}
+.mec-landing :is(.home-feature-hero, .scrolling-feature-showcase, #about-logo-cloud) :is(h2, h3) {
+  color: var(--mec-text);
+}
+.mec-landing :is(.home-feature-hero, .scrolling-feature-showcase, #about-logo-cloud) header p,
+.mec-landing :is(.home-feature-hero, .scrolling-feature-showcase) :is(.text-neutral-600, [class*="text-black/"]) {
+  color: var(--mec-secondary-text);
+}
+.mec-landing #mentor-sessions :is(h2.mentor-home-heading, .mentor-session-card h3) {
+  color: var(--mec-text);
+}
+.mec-landing #mentor-sessions .mentor-session-card p { color: var(--mec-secondary-text); }
+.mec-landing :is(.mec-hero-brochure, .journey-original-secondary, .mec-portrait-pause, .cl-light-button) {
+  background: var(--mec-elevated);
+  border-color: var(--mec-border);
+  color: var(--mec-text);
+}
+.mec-landing :is(.mec-hero-brochure, .journey-original-secondary, .mec-portrait-pause, .cl-light-button):hover {
+  color: var(--mec-accent);
+}
+.mec-landing .mec-interior .tile,
+.mec-landing .study-profile-card,
+.mec-landing .ai-first-section[data-theme="startup"] > div,
+.mec-landing .ai-first-section[data-theme="startup"] article {
+  background: var(--mec-card);
+  border-color: var(--mec-border);
+  color: var(--mec-text);
+}
+.mec-landing .ai-first-section[data-theme="startup"] :is(h2, h3) { color: var(--mec-text); }
+.mec-landing .ai-first-section[data-theme="startup"] p { color: var(--mec-secondary-text); }
+.mec-landing :is(.ab-intro-copy, .ab-purpose, .ab-contact, .ab-visit) :is(h1, h2, h3, .ab-link) {
+  color: var(--mec-text);
+}
+.mec-landing :is(.ab-purpose, .ab-visit) :is(p, .ab-kicker) { color: var(--mec-secondary-text); }
+.mec-landing .contact-faq-heading .eyebrow {
+  background: var(--mec-elevated);
+  color: var(--mec-accent);
+}
+.mec-landing .contact-faq .text-neutral-500 { color: var(--mec-secondary-text); }
+
+/* These accent panels use the dark foreground intended for solid lime. */
+.mec-landing :is(.lime-panel, .startup-idea-card, .sprint-finale, .mec-funding-panel, .cl-visit-main,
+  .startup-mindset-note, .study-closing) :is(h2, h3, p, .eyebrow),
+.mec-landing :is(.mec-funding-cta, .cl-visit-main .cl-text-link, .startup-mindset-actions a:last-child) {
+  color: var(--mec-button-text);
+}
+
+:root {
+  --background: var(--mec-background);
+  --foreground: var(--mec-text);
+}
+.mec-landing .mec-interior .home-section-label {
+  color: var(--mec-secondary-text);
+}
+.mec-landing .ab-final :is(h2, .ab-link) { color: var(--mec-text); }
+.mec-landing .ab-final :is(p, .ab-kicker) { color: var(--mec-secondary-text); }
+.mec-landing .ai-first-section[data-theme="startup"] img { filter: none; opacity: 1; }
+
+.mec-landing .mec-interior .scrolling-feature-showcase :is(h2, .scrolling-feature-showcase__title) {
+  color: var(--mec-text);
+}
+.mec-landing :is(.mec-interior, .mec-about) .scrolling-feature-showcase {
+  background-color: var(--mec-background);
+}
+.mec-landing .mec-about #about-logo-cloud :is(p, h2) { color: var(--mec-text); }
+.mec-landing .cl-page .cl-visit-main a.cl-text-link { color: var(--mec-button-text); }
+.mec-landing #placement-program dl dd { color: var(--mec-accent); }
+.mec-landing .ai-home-orbit-logo { border-color: var(--mec-border); }
+.mec-landing .cl-page .cl-visit-bottom a.cl-text-link { color: var(--mec-button-text); }
+.mec-landing .mec-career-outcome-control { color: var(--mec-button-text); }
+.mec-landing a[aria-label="Enquire now"][data-slot="button"] {
+  background-color: var(--mec-accent);
+  color: var(--mec-button-text);
+}
+.mec-landing a[aria-label="Enquire now"][data-slot="button"]:hover {
+  background-color: color-mix(in srgb, var(--mec-accent) 90%, var(--mec-button-text));
+}
+.mec-landing .mec-career-play-disc { color: var(--mec-button-text); }
+
+
+/* Full-width page sections share one base. Nested cards keep their own surfaces. */
+.mec-landing main {
+  background-color: var(--mec-background);
+}
+.mec-landing main > section:not(.first-hero, .tlc) {
+  background-color: var(--mec-background);
+}

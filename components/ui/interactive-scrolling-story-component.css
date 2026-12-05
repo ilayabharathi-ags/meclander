@@ -1,7 +1,7 @@
 .scrolling-feature-showcase h2.scrolling-feature-showcase__title {
   max-width:42rem;
   margin:0;
-  color:#172014;
+  color:var(--mec-text);
   font-family:Arial,Helvetica,sans-serif;
   font-size:3rem;
   font-weight:500;
@@ -13,7 +13,7 @@
 .scrolling-feature-showcase a.journey-original-primary { color:#fff; background:#172014; border-color:#172014; }
 .scrolling-feature-showcase a.journey-original-primary svg { color:var(--lime); }
 .scrolling-feature-showcase a.journey-original-primary:hover { background:#33412a; }
-.scrolling-feature-showcase a.journey-original-secondary { color:#172014; border-color:#dce2d5; }
+.scrolling-feature-showcase a.journey-original-secondary { color:var(--mec-text); border-color:var(--mec-border); }
 .scrolling-feature-showcase a:focus-visible { outline:2px solid #527500; outline-offset:4px; }
 @media(min-width:768px) { .scrolling-feature-showcase h2.scrolling-feature-showcase__title { font-size:4.5rem; } }
 
