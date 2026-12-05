@@ -151,7 +151,7 @@
 }
 
 .mec-home-page > .career-next-step-section {
-  background: transparent;
+  background-image: linear-gradient(to bottom, var(--home-dark) 0 52%, #fff 52% 100%);
 }
 
 .mec-home-page > .first-hero ~ section:has(~ .career-next-step-section) {
@@ -280,12 +280,12 @@
 }
 
 .mec-home-page > section.home-faq-section {
-  color-scheme: dark;
-  --home-ink: #f5f5f2;
-  --home-muted: #b0b5aa;
+  color-scheme: light;
+  --home-ink: #171c16;
+  --home-muted: #525b50;
   --foreground: var(--home-ink);
   --muted-foreground: var(--home-muted);
-  --mec-background: #0c0d0b;
+  --mec-background: #fff;
   --mec-text: var(--home-ink);
   background: var(--mec-background);
   color: var(--home-ink);

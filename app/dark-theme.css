@@ -192,7 +192,7 @@ html { scrollbar-color: var(--mec-muted-text) var(--mec-background); }
 
 /* Content surfaces share the page background. Media and interactive controls retain their own styling. */
 .mec-landing main :is(
-  section, [data-slot="card"], .tile, .step, .apply-card, .enquiry-panel,
+  section:not(.career-next-step-section, .home-faq-section), [data-slot="card"], .tile, .step, .apply-card, .enquiry-panel,
   .lime-panel, .page-cta, .cl-club-tile, .cl-festival-card,
   .cl-testimonial-quote, .cl-testimonial-video, .cl-visit-main,
   .mec-admissions-cta-panel, .mec-funding-panel, .mec-ai-story-panel,
@@ -203,7 +203,7 @@ html { scrollbar-color: var(--mec-muted-text) var(--mec-background); }
   .startup-explore-card, .startup-idea-card, .startup-mindset-note,
   .study-destination-card, .study-profile-card, .study-closing,
   .home-awards-card, .home-awards-card-media, .award-badge,
-  .ai-home-features article, .career-next-step-section > div
+  .ai-home-features article
 ) {
   background-color: transparent;
   background-image: none;
@@ -211,9 +211,7 @@ html { scrollbar-color: var(--mec-muted-text) var(--mec-background); }
 .mec-landing main :is(
   .lime-panel, .page-cta, .cl-visit-main, .mec-funding-panel,
   .mec-admissions-cta-copy, .sprint-finale, .startup-idea-card,
-  .startup-mindset-note, .study-closing, .award-badge,
-  .career-next-step-section
+  .startup-mindset-note, .study-closing, .award-badge
 ) :is(h2, h3, p, strong, .eyebrow, .mec-admissions-cta-accent) {
   color: var(--mec-text);
 }
-.mec-landing .career-next-step-section > div { color: var(--mec-text); }
