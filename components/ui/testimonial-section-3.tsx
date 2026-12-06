@@ -97,14 +97,25 @@ export default function Testimonial3({
       className={cn("w-full bg-card flex flex-col items-center justify-center overflow-hidden", isSample ? "py-20" : "py-20 lg:py-28")}
       style={{ "--color-primary": "var(--mec-accent)" } as React.CSSProperties}
     >
-      <div className="text-center mb-12 space-y-2">
-        {isSample && <p className="mb-4 uppercase text-muted-foreground">Sample testimonials</p>}
-        <h2 id={isSample ? "testimonial-heading" : "student-testimonials-heading"} className={cn("    text-foreground dark:text-white", !isSample && " ")}>
-          {isSample ? <>Trusted By The<br />Best People</> : <>What our<br />students say</>}
+      <header className="mb-12 px-[var(--mec-page-gutter)] text-center md:mb-16">
+        <p className="home-section-label">
+          {isSample ? "Sample testimonials" : "Student stories"}
+        </p>
+        <h2 id={isSample ? "testimonial-heading" : "student-testimonials-heading"} className="text-foreground dark:text-white">
+          {isSample ? (
+            <>Trusted By The<br />Best People</>
+          ) : (
+            <>What our<br /><span className="text-[var(--lime)]">students say</span></>
+          )}
         </h2>
-      </div>
+        {!isSample && (
+          <p className="home-section-description mx-auto max-w-2xl text-muted-foreground">
+            Hear from MEC students building real projects, pitching startup ideas, and making the most of campus life.
+          </p>
+        )}
+      </header>
 
-      <div className={cn("relative w-full px-4 md:px-8 flex items-stretch justify-center", isSample ? "max-w-[1800px]" : "max-w-[1440px]")}>
+      <div className={cn("relative w-full flex items-stretch justify-center", isSample ? "px-4 md:px-8 max-w-[1800px]" : "px-[var(--mec-page-gutter)] max-w-[calc(1600px+2*var(--mec-page-gutter))]")}>
         <div className={cn("flex flex-row items-stretch justify-center w-full", !isSample && "md:gap-3")}>
           {visibleItems.map((item, index) => {
             const isCenter = item.offset === 0;

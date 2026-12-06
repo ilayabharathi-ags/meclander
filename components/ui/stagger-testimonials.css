@@ -1,0 +1,144 @@
+.stagger-plates {
+  --plate: clamp(16rem, min(82vw, 65svh), 40rem);
+  --stride: calc(var(--plate) * .67);
+  width: 100%;
+}
+
+.stagger-plates-stage {
+  position: relative;
+  isolation: isolate;
+  height: calc(var(--plate) + 3rem);
+  overflow: hidden;
+}
+
+.cl-plate-reviews .stagger-plates-stage {
+  margin-inline: calc(-1 * var(--mec-page-gutter));
+}
+
+.stagger-plate {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: calc(5 - var(--distance));
+  width: var(--plate);
+  aspect-ratio: 1;
+  padding: clamp(12px, 2vw, 26px);
+  border: 1px solid #ded6c4;
+  border-radius: 50%;
+  /* Zoom to the plate rim so the source checkerboard stays outside the circle. */
+  background: #f5f5f5 var(--plate-art) 48.6% 50% / 155% auto no-repeat;
+  box-shadow: 0 9px 24px #0009;
+  transform: translate(
+    calc(-50% + var(--offset) * var(--stride)),
+    calc(-50% + var(--distance) * 20px - 12px)
+  ) rotate(calc(var(--offset) * 7deg)) scale(calc(1 - var(--distance) * .14));
+  transition: transform .45s ease, opacity .3s ease, translate .25s ease, visibility .3s;
+  cursor: pointer;
+}
+
+.stagger-plate[data-position="0"] {
+  border-color: var(--lime, #c1ff2b);
+  box-shadow: 0 0 0 2px var(--lime, #c1ff2b), 0 0 32px #baff2429;
+}
+
+.stagger-plate:not([data-position="0"], [data-position="1"], [data-position="2"]) {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stagger-plate {
+  display: grid;
+  place-items: center;
+  color: #25271b;
+}
+
+.stagger-plate-content {
+  display: grid;
+  gap: clamp(.55rem, 1.5vw, 1.25rem);
+  width: 66%;
+  text-align: center;
+  translate: 0 clamp(6px, 1svh, 12px);
+}
+
+.stagger-plate-portrait {
+  justify-self: center;
+  width: clamp(36px, min(8vw, 9svh), 72px);
+  aspect-ratio: 1;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 40%;
+  box-shadow: 0 2px 8px #25271b26;
+}
+
+.stagger-plate-content strong {
+  font-size: clamp(1.05rem, min(4.8vw, 3.8svh), 2.15rem);
+  line-height: 1.16;
+  text-wrap: balance;
+}
+
+.stagger-plate-label,
+.stagger-plate-name {
+  font-size: clamp(.7rem, 1.2vw, .95rem);
+  font-weight: 650;
+}
+
+.stagger-plate-label { color: #505e25; }
+
+.stagger-plates-controls {
+  display: grid;
+  grid-template-columns: auto minmax(3rem, auto) auto;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(.75rem, 3vw, 2rem);
+  text-align: center;
+}
+
+.stagger-plates-controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff55;
+  border-radius: 50%;
+  background: #161616;
+  color: #fff;
+  cursor: pointer;
+}
+
+.stagger-plates-controls button:hover {
+  border-color: var(--lime, #c1ff2b);
+}
+
+@media (max-width: 639px) {
+  .stagger-plates { --stride: calc(var(--plate) * .64); }
+  .stagger-plate[data-position="2"] {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stagger-plates-stage[data-entering] .stagger-plate {
+    animation: stagger-plate-enter .65s cubic-bezier(.2, .75, .3, 1)
+      calc(var(--distance) * 90ms) backwards;
+  }
+
+  @keyframes stagger-plate-enter {
+    from {
+      opacity: 0;
+      translate: calc(var(--offset) * 18px) 28px;
+      rotate: calc(var(--offset) * 5deg);
+    }
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .stagger-plate:hover { translate: 0 -8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stagger-plate { transition: none; }
+}

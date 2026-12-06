@@ -1,5 +1,6 @@
 import { sitePath } from '@/lib/site-path';
 import PageShell from '@/components/page-shell';
+import CareerNextStepCta from '@/components/ui/career-next-step-cta';
 import { programs } from '@/lib/programs';
 
 export const metadata = { title: 'Programs | Madras Engineering College' };
@@ -44,11 +45,6 @@ export default function ProgramsPage() {
       </div>
     </section>
 
-    <section className="page-wrap">
-      <div className="page-cta">
-        <div><h2>Not sure where to start?</h2><p>Talk through your interests with the MEC team.</p></div>
-        <a className="mec-hero-apply" href={sitePath("/contact-us")}>Let’s talk →</a>
-      </div>
-    </section>
+    <CareerNextStepCta programsHref="#degrees" admissionsHref={sitePath("/contact-us?interest=Admissions")} />
   </PageShell>;
 }

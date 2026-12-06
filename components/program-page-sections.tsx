@@ -12,6 +12,8 @@ import AdmissionsCta from '@/components/admissions-cta';
 import CareerPathCards from '@/components/ui/career-path-cards';
 import { Feature as PlacementFeature } from '@/components/ui/feature';
 import AboutMentorSessions from '@/components/about-mentor-sessions';
+import CareerNextStepCta from '@/components/ui/career-next-step-cta';
+import { sitePath } from '@/lib/site-path';
 
 export default function ProgramPageSections({ programTitle }: { programTitle: string }) {
   const interest = encodeURIComponent(programTitle);
@@ -33,5 +35,6 @@ export default function ProgramPageSections({ programTitle }: { programTitle: st
     <CareerPathCards />
     <PlacementFeature />
     <AboutMentorSessions />
+    <CareerNextStepCta programsHref={sitePath("/programs")} admissionsHref={sitePath(contactHref)} />
   </>;
 }

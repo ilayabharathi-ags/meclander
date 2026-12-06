@@ -12,3 +12,102 @@
 .scrolling-feature-showcase a:focus-visible { outline:2px solid #527500; outline-offset:4px; }
 @media(min-width:768px) { }
 
+/* Campus life dark/lime interactive scrolling showcase */
+.mec-landing main > section.campus-scrolling-story,
+.mec-landing main.campus-minimal-page > section.campus-scrolling-story {
+  padding-block: 0 !important;
+  margin-block: 0 !important;
+  background-color: #000 !important;
+  background-image: none !important;
+}
+
+.campus-story-stage {
+  background-color: #000 !important;
+  background-image: none !important;
+  transition: background-color 0.7s ease;
+}
+
+.campus-story-copy {
+  border-color: var(--mec-border);
+  padding-inline: var(--mec-page-gutter);
+}
+
+@media (min-width: 768px) {
+  .campus-story-copy {
+    padding-left: clamp(44px, 6vw, 68px);
+    padding-right: clamp(28px, 3.5vw, 56px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .campus-story-copy {
+    padding-left: clamp(88px, 8.5vw, 168px);
+    padding-right: clamp(28px, 3vw, 56px);
+  }
+}
+
+.campus-story-dot {
+  background: rgb(255 255 255 / 22%);
+}
+
+.campus-story-dot:hover {
+  background: rgb(255 255 255 / 42%);
+}
+
+.campus-story-dot.is-active {
+  background: var(--mec-accent);
+}
+
+.mec-landing .campus-story-eyebrow {
+  color: var(--mec-accent);
+  font-size: calc(var(--type-eyebrow) * 1.2);
+}
+
+.mec-landing .campus-story-title {
+  margin: 0;
+  max-width: 15ch;
+  color: var(--mec-text);
+  font-size: clamp(34px, 4.5vw, 70px);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+}
+
+.mec-landing .campus-story-title em {
+  font-style: normal;
+  color: var(--mec-accent);
+}
+
+.mec-landing .campus-story-desc {
+  color: var(--mec-secondary-text);
+  font-size: clamp(16px, 1.45vw, 22px);
+  line-height: 1.55;
+}
+
+.mec-landing .campus-story-cta {
+  text-decoration: none;
+  font-size: clamp(15px, 1.15vw, 19px);
+  min-height: clamp(50px, 4.2vw, 64px);
+  padding-inline: clamp(22px, 2vw, 32px);
+}
+
+.mec-landing .campus-story-cta svg {
+  width: 21px;
+  height: 21px;
+}
+
+.mec-landing .campus-story-grid-bg {
+  background-color: #000 !important;
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 8%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 8%) 1px, transparent 1px) !important;
+  background-size: 3.5rem 3.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .campus-story-stage,
+  .campus-story-frame > div,
+  .campus-story-dot {
+    transition: none;
+  }
+}
+

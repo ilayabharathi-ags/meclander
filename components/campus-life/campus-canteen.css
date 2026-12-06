@@ -1,0 +1,60 @@
+.campus-minimal-page .cl-page > .cl-canteen {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding-block: clamp(32px, 5svh, 72px) 16px;
+}
+
+.cl-page .cl-canteen h2 em {
+  color: var(--lime);
+  font-style: normal;
+  text-decoration: none;
+}
+
+.cl-canteen .cl-canteen-layout {
+  flex: 1;
+  align-items: stretch;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.cl-canteen .zoom-slider {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+}
+
+.cl-canteen .zoom-slider-stage {
+  flex: 1;
+  height: auto;
+  min-height: clamp(420px, 44vw, 850px);
+}
+
+@media (max-width: 767px) {
+  .cl-canteen .zoom-slider-stage {
+    min-height: clamp(360px, 120vw, 580px);
+  }
+}
+
+.cl-page > .cl-plate-reviews {
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  padding-block: clamp(20px, 3svh, 32px) clamp(32px, 5svh, 72px);
+}
+
+.cl-plate-reviews .cl-heading-row {
+  display: block;
+  margin-bottom: clamp(12px, 2svh, 28px);
+}
+
+.cl-plate-reviews h2 em {
+  color: #596f18;
+  text-decoration: underline;
+  text-decoration-color: var(--lime);
+  text-decoration-thickness: .12em;
+  text-underline-offset: .09em;
+}
+
+.cl-plate-reviews .cl-heading-note {
+  margin-top: clamp(16px, 3svh, 40px);
+}

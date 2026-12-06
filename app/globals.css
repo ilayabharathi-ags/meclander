@@ -146,7 +146,7 @@ html,body{min-width:320px;overflow-x:clip}
 
 /* Shared homepage and contact admissions CTA. */
 .mec-admissions-cta{background:var(--mec-background);padding:80px var(--mec-page-gutter);color:var(--mec-text)}
-.mec-admissions-cta-panel{position:relative;display:grid;grid-template-columns:1fr 1fr;max-width:1440px;margin:auto;overflow:hidden;border-radius:24px;background:var(--lime);isolation:isolate}
+.mec-admissions-cta-panel{position:relative;display:grid;grid-template-columns:1fr 1fr;max-width:1600px;margin:auto;overflow:hidden;border-radius:24px;background:var(--lime);isolation:isolate}
 .mec-admissions-cta-panel>img{position:absolute;inset:0 auto 0 0;width:50%;height:100%;object-fit:cover;object-position:center}
 .mec-admissions-cta-photo-caption{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:480px;padding:40px;color:#fff;background:linear-gradient(0deg,rgba(12,24,16,.8),transparent 65%)}
 .mec-admissions-cta-photo-caption p{margin:14px 0 0}

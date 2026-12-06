@@ -18,38 +18,8 @@
 .cl-page .cl-dark-button{background:var(--mec-accent);color:var(--mec-button-text)}.cl-page .cl-dark-button:hover{background:var(--mec-accent);opacity:.88}
 .cl-light-button{background:var(--mec-card);color:var(--cl-ink)}.cl-round-play{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#ffffffeb;color:var(--mec-text)}.cl-round-play svg{margin-left:3px}
 /* Clubs — a campus portrait and an inline directory. */
-.cl-community-layout{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,90px);align-items:stretch}
-.cl-community-photo{position:relative;min-height:540px;margin:0;border-radius:16px;overflow:hidden;background:#e7eadd}
-.cl-community-photo:after{content:'';position:absolute;inset:62% 0 0;background:linear-gradient(transparent,#101710cc)}
-.cl-community-photo figcaption{position:absolute;bottom:32px;left:32px;right:24px;color:white;z-index:1}
-.cl-community-photo figcaption>span{color:#d2ff70}
-.cl-community-photo figcaption p{margin:15px 0 0}
-.cl-community-list{border-top:1px solid #cbd1c3;align-self:center}
-.cl-community-item{border-bottom:1px solid #dbe0d4;transition:background .2s}
-.cl-community-item[data-open=true]{background:#d2ff69;border-color:#b5df50}
 .cl-clubs h2 em,.cl-festival-heading h2 em{color:#596f18;text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:8px;text-underline-offset:5px}
 .cl-clubs .cl-kicker>span,.cl-events .cl-kicker>span{background:var(--lime);border-color:var(--lime);color:#202c10}
-.cl-community-item{--club-color:#406a16;--club-tint:#e2f5bd}
-.cl-community-item:nth-child(2){--club-color:#6040a6;--club-tint:#eee4ff}
-.cl-community-item:nth-child(3){--club-color:#ac481c;--club-tint:#ffe7d6}
-.cl-community-item:nth-child(4){--club-color:#ac366f;--club-tint:#ffe0ee}
-.cl-community-item:nth-child(5){--club-color:#176b8a;--club-tint:#ddf4ff}
-.cl-community-item:nth-child(6){--club-color:#6650b6;--club-tint:#e9e2ff}
-.cl-community-item h3 button>svg:first-of-type{box-sizing:content-box;padding:9px;border-radius:12px;background:var(--club-tint);color:var(--club-color)}
-.cl-community-item:not([data-open=true]):hover{background:var(--mec-card)}
-.cl-community-item[data-open=true] .cl-community-detail p{color:#354720}
-.cl-community-item[data-open=true] .cl-community-detail>span{color:#4b601f}
-.cl-community-item[data-open=true] .cl-community-number{color:#4b601f}
-.cl-community-detail .cl-text-link{background:#243016;color:white;border:0;padding:9px 14px;border-radius:5px}
-.cl-community-photo figcaption>span{display:inline-block;background:var(--lime);color:#1b2910;padding:9px 12px;border-radius:4px}
-.cl-community-photo figcaption p{color:#fff}
-.cl-community-item h3{margin:0}
-.cl-community-item h3 button{display:flex;align-items:center;gap:18px;padding:23px 16px;width:100%;border:0;background:transparent;color:inherit;text-align:left}
-.cl-community-number{color:var(--mec-secondary-text)}
-.cl-community-item h3 button>svg:last-child{margin-left:auto;flex-shrink:0;transition:transform .2s}
-.cl-community-item h3 button>svg{flex-shrink:0}.cl-turned{transform:rotate(45deg)}
-.cl-community-detail{padding:0 26px 26px 74px}.cl-community-detail>span{text-transform:uppercase;color:#687c45}
-.cl-community-detail p{color:var(--mec-secondary-text);margin:12px 0 19px;max-width:440px}
 /* Events — one featured film and a compact viewing list. */
 .cl-events{background:var(--mec-background)}
 .cl-reel-layout{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(28px,4vw,64px)}
@@ -66,9 +36,9 @@
 .cl-reel-thumb{position:relative;display:block;min-height:174px;overflow:hidden;border-radius:9px;background:#e1e5da}.cl-reel-thumb .cl-round-play{position:absolute;bottom:12px;left:12px;width:36px;height:36px}
 .cl-reel-story-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:8px 0;gap:10px}.cl-reel-story-copy small{color:#77865f}.cl-reel-story-copy>span{color:var(--mec-secondary-text)}.cl-reel-story-copy .cl-reel-watch{display:flex;align-items:center;gap:13px;margin-top:12px;color:var(--mec-text);border-bottom:1px solid #aab19e;padding-bottom:5px}
 .cl-reel-footnote{border-top:1px solid #d7dccf;padding-top:18px;color:var(--mec-secondary-text);margin:0}
-@media(max-width:1000px){.cl-community-layout{gap:26px}.cl-community-detail{padding-left:24px}.cl-community-item h3 button{gap:12px;padding-inline:12px}.cl-community-photo{min-height:510px}.cl-reel-layout{gap:28px}.cl-reel-story{gap:15px}.cl-reel-thumb{min-height:160px}.cl-reel-feature{min-height:510px}}
-@media(max-width:750px){.cl-community-layout,.cl-reel-layout{grid-template-columns:1fr;gap:28px}.cl-community-photo{min-height:0;height:350px}.cl-community-photo figcaption{bottom:25px;left:25px}.cl-community-item h3 button{padding:21px 12px;gap:15px}.cl-community-detail{padding:0 24px 24px 48px}.cl-reel-feature{min-height:430px}.cl-reel-feature-caption{left:24px;right:24px;bottom:24px}.cl-reel-feature-caption .cl-round-play{width:46px;height:46px}.cl-reel-story{grid-template-columns:.85fr 1fr;gap:24px}.cl-reel-thumb{min-height:175px}.cl-reel-eyebrow{margin-bottom:16px}}
-@media(prefers-reduced-motion:reduce){.cl-reel-feature img,.cl-community-item,.cl-community-item h3 button>svg:last-child{transition:none}}
+@media(max-width:1000px){.cl-reel-layout{gap:28px}.cl-reel-story{gap:15px}.cl-reel-thumb{min-height:160px}.cl-reel-feature{min-height:510px}}
+@media(max-width:750px){.cl-reel-layout{grid-template-columns:1fr;gap:28px}.cl-reel-feature{min-height:430px}.cl-reel-feature-caption{left:24px;right:24px;bottom:24px}.cl-reel-feature-caption .cl-round-play{width:46px;height:46px}.cl-reel-story{grid-template-columns:.85fr 1fr;gap:24px}.cl-reel-thumb{min-height:175px}.cl-reel-eyebrow{margin-bottom:16px}}
+@media(prefers-reduced-motion:reduce){.cl-reel-feature img{transition:none}}
 /* Sports feature and playable match preview. */
 .cl-sports{padding-top:72px;padding-bottom:64px}.cl-sports-feature{display:grid;grid-template-columns:minmax(0,1fr) var(--video-frame-width);background:#242e20;border-radius:18px;overflow:hidden}
 .cl-sports-copy{padding:45px;color:white;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}.cl-sports-mini{color:var(--lime);margin-bottom:22px}.cl-sports-copy h2 em{color:var(--cl-lime)}.cl-sports-copy p{color:#ccd3c6;max-width:300px;margin:22px 0 28px}
@@ -198,8 +168,15 @@
 @media(min-width:1700px){.cl-testimonial-photo,.cl-testimonial-quote{flex-basis:380px;width:380px;height:620px}}
 @media(max-width:750px){.cl-testimonial-wall{gap:14px}.cl-testimonial-photo,.cl-testimonial-quote{flex-basis:85%;width:85%;height:500px}.cl-testimonial-quote{padding:26px}.cl-testimonial-controls button{height:38px;width:38px}}
 
-/* A consistent white canvas for every Campus Life section. */
-.campus-minimal-page,.campus-minimal-page>section,.campus-minimal-page .cl-page>.cl-section{background-color:var(--mec-background);background-image:none}
+/* Consistent pure-black canvas across all Campus Life sections and child surfaces */
+.campus-minimal-page {
+  --mec-background: #000;
+  --mec-secondary: #000;
+  --mec-card: #000;
+  --mec-elevated: #000;
+}
+.campus-minimal-page,.campus-minimal-page>section:not(.career-next-step-section,.home-faq-light),.campus-minimal-page .cl-page>.cl-section{background-color:#000;background-image:none}
+.mec-landing .campus-minimal-page>section:not(.career-next-step-section,.home-faq-light,.mec-parallax){background-color:#000 !important}
 .campus-minimal-page .cl-page>.cl-section.cl-visit{background-color:var(--cl-lime)}
 
 .cl-dining-photos{margin:0 0 24px}.cl-dining-photos>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.cl-dining-photos>div>div{position:relative;aspect-ratio:1.2;border-radius:12px;overflow:hidden;background:var(--mec-card)}.cl-dining-photos figcaption{color:var(--mec-secondary-text);margin-top:8px}

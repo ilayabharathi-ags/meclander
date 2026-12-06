@@ -8,6 +8,7 @@ import StatsBentoSummary from "@/components/ui/stats-bento-summary";
 import AboutVideoSection from '@/components/about-video-section';
 import TeamPortraits from "@/components/ui/team";
 import AwardsSection from "@/components/awards-section";
+import CareerNextStepCta from '@/components/ui/career-next-step-cta';
 import Link from 'next/link';
 import Image from 'next/image';
 import HeroSection from '@/components/ui/hero-section';
@@ -58,5 +59,6 @@ export default function AboutPage() {
   </div></div><AboutVideoSection /><StatsBentoSummary /><LetsWorkTogether />
     <Testimonial3 />
     <FAQSection />
+    <CareerNextStepCta programsHref={sitePath("/programs")} admissionsHref={sitePath("/contact-us?interest=Admissions")} />
   </main>;
 }

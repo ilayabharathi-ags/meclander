@@ -1,0 +1,30 @@
+/* Full-bleed filmstrip hero section on /campus-life replacing CoverFlowCarousel */
+.mec-landing main.campus-minimal-page > section.campus-hero-carousel-stage {
+  height: clamp(640px, 88svh, 960px) !important;
+  min-height: 640px !important;
+  padding: 0 !important;
+  margin-block: 0 !important;
+  background-color: #000 !important;
+  background-image: none !important;
+}
+
+.mec-landing main.campus-minimal-page > section.campus-hero-carousel-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(
+    to bottom,
+    #000 0%,
+    transparent 8%,
+    transparent 92%,
+    #000 100%
+  );
+}
+
+.mec-landing .campus-hero-carousel-stage h2,
+.mec-landing .campus-hero-carousel-stage p {
+  margin: 0;
+  color: #ffffff;
+}

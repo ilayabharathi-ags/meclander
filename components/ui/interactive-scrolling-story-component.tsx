@@ -1,5 +1,6 @@
 "use client";
 
+import Image from 'next/image';
 import { sitePath } from '@/lib/site-path';
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Download } from "lucide-react";
@@ -75,6 +76,173 @@ export function ScrollingFeatureShowcase({ applyHref = "/contact-us?interest=Adm
             </div>
           </div>
           <div className="relative hidden md:block" style={{ backgroundImage: "linear-gradient(to right,rgba(0,0,0,.1) 1px,transparent 1px),linear-gradient(to bottom,rgba(0,0,0,.1) 1px,transparent 1px)", backgroundSize: "3.5rem 3.5rem" }} aria-hidden="true" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const campusStorySlides = [
+  {
+    eyebrow: "01 · Student Community",
+    title: "A campus built",
+    highlight: "around doing.",
+    description:
+      "Daily life at MEC brings together studio builds, late-night prototypes and honest conversations across cohorts.",
+    image: "https://www.madrascollege.ac.in/bucket/student-life-one.png",
+    alt: "Students collaborating on campus at Madras Engineering College",
+    imageClassName: "object-[center_22%] md:object-[center_18%]",
+  },
+  {
+    eyebrow: "02 · Clubs & Builders",
+    title: "Find people who",
+    highlight: "spark ideas.",
+    description:
+      "Join Open Source, Competitive Coding and Entrepreneurship circles to test concepts and ship projects side by side.",
+    image: "https://www.madrascollege.ac.in/bucket/boot-camp.jpeg",
+    alt: "Students working together during a campus builder bootcamp session",
+    imageClassName: "object-[center_42%]",
+  },
+  {
+    eyebrow: "03 · Culturals & Traditions",
+    title: "Celebrate energy,",
+    highlight: "music and art.",
+    description:
+      "From Pongal mornings to The Mad Rascals stage nights, shared cultural moments shape friendships beyond classrooms.",
+    image: "https://www.madrascollege.ac.in/bucket/madrascals.jpeg",
+    alt: "Students celebrating cultural festivities at Madras Engineering College",
+    imageClassName: "object-[center_52%]",
+  },
+  {
+    eyebrow: "04 · Sports & Movement",
+    title: "Make room for",
+    highlight: "play outdoors.",
+    description:
+      "Staff vs students football, friendly chess matches and evening games keep campus energy active every week.",
+    image: "https://www.madrascollege.ac.in/bucket/football.jpeg",
+    alt: "Football match on the Madras Engineering College grounds",
+    imageClassName: "object-[center_48%]",
+  },
+] as const;
+
+/**
+ * Sticky scroll-driven campus life story showcase with MEC dark palette and vertical image slider.
+ */
+export function CampusStoryShowcase() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const updateActiveSlide = () => {
+      const section = sectionRef.current;
+      if (!section) return;
+      const scrollableDistance = section.offsetHeight - window.innerHeight;
+      if (scrollableDistance <= 0) return;
+      const sectionTop = section.getBoundingClientRect().top + window.scrollY;
+      const progress = Math.min(1, Math.max(0, (window.scrollY - sectionTop) / scrollableDistance));
+      setActiveIndex(Math.round(progress * (campusStorySlides.length - 1)));
+    };
+
+    updateActiveSlide();
+    window.addEventListener("scroll", updateActiveSlide, { passive: true });
+    window.addEventListener("resize", updateActiveSlide);
+    return () => {
+      window.removeEventListener("scroll", updateActiveSlide);
+      window.removeEventListener("resize", updateActiveSlide);
+    };
+  }, []);
+
+  const jumpToSlide = (index: number) => {
+    const section = sectionRef.current;
+    if (!section) return;
+    const scrollableDistance = section.offsetHeight - window.innerHeight;
+    const sectionTop = section.getBoundingClientRect().top + window.scrollY;
+    const targetTop = sectionTop + (scrollableDistance * index) / (campusStorySlides.length - 1);
+    window.scrollTo({ top: targetTop, behavior: "smooth" });
+  };
+
+  return (
+    <section
+      ref={sectionRef}
+      className="campus-scrolling-story relative h-[340svh] bg-black md:h-[400svh]"
+      aria-label="Life across the MEC campus"
+    >
+      <div
+        className="campus-story-stage sticky top-0 flex h-svh min-h-[620px] w-full items-stretch overflow-hidden bg-black"
+      >
+        <div className="grid h-full w-full grid-cols-1 grid-rows-[46svh_1fr] md:grid-cols-2 md:grid-rows-1">
+          <div className="campus-story-copy order-2 relative flex flex-col justify-center py-6 md:order-1 md:py-16">
+            <div className="mb-5 flex gap-2.5 md:mb-12">
+              {campusStorySlides.map((slide, index) => (
+                <button
+                  key={slide.eyebrow}
+                  type="button"
+                  onClick={() => jumpToSlide(index)}
+                  className={`campus-story-dot h-2 rounded-full transition-all duration-500 ${
+                    index === activeIndex ? "is-active w-14 md:w-16" : "w-7 md:w-8"
+                  }`}
+                  aria-label={`Go to ${slide.eyebrow}`}
+                  aria-current={index === activeIndex ? "step" : undefined}
+                />
+              ))}
+            </div>
+
+            <div className="grid w-full">
+              {campusStorySlides.map((slide, index) => (
+                <div
+                  key={slide.eyebrow}
+                  className={`[grid-area:1/1] flex flex-col justify-center transition-all duration-500 ease-out ${
+                    index === activeIndex
+                      ? "translate-y-0 opacity-100"
+                      : "pointer-events-none translate-y-6 opacity-0"
+                  }`}
+                  aria-hidden={index !== activeIndex}
+                >
+                  <p className="home-section-label campus-story-eyebrow mb-3 md:mb-5">{slide.eyebrow}</p>
+                  <h2 className="campus-story-title">
+                    {slide.title} <em>{slide.highlight}</em>
+                  </h2>
+                  <p className="campus-story-desc mt-3.5 max-w-xl md:mt-7">{slide.description}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-6 md:mt-12">
+              <a
+                href={sitePath("/contact-us?interest=Campus+Life")}
+                className="mec-hero-apply campus-story-cta"
+              >
+                Plan a campus visit
+                <ArrowRight data-icon-size="small" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
+          <div
+            className="campus-story-grid-bg order-1 relative flex h-full w-full items-center justify-center overflow-hidden bg-black md:order-2"
+            aria-hidden="true"
+          >
+            <div className="campus-story-frame relative h-[82%] w-[82%] overflow-hidden rounded-2xl border border-white/12 bg-black shadow-[0_24px_64px_rgba(0,0,0,0.8)] md:h-[80%] md:w-[80%] md:max-h-[580px] md:rounded-3xl lg:max-h-none">
+              <div
+                className="h-full w-full transition-transform duration-500 ease-in-out"
+                style={{ transform: `translateY(-${activeIndex * 100}%)` }}
+              >
+                {campusStorySlides.map((slide) => (
+                  <div key={slide.eyebrow} className="relative h-full w-full flex-none bg-black">
+                    <Image
+                      src={slide.image}
+                      alt={slide.alt}
+                      fill
+                      unoptimized
+                      loading="eager"
+                      sizes="(max-width: 767px) 82vw, 40vw"
+                      className={`object-cover ${slide.imageClassName}`}
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

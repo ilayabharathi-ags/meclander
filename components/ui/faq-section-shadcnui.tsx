@@ -36,7 +36,7 @@ export function FAQSection() {
             Frequently Asked<br /><span className="home-heading-highlight">Questions</span>
           </h2>
           <p className="home-intro-description text-[var(--foreground)]/70">
-            Everything you need to know about our library
+            Everything you need to know about admissions, programs, and campus life at MEC.
           </p>
         </motion.div>
 

@@ -18,43 +18,17 @@ const footerLinks = [
     ],
   },
   {
-    title: "Admissions",
-    links: [
-      { label: "Contact admissions", href: "/contact-us?interest=Admissions" },
-      { label: "Download Brochure", href: "/home#brochure" },
-      { label: "Ask about applying", href: "/contact-us?interest=Admissions" },
-      { label: "Eligibility", href: "/home#faq" },
-      { label: "Fees", href: "/home#faq" },
-      { label: "Scholarships", href: "/home#faq" },
-      { label: "Education Loans", href: "/home#faq" },
-      { label: "Admissions FAQ", href: "/home#faq" },
-    ],
-  },
-  {
     title: "MEC",
     links: [
       { label: "About", href: "/about" },
+      { label: "Admissions", href: "/contact-us?interest=Admissions" },
       { label: "Life at MEC", href: "/campus-life" },
-      { label: "Industry Network", href: "/placements" },
-      { label: "Internships", href: "/placements" },
-      { label: "Placement Readiness", href: "/placements" },
+      { label: "Placements", href: "/placements" },
       { label: "Startup++", href: "/startup" },
-      { label: "Student Stories", href: "/campus-life" },
       { label: "Study Abroad", href: "/study-abroad" },
-      { label: "Contact", href: "/contact-us" },
-    ],
-  },
-  {
-    title: "Resources",
-    links: [
-      { label: "Campus Tour", href: "/campus-life" },
-      { label: "Student Life", href: "/campus-life" },
-      { label: "Career Outcomes", href: "/placements" },
-      { label: "Industry Partners", href: "/placements" },
       { label: "Frequently Asked Questions", href: "/home#faq" },
       { label: "Mandatory Disclosure", href: "https://www.madrascollege.ac.in/MandatoryDisclosure.pdf" },
-      { label: "Campus Security Audit", href: "https://www.madrascollege.ac.in/campus-security-audit.pdf" },
-      { label: "Visit MEC", href: "https://www.google.com/maps/place/Madras+Engineering+College/@12.9277504,79.9926235,18z" },
+      { label: "Contact", href: "/contact-us" },
     ],
   },
 ];
@@ -97,18 +71,24 @@ export default function Footer4() {
       heading={"Take the *first step*\nwith MEC."}
       subheading="Talk to our admissions team about programs and applying."
       cta={{ label: "Contact admissions", href: sitePath("/contact-us?interest=Admissions") }}
-      tagline="Build what's next with AI."
+      tagline=""
       brandDetails={(
-        <ul className="mec-footer-institutions" aria-label="Affiliation and approval">
-          <li>
-            <span>Affiliated to</span>
-            <Image unoptimized src={sitePath("/awards/anna-university.png")} alt="Anna University" width={90} height={90} />
-          </li>
-          <li>
-            <span>Approved by</span>
-            <Image unoptimized src={sitePath("/awards/aicte.png")} alt="AICTE" width={90} height={90} />
-          </li>
-        </ul>
+        <>
+          <ul className="mec-footer-institutions" aria-label="Affiliation and approval">
+            <li>
+              <span>Affiliated to</span>
+              <Image unoptimized src={sitePath("/awards/anna-university.png")} alt="Anna University" width={90} height={90} />
+            </li>
+            <li>
+              <span>Approved by</span>
+              <Image unoptimized src={sitePath("/awards/aicte.png")} alt="AICTE" width={90} height={90} />
+            </li>
+          </ul>
+          <div className="mec-footer-meta">
+            <span>Tambaram Road, Vellarai, Chennai – 602105</span>
+            <a href="tel:+917002080020">+91 70020 80020</a>
+          </div>
+        </>
       )}
       columns={columns}
       newsletter={false}
@@ -116,7 +96,8 @@ export default function Footer4() {
       legal={[]}
       preset="meadow"
       palette={footerPalette}
-      maxWidth="1440px"
+      height="auto"
+      maxWidth="1600px"
     >
       <StudentBuiltStrip />
     </MeadowRiseFooter>

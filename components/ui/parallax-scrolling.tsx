@@ -1,7 +1,7 @@
 'use client';
-import { VideoPlayGlyph } from '@/components/ui/video-play-button';
+import { CampusLifeHelloEffect } from '@/components/ui/apple-hello-effect';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 
 import { campusVideos } from '@/lib/campus-videos';
 import './parallax-scrolling.css';
@@ -10,27 +10,10 @@ const campusFilm = campusVideos[0];
 
 export function ParallaxComponent() {
   const video = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(false);
-  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const syncMotion = () => {
-      if (motion.matches) video.current?.pause();
-      else void video.current?.play().catch(() => {});
-    };
-    syncMotion();
-    motion.addEventListener('change', syncMotion);
-    const pauseForMedia = () => video.current?.pause();
-    window.addEventListener('mec:media-open', pauseForMedia);
-    return () => { motion.removeEventListener('change', syncMotion); window.removeEventListener('mec:media-open', pauseForMedia); };
+    void video.current?.play().catch(() => {});
   }, []);
-
-  const togglePlayback = () => {
-    if (!video.current) return;
-    if (video.current.paused) void video.current.play().catch(() => {});
-    else video.current.pause();
-  };
 
   return (
     <section id="campus-in-action" className="mec-parallax" aria-labelledby="campus-parallax-title">
@@ -39,25 +22,20 @@ export function ParallaxComponent() {
         className="mec-campus-hero-video"
         src={campusFilm.video}
         poster={campusFilm.poster}
+        autoPlay
         muted
         loop
         playsInline
-        preload="metadata"
+        preload="auto"
         aria-hidden="true"
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-        onError={() => setFailed(true)}
       />
       <div className="mec-parallax-fade" aria-hidden="true" />
-      <div className="mec-parallax-title"><h1 id="campus-parallax-title">Campus life.</h1></div>
-      {!failed && <button
-        type="button"
-        className="mec-campus-video-toggle"
-        onClick={togglePlayback}
-        aria-label={playing ? 'Pause campus video' : 'Play campus video'}
-      >
-        {!playing && <VideoPlayGlyph />}
-      </button>}
+      <div className="mec-parallax-title">
+        <h1 id="campus-parallax-title">
+          <span className="sr-only">Campus life.</span>
+          <CampusLifeHelloEffect className="mec-parallax-hello" speed={0.85} />
+        </h1>
+      </div>
     </section>
   );
 }

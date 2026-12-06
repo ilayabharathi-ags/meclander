@@ -5,10 +5,11 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { faqs } from "./faq-content";
+import "./faq1.css";
 
 export default function FAQSection() {
   return (
-    <section className="home-faq-section w-full" aria-labelledby="home-faq-heading">
+    <section className="home-faq-section home-faq-light w-full" aria-labelledby="home-faq-heading">
       <div className="mx-auto w-full max-w-6xl">
         <header className="mb-14 text-center lg:mb-20">
           <p className="home-section-label">Questions &amp; answers</p>
@@ -16,7 +17,7 @@ export default function FAQSection() {
             Frequently Asked<br /><span className="home-heading-highlight">Questions</span>
           </h2>
           <p className="home-intro-description text-muted-foreground">
-            Everything you need to know about our library
+            Everything you need to know about admissions, programs, and campus life at MEC.
           </p>
         </header>
         <Accordion className="home-faq-list" multiple={false}>

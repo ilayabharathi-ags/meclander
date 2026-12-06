@@ -1,0 +1,117 @@
+.campus-minimal-page .cl-page .cl-showcase-intro {
+  background-color: #000;
+  color: var(--cl-ink);
+  min-height: 100svh;
+}
+
+.cl-showcase-wrap {
+  width: 100%;
+  padding-inline: var(--mec-page-gutter);
+}
+
+.cl-showcase-intro .cl-showcase-wrap {
+  display: grid;
+  min-height: 100svh;
+  padding-right: 0;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 96px);
+}
+
+.cl-showcase-copy {
+  padding-block: 40px;
+}
+
+.cl-page .cl-showcase-copy h2 {
+  font-size: clamp(44px, 6vw, 88px);
+  margin: 0;
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+
+.cl-showcase-wrap h2 em {
+  color: var(--cl-lime);
+  font-style: normal;
+}
+
+.cl-showcase-wrap p {
+  color: var(--cl-muted);
+  line-height: 1.6;
+}
+
+.cl-showcase-copy p {
+  max-width: 34ch;
+  margin-block: 24px 32px;
+  font-size: clamp(17px, 1.55vw, 22px);
+}
+
+.cl-page .cl-showcase-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 48px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: var(--cl-lime);
+  color: #111;
+  font-weight: 600;
+}
+
+.cl-showcase-mosaic {
+  height: 100%;
+  min-height: 72svh;
+  max-height: 100svh;
+  min-width: 0;
+  overflow: hidden;
+  perspective: 1000px;
+  mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent);
+}
+
+.cl-showcase-mosaic-column {
+  display: flex;
+  gap: 12px;
+  flex-direction: column;
+  position: relative;
+  flex: 1;
+}
+
+.cl-showcase-mosaic-grid {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.cl-showcase-mosaic-column:nth-child(2) {
+  translate: 0 10%;
+}
+
+.cl-showcase-mosaic img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 14px;
+  transform: rotate(-9deg) scale(.89);
+}
+
+@media (max-width: 700px) {
+  .cl-showcase-intro .cl-showcase-wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .cl-showcase-intro .cl-showcase-wrap {
+    padding-right: var(--mec-page-gutter);
+  }
+
+  .cl-showcase-copy {
+    padding-block: 24px 0;
+  }
+
+  .cl-showcase-mosaic {
+    min-height: 0;
+    height: clamp(300px, 55svh, 460px);
+  }
+}

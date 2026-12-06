@@ -860,9 +860,9 @@ const MRF_CSS = `
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: clamp(64px, 13%, 132px) 20px 0;
+  padding: clamp(24px, 3vw, 40px) 20px 0;
   text-align: center;
-  transform: translate3d(0, calc((1 - var(--mrf-k, 1)) * 56px), 0);
+  transform: translate3d(0, calc((1 - var(--mrf-k, 1)) * 24px), 0);
 }
 .mrf-h {
   margin: 0;
@@ -999,6 +999,23 @@ const MRF_CSS = `
 }
 .mec-meadow-footer .mrf-acc .mrf-wi {
   background: linear-gradient(transparent 80%, var(--mrf-pill) 80%, var(--mrf-pill) 92%, transparent 92%);
+  color: var(--mrf-ink);
+}
+.mec-meadow-footer .mrf-h {
+  font-size: calc(var(--type-section) * 1.45);
+}
+.mec-meadow-footer .mrf-sub {
+  font-size: calc(var(--type-description) * 1.25);
+}
+.mec-meadow-footer .mrf-cta {
+  height: 54px;
+  gap: 14px;
+  padding: 0 10px 0 24px;
+  font-size: calc(var(--type-button) * 1.2);
+}
+.mec-meadow-footer .mrf-cta-arrow {
+  width: 34px;
+  height: 34px;
 }
 .mec-meadow-footer .mrf-botany { opacity: 0.025; }
 
@@ -1091,18 +1108,43 @@ const MRF_CSS = `
   color: var(--mrf-muted);
   max-width: 30ch;
 }
+.mec-meadow-footer .mrf-wrap {
+  max-width: calc(var(--mrf-max) + 2 * var(--mec-page-gutter));
+  padding-inline: var(--mec-page-gutter);
+  padding-top: clamp(24px, 3vw, 40px);
+}
 .mec-meadow-footer .mrf-grid { grid-template-columns: minmax(0, 1fr); }
+.mec-meadow-footer .mrf-spacer { flex: 0 0 clamp(28px, 3.5vw, 48px); }
+.mec-meadow-footer .mrf-bottom { justify-content: center; text-align: center; }
 .mec-meadow-footer .mrf-brand {
   display: grid;
-  grid-template-areas: 'logo marks' 'tagline marks';
+  grid-template-areas: 'logo marks' 'meta meta';
   grid-template-columns: minmax(0, max-content) minmax(0, max-content);
   justify-content: center;
   align-items: center;
-  gap: var(--space-sm) clamp(24px, 5vw, 72px);
+  gap: 20px clamp(20px, 3.5vw, 48px);
   min-width: 0;
   max-width: none;
   padding: clamp(16px, 3vw, 32px);
   color: var(--mrf-text);
+}
+.mec-footer-meta {
+  grid-area: meta;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--mrf-muted);
+}
+.mec-footer-meta a {
+  color: var(--mrf-text);
+  text-decoration: none;
+}
+.mec-footer-meta a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .mec-meadow-footer .mrf-brand > :is(.mrf-logo, .mrf-tag) {
   opacity: 1;
@@ -1113,7 +1155,7 @@ const MRF_CSS = `
   grid-area: logo;
   position: relative;
   justify-self: start;
-  width: min(100%, clamp(172px, 21vw, 289px));
+  width: auto;
 }
 .mec-meadow-footer .mrf-logo > span {
   position: absolute;
@@ -1124,8 +1166,10 @@ const MRF_CSS = `
   white-space: nowrap;
 }
 .mec-meadow-footer .mec-footer-lockup {
-  width: 100%;
-  height: auto;
+  width: auto;
+  height: clamp(115px, 10.5vw, 156px);
+  aspect-ratio: 289 / 156;
+  object-fit: contain;
   filter: grayscale(1) invert(1) brightness(1.35);
 }
 .mec-meadow-footer .mrf-tag {
@@ -1137,31 +1181,81 @@ const MRF_CSS = `
   grid-area: marks;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: clamp(16px, 3vw, 40px);
+  column-gap: clamp(20px, 3.5vw, 48px);
   margin: 0;
-  padding: 0;
+  padding: 0 0 0 clamp(20px, 3.5vw, 48px);
+  border-left: 1px solid color-mix(in srgb, var(--mrf-text) 28%, transparent);
   list-style: none;
 }
 .mec-footer-institutions li {
   display: grid;
   justify-items: center;
   gap: var(--space-sm);
-  min-width: 90px;
+  min-width: 120px;
+}
+.mec-footer-institutions li span {
+  font-size: 11px;
+  color: var(--mrf-muted);
+  letter-spacing: 0.02em;
 }
 .mec-footer-institutions img {
-  width: 90px;
-  height: 90px;
+  width: clamp(92px, 8.1vw, 120px);
+  height: clamp(92px, 8.1vw, 120px);
   object-fit: contain;
+}
+@media (min-width: 900px) {
+  .mec-meadow-footer .mrf-cols {
+    grid-template-columns: repeat(var(--mrf-n), max-content);
+    justify-content: start;
+    gap: 28px clamp(40px, 6vw, 88px);
+  }
+}
+@media (min-width: 1180px) {
+  .mec-meadow-footer .mrf-grid {
+    grid-template-columns: auto auto;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(56px, 8vw, 150px);
+  }
+  .mec-meadow-footer .mrf-brand {
+    justify-content: start;
+    gap: 24px clamp(16px, 2vw, 32px);
+    padding: 0;
+  }
+  .mec-meadow-footer .mec-footer-lockup {
+    height: clamp(104px, 8vw, 144px);
+  }
+  .mec-meadow-footer .mec-footer-institutions {
+    column-gap: clamp(14px, 1.8vw, 32px);
+    padding-left: clamp(16px, 2vw, 32px);
+  }
+  .mec-meadow-footer .mec-footer-institutions li {
+    min-width: clamp(82px, 6.2vw, 114px);
+  }
+  .mec-meadow-footer .mec-footer-institutions img {
+    width: clamp(82px, 6.2vw, 114px);
+    height: clamp(82px, 6.2vw, 114px);
+  }
+  .mec-meadow-footer .mrf-cols {
+    grid-template-columns: repeat(var(--mrf-n), max-content);
+    gap: 28px clamp(48px, 6vw, 96px);
+  }
 }
 @media (width < 540px) {
   .mec-meadow-footer .mrf-brand {
-    grid-template-areas: 'logo' 'tagline' 'marks';
+    grid-template-areas: 'logo' 'marks' 'meta';
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     row-gap: var(--space-standard);
     text-align: center;
   }
+  .mec-footer-meta { justify-content: center; }
   .mec-meadow-footer .mrf-logo { justify-self: center; }
+  .mec-footer-institutions {
+    padding: var(--space-standard) 0 0;
+    border-left: 0;
+    border-top: 1px solid color-mix(in srgb, var(--mrf-text) 28%, transparent);
+  }
 }
 .mrf-form {
   position: relative;
@@ -1398,7 +1492,7 @@ export default function MeadowRiseFooter({
   scrollParallax = true,
   botanicals = true,
   height = "1040px",
-  heroHeight = "clamp(460px, 64svh, 680px)",
+  heroHeight = "clamp(440px, 58svh, 640px)",
   maxWidth = "1240px",
   fontFamily = SANS_STACK,
   serifFamily = SERIF_STACK,

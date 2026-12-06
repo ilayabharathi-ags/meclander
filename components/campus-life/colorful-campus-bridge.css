@@ -1,0 +1,104 @@
+/* Full-width ColorFillCard bridge straddling the Orbit and Student Story sections on /campus-life */
+.mec-landing main.campus-minimal-page > section.campus-colorful-bridge {
+  position: relative;
+  z-index: 5;
+  padding-inline: var(--mec-page-gutter);
+  padding-block: clamp(44px, 5.5vw, 76px) !important;
+  margin-block: 0 !important;
+  background-color: #000 !important;
+  background-image: none !important;
+}
+
+.campus-colorful-bridge-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: #000;
+}
+
+.campus-colorful-bridge-seam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgb(255 255 255 / 12%) 14%,
+    rgb(255 255 255 / 16%) 50%,
+    rgb(255 255 255 / 12%) 86%,
+    transparent 100%
+  );
+}
+
+.campus-colorful-bridge-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+}
+
+.campus-colorful-card {
+  box-shadow: 0 24px 60px rgb(0 0 0 / 72%) !important;
+}
+
+@media (min-width: 1024px) {
+  .campus-colorful-card {
+    display: grid;
+    align-items: center;
+    min-height: 302px;
+  }
+}
+
+.campus-colorful-card-inner {
+  color: inherit;
+}
+
+.campus-colorful-spectrum-bar {
+  height: 3px;
+  width: 56px;
+  border-radius: 999px;
+  background: rgb(9 9 11 / 42%);
+}
+
+.mec-landing .campus-colorful-card-eyebrow {
+  margin: 0;
+  color: inherit;
+  opacity: 0.84;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.mec-landing .campus-colorful-card-title {
+  margin: 0;
+  color: inherit;
+  font-size: clamp(34px, 4vw, 56px);
+  font-weight: 650;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+.mec-landing .campus-colorful-card-copy {
+  margin: 0;
+  color: inherit;
+  opacity: 0.88;
+  font-size: clamp(15px, 1.18vw, 18px);
+  line-height: 1.65;
+}
+
+.mec-landing .campus-colorful-home-btn,
+.mec-landing .campus-colorful-home-btn:hover {
+  background-color: #09090b;
+  color: #ffffff;
+}
+
+.mec-landing .campus-colorful-home-btn:hover {
+  background-color: #18181b;
+}

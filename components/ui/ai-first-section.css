@@ -14,8 +14,8 @@
 }
 .ai-home-container.mec-container {
   width: 100%;
-  max-width: var(--content-width);
-  padding-inline: var(--mec-page-gutter);
+  max-width: min(1680px, 100%);
+  padding-inline: clamp(20px, 2.5vw, 40px);
 }
 .ai-home-redesign header {
   text-align: center;
@@ -37,9 +37,9 @@
 }
 .ai-home-features {
   display: grid;
-  grid-template-columns: minmax(0, 28fr) minmax(0, 44fr) minmax(0, 28fr);
+  grid-template-columns: minmax(170px, 20fr) minmax(0, 60fr) minmax(170px, 20fr);
   grid-template-rows: repeat(2, 1fr);
-  column-gap: clamp(var(--space-standard), 3vw, var(--space-xl));
+  column-gap: clamp(var(--space-standard), 2vw, var(--space-large));
   row-gap: var(--space-medium);
   margin-block-start: var(--space-component);
 }
@@ -89,7 +89,7 @@
   position: relative;
   grid-area: 1 / 2 / 3;
   place-self: center;
-  width: min(100%, 500px);
+  width: min(100%, 740px);
   aspect-ratio: 1;
   container-type: inline-size;
   pointer-events: none;
@@ -144,6 +144,23 @@
 .ai-home-orbit-logo[aria-label="Anthropic"] svg path { fill: currentColor; }
 @keyframes ai-home-spin { to { rotate: 1turn; } }
 
+@media (width >= 768px) {
+  .ai-home-feature-row article:first-child {
+    justify-items: start;
+    text-align: left;
+  }
+  .mec-landing .ai-home-features .ai-home-feature-row article:first-child .ai-home-feature-icon {
+    margin-inline: 0;
+  }
+  .ai-home-feature-row article:last-child {
+    justify-items: end;
+    text-align: right;
+  }
+  .mec-landing .ai-home-features .ai-home-feature-row article:last-child .ai-home-feature-icon {
+    margin-inline: auto 0;
+  }
+}
+
 @media (width < 768px) {
   .ai-home-features {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -152,7 +169,7 @@
   }
   .ai-home-orbit {
     grid-area: 1 / 1 / 2 / -1;
-    max-width: 380px;
+    max-width: 460px;
   }
   .ai-home-feature-row {
     grid-row: 2;

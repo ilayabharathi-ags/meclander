@@ -40,10 +40,22 @@
   }
 }
 .mec-home-page .mec-admissions-cta .home-section-description { color: #435332; }
+.mec-home-page .tlc h2 { font-size: calc(var(--type-section) * 1.6); }
+.mec-home-page .tlc .tlc-eyebrow { font-size: calc(var(--type-eyebrow) * 1.35); }
+.mec-home-page .tlc .tlc-description { font-size: calc(var(--type-description) * 1.35); }
+.mec-home-page .tlc .tlc-action {
+  font-size: calc(var(--type-button) * 1.2);
+  padding: 17px 26px;
+}
+@media (max-width: 600px) {
+  .mec-home-page .tlc h2 { font-size: calc(var(--type-section) * 1.35); }
+  .mec-home-page .tlc .tlc-eyebrow { font-size: calc(var(--type-eyebrow) * 1.25); }
+  .mec-home-page .tlc .tlc-description { font-size: calc(var(--type-description) * 1.25); }
+}
 
 /* The same marker depth and angle across all heading implementations. */
 .mec-home-page :is(.home-heading-highlight, .stats-home-highlight,
-  .first-hero h2 em, .company-showcase h3 em, .awards-heading em,
+  .first-hero h2 em, .company-showcase h3 :is(em, span), .awards-heading em,
   .mec-difference-heading h2 em, .program-stack-header h2 em,
   .mentor-home-highlight, .mec-stacking-journey em,
   .mec-funding h2 em)::after {
@@ -139,14 +151,14 @@
   }
 
   & :is(.home-heading-highlight, .stats-home-highlight, .awards-heading em,
-    .company-showcase h3 em, .mec-difference-heading h2 em, .program-stack-header h2 em,
+    .company-showcase h3 :is(em, span), .mec-difference-heading h2 em, .program-stack-header h2 em,
     .mec-stacking-journey > header em, .mentor-home-highlight,
     .mec-career-opening-copy h2 span) {
     color: var(--lime);
   }
 
   & :is(.home-heading-highlight, .stats-home-highlight, .awards-heading em,
-    .company-showcase h3 em, .mec-difference-heading h2 em, .program-stack-header h2 em,
+    .company-showcase h3 :is(em, span), .mec-difference-heading h2 em, .program-stack-header h2 em,
     .mec-stacking-journey > header em, .mentor-home-highlight)::after {
     background: transparent;
   }
@@ -232,43 +244,6 @@
 
 .mec-home-page .mec-stacking-journey .mec-journey-card h3 em::after {
   background: transparent;
-}
-
-.mec-home-page > section.home-faq-section {
-  color-scheme: light;
-  --home-ink: #171c16;
-  --home-muted: #525b50;
-  --foreground: var(--home-ink);
-  --muted-foreground: var(--home-muted);
-  --mec-background: #fff;
-  --mec-text: var(--home-ink);
-  background: var(--mec-background);
-  color: var(--home-ink);
-  min-height: 100svh;
-  padding-block: var(--section-padding);
-}
-
-.mec-home-page .home-faq-section .home-heading-highlight { color: var(--home-ink); }
-.mec-home-page .home-faq-section .home-heading-highlight::after { background: var(--lime); }
-
-.mec-home-page .home-faq-list [data-slot="accordion-item"] {
-  border-bottom: 0;
-}
-
-.mec-home-page .home-faq-list button {
-  gap: 16px;
-  min-height: clamp(60px, 5vw, 88px);
-  padding: clamp(14px, 1.4vw, 24px) 4px;
-}
-
-.mec-home-page .home-faq-list button:focus-visible {
-  outline: 2px solid var(--home-ink);
-  outline-offset: -2px;
-}
-
-.mec-home-page .home-faq-list [data-slot="accordion-content"] > div {
-  padding: 0 32px clamp(20px, 2vw, 32px) 4px;
-  color: var(--home-muted);
 }
 
 .mec-home-page .mec-admissions-cta .mec-admissions-cta-copy :is(h2, .mec-admissions-cta-accent, .home-section-description) {

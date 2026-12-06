@@ -10,7 +10,8 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from '@/components/ui/navigation-menu';
-import { ArrowRight, Menu, MoveRight, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Menu, MoveRight, X } from 'lucide-react';
+import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 
 const navigationItems = [
@@ -49,6 +50,9 @@ const navigationItems = [
 
 export function Header1() {
   const [isOpen, setOpen] = useState(false);
+  const pathname = usePathname();
+  const contactHref = sitePath('/contact-us');
+  const isContactPage = pathname === '/contact-us' || pathname === contactHref;
 
   return (
     <header className="mec-header">
@@ -99,6 +103,13 @@ export function Header1() {
         </div>
 
         <div className="mec-header-actions">
+          <a
+            className="mec-apply-link mec-contact-link"
+            href={contactHref}
+            aria-current={isContactPage ? 'page' : undefined}
+          >
+            Contact Us <ArrowUpRight data-icon-size="small" aria-hidden="true" />
+          </a>
           <span className="mec-apply-link">TNEA Code 1203</span>
           <Button
             variant="ghost"
@@ -122,6 +133,15 @@ export function Header1() {
                 </>}
               </div>
             ))}
+            <a
+              className="mec-mobile-apply mec-mobile-contact"
+              href={contactHref}
+              aria-current={isContactPage ? 'page' : undefined}
+              onClick={() => setOpen(false)}
+            >
+              <span>Contact Us</span>
+              <ArrowUpRight data-icon-size="small" aria-hidden="true" />
+            </a>
             <span className="mec-mobile-apply">TNEA Code 1203</span>
           </div>
         )}

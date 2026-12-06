@@ -1,0 +1,91 @@
+.scroll-01 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 90px);
+}
+
+.scroll-01-sticky,
+.scroll-01-inline {
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--mec-card);
+}
+
+.scroll-01-sticky {
+  position: sticky;
+  top: max(88px, 16svh);
+  align-self: start;
+  height: min(750px, 78svh, calc(100svh - 112px));
+}
+
+.scroll-01 img {
+  object-fit: cover;
+}
+
+.scroll-01-sticky img {
+  opacity: 0;
+  transition: opacity .38s ease;
+}
+
+.scroll-01-sticky img[data-active="true"] {
+  opacity: 1;
+}
+
+.scroll-01-inline {
+  display: none;
+}
+
+.scroll-01-row {
+  display: grid;
+  align-items: center;
+  min-height: max(300px, 56svh);
+  padding-block: 32px;
+  border-top: 1px solid var(--mec-border);
+}
+
+.scroll-01-number {
+  color: var(--mec-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.scroll-01-copy h3 {
+  margin: 12px 0;
+  font-size: clamp(26px, 3vw, 46px);
+}
+
+.scroll-01-copy p {
+  max-width: 44ch;
+  color: var(--mec-secondary-text);
+}
+
+.scroll-01-copy .cl-text-link {
+  margin-top: 12px;
+}
+
+@media (max-width: 750px) {
+  .scroll-01 {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .scroll-01-sticky {
+    display: none;
+  }
+
+  .scroll-01-inline {
+    display: block;
+    position: relative;
+    aspect-ratio: 16 / 10;
+    margin-bottom: 20px;
+  }
+
+  .scroll-01-row {
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-01-sticky img {
+    transition: none;
+  }
+}

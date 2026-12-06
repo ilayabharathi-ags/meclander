@@ -1,37 +1,37 @@
 export const faqs = [
   {
-    question: "How do I get started?",
+    question: "What engineering programs does Madras Engineering College offer?",
     answer:
-      "Simply install the library using npm or yarn, import the components you need, and start building amazing interfaces!",
+      "MEC offers industry-aligned B.E. and B.Tech. programs in Computer Science & Engineering, AI & Machine Learning, AI & Data Science, Cyber Security, Information Technology, and Computer Science & Business Systems.",
   },
   {
-    question: "Is this library free to use?",
+    question: "How do I apply for B.E. / B.Tech. admissions at MEC?",
     answer:
-      "Yes, the library is completely free and open source. You can use it in both personal and commercial projects.",
+      "You can apply through TNEA counselling or submit an online enquiry on our Contact Us page. Our admissions team guides you through eligibility, branch selection, and counselling dates.",
   },
   {
-    question: "Can I customize the animations?",
+    question: "What makes MEC’s AI-first curriculum different?",
     answer:
-      "Absolutely! All components are fully customizable. You can modify colors, durations, easing functions, and more.",
+      "Students complete over 200 hours of hands-on AI learning alongside core engineering fundamentals, working with 50+ modern AI and developer tools, live project labs, and product-building sprints from year one.",
   },
   {
-    question: "Does it work with Next.js?",
+    question: "What placement and internship support is available?",
     answer:
-      "Yes, all components are fully compatible with Next.js, including both App Router and Pages Router.",
+      "Our Career Development & Placement cell connects students with 120+ hiring partners, structured interview preparation, portfolio reviews, and paid internships starting in the pre-final year.",
   },
   {
-    question: "Is TypeScript supported?",
+    question: "Are scholarships and education loans supported?",
     answer:
-      "Yes! The entire library is written in TypeScript and includes comprehensive type definitions.",
+      "Yes. MEC offers merit-based and need-based scholarships along with dedicated documentation and bank coordination support for student education loans.",
   },
   {
-    question: "Can I use these components in a commercial project?",
+    question: "Does MEC offer hostel, transport, and campus facilities?",
     answer:
-      "Yes. You can use and customize the components for both personal and commercial projects.",
+      "Yes. The campus includes modern AI labs, collaborative studio spaces, sports facilities, cultural clubs, dining halls, separate hostel accommodation, and bus routes across Chennai.",
   },
   {
-    question: "Where can I get help if I run into an issue?",
+    question: "How can I schedule a campus visit or talk to admissions?",
     answer:
-      "You can review the documentation and examples or contact the support team for additional guidance.",
+      "Submit an enquiry on our Contact Us page or reach our admissions desk by phone or WhatsApp to book a guided campus visit and one-on-one counselling session.",
   },
 ];

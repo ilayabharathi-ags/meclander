@@ -3,6 +3,7 @@ import { sitePath } from '@/lib/site-path';
 import Image from 'next/image';
 import type { ReactNode } from 'react';
 import PageShell from '@/components/page-shell';
+import CareerNextStepCta from '@/components/ui/career-next-step-cta';
 
 type Item = { title: string; body: string };
 export type TopicPageContent = {
@@ -56,12 +57,8 @@ export default function TopicPage({ content, hero, closingSection, exploreSectio
           </div>
         </div>
       </section>
-      {closingSection ?? <section className="page-wrap">
-        <div className="page-cta">
-          <div><h2>{content.cta}</h2><p>Start a conversation with the MEC team.</p></div>
-          <a className="mec-hero-apply" href={sitePath(`/contact-us?interest=${encodeURIComponent(content.interest)}`)}>{content.action} <ArrowRight aria-hidden="true" /></a>
-        </div>
-      </section>}
+      {closingSection}
+      <CareerNextStepCta programsHref={sitePath("/programs")} admissionsHref={sitePath(`/contact-us?interest=${encodeURIComponent(content.interest)}`)} />
     </PageShell>
   );
 }

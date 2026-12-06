@@ -1,0 +1,238 @@
+/* Full-screen pure-black layout, 360-degree revolving orbital rotors, waves, and large crest. */
+.mec-landing main.campus-minimal-page > section.campus-orbit-section {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-inline: var(--mec-page-gutter);
+  padding-block: clamp(52px, 6vh, 68px) clamp(28px, 3.8vh, 44px) !important;
+  margin-block: 0 !important;
+  background-color: #000 !important;
+  background-image: none !important;
+}
+
+.campus-orbit-stage {
+  width: min(100%, 1380px, 110svh);
+  aspect-ratio: 2 / 1;
+}
+
+@keyframes campus-orbit-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes campus-orbit-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes campus-revolve-cw {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes campus-revolve-ccw {
+  from {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+}
+
+@keyframes campus-upright-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes campus-upright-ccw {
+  from {
+    transform: rotate(-360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes campus-crest-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(2.05);
+    opacity: 0;
+  }
+}
+
+@keyframes campus-stage-wave {
+  0% {
+    transform: translate(-50%, -50%) scale(0.16);
+    opacity: 0;
+  }
+  14% {
+    opacity: 0.85;
+  }
+  65% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.04);
+    opacity: 0;
+  }
+}
+
+.campus-orbit-ring-outer {
+  animation: campus-orbit-cw 18s linear infinite;
+}
+
+.campus-orbit-ring-cw {
+  animation: campus-orbit-cw 10s linear infinite;
+}
+
+.campus-orbit-ring-ccw {
+  animation: campus-orbit-ccw 13s linear infinite;
+}
+
+.campus-orbit-ring-dashed {
+  animation: campus-orbit-ccw 28s linear infinite;
+}
+
+/* Full 360-degree orbit rotors centered at (50%, 100%) of stage box */
+.campus-orbit-rotor {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  pointer-events: none;
+}
+
+.campus-orbit-rotor--outer {
+  animation: campus-revolve-cw 38s linear infinite;
+}
+
+.campus-orbit-rotor--mid {
+  animation: campus-revolve-ccw 30s linear infinite;
+}
+
+.campus-orbit-rotor--inner {
+  animation: campus-revolve-cw 24s linear infinite;
+}
+
+/* Counter-rotate each badge at matching rate so campus photos remain upright */
+.campus-orbit-upright--outer {
+  animation: campus-upright-cw 38s linear infinite;
+}
+
+.campus-orbit-upright--mid {
+  animation: campus-upright-ccw 30s linear infinite;
+}
+
+.campus-orbit-upright--inner {
+  animation: campus-upright-cw 24s linear infinite;
+}
+
+.campus-orbit-badge {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+/* Pause orbital motion only when actively inspecting a hovered/tapped photo */
+.campus-orbit-stage.is-paused .campus-orbit-ring-outer,
+.campus-orbit-stage.is-paused .campus-orbit-ring-cw,
+.campus-orbit-stage.is-paused .campus-orbit-ring-ccw,
+.campus-orbit-stage.is-paused .campus-orbit-ring-dashed,
+.campus-orbit-stage.is-paused .campus-orbit-rotor,
+.campus-orbit-stage.is-paused .campus-orbit-upright {
+  animation-play-state: paused;
+}
+
+.campus-orbit-center {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translate(-50%, 34%);
+}
+
+.campus-orbit-wave {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 999px;
+  border: 1.5px solid rgb(198 255 53 / 62%);
+  box-shadow: 0 0 28px rgb(198 255 53 / 22%), inset 0 0 18px rgb(198 255 53 / 10%);
+  pointer-events: none;
+  animation: campus-stage-wave 4.5s linear infinite;
+}
+
+.campus-orbit-wave--2 {
+  animation-delay: -1.5s;
+  border-color: rgb(255 255 255 / 45%);
+  box-shadow: 0 0 20px rgb(255 255 255 / 12%);
+}
+
+.campus-orbit-wave--3 {
+  animation-delay: -3s;
+}
+
+.campus-orbit-pulse {
+  position: absolute;
+  inset: -5px;
+  border-radius: 999px;
+  border: 1.5px solid rgb(198 255 53 / 65%);
+  pointer-events: none;
+  animation: campus-crest-pulse 3s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.campus-orbit-pulse--delayed {
+  border-color: rgb(255 255 255 / 45%);
+  animation-delay: -1s;
+}
+
+.campus-orbit-pulse--third {
+  animation-delay: -2s;
+}
+
+.campus-orbit-footer {
+  border-top: 1px solid rgb(255 255 255 / 14%);
+}
+
+.campus-orbit-heading {
+  margin: 0;
+  color: var(--mec-text);
+  font-size: clamp(32px, 3.8vw, 56px);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .campus-orbit-ring-outer,
+  .campus-orbit-ring-cw,
+  .campus-orbit-ring-ccw,
+  .campus-orbit-ring-dashed,
+  .campus-orbit-rotor,
+  .campus-orbit-upright,
+  .campus-orbit-wave,
+  .campus-orbit-pulse {
+    animation: none;
+  }
+}

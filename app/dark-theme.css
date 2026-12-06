@@ -24,6 +24,80 @@ html { scrollbar-color: var(--mec-muted-text) var(--mec-background); }
 .mec-landing :is(.mec-header, .mec-header-brand, .mec-menu-button, .mec-call-link) {
   color: var(--mec-text);
 }
+.mec-landing .mec-header {
+  --mec-header-pill-gap: clamp(8px, .7vw, 10px);
+  background: transparent;
+}
+.mec-landing .mec-header .mec-header-inner {
+  column-gap: var(--mec-header-pill-gap);
+}
+.mec-landing .mec-header [data-slot='navigation-menu-list'],
+.mec-landing .mec-header .mec-header-actions {
+  gap: var(--mec-header-pill-gap) !important;
+}
+.mec-landing .mec-header .mec-logo-mark {
+  filter: brightness(0) invert(1);
+}
+.mec-landing .mec-header .mec-apply-link {
+  margin-right: 0;
+}
+.mec-landing .mec-header :is(.mec-nav-link, .mec-nav-trigger, .mec-menu-button, .mec-apply-link, .mec-mobile-apply) {
+  min-height: 42px;
+  border-radius: 999px !important;
+  text-transform: none;
+  white-space: nowrap;
+  transition: background-color .18s, box-shadow .18s;
+}
+.mec-landing .mec-header :is(.mec-nav-link, .mec-nav-trigger, .mec-menu-button, .mec-apply-link, .mec-mobile-apply) {
+  background: #f5f7f1 !important;
+  color: var(--mec-button-text) !important;
+  box-shadow: 0 2px 9px #17201420;
+}
+.mec-landing .mec-header :is(.mec-nav-link, .mec-nav-trigger) {
+  padding-inline: clamp(12px, 1vw, 19px) !important;
+}
+.mec-landing .mec-header :is(.mec-nav-link, .mec-nav-trigger, .mec-menu-button, .mec-apply-link, .mec-mobile-apply):hover {
+  background: #eaf0e1 !important;
+}
+.mec-landing .mec-header :is(span.mec-apply-link, span.mec-mobile-apply) {
+  background: var(--lime) !important;
+}
+.mec-landing .mec-header .mec-contact-link {
+  gap: 6px;
+  margin-right: 0;
+  text-decoration: none;
+}
+.mec-landing .mec-header .mec-contact-link:hover {
+  transform: none;
+}
+.mec-landing .mec-header :is(.mec-contact-link, .mec-mobile-contact)[aria-current='page'] {
+  box-shadow: 0 0 0 2px var(--mec-accent), 0 2px 9px #17201420;
+}
+.mec-landing .mec-header .mec-mobile-apply {
+  min-height: 50px;
+  font-size: var(--type-button);
+  font-weight: 600;
+}
+.mec-landing .mec-header .mec-mobile-contact + .mec-mobile-apply {
+  margin-top: 10px;
+}
+@media (max-width: 720px) {
+  .mec-landing .mec-header span.mec-apply-link {
+    display: none;
+  }
+}
+@media (max-width: 1359px) {
+  .mec-landing .mec-header .mec-header-inner {
+    column-gap: clamp(6px, .65vw, 12px);
+  }
+  .mec-landing .mec-header .mec-menu-button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+}
 .mec-landing :is(.mec-mobile-menu, .mec-nav-dropdown) {
   background: var(--mec-card);
   border-color: var(--mec-border);
@@ -192,7 +266,7 @@ html { scrollbar-color: var(--mec-muted-text) var(--mec-background); }
 
 /* Content surfaces share the page background. Media and interactive controls retain their own styling. */
 .mec-landing main :is(
-  section:not(.career-next-step-section, .home-faq-section), [data-slot="card"], .tile, .step, .apply-card, .enquiry-panel,
+  section:not(.career-next-step-section, .home-faq-section, .contact-channels), [data-slot="card"], .tile, .step, .apply-card, .enquiry-panel,
   .lime-panel, .page-cta, .cl-club-tile, .cl-festival-card,
   .cl-testimonial-quote, .cl-testimonial-video, .cl-visit-main,
   .mec-admissions-cta-panel, .mec-funding-panel, .mec-ai-story-panel,

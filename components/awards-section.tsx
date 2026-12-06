@@ -1,6 +1,19 @@
+'use client';
+
+import { motion, useReducedMotion } from 'framer-motion';
 import Image from 'next/image';
 import { sitePath } from '@/lib/site-path';
 import './awards-section.css';
+
+type ShieldAward = {
+  id: number;
+  title: string;
+  ribbon: string;
+  year: string;
+  logo: string;
+  ribbonBg: string;
+  ribbonInk: string;
+};
 
 const featuredAward = {
   id: 2,
@@ -17,38 +30,141 @@ const awards = [
   excellenceAward,
 ];
 
+const shieldAwards: ShieldAward[] = [
+  {
+    id: 1,
+    title: 'Emerging College',
+    ribbon: 'TIMES INDIA',
+    year: '2026',
+    logo: '/awards/emerging-engineering.png',
+    ribbonBg: '#c6ff35',
+    ribbonInk: '#171c16',
+  },
+  {
+    id: 2,
+    title: 'Sustainable Campus',
+    ribbon: 'TIMES ICONS',
+    year: '2026',
+    logo: '/awards/times-education-emblem.png',
+    ribbonBg: '#234a34',
+    ribbonInk: '#ffffff',
+  },
+  {
+    id: 3,
+    title: 'Award of Excellence',
+    ribbon: 'IMARTICUS',
+    year: '2026',
+    logo: '/awards/imarticus.png',
+    ribbonBg: '#324829',
+    ribbonInk: '#c6ff35',
+  },
+  {
+    id: 4,
+    title: 'Affiliated Campus',
+    ribbon: 'ANNA UNIV.',
+    year: 'CHENNAI',
+    logo: '/awards/anna-university.png',
+    ribbonBg: '#1c241b',
+    ribbonInk: '#ffffff',
+  },
+  {
+    id: 5,
+    title: 'Approved Institute',
+    ribbon: 'AICTE',
+    year: 'INDIA',
+    logo: '/awards/aicte.png',
+    ribbonBg: '#c6ff35',
+    ribbonInk: '#171c16',
+  },
+];
+
+const awardMetrics = [
+  {
+    value: '92%',
+    description: 'of MEC graduates achieve strong placement readiness across top tech firms',
+  },
+  {
+    value: '200+',
+    description: 'hours of hands-on AI learning and live product sprints from year one',
+  },
+  {
+    value: '100+',
+    description: 'companies hiring across AI, software engineering, and high-growth startups',
+  },
+];
+
 const timesEmblem = sitePath('/awards/times-education-emblem.png');
 
 export default function AwardsSection({ variant = 'default' }: { variant?: 'default' | 'home' }) {
+  const reducedMotion = useReducedMotion();
+
   if (variant === 'home') {
     return (
       <section className="home-awards" aria-labelledby="awards-title">
-        <div className="home-awards-banner">
-          <header className="home-awards-banner-copy">
-            <p className="type-eyebrow">Awards &amp; Recognition</p>
-            <h2 id="awards-title">Emerging Engineering <span>College Award</span></h2>
-            <p className="home-awards-banner-credit">{emergingAward.issuer} <span>{emergingAward.year}</span></p>
-            <p className="home-awards-banner-description">
-              Madras Engineering College is proud to be recognized by The Times of India for our commitment to innovation-led education, nurturing the next generation of founders and market disruptors.
-            </p>
-            <ul className="home-awards-badges" aria-label="Times Education Icons awards">
-              {[emergingAward, featuredAward].map(({ id, title, year }) => (
-                <li key={id}>
-                  <span className="home-awards-badge-emblem">
-                    <Image unoptimized src={sitePath('/awards/times-recognitions.png')} alt="" width={1350} height={750} />
+        <motion.div
+          className="home-awards-panel"
+          initial={reducedMotion ? false : { opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <p className="home-awards-eyebrow">
+            <span aria-hidden="true" /> Awards &amp; Recognition
+          </p>
+          <h2 id="awards-title" className="home-awards-headline">
+            Madras Engineering College is the campus of choice for{' '}
+            <span>next-gen AI &amp; product engineers</span> in 2026
+          </h2>
+
+          <ul className="home-awards-shields" aria-label="MEC awards and recognitions">
+            {shieldAwards.map((badge, index) => (
+              <motion.li
+                key={badge.id}
+                className="home-awards-shield"
+                initial={reducedMotion ? false : { opacity: 0, y: 18, scale: 0.94 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.4, delay: reducedMotion ? 0 : index * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                whileHover={reducedMotion ? undefined : { y: -6, scale: 1.03 }}
+              >
+                <div className="home-awards-shield-card">
+                  <span
+                    className="home-awards-shield-cap"
+                    style={{ background: badge.ribbonBg }}
+                    aria-hidden="true"
+                  />
+                  <span className="home-awards-shield-logo">
+                    <Image unoptimized src={sitePath(badge.logo)} alt="" width={40} height={40} />
                   </span>
-                  <strong>{title}</strong>
-                  <span className="home-awards-badge-year">{year}</span>
-                </li>
-              ))}
-            </ul>
-          </header>
-          <figure className="home-awards-banner-photo">
-            <div className="home-awards-photo-frame">
-              <Image unoptimized fill src={sitePath('/awards/infrastructure-award.jpg')} sizes="(min-width: 1024px) 48vw, 100vw" alt="MEC receiving the Times Education Icons award for infrastructure and sustainability" />
-            </div>
-          </figure>
-        </div>
+                  <strong className="home-awards-shield-title">{badge.title}</strong>
+                  <span
+                    className="home-awards-shield-ribbon"
+                    style={{ background: badge.ribbonBg, color: badge.ribbonInk }}
+                  >
+                    {badge.ribbon}
+                  </span>
+                  <span className="home-awards-shield-year">{badge.year}</span>
+                </div>
+              </motion.li>
+            ))}
+          </ul>
+
+          <ul className="home-awards-metrics" aria-label="MEC key highlights">
+            {awardMetrics.map((metric, index) => (
+              <motion.li
+                key={metric.value}
+                className="home-awards-metric-card"
+                initial={reducedMotion ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.4, delay: reducedMotion ? 0 : 0.15 + index * 0.07, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <p className="home-awards-metric-value">{metric.value}</p>
+                <p className="home-awards-metric-desc">{metric.description}</p>
+              </motion.li>
+            ))}
+          </ul>
+        </motion.div>
       </section>
     );
   }

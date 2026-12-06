@@ -1,14 +1,10 @@
 .mec-parallax{position:relative;width:100%;height:100svh;min-height:360px;overflow:hidden;isolation:isolate;background:#263d44;color:#fff}
 .mec-campus-hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
-.mec-parallax-title{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;justify-content:center;padding:0 var(--mec-page-gutter) 20px;pointer-events:none}
-.mec-parallax-title h1{margin:0;white-space:nowrap;color:#fff;text-shadow:0 2px 30px #0003}
-.mec-parallax-fade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#0003,#0002 50%,#0006);pointer-events:none}
-.mec-campus-video-toggle{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;border:0;background:transparent;cursor:pointer}
-.mec-campus-play-disc{display:flex;align-items:center;justify-content:center;width:96px;height:96px;border-radius:50%;background:rgba(255,255,255,.9);color:var(--mec-text);transition:transform .2s}
-.mec-campus-play-disc:hover{transform:scale(1.05)}
-.mec-campus-play-disc svg{width:32px;height:32px;margin-left:4px;fill:currentColor}
-.mec-campus-video-toggle:focus-visible{outline:2px solid white;outline-offset:-4px}
-@media(max-width:600px){.mec-parallax-title{padding-bottom:20px}.mec-parallax-title h1{white-space:normal;text-align:center}}
+.mec-parallax-title{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;justify-content:center;padding:0 var(--mec-page-gutter) 10svh;text-align:center;pointer-events:none}
+.mec-parallax-hello{width:auto;max-width:100%;height:clamp(74px,11vw,156px);color:#fff;filter:drop-shadow(0 4px 28px rgba(0,0,0,.45))}
+.mec-parallax-title h1{margin:0;color:#fff}
+.mec-parallax-fade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.32),rgba(0,0,0,.22) 45%,rgba(0,0,0,.64) 75%,rgba(0,0,0,.76));pointer-events:none}
+@media(max-width:600px){.mec-parallax-title{padding-bottom:10svh}.mec-parallax-title h1{white-space:normal;text-align:center}}
 /* Campus-only header overlay; other pages keep their existing header. */
 .campus-minimal-page:has(>.mec-parallax){padding-top:0}
 .campus-minimal-page>.mec-parallax{height:100svh}
