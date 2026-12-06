@@ -1,12 +1,6 @@
-/* Full-screen pure-black layout, 360-degree revolving orbital rotors, waves, and large crest. */
+/* Pure-black layout with revolving orbital rotors, waves, and a large crest. */
 .mec-landing main.campus-minimal-page > section.campus-orbit-section {
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
   padding-inline: var(--mec-page-gutter);
-  padding-block: clamp(52px, 6vh, 68px) clamp(28px, 3.8vh, 44px) !important;
-  margin-block: 0 !important;
   background-color: #000 !important;
   background-image: none !important;
 }
@@ -210,10 +204,6 @@
 
 .campus-orbit-pulse--third {
   animation-delay: -2s;
-}
-
-.campus-orbit-footer {
-  border-top: 1px solid rgb(255 255 255 / 14%);
 }
 
 .campus-orbit-heading {

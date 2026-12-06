@@ -3,8 +3,6 @@
   position: relative;
   z-index: 5;
   padding-inline: var(--mec-page-gutter);
-  padding-block: clamp(44px, 5.5vw, 76px) !important;
-  margin-block: 0 !important;
   background-color: #000 !important;
   background-image: none !important;
 }

@@ -13,10 +13,10 @@
 @media(min-width:768px) { }
 
 /* Campus life dark/lime interactive scrolling showcase */
-.mec-landing main > section.campus-scrolling-story,
 .mec-landing main.campus-minimal-page > section.campus-scrolling-story {
+  /* Keep the section spacing outside the measured sticky scroll track. */
   padding-block: 0 !important;
-  margin-block: 0 !important;
+  margin-block: var(--section-padding) !important;
   background-color: #000 !important;
   background-image: none !important;
 }

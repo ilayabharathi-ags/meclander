@@ -1,8 +1,6 @@
 .campus-minimal-page .cl-page > .cl-canteen {
   display: flex;
   flex-direction: column;
-  min-height: 100svh;
-  padding-block: clamp(32px, 5svh, 72px) 16px;
 }
 
 .cl-page .cl-canteen h2 em {
@@ -37,9 +35,7 @@
 
 .cl-page > .cl-plate-reviews {
   display: flex;
-  min-height: 100svh;
   flex-direction: column;
-  padding-block: clamp(20px, 3svh, 32px) clamp(32px, 5svh, 72px);
 }
 
 .cl-plate-reviews .cl-heading-row {

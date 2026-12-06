@@ -521,7 +521,7 @@ export default function IntegrationsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.35 }}
           transition={{ duration: 0.6, ease: 'easeOut' }}
-          className="campus-orbit-footer relative z-20 flex w-full flex-col gap-6 pt-6 md:flex-row md:items-end md:justify-between md:gap-12 md:pt-8"
+          className="relative z-20 flex w-full flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-12"
         >
           <div className="max-w-2xl">
             <p className="home-section-label mb-3 text-[var(--mec-accent)]">Campus Communities</p>

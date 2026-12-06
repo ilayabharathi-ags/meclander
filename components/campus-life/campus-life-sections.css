@@ -178,6 +178,7 @@
 .campus-minimal-page,.campus-minimal-page>section:not(.career-next-step-section,.home-faq-light),.campus-minimal-page .cl-page>.cl-section{background-color:#000;background-image:none}
 .mec-landing .campus-minimal-page>section:not(.career-next-step-section,.home-faq-light,.mec-parallax){background-color:#000 !important}
 .campus-minimal-page .cl-page>.cl-section.cl-visit{background-color:var(--cl-lime)}
+.campus-minimal-page > #campus-culturals > section { min-height: auto; }
 
 .cl-dining-photos{margin:0 0 24px}.cl-dining-photos>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.cl-dining-photos>div>div{position:relative;aspect-ratio:1.2;border-radius:12px;overflow:hidden;background:var(--mec-card)}.cl-dining-photos figcaption{color:var(--mec-secondary-text);margin-top:8px}
 .cl-canteen-copy:has(.cl-dining-photos) .cl-canteen-options{margin-bottom:18px}.cl-canteen-copy:has(.cl-dining-photos) .cl-canteen-options article{padding-block:15px}
