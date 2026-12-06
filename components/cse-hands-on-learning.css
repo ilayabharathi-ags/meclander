@@ -1,0 +1,158 @@
+.mec-landing main .program-detail-page > .cse-hands-on {
+  --hands-on-gap: clamp(16px, 2vw, 28px);
+  padding-inline: var(--mec-page-gutter);
+  background: var(--mec-background);
+  color: var(--mec-text);
+}
+
+.cse-hands-on__inner {
+  min-width: 0;
+}
+
+.cse-hands-on__intro {
+  max-width: 760px;
+  margin: 0 auto clamp(32px, 5vw, 64px);
+  text-align: center;
+}
+
+.cse-hands-on__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 18px;
+  font-size: var(--type-body);
+  font-weight: 600;
+}
+
+.cse-hands-on__eyebrow::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--lime);
+}
+
+.cse-hands-on__intro h2 {
+  margin: 0;
+  color: var(--mec-text);
+}
+
+.cse-hands-on__description {
+  margin: 18px auto 0;
+  color: var(--mec-secondary-text);
+}
+
+.cse-hands-on__track {
+  margin-inline-start: calc(-1 * var(--hands-on-gap));
+  touch-action: pan-y pinch-zoom;
+}
+
+@media (pointer: fine) {
+  .cse-hands-on__track { cursor: grab; }
+  .cse-hands-on__track:active { cursor: grabbing; }
+}
+
+.cse-hands-on__slide {
+  flex-basis: 32%;
+  padding-inline-start: var(--hands-on-gap);
+}
+
+.cse-hands-on__image {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: clamp(14px, 1.8vw, 24px);
+  background: var(--mec-border);
+}
+
+.cse-hands-on__image img { object-fit: cover; }
+
+.cse-hands-on__card h3 {
+  margin: 16px 0 0;
+  color: var(--mec-text);
+  font-size: var(--type-card);
+  text-wrap: pretty;
+}
+
+.cse-hands-on__card p {
+  margin: 8px 0 0;
+  color: var(--mec-secondary-text);
+  font-size: var(--type-body);
+}
+
+.cse-hands-on__controls {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 2vw, 20px);
+  max-width: 700px;
+  margin: clamp(22px, 4vw, 40px) auto 0;
+}
+
+.cse-hands-on__controls .cse-hands-on__arrow {
+  position: static;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  border: 1px solid var(--mec-muted-text);
+  background: var(--mec-background);
+  color: var(--mec-text);
+}
+
+.cse-hands-on__controls .cse-hands-on__arrow:hover {
+  border-color: var(--lime);
+  background: var(--mec-border);
+  color: var(--lime);
+}
+
+.cse-hands-on__dots {
+  position: relative;
+  display: flex;
+  flex: 1;
+  justify-content: space-around;
+}
+
+.cse-hands-on__dots::before {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  background: var(--mec-border);
+}
+
+.cse-hands-on__dots button {
+  position: relative;
+  display: grid;
+  min-width: 30px;
+  min-height: 44px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.cse-hands-on__dots button::before {
+  content: '';
+  width: 10px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--mec-muted-text);
+  box-shadow: 0 0 0 4px var(--mec-background);
+}
+
+.cse-hands-on__dots button[aria-current]::before {
+  background: var(--lime);
+}
+
+.cse-hands-on__controls button:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+
+@media (width < 1000px) {
+  .cse-hands-on__slide { flex-basis: 48%; }
+}
+
+@media (width < 600px) {
+  .cse-hands-on__slide { flex-basis: 87%; }
+}

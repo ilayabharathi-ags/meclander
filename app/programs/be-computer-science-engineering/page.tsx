@@ -1,6 +1,4 @@
 import ProgramDetailLayout from '@/components/program-detail-page';
-import ProgramHero from '@/components/ui/computer-science-hero';
-import ProgramPageSections from '@/components/program-page-sections';
 import { getProgram } from '@/lib/programs';
 
 const program = getProgram('be-computer-science-engineering')!;
@@ -11,9 +9,5 @@ export const metadata = {
 };
 
 export default function ProgramPage() {
-  return <ProgramDetailLayout
-    program={program}
-    hero={<ProgramHero program={program} />}
-    belowHero={<ProgramPageSections programTitle={program.title} />}
-  />;
+  return <ProgramDetailLayout program={program} />;
 }

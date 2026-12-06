@@ -3,6 +3,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { useId, useState } from "react";
 import { ExpandingCards } from "@/components/ui/expanding-cards";
+import { BentoCard, BentoGrid } from "@/components/ui/bento";
 import { sitePath } from "@/lib/site-path";
 import "./ai-bootcamps.css";
 const bootcamps = [
@@ -232,6 +233,45 @@ const bootcamps = [
   }
 ];
 const workshopOrder = [5, 6, 7, 0, 1, 2, 3, 4];
+
+const featuredWorkshops = [
+  { camp: bootcamps[0], image: '/images/learning-journey/year-1.jpg' },
+  { camp: bootcamps[2], image: '/images/learning-journey/year-2.jpg' },
+  { camp: bootcamps[1], image: '/images/learning-journey/year-3.jpg' },
+  { camp: bootcamps[3], image: '/images/learning-journey/year-4.jpg' },
+  { camp: bootcamps[4], image: '/images/mec-campus-building.jpg' },
+];
+
+export function AiBootcampGrid() {
+  return (
+    <section className="mec-bootcamp-grid" aria-labelledby="accelerator-bootcamps-heading">
+      <header className="mec-bootcamp-grid__intro">
+        <h2 id="accelerator-bootcamps-heading">AI Accelerator <span>Bootcamps</span></h2>
+        <p>Work with industry mentors to validate ideas, design interfaces, plan development and build software with AI.</p>
+      </header>
+
+      <BentoGrid>
+        {featuredWorkshops.map(({ camp, image }, index) => (
+          <BentoCard key={camp.title} image={sitePath(image)} wide={index < 2}>
+            <div className="mec-bootcamp-grid__body">
+              <h3>{camp.title}</h3>
+              <p>{camp.description}</p>
+              <ul className="mec-bootcamp-grid__logos" aria-label="Workshop tools">
+                {camp.logos.map(({ name, src }) => (
+                  <li key={name}><img src={src} alt={name} title={name} width={28} height={28} loading="lazy" /></li>
+                ))}
+              </ul>
+            </div>
+            <div className="mec-bootcamp-grid__mentor">
+              <strong>{camp.name}</strong>
+              <span>{camp.role}</span>
+            </div>
+          </BentoCard>
+        ))}
+      </BentoGrid>
+    </section>
+  );
+}
 
 export function AiBootcamps(_props: { contactHref?: string; audience?: "admissions" | "employers"; secondaryHref?: string }) {
   const [showAll, setShowAll] = useState(false);

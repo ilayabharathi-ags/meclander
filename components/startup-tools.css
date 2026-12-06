@@ -14,3 +14,35 @@
 @media(max-width:1000px){.startup-tools{gap:36px}.startup-tools-grid{gap:14px}}
 @media(max-width:700px){.startup-tools{grid-template-columns:1fr;gap:40px;padding-top:60px;padding-bottom:60px}.startup-tools-copy{max-width:none}.startup-tools-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.startup-tools-actions a{padding:14px 18px}.startup-tools-grid li{border-radius:8px}}
 @media(max-width:380px){.startup-tools-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+
+.mec-landing main .program-detail-page > .startup-tools {
+  background-color: var(--mec-background);
+  padding-inline: max(var(--mec-page-gutter), calc((100% - 1320px) / 2));
+}
+.program-detail-page .startup-tools-label { color: var(--mec-secondary-text); }
+.program-detail-page .startup-tools h2 span { color: var(--lime); }
+.program-detail-page .startup-tools-actions a {
+  border-color: var(--mec-border);
+  transition: border-color .2s, color .2s;
+}
+.program-detail-page .startup-tools-actions a:first-child {
+  background: transparent;
+  color: var(--mec-text);
+}
+.program-detail-page .startup-tools-actions a:last-child {
+  border-color: var(--lime);
+  background: var(--lime);
+  color: var(--mec-button-text);
+}
+.program-detail-page .startup-tools-actions a:hover { border-color: var(--lime); }
+.program-detail-page .startup-tools-actions a:focus-visible { outline-color: var(--lime); }
+.program-detail-page .startup-tools-grid li {
+  border-color: var(--mec-border);
+  background: color-mix(in srgb, var(--mec-text) 5%, var(--mec-background));
+}
+.program-detail-page .startup-tools-grid img:is([alt="Anthropic"], [alt="Grok"], [alt="OpenAI"]) {
+  filter: invert(1);
+}
+.program-detail-page .startup-tools-grid img[alt="Amazon Web Services"] {
+  filter: invert(1) hue-rotate(180deg);
+}

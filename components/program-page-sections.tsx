@@ -1,40 +1,50 @@
 import ProgramKpiSection from '@/components/program-kpi-section';
-import EducationFunding from '@/components/education-funding';
-import LearningMethodology from '@/components/learning-methodology';
+import CseHandsOnLearning from '@/components/cse-hands-on-learning';
+import CompanyLogoShowcase from '@/components/company-logo-showcase';
+import StartupTools from '@/components/startup-tools';
+import CseTestimonials from '@/components/cse-testimonials';
 import AiFirstSection from '@/components/ui/ai-first-section';
-import { ScrollingFeatureShowcase } from '@/components/ui/interactive-scrolling-story-component';
-import { Hero as ImageTextHero } from '@/components/ui/hero-with-image-text-and-two-buttons';
-import { FAQSection } from '@/components/ui/faq-section-shadcnui';
-import { TestimonialsSection } from '@/components/ui/testimonials-6';
-import AboutLearningComparison from '@/components/about-learning-comparison';
 import BlocksSection from '@/components/ui/blocks-section';
-import AdmissionsCta from '@/components/admissions-cta';
-import CareerPathCards from '@/components/ui/career-path-cards';
-import { Feature as PlacementFeature } from '@/components/ui/feature';
-import AboutMentorSessions from '@/components/about-mentor-sessions';
+import { AiBootcampGrid } from '@/components/ui/ai-bootcamps';
 import CareerNextStepCta from '@/components/ui/career-next-step-cta';
+import HomeFaqSection from '@/components/ui/faq1';
+import { studentTestimonials } from '@/components/ui/testimonial';
+import type { Program } from '@/lib/programs';
 import { sitePath } from '@/lib/site-path';
 
-export default function ProgramPageSections({ programTitle }: { programTitle: string }) {
-  const interest = encodeURIComponent(programTitle);
-  const contactHref = `/contact-us?interest=${interest}`;
+const testimonials = studentTestimonials.map(({ id, name, role, quote, description }) => ({
+  id, name, role, quote, description,
+}));
+
+export default function ProgramPageSections({ program }: { program: Program }) {
+  const contactHref = `/contact-us?interest=${encodeURIComponent(program.title)}`;
+  const isGeneralCse = program.slug === 'be-computer-science-engineering';
+  const activities = [...program.cards, ...program.steps];
+  const programFaqs = [
+    {
+      question: `What will I study in ${program.title}?`,
+      answer: `Areas of study include ${program.curriculum.join(', ')}.`,
+    },
+    {
+      question: `What career paths can I explore after ${program.title}?`,
+      answer: `Possible paths include ${program.careers.join(', ')}.`,
+    },
+  ];
 
   return <>
     <span id="program-content" aria-hidden="true" />
-    <ProgramKpiSection />
-    <ScrollingFeatureShowcase applyHref={contactHref} brochureHref={contactHref} />
-    <LearningMethodology />
+    <ProgramKpiSection programTitle={program.title} animated />
+    <CseHandsOnLearning
+      description={isGeneralCse ? undefined : program.sectionTitle}
+      items={isGeneralCse ? undefined : activities}
+    />
     <AiFirstSection />
-    <EducationFunding />
-    <ImageTextHero />
-    <FAQSection />
-    <TestimonialsSection />
-    <AboutLearningComparison />
+    <CompanyLogoShowcase id="build-with-ai-title" heading="Build what’s next" highlight="with AI." />
+    <StartupTools applyHref={contactHref} />
+    <CseTestimonials entries={testimonials} />
     <BlocksSection actionHref={contactHref} />
-    <AdmissionsCta />
-    <CareerPathCards />
-    <PlacementFeature />
-    <AboutMentorSessions />
-    <CareerNextStepCta programsHref={sitePath("/programs")} admissionsHref={sitePath(contactHref)} />
+    <AiBootcampGrid />
+    <CareerNextStepCta programsHref={sitePath('/programs')} admissionsHref={sitePath(contactHref)} />
+    <HomeFaqSection programFaqs={isGeneralCse ? undefined : programFaqs} />
   </>;
 }

@@ -1,4 +1,5 @@
-.mec-landing main > section.home-faq-section.home-faq-light {
+.mec-landing main > section.home-faq-section.home-faq-light,
+.mec-landing main .program-detail-page > section.home-faq-section.home-faq-light {
   color-scheme: light;
   --home-ink: #171c16;
   --home-muted: #525b50;

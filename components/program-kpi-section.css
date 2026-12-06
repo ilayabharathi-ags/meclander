@@ -117,3 +117,88 @@
   .program-kpi__card strong { margin-top: 24px; }
   .program-kpi__footer { align-items: flex-start; flex-direction: column; }
 }
+
+/* The pinned deal needs a viewport-height stage without an ancestor scroll container. */
+.mec-landing main .program-kpi.program-kpi--deal {
+  overflow: visible;
+  padding: 0 0 var(--section-padding) !important;
+}
+
+.program-kpi__deal-fallback {
+  padding: var(--section-padding) clamp(12px, 1.8vw, 32px) 0;
+}
+
+.program-kpi__deal-fallback .program-kpi__inner {
+  max-width: 1760px;
+}
+
+@media (max-width: 639px) {
+  .program-kpi__deal-fallback .program-kpi__grid { grid-template-columns: 1fr; }
+  .program-kpi__deal-fallback .program-kpi__card { min-height: 240px; }
+}
+
+.program-kpi__deal-bloom,
+.program-kpi__deal [data-light] {
+  mask-image: linear-gradient(to bottom, transparent, #000 12% 80%, transparent);
+}
+
+.program-kpi__deal-bloom {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 78%, color-mix(in srgb, var(--tint) 32%, transparent), color-mix(in srgb, var(--tint) 13%, transparent) 37%, transparent 74%);
+  opacity: var(--form);
+}
+
+.program-kpi__deal-intro {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-inline: var(--mec-page-gutter);
+  pointer-events: none;
+  opacity: clamp(0, 1 - (var(--p) - .04) * 11, 1);
+  translate: 0 calc(clamp(0, var(--p) - .04, .1) * -44svh);
+}
+
+.program-kpi__deal-intro .program-kpi__intro {
+  margin-bottom: 0;
+}
+
+.program-kpi__deal-face {
+  height: 100%;
+  container-type: size;
+}
+
+.program-kpi__deal-face .program-kpi__card {
+  height: 100%;
+  min-height: 0;
+  padding: clamp(10px, min(6cqw, 9cqh), 44px);
+  background: var(--deal-bg, var(--mec-card));
+  color: var(--deal-ink, var(--mec-text));
+}
+
+.program-kpi__deal-face .program-kpi__icon {
+  width: clamp(15px, 7cqw, 27px);
+  height: clamp(15px, 7cqw, 27px);
+}
+
+.program-kpi__deal-face .program-kpi__card strong {
+  margin-top: clamp(4px, 3cqw, 12px);
+  font-size: clamp(20px, min(13cqw, 20cqh), 72px);
+  line-height: 1;
+}
+
+.program-kpi__deal-face .program-kpi__card h3 {
+  margin-top: clamp(3px, 2cqw, 10px);
+  color: inherit;
+  font-size: clamp(15px, min(8cqw, 18cqh), 38px);
+  line-height: 1.12;
+}
+
+.program-kpi__deal-face .program-kpi__card p {
+  margin-top: clamp(3px, 2cqw, 8px);
+  color: var(--deal-mute, var(--mec-secondary-text));
+  font-size: clamp(12px, 4.7cqw, 17px);
+  line-height: 1.3;
+}

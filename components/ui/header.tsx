@@ -10,7 +10,7 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from '@/components/ui/navigation-menu';
-import { ArrowRight, ArrowUpRight, Menu, MoveRight, X } from 'lucide-react';
+import { ArrowRight, Menu, MoveRight, X } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 
@@ -108,7 +108,7 @@ export function Header1() {
             href={contactHref}
             aria-current={isContactPage ? 'page' : undefined}
           >
-            Contact Us <ArrowUpRight data-icon-size="small" aria-hidden="true" />
+            Contact Us
           </a>
           <span className="mec-apply-link">TNEA Code 1203</span>
           <Button
@@ -139,8 +139,7 @@ export function Header1() {
               aria-current={isContactPage ? 'page' : undefined}
               onClick={() => setOpen(false)}
             >
-              <span>Contact Us</span>
-              <ArrowUpRight data-icon-size="small" aria-hidden="true" />
+              Contact Us
             </a>
             <span className="mec-mobile-apply">TNEA Code 1203</span>
           </div>

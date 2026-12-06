@@ -7,7 +7,7 @@ import {
 import { faqs } from "./faq-content";
 import "./faq1.css";
 
-export default function FAQSection() {
+export default function FAQSection({ programFaqs = [] }: { programFaqs?: typeof faqs } = {}) {
   return (
     <section className="home-faq-section home-faq-light w-full" aria-labelledby="home-faq-heading">
       <div className="mx-auto w-full max-w-6xl">
@@ -21,7 +21,7 @@ export default function FAQSection() {
           </p>
         </header>
         <Accordion className="home-faq-list" multiple={false}>
-          {faqs.map(({ question, answer }) => (
+          {[...programFaqs, ...faqs].map(({ question, answer }) => (
             <AccordionItem key={question} value={question}>
               <AccordionTrigger className="items-center hover:no-underline">
                 {question}
