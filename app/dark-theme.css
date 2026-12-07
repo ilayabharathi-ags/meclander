@@ -31,6 +31,9 @@ html { scrollbar-color: var(--mec-muted-text) var(--mec-background); }
 .mec-landing .mec-header .mec-header-inner {
   column-gap: var(--mec-header-pill-gap);
 }
+.mec-landing .mec-header .mec-header-brand {
+  margin-inline-start: var(--mec-header-start-inset);
+}
 .mec-landing .mec-header [data-slot='navigation-menu-list'],
 .mec-landing .mec-header .mec-header-actions {
   gap: var(--mec-header-pill-gap) !important;
@@ -47,8 +50,6 @@ html { scrollbar-color: var(--mec-muted-text) var(--mec-background); }
   text-transform: none;
   white-space: nowrap;
   transition: background-color .18s, box-shadow .18s;
-}
-.mec-landing .mec-header :is(.mec-nav-link, .mec-nav-trigger, .mec-menu-button, .mec-apply-link, .mec-mobile-apply) {
   background: #f5f7f1 !important;
   color: var(--mec-button-text) !important;
   box-shadow: 0 2px 9px #17201420;

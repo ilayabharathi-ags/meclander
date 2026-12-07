@@ -46,39 +46,6 @@
 
 .first-hero-main { min-height:calc(100svh - 54px); }
 
-.mec-header:has(+ .mec-home-page .first-hero-stage) {
-  background: transparent;
-}
-
-.mec-header:has(+ .mec-home-page .first-hero-stage) :is(.mec-nav-link, .mec-nav-trigger, .mec-menu-button, .mec-apply-link) {
-  min-height: 42px;
-  border-radius: 999px !important;
-  text-transform: none;
-  white-space: nowrap;
-  transition: background-color .18s, box-shadow .18s;
-}
-
-.mec-header:has(+ .mec-home-page .first-hero-stage) :is(.mec-nav-link, .mec-nav-trigger, .mec-menu-button, .mec-apply-link, .mec-mobile-apply) {
-  background: #f5f7f1 !important;
-  box-shadow: 0 2px 9px #17201420;
-}
-
-.mec-header:has(+ .mec-home-page .first-hero-stage) :is(.mec-nav-link, .mec-nav-trigger) {
-  padding-inline: clamp(12px, 1vw, 19px) !important;
-}
-
-.mec-header:has(+ .mec-home-page .first-hero-stage) :is(.mec-nav-link, .mec-nav-trigger, .mec-menu-button, .mec-apply-link, .mec-mobile-apply):hover {
-  background: #eaf0e1 !important;
-}
-
-.mec-header:has(+ .mec-home-page .first-hero-stage) :is(span.mec-apply-link, span.mec-mobile-apply) {
-  background: var(--lime) !important;
-}
-
-.mec-header:has(+ .mec-home-page .first-hero-stage) .mec-apply-link:hover {
-  transform: none;
-}
-
 .first-hero-stage {
   position: relative;
   isolation: isolate;
@@ -227,14 +194,8 @@
 }
 
 @media (min-width: 761px) {
-  .mec-home-page,
-  .mec-header:has(+ .mec-home-page .first-hero-stage) {
-    --home-hero-start-inset: clamp(12px, 1.5vw, 28px);
-  }
-
-  .mec-header:has(+ .mec-home-page .first-hero-stage) .mec-header-brand,
   .first-hero-stage .first-hero-main {
-    margin-inline-start: var(--home-hero-start-inset);
+    margin-inline-start: var(--mec-header-start-inset);
   }
 
   .first-hero-stage {
@@ -259,23 +220,14 @@
   }
 }
 
-/* The homepage header sits on the light hero and uses light navigation pills. */
-.mec-landing .mec-header:has(+ .mec-home-page .first-hero-stage) .mec-header-brand,
-.mec-landing .mec-header:has(+ .mec-home-page .first-hero-stage)
-  :is(.mec-nav-link, .mec-nav-trigger, .mec-menu-button, .mec-call-link) {
-  color: var(--mec-button-text) !important;
-}
-
+/* The homepage hero uses a light background behind the brand. */
 .mec-landing .mec-header:has(+ .mec-home-page .first-hero-stage) .mec-header-brand {
-  color: var(--mec-button-text) !important;
+  color: var(--mec-button-text);
 }
 .mec-landing .mec-header:has(+ .mec-home-page .first-hero-stage) .mec-logo-mark {
   filter: brightness(0);
 }
 
-.mec-landing .mec-header:has(+ .mec-home-page .first-hero-stage) {
-  background: transparent;
-}
 .mec-home-page > .first-hero {
   padding-block: 0;
 }
@@ -325,20 +277,4 @@
     object-fit: cover;
     object-position: 72% center;
   }
-}
-@media (max-width: 1359px) {
-  .mec-header:has(+ .mec-home-page .first-hero-stage) .mec-header-inner {
-    column-gap: clamp(6px, .65vw, 12px);
-  }
-
-  .mec-header .mec-menu-button {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-  }
-}
-@media (min-width: 1360px) {
-  .mec-header .mec-menu-button { display: none; }
 }

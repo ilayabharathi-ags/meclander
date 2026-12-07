@@ -2,7 +2,7 @@
   display: grid;
   align-content: center;
   min-height: 100svh;
-  background-color: #101010;
+  background-color: #000;
   color: var(--mec-text);
 }
 
@@ -26,6 +26,7 @@
 
 .program-year-overview__list {
   --year-line: #555;
+  position: relative;
   display: grid;
 }
 
@@ -111,11 +112,11 @@
     margin-inline-start: -12px;
   }
 
-  .program-year-overview__year:not(:last-child) .program-year-overview__rule {
+  .program-year-overview__year:not(:last-of-type) .program-year-overview__rule {
     margin-inline-end: 12px;
   }
 
-  .program-year-overview__year:not(:last-child) .program-year-overview__rule::after {
+  .program-year-overview__year:not(:last-of-type) .program-year-overview__rule::after {
     content: '';
     position: absolute;
     right: 0;
@@ -124,13 +125,14 @@
     border-right: 1px solid var(--year-line);
   }
 
-  .program-year-overview__year:last-child .program-year-overview__rule::after {
+  .program-year-overview__year:first-of-type .program-year-overview__rule::before {
     content: '';
     position: absolute;
-    top: -3px;
-    right: 0;
-    width: 5px;
-    height: 5px;
+    top: -4px;
+    left: 0;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
     background: var(--mec-accent);
   }
 }
@@ -161,7 +163,7 @@
     background: var(--year-line);
   }
 
-  .program-year-overview__year:last-child .program-year-overview__rule::after {
+  .program-year-overview__year:first-of-type .program-year-overview__rule::after {
     background: var(--mec-accent);
   }
 }
@@ -182,4 +184,47 @@
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+.program-year-overview__dot {
+  display: none;
+}
+
+@supports (offset-path: path("M 0 0 L 1 1")) {
+  @media (prefers-reduced-motion: no-preference) {
+    .program-year-overview__list[data-dot-ready] .program-year-overview__dot {
+      position: absolute;
+      z-index: 1;
+      inset: 0 auto auto 0;
+      display: block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--mec-accent);
+      offset-path: var(--year-dot-path);
+      offset-rotate: 0deg;
+      pointer-events: none;
+    }
+
+    .program-year-overview__list[data-dot-moving] .program-year-overview__dot {
+      animation: program-year-dot 3.5s ease-in-out both;
+    }
+
+    @media (width >= 1024px) {
+      .program-year-overview__list[data-dot-ready] .program-year-overview__year:first-of-type .program-year-overview__rule::before {
+        content: none;
+      }
+    }
+
+    @media (width < 1024px) {
+      .program-year-overview__list[data-dot-ready] .program-year-overview__year:first-of-type .program-year-overview__rule::after {
+        background: var(--year-line);
+      }
+    }
+  }
+}
+
+@keyframes program-year-dot {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
 }

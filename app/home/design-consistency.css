@@ -85,7 +85,7 @@ body:has(.mec-home-page) {
   min-height: auto;
 }
 .mec-home-page > section.mec-bootcamps {
-  padding-inline-start: calc(var(--mec-page-gutter) + var(--home-hero-start-inset, 0px));
+  padding-inline-start: calc(var(--mec-page-gutter) + var(--mec-header-start-inset));
 }
 @media (min-width: 1360px) {
   .mec-home-page > section.mec-bootcamps {
