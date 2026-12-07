@@ -1,4 +1,4 @@
-import ProgramKpiSection from '@/components/program-kpi-section';
+import ProgramYearOverview from '@/components/program-kpi-section';
 import CseHandsOnLearning from '@/components/cse-hands-on-learning';
 import CompanyLogoShowcase from '@/components/company-logo-showcase';
 import StartupTools from '@/components/startup-tools';
@@ -23,7 +23,7 @@ export default function ProgramPageSections({ program }: { program: Program }) {
   const programFaqs = [
     {
       question: `What will I study in ${program.title}?`,
-      answer: `Areas of study include ${program.curriculum.join(', ')}.`,
+      answer: `Areas of study include ${program.curriculum.map(({ title }) => title).join(', ')}.`,
     },
     {
       question: `What career paths can I explore after ${program.title}?`,
@@ -33,7 +33,10 @@ export default function ProgramPageSections({ program }: { program: Program }) {
 
   return <>
     <span id="program-content" aria-hidden="true" />
-    <ProgramKpiSection programTitle={program.title} animated />
+    <ProgramYearOverview
+      program={program}
+      heading={isGeneralCse ? <>A Four-Year B.Tech in <em>Computer Science &amp; AI</em></> : undefined}
+    />
     <CseHandsOnLearning
       description={isGeneralCse ? undefined : program.sectionTitle}
       items={isGeneralCse ? undefined : activities}

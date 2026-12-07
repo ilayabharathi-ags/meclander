@@ -1,10 +1,12 @@
 import type { TopicPageContent } from '@/components/topic-page';
 
+type YearOverview = { title: string; description: string };
+
 export type Program = TopicPageContent & {
   slug: string;
   degree: string;
   title: string;
-  curriculum: string[];
+  curriculum: [YearOverview, YearOverview, YearOverview, YearOverview];
   entrepreneurship: string;
   careers: string[];
   classProfile: string;
@@ -16,7 +18,12 @@ export const programs: Program[] = [
     slug: 'be-computer-science-engineering',
     degree: 'B.E.',
     title: 'Computer Science & Engineering',
-    curriculum: ['Programming and problem solving', 'Data structures and algorithms', 'Operating systems and databases', 'Computer networks and software engineering'],
+    curriculum: [
+      { title: 'Programming and problem solving', description: 'Learn to break problems into steps and express solutions in code.' },
+      { title: 'Data structures and algorithms', description: 'Work with common ways of organising data and compare approaches to solving computing problems.' },
+      { title: 'Operating systems and databases', description: 'Explore how operating systems manage resources and how databases store and retrieve information.' },
+      { title: 'Computer networks and software engineering', description: 'Connect network concepts with the design, testing and improvement of software.' },
+    ],
     entrepreneurship: 'Use software skills to explore a problem, prototype a digital product and learn how technical choices shape an idea.',
     careers: ['Software development', 'Backend and platform engineering', 'Quality engineering', 'Further study and research'],
     classProfile: 'A good fit for curious problem-solvers who enjoy understanding how software works and making ideas useful.',
@@ -45,7 +52,12 @@ export const programs: Program[] = [
     slug: 'btech-artificial-intelligence-data-science-aids',
     degree: 'B.Tech',
     title: 'Artificial Intelligence & Data Science',
-    curriculum: ['Programming and data handling', 'Statistics and data analysis', 'Machine learning concepts', 'Data visualisation and AI applications'],
+    curriculum: [
+      { title: 'Programming and data handling', description: 'Write programs to collect, clean and organise data for analysis.' },
+      { title: 'Statistics and data analysis', description: 'Summarise datasets and use statistical reasoning to investigate questions.' },
+      { title: 'Machine learning concepts', description: 'Explore how models learn patterns from data and how to evaluate their predictions.' },
+      { title: 'Data visualisation and AI applications', description: 'Communicate findings through visualisations and apply AI methods to practical problems.' },
+    ],
     entrepreneurship: 'Use data and AI to investigate a real need, test an insight and explore whether it could become a useful product or service.',
     careers: ['Data analysis', 'Data engineering', 'Machine learning', 'Business intelligence'],
     classProfile: 'A good fit for students who like asking questions, finding patterns and explaining what data can tell us.',
@@ -74,7 +86,12 @@ export const programs: Program[] = [
     slug: 'be-computer-science-engineering-aiml',
     degree: 'B.E.',
     title: 'Computer Science & Engineering (AI & ML)',
-    curriculum: ['Programming and computing foundations', 'Algorithms and data structures', 'Artificial intelligence concepts', 'Machine learning and intelligent applications'],
+    curriculum: [
+      { title: 'Programming and computing foundations', description: 'Build confidence with programming and computational problem-solving.' },
+      { title: 'Algorithms and data structures', description: 'Choose data structures and analyse algorithms for different computing tasks.' },
+      { title: 'Artificial intelligence concepts', description: 'Explore how AI systems represent problems, reason and make decisions.' },
+      { title: 'Machine learning and intelligent applications', description: 'Use machine learning in an application and evaluate how the model behaves within the wider system.' },
+    ],
     entrepreneurship: 'Prototype an AI-enabled idea, examine how it behaves and consider the data, users and safeguards a real product needs.',
     careers: ['Software development', 'Machine learning', 'AI application development', 'Further study and research'],
     classProfile: 'A good fit for students who want a strong computing base and are curious about systems that learn from data.',
@@ -103,7 +120,12 @@ export const programs: Program[] = [
     slug: 'be-computer-science-business-systems-csbs',
     degree: 'B.E.',
     title: 'Computer Science & Business Systems',
-    curriculum: ['Computing and software foundations', 'Information systems', 'Business processes and analytics', 'Product and systems thinking'],
+    curriculum: [
+      { title: 'Computing and software foundations', description: 'Learn programming and software concepts that support business applications.' },
+      { title: 'Information systems', description: 'Explore how organisations capture, manage and share information across teams and workflows.' },
+      { title: 'Business processes and analytics', description: 'Use data to understand business processes and inform decisions.' },
+      { title: 'Product and systems thinking', description: 'Shape a technology solution around user needs, workflows and business constraints.' },
+    ],
     entrepreneurship: 'Explore how software can solve a business or customer problem, from understanding the need to shaping a product concept.',
     careers: ['Software and systems analysis', 'Business analysis', 'Product operations', 'Technology consulting'],
     classProfile: 'A good fit for students curious about both how technology works and how organisations use it to serve people.',
@@ -132,7 +154,12 @@ export const programs: Program[] = [
     slug: 'btech-information-technology-it',
     degree: 'B.Tech',
     title: 'Information Technology',
-    curriculum: ['Programming and application development', 'Database and information systems', 'Computer networks', 'Web, cloud and systems administration concepts'],
+    curriculum: [
+      { title: 'Programming and application development', description: 'Write programs and design applications around everyday needs.' },
+      { title: 'Database and information systems', description: 'Explore how applications store, retrieve and share information with databases.' },
+      { title: 'Computer networks', description: 'Learn how devices and services communicate across connected systems.' },
+      { title: 'Web, cloud and systems administration concepts', description: 'Connect web applications with cloud infrastructure and explore how teams keep systems running.' },
+    ],
     entrepreneurship: 'Find an everyday workflow that could work better, then explore how an application or connected service might help.',
     careers: ['Application development', 'IT and systems administration', 'Network engineering', 'Cloud and support engineering'],
     classProfile: 'A good fit for students interested in the applications and infrastructure that keep digital services connected and useful.',
@@ -161,7 +188,12 @@ export const programs: Program[] = [
     slug: 'be-computer-science-engineering-cyber-security',
     degree: 'B.E.',
     title: 'Computer Science & Engineering (Cyber Security)',
-    curriculum: ['Programming and computing foundations', 'Networks and operating systems', 'Security principles', 'Secure software and risk assessment concepts'],
+    curriculum: [
+      { title: 'Programming and computing foundations', description: 'Understand how programs are structured and how software behaves.' },
+      { title: 'Networks and operating systems', description: 'Explore how operating systems manage users and resources and how networks connect services.' },
+      { title: 'Security principles', description: 'Study the principles behind protecting accounts, systems and information.' },
+      { title: 'Secure software and risk assessment concepts', description: 'Apply secure design principles and assess risks when planning or reviewing software.' },
+    ],
     entrepreneurship: 'Explore how to make a digital product safer from the start, and how trust and security affect whether people use it.',
     careers: ['Security analysis', 'Secure software development', 'Network security', 'Security operations'],
     classProfile: 'A good fit for detail-oriented problem-solvers who enjoy understanding how systems fail and how to make them safer.',
