@@ -8,11 +8,9 @@
 /* Campus-only header overlay; other pages keep their existing header. */
 .campus-minimal-page:has(>.mec-parallax){padding-top:0}
 .campus-minimal-page>.mec-parallax{height:100svh}
-.mec-landing:has(.campus-minimal-page>.mec-parallax)>.mec-header{background:linear-gradient(to bottom,rgba(12,25,31,.55),transparent);color:white}
-.mec-landing:has(.campus-minimal-page>.mec-parallax) .mec-header-brand,
+.mec-landing:has(.campus-minimal-page>.mec-parallax)>.mec-header{background:transparent;color:white}
 .mec-landing:has(.campus-minimal-page>.mec-parallax) .mec-nav-link,
 .mec-landing:has(.campus-minimal-page>.mec-parallax) .mec-nav-trigger,
 .mec-landing:has(.campus-minimal-page>.mec-parallax) .mec-menu-button{color:white}
-.mec-landing:has(.campus-minimal-page>.mec-parallax) .mec-logo-mark{filter:brightness(0) invert(1)}
 .mec-landing:has(.campus-minimal-page>.mec-parallax) .mec-nav-trigger:hover,
 .mec-landing:has(.campus-minimal-page>.mec-parallax) .mec-nav-link:hover{background:rgba(255,255,255,.12)}

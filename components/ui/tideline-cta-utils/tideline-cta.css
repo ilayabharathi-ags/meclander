@@ -155,3 +155,21 @@
 .tlc-water-back { --tlc-phase: 120deg; background: #526a2b; transform: translateY(-7px); }
 .tlc-details { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 22px; }
 .tlc[data-motion="reduced"] { --tlc-line: var(--tlc-target); transition: none; }
+
+@media (min-width: 768px) {
+  .tlc--feature {
+    --tlc-gutter: calc(var(--mec-page-gutter) + clamp(12px, 1.6vw, 34px));
+  }
+}
+.tlc--feature h2 { font-size: calc(var(--type-section) * 1.6); }
+.tlc--feature .tlc-eyebrow { font-size: calc(var(--type-eyebrow) * 1.35); }
+.tlc--feature .tlc-description { font-size: calc(var(--type-description) * 1.35); }
+.tlc--feature .tlc-action {
+  font-size: calc(var(--type-button) * 1.2);
+  padding: 17px 26px;
+}
+@media (max-width: 600px) {
+  .tlc--feature h2 { font-size: calc(var(--type-section) * 1.35); }
+  .tlc--feature .tlc-eyebrow { font-size: calc(var(--type-eyebrow) * 1.25); }
+  .tlc--feature .tlc-description { font-size: calc(var(--type-description) * 1.25); }
+}

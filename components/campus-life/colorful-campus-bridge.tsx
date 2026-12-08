@@ -4,9 +4,6 @@ import { ColorFillCard } from '@/components/ui/color-fill-card';
 import { sitePath } from '@/lib/site-path';
 import './colorful-campus-bridge.css';
 
-const RAINBOW_FLOOD =
-  'linear-gradient(118deg, #ff7b9c 0%, #ffa94d 16%, #ffe066 32%, #8ce99a 48%, #5ce1e6 64%, #74c0fc 80%, #b197fc 91%, #f783ac 100%)';
-
 /**
  * Full-width permanently vibrant Colorful Campus ColorFillCard between Student Story and Culturals.
  */
@@ -22,7 +19,7 @@ export function ColorfulCampusBridge() {
       <div className="campus-colorful-bridge-inner">
         <ColorFillCard
           baseColor="#080808"
-          fillColor={RAINBOW_FLOOD}
+          fillColor="var(--mec-campus-gradient)"
           textColor="#ffffff"
           fillTextColor="#09090b"
           secondaryTextColor="#b4b7b0"

@@ -42,7 +42,6 @@ export default function Home() {
       />
       <CompanyLogoShowcase id="build-with-ai-title" heading="Build what’s next" highlight="with AI." />
       <AiFirstSection theme="home" />
-      <CoverFlowCarousel />
       <BlocksSection />
       <AboutLearningComparison />
       <AboutMentorSessions />
@@ -51,6 +50,7 @@ export default function Home() {
       <AdmissionsCta />
       <AiBootcamps />
       <CareerPathCards outcomeLayout />
+      <CoverFlowCarousel />
       <CareerNextStepCta admissionsHref={sitePath("/contact-us?interest=Admissions")} />
       <FAQSection />
     </main>

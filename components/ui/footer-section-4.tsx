@@ -20,10 +20,9 @@ const footerLinks = [
   {
     title: "MEC",
     links: [
-      { label: "About", href: "/about" },
+      { label: "About Us", href: "/about" },
       { label: "Admissions", href: "/contact-us?interest=Admissions" },
       { label: "Life at MEC", href: "/campus-life" },
-      { label: "Placements", href: "/placements" },
       { label: "Startup++", href: "/startup" },
       { label: "Study Abroad", href: "/study-abroad" },
       { label: "Frequently Asked Questions", href: "/home#faq" },

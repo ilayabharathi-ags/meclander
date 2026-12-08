@@ -1,11 +1,11 @@
-/* Keep the white hero edge visible at the top of the viewport. */
+/* Keep the pure black hero edge visible at the top of the viewport. */
 html:has(.mec-home-page) {
-  background-color: #fff;
+  background-color: #000;
   overscroll-behavior-y: none;
 }
 
 body:has(.mec-home-page) {
-  background-color: #fff;
+  background-color: #000;
 }
 
 /* Home-only type and spacing tokens. Keep component layouts and motion independent. */

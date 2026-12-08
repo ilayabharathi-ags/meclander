@@ -1,160 +1,103 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, type PointerEvent } from 'react';
 import Image from 'next/image';
-import { useReducedMotion } from 'motion/react';
-import {
-  Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi,
-} from '@/components/ui/carousel';
+import { ArrowRight } from 'lucide-react';
+import { sitePath } from '@/lib/site-path';
 import './cse-hands-on-learning.css';
 
-const activities = [
-  {
-    title: 'Ship a product every semester',
-    image: 'ship.avif',
-    description: 'Take a project from an idea to a live product. Share it with users and use their feedback to improve what you build.',
-  },
-  {
-    title: 'Live system design sessions',
-    image: 'live.avif',
-    description: 'Work through the architecture behind search engines, payment gateways, and social feeds. Explore the trade-offs that matter at scale.',
-  },
-  {
-    title: 'Code reviews like a real team',
-    image: 'code.avif',
-    description: 'Review each other’s code, get feedback from faculty, and revise your work the way engineering teams do.',
-  },
-  {
-    title: 'Data structures and algorithms sprints',
-    image: 'dsa.avif',
-    description: 'Tackle weekly problems in the style of LeetCode and HackerRank. Practise explaining your approach as you prepare for interviews.',
-  },
-  {
-    title: 'Build with AI tools',
-    image: 'ai-tool.avif',
-    description: 'Use GitHub Copilot, Cursor, and other AI tools while writing, testing, and refining software.',
-  },
-  {
-    title: 'Pitch what you built',
-    image: 'pitch.avif',
-    description: 'Present your product to founders and investors. Explain what you built, who it helps, and what you learned from feedback.',
-  },
-];
-
-const mediaUrl = 'https://www.madrascollege.ac.in/bucket/';
-
 export default function CseHandsOnLearning({
-  description = 'Put what you learn to work by building, testing, and sharing real software.',
-  items,
+  description = 'Experience hands-on engineering with modern AI tools, active build labs, and direct industry mentorship from day one.',
+  actionHref = '/contact-us?interest=Admissions',
 }: {
   description?: string;
-  items?: { title: string; body: string }[];
+  actionHref?: string;
 }) {
-  const slides = items?.map(({ title, body }, index) => ({
-    title,
-    description: body,
-    image: activities[index % activities.length].image,
-  })) ?? activities;
-  const [api, setApi] = useState<CarouselApi>();
-  const [snapCount, setSnapCount] = useState(0);
-  const [selected, setSelected] = useState(0);
-  const reduceMotion = useReducedMotion();
+  const cardRef = useRef<HTMLDivElement>(null);
+  const sceneRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!api) return;
-    const sync = () => {
-      setSnapCount(api.scrollSnapList().length);
-      setSelected(api.selectedScrollSnap());
-    };
-    sync();
-    api.on('select', sync);
-    api.on('reInit', sync);
-    return () => {
-      api.off('select', sync);
-      api.off('reInit', sync);
-    };
-  }, [api]);
+    const card = cardRef.current;
+    if (!card || typeof IntersectionObserver === 'undefined') return;
 
-  useEffect(() => {
-    if (!api) return;
-    const viewport = api.rootNode();
-    let lastEventTime = -Infinity;
-    let direction = 0;
-    let distance = 0;
-    let moved = false;
+    card.setAttribute('data-anim-ready', '');
 
-    function onWheel(event: WheelEvent) {
-      // Vertical gestures and pinch-to-zoom still belong to the browser.
-      const delta = event.shiftKey && !event.deltaX ? event.deltaY : event.deltaX;
-      if (event.ctrlKey || !delta || (!event.shiftKey && Math.abs(delta) <= Math.abs(event.deltaY))) return;
-      if (event.cancelable) event.preventDefault();
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        card.setAttribute('data-revealed', '');
+        observer.disconnect();
+      },
+      { threshold: 0.18 },
+    );
 
-      const nextDirection = Math.sign(delta);
-      if (event.timeStamp - lastEventTime > 160 || nextDirection !== direction) {
-        direction = nextDirection;
-        distance = 0;
-        moved = false;
-      }
-      lastEventTime = event.timeStamp;
-      if (moved) return;
+    observer.observe(card);
+    return () => observer.disconnect();
+  }, []);
 
-      distance += Math.abs(delta);
-      if (event.deltaMode === WheelEvent.DOM_DELTA_PIXEL && distance < 32) return;
+  const handlePointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    const scene = sceneRef.current;
+    if (!scene || e.pointerType === 'touch') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-      moved = true;
-      if (direction > 0) api?.scrollNext(!!reduceMotion);
-      else api?.scrollPrev(!!reduceMotion);
-    }
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
 
-    viewport.addEventListener('wheel', onWheel, { passive: false });
-    return () => viewport.removeEventListener('wheel', onWheel);
-  }, [api, reduceMotion]);
+    scene.style.setProperty('--scene-ry', `${(px * 10).toFixed(2)}deg`);
+    scene.style.setProperty('--scene-rx', `${(-py * 7).toFixed(2)}deg`);
+    scene.style.setProperty('--parallax-x', `${(px * 18).toFixed(1)}px`);
+    scene.style.setProperty('--parallax-y', `${(py * 12).toFixed(1)}px`);
+  };
+
+  const handlePointerLeave = () => {
+    const scene = sceneRef.current;
+    if (!scene) return;
+    scene.style.setProperty('--scene-ry', '0deg');
+    scene.style.setProperty('--scene-rx', '0deg');
+    scene.style.setProperty('--parallax-x', '0px');
+    scene.style.setProperty('--parallax-y', '0px');
+  };
 
   return (
     <section className="cse-hands-on" aria-labelledby="cse-hands-on-title">
       <div className="cse-hands-on__inner">
-        <header className="cse-hands-on__intro">
-          <p className="cse-hands-on__eyebrow">Hands-on learning</p>
-          <h2 id="cse-hands-on-title">You just don’t study. You do it.</h2>
-          <p className="cse-hands-on__description">{description}</p>
-        </header>
-
-        <Carousel
-          className="cse-hands-on__carousel"
-          aria-label="Hands-on learning activities"
-          opts={{ align: 'start', duration: reduceMotion ? 0 : 25 }}
-          setApi={setApi}
-        >
-          <CarouselContent className="cse-hands-on__track">
-            {slides.map(({ title, image, description }) => (
-              <CarouselItem key={title} aria-label={title} className="cse-hands-on__slide">
-                <article className="cse-hands-on__card">
-                  <div className="cse-hands-on__image">
-                    <Image src={mediaUrl + image} alt="" fill sizes="(max-width: 599px) 84vw, (max-width: 999px) 46vw, 32vw" draggable={false} unoptimized />
-                  </div>
-                  <h3>{title}</h3>
-                  <p>{description}</p>
-                </article>
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-
-          <div className="cse-hands-on__controls">
-            <CarouselPrevious className="cse-hands-on__arrow" />
-            <div className="cse-hands-on__dots" role="group" aria-label="Choose a carousel position">
-              {Array.from({ length: snapCount }, (_, index) => (
-                <button
-                  key={index}
-                  type="button"
-                  aria-label={`Go to position ${index + 1}`}
-                  aria-current={index === selected ? 'true' : undefined}
-                  onClick={() => api?.scrollTo(index, !!reduceMotion)}
-                />
-              ))}
+        <div ref={cardRef} className="cse-cta-banner">
+          <div
+            className="cse-cta-banner__surface"
+            onPointerMove={handlePointerMove}
+            onPointerLeave={handlePointerLeave}
+          >
+            <div className="cse-cta-banner__copy">
+              <h2 id="cse-hands-on-title">
+                Ready to Shape Your
+                <br />
+                Engineering Future?
+              </h2>
+              <p>{description}</p>
+              <a className="cse-cta-banner__button" href={sitePath(actionHref)}>
+                <span>Apply or Talk to Us</span>
+                <ArrowRight aria-hidden="true" />
+              </a>
             </div>
-            <CarouselNext className="cse-hands-on__arrow" />
+
+            <div className="cse-cta-banner__visual" aria-hidden="true">
+              <div ref={sceneRef} className="cse-cta-3d-scene">
+                <div className="cse-cta-aura" />
+                <div className="cse-cta-portrait">
+                  <Image
+                    src={sitePath('/smiling-indian-woman.png')}
+                    alt=""
+                    fill
+                    sizes="(max-width: 959px) 260px, 380px"
+                    style={{ objectFit: 'contain', objectPosition: 'bottom center' }}
+                    unoptimized
+                  />
+                </div>
+              </div>
+            </div>
           </div>
-        </Carousel>
+        </div>
       </div>
     </section>
   );

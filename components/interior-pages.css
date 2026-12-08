@@ -34,7 +34,7 @@
   min-height: 750px;
   padding: 0 !important;
   margin-block: 0 !important;
-  background: #0c0d0b;
+  background: #000;
 }
 
 .contact-connect-media {
@@ -60,8 +60,8 @@
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(180deg, #0c0d0b 0%, rgb(12 13 11 / 38%) 8%, transparent 20%, transparent 82%, rgb(12 13 11 / 52%) 92%, #0c0d0b 100%),
-    linear-gradient(90deg, #0c0d0b 0%, rgb(12 13 11 / 94%) 32%, rgb(12 13 11 / 78%) 52%, rgb(12 13 11 / 28%) 72%, rgb(12 13 11 / 6%) 100%);
+    linear-gradient(180deg, #000 0%, rgb(0 0 0 / 38%) 8%, transparent 20%, transparent 82%, rgb(0 0 0 / 52%) 92%, #000 100%),
+    linear-gradient(90deg, #000 0%, rgb(0 0 0 / 94%) 32%, rgb(0 0 0 / 78%) 52%, rgb(0 0 0 / 28%) 72%, rgb(0 0 0 / 6%) 100%);
 }
 
 .contact-connect-inner {
@@ -396,8 +396,8 @@
 
   .contact-connect-scrim {
     background:
-      linear-gradient(180deg, #0c0d0b 0%, rgb(12 13 11 / 86%) 32%, rgb(12 13 11 / 64%) 66%, rgb(12 13 11 / 88%) 94%, #0c0d0b 100%),
-      linear-gradient(90deg, #0c0d0b 0%, rgb(12 13 11 / 82%) 56%, rgb(12 13 11 / 38%) 86%, rgb(12 13 11 / 20%) 100%);
+      linear-gradient(180deg, #000 0%, rgb(0 0 0 / 86%) 32%, rgb(0 0 0 / 64%) 66%, rgb(0 0 0 / 88%) 94%, #000 100%),
+      linear-gradient(90deg, #000 0%, rgb(0 0 0 / 82%) 56%, rgb(0 0 0 / 38%) 86%, rgb(0 0 0 / 20%) 100%);
   }
 
   .contact-connect-inner {
@@ -424,7 +424,7 @@
 
   .contact-connect-scrim {
     background:
-      linear-gradient(180deg, #0c0d0b 0%, rgb(12 13 11 / 88%) 34%, rgb(12 13 11 / 70%) 66%, rgb(12 13 11 / 92%) 94%, #0c0d0b 100%);
+      linear-gradient(180deg, #000 0%, rgb(0 0 0 / 88%) 34%, rgb(0 0 0 / 70%) 66%, rgb(0 0 0 / 92%) 94%, #000 100%);
   }
 
   .mec-interior .contact-connect-left h2 {
@@ -508,7 +508,7 @@
   height: 44px;
   border: 1px solid rgb(255 255 255 / 18%);
   border-radius: 50%;
-  background: #0c0d0b;
+  background: #000;
   color: var(--lime);
   flex-shrink: 0;
   transition: border-color 220ms ease;
@@ -593,7 +593,7 @@
   padding: 86px 0 0 !important;
   margin-block: 0 !important;
   overflow: hidden;
-  background: #0c0d0b;
+  background: #000;
 }
 
 .campus-visit-map-layer {
@@ -630,8 +630,8 @@
   z-index: 1;
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgb(12 13 11 / 46%) 0%, transparent 18%, transparent 84%, #0c0d0b 100%),
-    linear-gradient(90deg, #0c0d0b 0%, rgb(12 13 11 / 90%) 28%, rgb(12 13 11 / 46%) 54%, rgb(12 13 11 / 12%) 100%);
+    linear-gradient(180deg, rgb(0 0 0 / 46%) 0%, transparent 18%, transparent 84%, #000 100%),
+    linear-gradient(90deg, #000 0%, rgb(0 0 0 / 90%) 28%, rgb(0 0 0 / 46%) 54%, rgb(0 0 0 / 12%) 100%);
 }
 
 .campus-visit-inner {
@@ -759,7 +759,7 @@
 
   .campus-visit-scrim {
     background:
-      linear-gradient(180deg, rgb(12 13 11 / 78%) 0%, rgb(12 13 11 / 92%) 18%, rgb(12 13 11 / 84%) 46%, rgb(12 13 11 / 16%) 66%, transparent 78%, rgb(12 13 11 / 48%) 92%, #0c0d0b 100%);
+      linear-gradient(180deg, rgb(0 0 0 / 78%) 0%, rgb(0 0 0 / 92%) 18%, rgb(0 0 0 / 84%) 46%, rgb(0 0 0 / 16%) 66%, transparent 78%, rgb(0 0 0 / 48%) 92%, #000 100%);
   }
 
   .campus-visit-attribution {

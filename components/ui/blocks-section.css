@@ -1,4 +1,4 @@
-.admissions-cta { padding:64px var(--mec-page-gutter); background:var(--mec-background); color:var(--mec-text); }
+.admissions-cta { padding:var(--section-padding) var(--mec-page-gutter); background:var(--mec-background); color:var(--mec-text); }
 .admissions-cta-inner { display:grid; grid-template-columns:1.35fr 1fr; align-items:center; gap:64px; max-width:1600px; margin-inline:auto; padding:64px; border:1px solid #e4e8df; border-radius:16px; background:var(--mec-card); }
 .admissions-cta h2 { margin:0; }
 .admissions-cta h2 em { position:relative; z-index:0; display:inline-block; }
@@ -9,6 +9,29 @@
 .admissions-cta-content a svg { width:20px; height:20px; color:var(--lime); }
 .admissions-cta-content a:hover { background:#33412a; }
 .admissions-cta-content a:focus-visible { outline:2px solid #527500; outline-offset:5px; }
+
+.program-detail-page .admissions-cta-inner {
+  background: var(--mec-campus-gradient);
+  border-color: rgb(255 255 255 / 60%);
+  border-radius: 20px;
+}
+
+.program-detail-page .admissions-cta-content a {
+  background: #09090b;
+  border-radius: 999px;
+}
+
+.program-detail-page .admissions-cta-content a:hover { background: #26262a; }
+.program-detail-page .admissions-cta-content a svg { color: currentColor; }
+
+.program-detail-page .admissions-cta :is(h2, .home-section-label, .admissions-cta-content p) {
+  color: #172014;
+}
+
+.program-detail-page .admissions-cta h2 em::after {
+  content: none;
+}
+
 @media(max-width:900px) { .admissions-cta-inner { padding:40px; gap:36px; } }
-@media(max-width:700px) { .admissions-cta { padding-block:40px; } .admissions-cta-inner { grid-template-columns:1fr; padding:36px 24px; gap:32px; } .admissions-cta-content { justify-self:start; } }
+@media(max-width:700px) { .admissions-cta { padding-block:var(--section-padding); } .admissions-cta-inner { grid-template-columns:1fr; padding:36px 24px; gap:32px; } .admissions-cta-content { justify-self:start; } }
 @media(prefers-reduced-motion:reduce) { .admissions-cta-content a { transition:none; } }

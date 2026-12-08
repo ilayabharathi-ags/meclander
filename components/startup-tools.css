@@ -1,7 +1,7 @@
-.startup-tools{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:80px;padding:96px var(--mec-page-gutter);background:var(--mec-background);color:var(--mec-text)}
-.startup-tools-copy{max-width:530px}
+.startup-tools{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:80px;padding:var(--section-padding) calc(var(--mec-page-gutter) + var(--mec-header-start-inset));background:var(--mec-background);color:var(--mec-text)}
+.startup-tools-copy{max-width:640px}
 .startup-tools-label{text-transform:uppercase;margin:0 0 22px}
-.mec-interior .startup-tools h2{margin:0 0 24px}
+.mec-interior .startup-tools h2{margin:0 0 24px;font-size:clamp(2.125rem,5vw,6rem);line-height:1;letter-spacing:-.055em}
 .startup-tools-copy>p:not(.startup-tools-label){color:var(--mec-secondary-text);margin:0 0 30px}
 .startup-tools-actions{display:flex;flex-wrap:wrap;gap:14px}
 .startup-tools-actions a{display:inline-flex;align-items:center;justify-content:center;gap:16px;border:1px solid #d9dcd3;border-radius:10px;padding:16px 22px;text-decoration:none;color:var(--mec-text);transition:background .2s}
@@ -12,13 +12,19 @@
 .startup-tools-grid li{aspect-ratio:1;display:flex;align-items:center;justify-content:center;position:relative;border:1px solid #e4e6e0;border-radius:12px;background:var(--mec-card)}
 .startup-tools-grid img{object-fit:contain;width:55%;height:55%;max-width:48px;max-height:48px}
 @media(max-width:1000px){.startup-tools{gap:36px}.startup-tools-grid{gap:14px}}
-@media(max-width:700px){.startup-tools{grid-template-columns:1fr;gap:40px;padding-top:60px;padding-bottom:60px}.startup-tools-copy{max-width:none}.startup-tools-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.startup-tools-actions a{padding:14px 18px}.startup-tools-grid li{border-radius:8px}}
+@media(max-width:700px){.startup-tools{grid-template-columns:1fr;gap:40px;padding-top:var(--section-padding);padding-bottom:var(--section-padding)}.startup-tools-copy{max-width:none}.startup-tools-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.startup-tools-actions a{padding:14px 18px}.startup-tools-grid li{border-radius:8px}}
 @media(max-width:380px){.startup-tools-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
 
-.mec-landing main .program-detail-page > .startup-tools {
-  background-color: var(--mec-background);
-  padding-inline: max(var(--mec-page-gutter), calc((100% - 1320px) / 2));
+.startup-tools--icons-only {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  background: transparent;
 }
+
+.startup-tools--icons-only .startup-tools-grid {
+  width: min(100%, 920px);
+}
+
 .program-detail-page .startup-tools-label { color: var(--mec-secondary-text); }
 .program-detail-page .startup-tools h2 span { color: var(--lime); }
 .program-detail-page .startup-tools-actions a {
@@ -39,6 +45,15 @@
 .program-detail-page .startup-tools-grid li {
   border-color: var(--mec-border);
   background: color-mix(in srgb, var(--mec-text) 5%, var(--mec-background));
+}
+.startup-tools.startup-tools--icons-only .startup-tools-grid li {
+  aspect-ratio: auto;
+  min-height: clamp(44px, 6vw, 80px);
+  background: transparent;
+  border: 0;
+}
+.startup-tools--icons-only .startup-tools-grid img {
+  height: auto;
 }
 .program-detail-page .startup-tools-grid img:is([alt="Anthropic"], [alt="Grok"], [alt="OpenAI"]) {
   filter: invert(1);

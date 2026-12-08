@@ -1,0 +1,268 @@
+.mec-landing main .program-detail-page > .curriculum-brace {
+  height: 360svh;
+  padding-block: 0 !important;
+  padding-inline: calc(var(--mec-page-gutter) + var(--mec-header-start-inset));
+  background: #000;
+  color: var(--mec-text);
+}
+
+.curriculum-brace__sticky-stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  align-items: center;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.curriculum-brace__band {
+  position: absolute;
+  inset: 50% 0 auto 0;
+  z-index: 0;
+  height: clamp(360px, 46svh, 460px);
+  border-radius: 36px;
+  background: var(--mec-accent);
+  transform: translateY(-50%);
+}
+
+.curriculum-brace__layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(250px, 0.68fr) minmax(0, 1.32fr);
+  align-items: center;
+  gap: clamp(16px, 2.2vw, 32px);
+  width: 100%;
+  padding-inline: clamp(24px, 3vw, 44px) clamp(16px, 2vw, 28px);
+}
+
+.curriculum-brace__intro {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding-inline-end: clamp(44px, 4.5vw, 80px);
+  color: var(--mec-button-text);
+}
+
+.curriculum-brace__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.curriculum-brace__intro h2 {
+  margin: 0;
+  color: var(--mec-button-text);
+  font-size: clamp(38px, 4.6vw, 68px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+
+.curriculum-brace__intro h2 span {
+  display: block;
+}
+
+.curriculum-brace__pill {
+  margin-top: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--mec-button-text);
+  color: var(--mec-accent);
+  font-size: var(--type-caption);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.curriculum-brace__program {
+  max-width: 30ch;
+  margin: 16px 0 0;
+  color: #1c2214;
+  font-size: var(--type-description);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.curriculum-brace__glyph {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: clamp(60px, 6.5vw, 96px);
+  height: auto;
+  color: rgba(16, 18, 13, .16);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.curriculum-brace__cards {
+  position: relative;
+  height: clamp(360px, 48svh, 460px);
+  min-width: 0;
+}
+
+.curriculum-brace__card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  height: fit-content;
+  min-height: clamp(360px, 48svh, 460px);
+  margin: auto;
+  padding: clamp(30px, 3.4vw, 48px);
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 26px;
+  background: #0d0f0b;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, .68);
+  will-change: transform, opacity;
+}
+
+.curriculum-brace__card[data-active="true"] {
+  border-color: rgba(198, 255, 53, .52);
+  background: #10130d;
+}
+
+.curriculum-brace__card-index {
+  display: grid;
+  gap: 10px;
+  margin-bottom: clamp(16px, 2vw, 24px);
+}
+
+.curriculum-brace__year-label {
+  margin: 0;
+  color: var(--mec-secondary-text);
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.curriculum-brace__card-num {
+  color: var(--mec-text);
+  font-size: clamp(64px, 5.8vw, 92px);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.84;
+  letter-spacing: -0.075em;
+}
+
+.curriculum-brace__card h3 {
+  margin: 0 0 clamp(14px, 1.8vw, 22px);
+  color: var(--mec-text);
+  font-size: clamp(24px, 2.2vw, 32px);
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.curriculum-brace__card ul {
+  display: grid;
+  gap: clamp(10px, 1.3vw, 15px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.curriculum-brace__card li {
+  position: relative;
+  padding-inline-start: 16px;
+  color: var(--mec-secondary-text);
+  font-size: clamp(15.5px, 1.2vw, 18px);
+  line-height: 1.5;
+}
+
+.curriculum-brace__card li::before {
+  content: '·';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--mec-accent);
+  font-weight: 800;
+}
+
+@media (width < 960px) {
+  .mec-landing main .program-detail-page > .curriculum-brace {
+    height: auto;
+    padding-block: 56px !important;
+  }
+
+  .curriculum-brace__sticky-stage {
+    position: static;
+    height: auto;
+    overflow: visible;
+  }
+
+  .curriculum-brace__band {
+    display: none;
+  }
+
+  .curriculum-brace__layout {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding-inline: 0;
+  }
+
+  .curriculum-brace__intro {
+    padding: 28px 22px;
+    border-radius: 24px;
+    background: var(--mec-accent);
+  }
+
+  .curriculum-brace__glyph {
+    display: none;
+  }
+
+  .curriculum-brace__cards {
+    position: static;
+    display: grid;
+    gap: 16px;
+    height: auto;
+  }
+
+  .curriculum-brace__card {
+    position: static !important;
+    min-height: 0;
+    padding: 24px 20px;
+    border-radius: 20px;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mec-landing main .program-detail-page > .curriculum-brace {
+    height: auto;
+    padding-block: 72px !important;
+  }
+
+  .curriculum-brace__sticky-stage {
+    position: static;
+    height: auto;
+    overflow: visible;
+  }
+
+  .curriculum-brace__band {
+    inset: clamp(72px, 8vw, 110px) 0;
+    height: auto;
+    transform: none;
+  }
+
+  .curriculum-brace__cards {
+    position: static;
+    display: grid;
+    gap: 16px;
+    height: auto;
+  }
+
+  .curriculum-brace__card {
+    position: static;
+    min-height: 0;
+  }
+}

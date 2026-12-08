@@ -1,4 +1,5 @@
 :root {
+  --mec-campus-gradient: linear-gradient(118deg, #ff7b9c 0%, #ffa94d 16%, #ffe066 32%, #8ce99a 48%, #5ce1e6 64%, #74c0fc 80%, #b197fc 91%, #f783ac 100%);
   --space-xs: 4px;
   --space-sm: 8px;
   --space-compact: 12px;

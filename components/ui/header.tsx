@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { sitePath } from '@/lib/site-path';
 import { Button } from '@/components/ui/button';
 import {
@@ -12,7 +13,7 @@ import {
 } from '@/components/ui/navigation-menu';
 import { ArrowRight, Menu, MoveRight, X } from 'lucide-react';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const navigationItems = [
   {
@@ -29,8 +30,8 @@ const navigationItems = [
     ],
   },
   {
-    title: 'Placements',
-    href: '/placements',
+    title: 'About Us',
+    href: '/about',
     description: '',
     items: [],
   },
@@ -50,15 +51,62 @@ const navigationItems = [
 
 export function Header1() {
   const [isOpen, setOpen] = useState(false);
+  const [visible, setVisible] = useState(true);
+  const [scrolled, setScrolled] = useState(false);
+  const lastYRef = useRef(0);
   const pathname = usePathname();
   const contactHref = sitePath('/contact-us');
   const isContactPage = pathname === '/contact-us' || pathname === contactHref;
 
+  useEffect(() => {
+    lastYRef.current = window.scrollY;
+    let frame = 0;
+
+    const syncScroll = () => {
+      frame = 0;
+      const y = window.scrollY;
+      const delta = y - lastYRef.current;
+
+      if (y <= 72) {
+        setScrolled(false);
+        setVisible(true);
+        lastYRef.current = y;
+        return;
+      }
+
+      setScrolled(true);
+      if (delta === 0) {
+        lastYRef.current = y;
+        return;
+      }
+      if (Math.abs(delta) < 6) return;
+
+      setVisible(delta < 0);
+      lastYRef.current = y;
+    };
+
+    const onScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(syncScroll);
+    };
+
+    frame = requestAnimationFrame(syncScroll);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+
   return (
-    <header className="mec-header">
+    <header
+      className="mec-header"
+      data-visible={visible || isOpen}
+      data-scrolled={scrolled}
+    >
       <div className="mec-header-inner shell">
         <a className="mec-header-brand" href={sitePath("/home")} aria-label="Madras Engineering College home">
-          <img className="mec-logo-mark" src={sitePath("/mec-shield.png")} alt="" aria-hidden="true" />
+          <Image className="mec-logo-mark" src={sitePath("/mec-shield.png")} alt="" aria-hidden="true" width={73} height={100} unoptimized />
           <span className="mec-wordmark"><strong>Madras</strong><span>Engineering College</span></span>
         </a>
 

@@ -1,158 +1,250 @@
 .mec-landing main .program-detail-page > .cse-hands-on {
-  --hands-on-gap: clamp(16px, 2vw, 28px);
-  padding-inline: var(--mec-page-gutter);
-  background: var(--mec-background);
+  padding-block: clamp(32px, 4.5svh, 56px) !important;
+  padding-inline: calc(var(--mec-page-gutter) + var(--mec-header-start-inset));
+  background: #000;
   color: var(--mec-text);
 }
 
 .cse-hands-on__inner {
+  width: 100%;
+  margin-inline: auto;
+}
+
+.cse-cta-banner {
+  padding-top: clamp(44px, 5.5svh, 76px);
+}
+
+.cse-cta-banner__surface {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  align-items: center;
+  gap: clamp(20px, 3vw, 48px);
+  min-height: clamp(280px, 36svh, 380px);
+  padding: clamp(28px, 3.6vw, 48px) clamp(28px, 4.5vw, 64px);
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 26px;
+  background:
+    radial-gradient(ellipse 52% 88% at 78% 70%, rgba(198, 255, 53, .14), transparent 72%),
+    #141712;
+  overflow: visible;
+}
+
+.cse-cta-banner__copy {
+  position: relative;
+  z-index: 2;
   min-width: 0;
 }
 
-.cse-hands-on__intro {
-  max-width: 760px;
-  margin: 0 auto clamp(32px, 5vw, 64px);
-  text-align: center;
+.cse-cta-banner__copy h2 {
+  margin: 0;
+  color: var(--mec-text);
+  font-size: clamp(28px, 3.2vw, 44px);
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
 }
 
-.cse-hands-on__eyebrow {
+.cse-cta-banner__copy p {
+  max-width: 44ch;
+  margin: 16px 0 0;
+  color: var(--mec-secondary-text);
+  font-size: clamp(15px, 1.1vw, 17px);
+  line-height: 1.55;
+}
+
+.cse-cta-banner__button {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin: 0 0 18px;
-  font-size: var(--type-body);
-  font-weight: 600;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  margin-top: 26px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: var(--mec-text);
+  color: var(--mec-button-text);
+  font-size: 14.5px;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background-color .22s ease, transform .24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.cse-hands-on__eyebrow::before {
-  content: '';
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--lime);
+.cse-cta-banner__button svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  transition: transform .22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.cse-hands-on__intro h2 {
-  margin: 0;
-  color: var(--mec-text);
+.cse-cta-banner__button:hover {
+  background: var(--mec-accent);
+  transform: translateY(-2px);
 }
 
-.cse-hands-on__description {
-  margin: 18px auto 0;
-  color: var(--mec-secondary-text);
+.cse-cta-banner__button:hover svg {
+  transform: translateX(3px);
 }
 
-.cse-hands-on__track {
-  margin-inline-start: calc(-1 * var(--hands-on-gap));
-  touch-action: pan-y pinch-zoom;
+.cse-cta-banner__button:focus-visible {
+  outline: 2px solid var(--mec-accent);
+  outline-offset: 3px;
 }
 
-@media (pointer: fine) {
-  .cse-hands-on__track { cursor: grab; }
-  .cse-hands-on__track:active { cursor: grabbing; }
-}
-
-.cse-hands-on__slide {
-  flex-basis: 32%;
-  padding-inline-start: var(--hands-on-gap);
-}
-
-.cse-hands-on__image {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  border-radius: clamp(14px, 1.8vw, 24px);
-  background: var(--mec-border);
-}
-
-.cse-hands-on__image img { object-fit: cover; }
-
-.cse-hands-on__card h3 {
-  margin: 16px 0 0;
-  color: var(--mec-text);
-  font-size: var(--type-card);
-  text-wrap: pretty;
-}
-
-.cse-hands-on__card p {
-  margin: 8px 0 0;
-  color: var(--mec-secondary-text);
-  font-size: var(--type-body);
-}
-
-.cse-hands-on__controls {
-  display: flex;
-  align-items: center;
-  gap: clamp(8px, 2vw, 20px);
-  max-width: 700px;
-  margin: clamp(22px, 4vw, 40px) auto 0;
-}
-
-.cse-hands-on__controls .cse-hands-on__arrow {
-  position: static;
-  flex: 0 0 auto;
-  width: 44px;
-  height: 44px;
-  margin: 0;
-  border: 1px solid var(--mec-muted-text);
-  background: var(--mec-background);
-  color: var(--mec-text);
-}
-
-.cse-hands-on__controls .cse-hands-on__arrow:hover {
-  border-color: var(--lime);
-  background: var(--mec-border);
-  color: var(--lime);
-}
-
-.cse-hands-on__dots {
+.cse-cta-banner__visual {
   position: relative;
   display: flex;
-  flex: 1;
-  justify-content: space-around;
+  align-items: flex-end;
+  justify-content: center;
+  height: clamp(240px, 28svh, 310px);
+  margin-bottom: calc(-1 * clamp(28px, 3.6vw, 48px));
+  perspective: 1200px;
+  pointer-events: none;
+  user-select: none;
 }
 
-.cse-hands-on__dots::before {
-  content: '';
+.cse-cta-3d-scene {
+  --scene-rx: 0deg;
+  --scene-ry: 0deg;
+  --parallax-x: 0px;
+  --parallax-y: 0px;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--scene-rx)) rotateY(var(--scene-ry));
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cse-cta-aura {
   position: absolute;
-  inset: 50% 0 auto;
-  height: 1px;
-  background: var(--mec-border);
-}
-
-.cse-hands-on__dots button {
-  position: relative;
-  display: grid;
-  min-width: 30px;
-  min-height: 44px;
-  place-items: center;
-  padding: 0;
-  border: 0;
-  background: transparent;
-}
-
-.cse-hands-on__dots button::before {
-  content: '';
-  width: 10px;
-  aspect-ratio: 1;
+  bottom: 0;
+  width: clamp(230px, 21vw, 310px);
+  height: clamp(210px, 19vw, 280px);
   border-radius: 50%;
-  background: var(--mec-muted-text);
-  box-shadow: 0 0 0 4px var(--mec-background);
+  background: radial-gradient(circle, rgba(198, 255, 53, .22) 0%, rgba(198, 255, 53, .05) 45%, transparent 72%);
+  transform: translate3d(calc(var(--parallax-x) * -0.45), calc(var(--parallax-y) * -0.35), 10px);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.cse-hands-on__dots button[aria-current]::before {
-  background: var(--lime);
+.cse-cta-portrait {
+  position: relative;
+  z-index: 2;
+  width: clamp(235px, 23vw, 320px);
+  height: clamp(320px, 40svh, 430px);
+  filter: drop-shadow(-12px 20px 36px rgba(0, 0, 0, .72));
+  transform: translate3d(calc(var(--parallax-x) * 0.65), calc(var(--parallax-y) * 0.45), 48px);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.cse-hands-on__controls button:focus-visible {
-  outline: 2px solid var(--lime);
-  outline-offset: 2px;
+@media (width < 960px) {
+  .cse-cta-banner {
+    padding-top: 0;
+  }
+
+  .cse-cta-banner__surface {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    overflow: hidden;
+    padding-bottom: 0;
+  }
+
+  .cse-cta-banner__visual {
+    height: clamp(280px, 52vw, 360px);
+    margin-top: 24px;
+    margin-bottom: 0;
+  }
+
+  .cse-cta-3d-scene,
+  .cse-cta-aura,
+  .cse-cta-portrait {
+    transform: none;
+  }
+
+  .cse-cta-portrait {
+    width: clamp(220px, 46vw, 300px);
+    height: clamp(300px, 58vw, 390px);
+  }
 }
 
-@media (width < 1000px) {
-  .cse-hands-on__slide { flex-basis: 48%; }
+@media (prefers-reduced-motion: no-preference) {
+  .cse-cta-banner[data-anim-ready]:not([data-revealed]) :is(
+    .cse-cta-banner__copy,
+    .cse-cta-aura,
+    .cse-cta-portrait
+  ) {
+    opacity: 0;
+  }
+
+  .cse-cta-banner[data-revealed] .cse-cta-banner__copy {
+    animation: cta-banner-rise 680ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  .cse-cta-banner[data-revealed] .cse-cta-aura {
+    animation: cta-aura-in 760ms cubic-bezier(0.16, 1, 0.3, 1) 120ms backwards;
+  }
+
+  .cse-cta-banner[data-revealed] .cse-cta-portrait {
+    animation: cta-portrait-up 760ms cubic-bezier(0.16, 1, 0.3, 1) 140ms backwards;
+  }
 }
 
-@media (width < 600px) {
-  .cse-hands-on__slide { flex-basis: 87%; }
+@keyframes cta-banner-rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cta-aura-in {
+  from {
+    opacity: 0;
+    scale: 0.85;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes cta-portrait-up {
+  from {
+    opacity: 0;
+    translate: 0 36px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cse-cta-3d-scene,
+  .cse-cta-aura,
+  .cse-cta-portrait,
+  .cse-cta-banner__button,
+  .cse-cta-banner__button svg {
+    transition: none;
+  }
+
+  .cse-cta-3d-scene,
+  .cse-cta-aura,
+  .cse-cta-portrait {
+    transform: none;
+  }
+
+  .cse-cta-banner__button:hover,
+  .cse-cta-banner__button:hover svg {
+    transform: none;
+  }
 }

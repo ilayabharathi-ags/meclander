@@ -1,0 +1,299 @@
+.mec-landing main .program-detail-page > .mec-immersion-art {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding-block: var(--section-padding);
+  overflow-x: clip;
+  background: #000;
+}
+
+.mec-landing main .program-detail-page > .four-year-curriculum + .mec-immersion-art {
+  padding-block-start: clamp(20px, 2.5svh, 36px);
+}
+
+.mec-landing main .program-detail-page > .mec-immersion-art > .mec-flow-section {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 100svh;
+  margin-block: 0 !important;
+  padding-block: 0 !important;
+  padding-inline: 0 !important;
+  background: transparent;
+}
+
+.mec-immersion-art .flow-art-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(14px, 2svh, 24px);
+  width: 100%;
+  height: 100%;
+  padding-block: clamp(78px, 10svh, 112px) clamp(36px, 5svh, 64px);
+  padding-inline: calc(var(--mec-page-gutter) + var(--mec-header-start-inset));
+  border-radius: 26px 26px 0 0;
+  overflow: hidden;
+}
+
+.mec-immersion-art .flow-art-dim {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.mec-immersion-section--lime .flow-art-container {
+  background: var(--mec-accent);
+  color: var(--mec-button-text);
+  --immersion-rule: rgba(16, 18, 13, 0.24);
+  --immersion-muted: #1e2318;
+}
+
+.mec-immersion-section--dark .flow-art-container {
+  background: #090a08;
+  color: var(--mec-text);
+  --immersion-rule: rgba(255, 255, 255, 0.22);
+  --immersion-muted: var(--mec-secondary-text);
+}
+
+.mec-immersion-section--white .flow-art-container {
+  background: #fff;
+  color: var(--mec-button-text);
+  --immersion-rule: rgba(16, 18, 13, 0.22);
+  --immersion-muted: #2d3228;
+}
+
+.mec-immersion-section--olive .flow-art-container {
+  background: #141910;
+  color: var(--mec-text);
+  --immersion-rule: rgba(198, 255, 53, 0.28);
+  --immersion-muted: var(--mec-secondary-text);
+}
+
+.mec-immersion-section--black .flow-art-container {
+  background: #000;
+  color: var(--mec-text);
+  --immersion-rule: rgba(255, 255, 255, 0.22);
+  --immersion-muted: var(--mec-secondary-text);
+}
+
+.mec-immersion-eyebrow {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.mec-immersion-section--dark .mec-immersion-eyebrow,
+.mec-immersion-section--olive .mec-immersion-eyebrow,
+.mec-immersion-section--black .mec-immersion-eyebrow {
+  color: var(--mec-accent);
+}
+
+.mec-immersion-rule {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--immersion-rule);
+}
+
+.mec-immersion-heading-wrap {
+  min-width: 0;
+}
+
+.mec-immersion-display {
+  margin: 0;
+  color: inherit;
+  font-size: clamp(2.4rem, 7.2vw, 7rem);
+  font-weight: 750;
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+}
+
+.mec-immersion-lead {
+  max-width: 54ch;
+  margin: 0;
+  font-size: clamp(1rem, 1.65vw, 1.45rem);
+  font-weight: 450;
+  line-height: 1.48;
+  letter-spacing: -0.015em;
+}
+
+.mec-immersion-lead--bottom {
+  margin-top: auto;
+}
+
+.mec-immersion-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 3vw, 40px);
+}
+
+.mec-immersion-grid h3 {
+  margin: 0 0 8px;
+  color: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mec-immersion-grid p {
+  margin: 0;
+  color: var(--immersion-muted);
+  font-size: clamp(0.875rem, 1.1vw, 1rem);
+  line-height: 1.55;
+}
+
+.mec-immersion-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: auto;
+}
+
+.mec-immersion-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 50px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: var(--mec-accent);
+  color: var(--mec-button-text);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+}
+
+.mec-immersion-cta:hover {
+  background: #d7ff68;
+  transform: translateY(-2px);
+}
+
+.mec-immersion-cta svg {
+  width: 17px;
+  height: 17px;
+}
+
+@media (max-width: 899px) {
+  .mec-immersion-art .flow-art-container {
+    border-radius: 20px 20px 0 0;
+    padding-block: clamp(76px, 10svh, 96px) clamp(78px, 10svh, 96px);
+    gap: clamp(10px, 1.8svh, 18px);
+  }
+
+  .mec-immersion-display {
+    font-size: clamp(2.1rem, 8.6vw, 3.6rem);
+    line-height: 0.9;
+  }
+
+  .mec-immersion-lead {
+    font-size: clamp(0.95rem, 2.3vw, 1.15rem);
+    line-height: 1.42;
+  }
+
+  .mec-immersion-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(12px, 2vw, 20px);
+  }
+}
+
+@media (max-width: 599px) {
+  .mec-immersion-art .flow-art-container {
+    border-radius: 18px 18px 0 0;
+    padding-block: clamp(74px, 9.5svh, 88px) clamp(76px, 9.5svh, 92px);
+    gap: clamp(8px, 1.3svh, 14px);
+  }
+
+  .mec-immersion-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+  }
+
+  .mec-immersion-display {
+    font-size: clamp(1.95rem, 9vw, 2.75rem);
+    line-height: 0.9;
+  }
+
+  .mec-immersion-lead {
+    font-size: clamp(0.875rem, 3.55vw, 0.98rem);
+    line-height: 1.36;
+  }
+
+  .mec-immersion-grid {
+    grid-template-columns: 1fr;
+    gap: clamp(9px, 1.4svh, 13px);
+  }
+
+  .mec-immersion-grid h3 {
+    margin-bottom: 3px;
+    font-size: 11.5px;
+  }
+
+  .mec-immersion-grid p {
+    font-size: 12.5px;
+    line-height: 1.36;
+  }
+}
+
+@media (max-height: 479px) {
+  .mec-landing main .program-detail-page > .mec-immersion-art > .mec-flow-section {
+    position: static;
+    height: auto;
+    min-height: auto;
+  }
+
+  .mec-immersion-art .flow-art-container {
+    height: auto;
+    min-height: auto;
+    padding-block: 44px;
+    gap: 20px;
+  }
+}
+
+.mec-immersion-heading-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(14px, 3vw, 48px);
+}
+
+.mec-immersion-icons {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.05vw, 18px);
+  flex-shrink: 0;
+  padding-inline-end: clamp(0px, 3vw, 52px);
+  pointer-events: none;
+}
+
+.mec-immersion-icons span {
+  display: grid;
+  width: clamp(35px, 5vw, 84px);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid var(--immersion-rule);
+  border-radius: clamp(8px, 1vw, 15px);
+}
+
+.mec-immersion-icons svg {
+  width: 48%;
+  height: 48%;
+}
+
+@media (max-width: 700px) {
+  .mec-immersion-icons {
+    padding-inline-end: 0;
+  }
+}

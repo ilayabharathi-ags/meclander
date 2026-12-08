@@ -1,25 +1,21 @@
 import ProgramYearOverview from '@/components/program-kpi-section';
-import CseHandsOnLearning from '@/components/cse-hands-on-learning';
-import CompanyLogoShowcase from '@/components/company-logo-showcase';
-import StartupTools from '@/components/startup-tools';
-import CseTestimonials from '@/components/cse-testimonials';
-import AiFirstSection from '@/components/ui/ai-first-section';
+import ProgramFutureCta from '@/components/program-future-cta';
+import ProgramFourYearCurriculum from '@/components/program-four-year-curriculum';
+import ProgramImmersionSection from '@/components/program-immersion-section';
+import ProgramMidCta from '@/components/program-mid-cta';
+import ProgramOutcomeVideo from '@/components/program-outcome-video';
+import { CoverFlowCarousel } from '@/components/ui/3-d-coverflow-carousel';
+import Testimonial from '@/components/ui/testimonial';
 import BlocksSection from '@/components/ui/blocks-section';
 import { AiBootcampGrid } from '@/components/ui/ai-bootcamps';
 import CareerNextStepCta from '@/components/ui/career-next-step-cta';
 import HomeFaqSection from '@/components/ui/faq1';
-import { studentTestimonials } from '@/components/ui/testimonial';
 import type { Program } from '@/lib/programs';
 import { sitePath } from '@/lib/site-path';
-
-const testimonials = studentTestimonials.map(({ id, name, role, quote, description }) => ({
-  id, name, role, quote, description,
-}));
 
 export default function ProgramPageSections({ program }: { program: Program }) {
   const contactHref = `/contact-us?interest=${encodeURIComponent(program.title)}`;
   const isGeneralCse = program.slug === 'be-computer-science-engineering';
-  const activities = [...program.cards, ...program.steps];
   const programFaqs = [
     {
       question: `What will I study in ${program.title}?`,
@@ -33,19 +29,15 @@ export default function ProgramPageSections({ program }: { program: Program }) {
 
   return <>
     <span id="program-content" aria-hidden="true" />
-    <ProgramYearOverview
-      program={program}
-      heading={isGeneralCse ? <>A Four-Year B.Tech in <em>Computer Science &amp; AI</em></> : undefined}
-    />
-    <CseHandsOnLearning
-      description={isGeneralCse ? undefined : program.sectionTitle}
-      items={isGeneralCse ? undefined : activities}
-    />
-    <AiFirstSection />
-    <CompanyLogoShowcase id="build-with-ai-title" heading="Build what’s next" highlight="with AI." />
-    <StartupTools applyHref={contactHref} />
-    <CseTestimonials entries={testimonials} />
+    <ProgramYearOverview program={program} />
+    <ProgramFutureCta program={program} applyHref={contactHref} />
+    <ProgramFourYearCurriculum program={program} applyHref={contactHref} />
+    <ProgramImmersionSection program={program} />
+    <ProgramMidCta program={program} actionHref={contactHref} />
+    <ProgramOutcomeVideo program={program} />
     <BlocksSection actionHref={contactHref} />
+    <CoverFlowCarousel />
+    <Testimonial />
     <AiBootcampGrid />
     <CareerNextStepCta programsHref={sitePath('/programs')} admissionsHref={sitePath(contactHref)} />
     <HomeFaqSection programFaqs={isGeneralCse ? undefined : programFaqs} />

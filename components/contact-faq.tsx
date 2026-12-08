@@ -19,11 +19,11 @@ const faqs = [
   { question: 'Where can I confirm application dates?', answer: <>Contact the admissions team for the current application schedule and deadlines before planning your submission.</> },
   { question: 'How can I find out about scholarships or education loans?', answer: <>Ask the admissions team about currently available options, eligibility, supporting documents and the relevant application process.</> },
   { question: 'Can I ask about accommodation or transport?', answer: <>Yes. Include your accommodation or transport questions in your enquiry so the team can confirm current availability, arrangements and costs.</> },
-  { question: 'Where can I learn about placements and internships?', answer: <>Explore the <a className="underline" href={sitePath("/placements")}>Placements page</a> and contact MEC for current information about career preparation, internships and recruitment opportunities.</> },
+  { question: 'Where can I learn about placements and internships?', answer: <><a className="underline" href={sitePath("/contact-us?interest=Placements")}>Contact MEC</a> for current information about career preparation, internships and recruitment opportunities.</> },
   { question: 'How can I explore startup opportunities?', answer: <>Visit the <a className="underline" href={sitePath("/startup")}>Start Up page</a>. Share your idea or area of interest with the team to ask about current entrepreneurship activities and available support.</> },
   { question: 'Who can I contact about studying abroad?', answer: <>Explore the <a className="underline" href={sitePath("/study-abroad")}>Study Abroad page</a>, then send an enquiry about your higher-study interests and ask what guidance is currently available.</> },
   { question: 'Where can I find out about campus life?', answer: <>Visit the <a className="underline" href={sitePath("/campus-life")}>Campus Life page</a> for an introduction to the community. Contact the team to ask about current student activities or arrange a visit.</> },
-  { question: 'How can our organisation hire or collaborate with MEC students?', answer: <>Visit the <a className="underline" href={sitePath("/placements")}>Placements page</a> or <a className="underline" href={sitePath("/contact-us")}>contact MEC</a> to discuss recruitment, internships or industry projects.</> },
+  { question: 'How can our organisation hire or collaborate with MEC students?', answer: <><a className="underline" href={sitePath("/contact-us")}>Contact MEC</a> to discuss recruitment, internships or industry projects.</> },
 ];
 
 export default function ContactFaq() {

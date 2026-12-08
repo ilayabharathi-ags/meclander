@@ -227,6 +227,12 @@
 .mec-landing .mec-header:has(+ .mec-home-page .first-hero-stage) .mec-logo-mark {
   filter: brightness(0);
 }
+.mec-landing header.mec-header[data-scrolled="true"]:has(+ .mec-home-page .first-hero-stage) .mec-header-brand {
+  color: var(--mec-text);
+}
+.mec-landing header.mec-header[data-scrolled="true"]:has(+ .mec-home-page .first-hero-stage) .mec-logo-mark {
+  filter: brightness(0) invert(1);
+}
 
 .mec-home-page > .first-hero {
   padding-block: 0;

@@ -56,5 +56,5 @@ const content: TopicPageContent = {
 };
 
 export default function Page() {
-  return <TopicPage content={content} hero={<HeroSection03 />} exploreSection={<StartupExplore />} closingSection={<><AiFirstSection theme="startup" /><StartupSprint /><StartupTools /><LearningMethodology /><AiBootcamps contactHref="/contact-us" /><LearnFromIndustry /><Feature /><div className="startup-outcomes"><StatsBento label="Culturals & Fun" startupProfiles /></div><div className="startup-stories"><CoverFlowCarousel /></div><StartupMindset /></>} />;
+  return <TopicPage content={content} hero={<HeroSection03 />} exploreSection={<><StartupTools /><StartupExplore /></>} closingSection={<><AiFirstSection theme="startup" /><StartupSprint /><LearningMethodology /><AiBootcamps contactHref="/contact-us" /><LearnFromIndustry /><Feature /><div className="startup-outcomes"><StatsBento label="Culturals & Fun" startupProfiles /></div><div className="startup-stories"><CoverFlowCarousel /></div><StartupMindset /></>} />;
 }

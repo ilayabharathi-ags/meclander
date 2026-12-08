@@ -68,7 +68,7 @@
 
 .program-detail-page > .company-showcase {
   min-height: auto;
-  padding-block: clamp(56px, 8vw, 112px);
+  padding-block: var(--section-padding);
   text-align: center;
 }
 .program-detail-page > .company-showcase > h3 { margin: 0; }
