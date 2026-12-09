@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { ClaudeAI, Github, OpenAI } from '@aliimam/logos';
+import { ClaudeAI, Github, OpenAI } from '@/components/ui/brand-logos';
 import { FaAws } from 'react-icons/fa';
 import {
   SiAndroid,

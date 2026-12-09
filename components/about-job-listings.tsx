@@ -1,68 +1,86 @@
-"use client";
+import Link from "next/link";
+import { ArrowUpRight, Building2, Compass, GraduationCap, Rocket } from "lucide-react";
 
-import JobListingComponent, { type Job, Resend, Supabase, Turso } from "@/components/ui/joblisting-component";
-
-const jobs: Job[] = [
+const pathways = [
   {
-    company: "Supabase",
-    title: "UI/UX Designer",
-    logo: <Supabase />,
-    job_description:
-      "We are looking for a creative and driven UI/UX Designer to join our team. You will be responsible for designing and implementing user interfaces for our web and mobile applications.",
-    salary: "$85,000 - $95,000",
-    location: "San Francisco, CA",
-    remote: "No",
-    job_time: "Full-time",
+    title: "B.E. & B.Tech. Admissions",
+    meta: "TNEA Code 1203 · Anna University",
+    description:
+      "Discuss eligibility, branch selection across six engineering programs, scholarship options, and counselling dates.",
+    action: "Enquire for admissions",
+    href: "/contact-us?interest=Admissions",
+    icon: GraduationCap,
   },
   {
-    company: "Resend",
-    title: "UI Developer",
-    logo: <Resend className="fill-black dark:fill-white" />,
-    job_description:
-      "Seeking an experienced UI Developer to work on our latest project. The ideal candidate will have strong skills in HTML, CSS, and JavaScript, and a keen eye for detail.",
-    salary: "$75,000 - $85,000",
-    location: "Remote",
-    remote: "Yes",
-    job_time: "Contract",
+    title: "Guided Campus Visit & Lab Tour",
+    meta: "Tambaram Road, Vellarai · Chennai 602105",
+    description:
+      "Meet department faculty, explore AI studio labs and residential hostels, and ask questions in person with your family.",
+    action: "Plan a campus visit",
+    href: "/contact-us#campus-location-heading",
+    icon: Building2,
   },
   {
-    company: "Turso",
-    title: "Graphic Designer",
-    logo: <Turso />,
-    job_description:
-      "We are in search of a talented Graphic Designer with UI experience to help create stunning visuals for our clients. This role involves collaboration with the design team and clients to deliver high-quality work.",
-    salary: "$60,000 - $70,000",
-    location: "New York, NY",
-    remote: "Hybrid",
-    job_time: "Part-time",
+    title: "Industry Briefs & Campus Recruitment",
+    meta: "Internships · Capstone Juries · Placements",
+    description:
+      "Partner with MEC to mentor student engineering squads, evaluate demo day builds, or recruit graduating cohorts.",
+    action: "Partner with placements",
+    href: "/contact-us?interest=Placements",
+    icon: Compass,
   },
   {
-    company: "Northstar Studio",
-    title: "Frontend Engineer",
-    logo: <span className="text-violet-600">N</span>,
-    job_description:
-      "Build responsive, accessible web experiences with React and TypeScript. Collaborate with designers, improve application performance and turn product ideas into polished interfaces.",
-    salary: "$90,000 - $110,000",
-    location: "Remote",
-    remote: "Yes",
-    job_time: "Full-time",
+    title: "Startup++ Venture & Research Studio",
+    meta: "Student Founders · Product Sprints",
+    description:
+      "Explore how student founders validate prototypes, pitch to industry panels, and ship early products from campus.",
+    action: "Explore Startup++",
+    href: "/startup",
+    icon: Rocket,
   },
-  {
-    company: "Orbit Labs",
-    title: "Product Designer",
-    logo: <span className="text-blue-600">O</span>,
-    job_description:
-      "Shape digital products through user research, prototyping and thoughtful interaction design. Work with engineers to test ideas and deliver clear, intuitive experiences.",
-    salary: "$80,000 - $100,000",
-    location: "Austin, TX",
-    remote: "Hybrid",
-    job_time: "Full-time",
-  },
-]
+];
 
 export default function AboutJobListings() {
-  return <div className="w-full max-w-2xl">
-    <p className="mb-4 uppercase text-muted-foreground">Sample opportunities</p>
-    <JobListingComponent jobs={jobs} />
-  </div>;
+  return (
+    <div className="w-full max-w-4xl text-left">
+      <p className="mb-4 text-center text-xs font-semibold uppercase tracking-[0.14em] text-[var(--mec-secondary-text)]">
+        Ways to engage with MEC
+      </p>
+      <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        {pathways.map(({ title, meta, description, action, href, icon: Icon }) => (
+          <li key={title}>
+            <Link
+              href={href}
+              className="group flex h-full flex-col justify-between gap-4 rounded-2xl border border-[var(--mec-border)] bg-[#0f130d] p-6 transition-colors duration-150 hover:border-[rgb(198_255_53/50%)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[var(--lime)]"
+            >
+              <div>
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    className="flex size-10 items-center justify-center rounded-xl border border-[rgb(198_255_53/28%)] bg-[#171d14] text-[var(--lime)]"
+                  >
+                    <Icon className="size-5" aria-hidden="true" />
+                  </span>
+                  <span className="text-xs font-medium text-[var(--mec-secondary-text)]">
+                    {meta}
+                  </span>
+                </div>
+                <h3 className="text-xl font-semibold text-[var(--mec-text)]">{title}</h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-[var(--mec-secondary-text)] text-pretty">
+                  {description}
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--lime)]">
+                {action}
+                <ArrowUpRight
+                  className="size-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 }

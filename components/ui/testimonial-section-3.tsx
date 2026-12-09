@@ -147,10 +147,10 @@ export default function Testimonial3({
                 >
                   {/* Overlay for side divs */}
                   {!isCenter && item.offset < 0 && (
-                    <div className="absolute inset-0 bg-gradient-to-r from-card/90 via-card/40 to-transparent dark:from-black/90 dark:via-black/40 dark:to-transparent z-10 pointer-events-none transition-all duration-300" />
+                    <div className="absolute inset-0 bg-gradient-to-r from-card/90 via-card/40 to-transparent dark:from-black/90 dark:via-black/40 dark:to-transparent z-10 pointer-events-none transition-opacity duration-200" />
                   )}
                   {!isCenter && item.offset > 0 && (
-                    <div className="absolute inset-0 bg-gradient-to-l from-card/90 via-card/40 to-transparent dark:from-black/90 dark:via-black/40 dark:to-transparent z-10 pointer-events-none transition-all duration-300" />
+                    <div className="absolute inset-0 bg-gradient-to-l from-card/90 via-card/40 to-transparent dark:from-black/90 dark:via-black/40 dark:to-transparent z-10 pointer-events-none transition-opacity duration-200" />
                   )}
 
                   <div
@@ -229,7 +229,7 @@ export default function Testimonial3({
           type="button"
           onKeyDown={handleKeyDown}
           onClick={handlePrev}
-          className="group p-2 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 hover:bg-secondary dark:hover:bg-neutral-800 transition-colors"
+          className="group p-2 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--lime)] hover:bg-secondary dark:hover:bg-neutral-800 transition-colors"
           aria-label="Previous testimonial"
         >
           <ArrowLeft className="w-6 h-6 text-neutral-400 dark:text-neutral-400 group-hover:text-(--color-primary) transition-colors" />
@@ -238,7 +238,7 @@ export default function Testimonial3({
           type="button"
           onKeyDown={handleKeyDown}
           onClick={handleNext}
-          className="group p-2 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 hover:bg-secondary dark:hover:bg-neutral-800 transition-colors"
+          className="group p-2 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--lime)] hover:bg-secondary dark:hover:bg-neutral-800 transition-colors"
           aria-label="Next testimonial"
         >
           <ArrowRight className="w-6 h-6 text-neutral-400 dark:text-neutral-400 group-hover:text-(--color-primary) transition-colors" />

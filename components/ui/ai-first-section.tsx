@@ -1,4 +1,4 @@
-import { Anthropic, ClaudeAI, Figma, Github, GoogleCloud, GoogleGemini, Meta, Notion, OpenAI } from "@aliimam/logos";
+import { Anthropic, ClaudeAI, Figma, Github, GoogleCloud, GoogleGemini, Meta, Notion, OpenAI } from "@/components/ui/brand-logos";
 import { Bot, FlaskConical, Laptop, Layers } from "lucide-react";
 import { FaAws } from "react-icons/fa";
 import { SiDocker, SiFirebase, SiGooglecolab, SiHuggingface, SiLangchain, SiStackblitz, SiVercel } from "react-icons/si";

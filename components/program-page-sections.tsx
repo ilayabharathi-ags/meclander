@@ -6,8 +6,9 @@ import ProgramMidCta from '@/components/program-mid-cta';
 import ProgramOutcomeVideo from '@/components/program-outcome-video';
 import { CoverFlowCarousel } from '@/components/ui/3-d-coverflow-carousel';
 import Testimonial from '@/components/ui/testimonial';
+import ProgramGraduateOutcomes from '@/components/program-graduate-outcomes';
+import ProgramImmersionsEditorial from '@/components/program-immersions-editorial';
 import BlocksSection from '@/components/ui/blocks-section';
-import { AiBootcampGrid } from '@/components/ui/ai-bootcamps';
 import CareerNextStepCta from '@/components/ui/career-next-step-cta';
 import HomeFaqSection from '@/components/ui/faq1';
 import type { Program } from '@/lib/programs';
@@ -34,11 +35,12 @@ export default function ProgramPageSections({ program }: { program: Program }) {
     <ProgramFourYearCurriculum program={program} applyHref={contactHref} />
     <ProgramImmersionSection program={program} />
     <ProgramMidCta program={program} actionHref={contactHref} />
+    <ProgramImmersionsEditorial />
     <ProgramOutcomeVideo program={program} />
     <BlocksSection actionHref={contactHref} />
     <CoverFlowCarousel />
     <Testimonial />
-    <AiBootcampGrid />
+    <ProgramGraduateOutcomes />
     <CareerNextStepCta programsHref={sitePath('/programs')} admissionsHref={sitePath(contactHref)} />
     <HomeFaqSection programFaqs={isGeneralCse ? undefined : programFaqs} />
   </>;

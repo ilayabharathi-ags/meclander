@@ -9,7 +9,7 @@ import "./faq1.css";
 
 export default function FAQSection({ programFaqs = [] }: { programFaqs?: typeof faqs } = {}) {
   return (
-    <section className="home-faq-section home-faq-light w-full" aria-labelledby="home-faq-heading">
+    <section id="faq" className="home-faq-section home-faq-light w-full scroll-mt-24" aria-labelledby="home-faq-heading">
       <div className="mx-auto w-full max-w-6xl">
         <header className="mb-14 text-center lg:mb-20">
           <p className="home-section-label">Questions &amp; answers</p>

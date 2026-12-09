@@ -56,6 +56,30 @@
   }
 }
 
+@keyframes mec-marquee-half {
+  from {
+    transform: translate3d(0, 0%, 0);
+  }
+  to {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+.mec-vertical-marquee-track {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3.25rem, 7vh, 4.75rem);
+  padding-bottom: clamp(3.25rem, 7vh, 4.75rem);
+  will-change: transform;
+  animation: mec-marquee-half var(--marquee-duration, 28s) linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mec-vertical-marquee-track {
+    animation: none;
+  }
+}
+
 @keyframes fade-in-up {
   from {
     opacity: 0;

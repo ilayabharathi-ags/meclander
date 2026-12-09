@@ -113,39 +113,55 @@ export function Header1() {
         <div className="mec-desktop-nav hidden items-center min-[1360px]:flex">
           <NavigationMenu align="start">
             <NavigationMenuList className="justify-end gap-1">
-              {navigationItems.map((item) => (
-                <NavigationMenuItem key={item.title}>
-                  {item.items.length === 0 ? (
-                    <NavigationMenuLink href={sitePath(item.href)} className="mec-nav-link">
-                      {item.title}
-                    </NavigationMenuLink>
-                  ) : (
-                    <>
-                      <NavigationMenuTrigger className="mec-nav-trigger">{item.title}</NavigationMenuTrigger>
-                      <NavigationMenuContent className="mec-nav-dropdown w-[500px] p-0 outline-none">
-                        <div className="grid grid-cols-[.9fr_1.1fr] bg-popover text-popover-foreground">
-                          <div className="flex min-h-64 flex-col justify-between bg-primary p-6 text-primary-foreground">
-                            <div>
-                              <p className="uppercase">{item.title}</p>
-                              <p className="mt-3">{item.description}</p>
+              {navigationItems.map((item) => {
+                const resolvedHref = sitePath(item.href);
+                const isItemActive =
+                  pathname === item.href ||
+                  pathname === resolvedHref ||
+                  (item.href === '/programs' && pathname?.startsWith('/programs'));
+                return (
+                  <NavigationMenuItem key={item.title}>
+                    {item.items.length === 0 ? (
+                      <NavigationMenuLink
+                        href={resolvedHref}
+                        aria-current={isItemActive ? 'page' : undefined}
+                        className="mec-nav-link"
+                      >
+                        {item.title}
+                      </NavigationMenuLink>
+                    ) : (
+                      <>
+                        <NavigationMenuTrigger
+                          aria-current={isItemActive ? 'page' : undefined}
+                          className="mec-nav-trigger"
+                        >
+                          {item.title}
+                        </NavigationMenuTrigger>
+                        <NavigationMenuContent className="mec-nav-dropdown w-[500px] p-0 outline-none">
+                          <div className="grid grid-cols-[.9fr_1.1fr] bg-popover text-popover-foreground">
+                            <div className="flex min-h-64 flex-col justify-between bg-primary p-6 text-primary-foreground">
+                              <div>
+                                <p className="uppercase">{item.title}</p>
+                                <p className="mt-3">{item.description}</p>
+                              </div>
+                              <a className="flex items-center gap-2 uppercase" href={sitePath("/contact-us?interest=Admissions")}>
+                                Start your application <ArrowRight className="size-4" />
+                              </a>
                             </div>
-                            <a className="flex items-center gap-2 uppercase" href={sitePath("/contact-us?interest=Admissions")}>
-                              Start your application <ArrowRight className="size-4" />
-                            </a>
+                            <div className="flex flex-col justify-center p-4">
+                              {item.items?.map((subItem) => (
+                                <NavigationMenuLink href={sitePath(subItem.href)} key={subItem.title} className="group flex justify-between rounded-none border-b border-border px-3 py-4">
+                                  <span>{subItem.title}</span><MoveRight className="size-4 transition-transform group-hover:translate-x-1" />
+                                </NavigationMenuLink>
+                              ))}
+                            </div>
                           </div>
-                          <div className="flex flex-col justify-center p-4">
-                            {item.items?.map((subItem) => (
-                              <NavigationMenuLink href={sitePath(subItem.href)} key={subItem.title} className="group flex justify-between rounded-none border-b border-border px-3 py-4">
-                                <span>{subItem.title}</span><MoveRight className="size-4 transition-transform group-hover:translate-x-1" />
-                              </NavigationMenuLink>
-                            ))}
-                          </div>
-                        </div>
-                      </NavigationMenuContent>
-                    </>
-                  )}
-                </NavigationMenuItem>
-              ))}
+                        </NavigationMenuContent>
+                      </>
+                    )}
+                  </NavigationMenuItem>
+                );
+              })}
             </NavigationMenuList>
           </NavigationMenu>
         </div>

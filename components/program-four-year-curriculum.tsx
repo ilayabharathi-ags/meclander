@@ -1,45 +1,36 @@
 import type { Program } from '@/lib/programs';
-import CurriculumCards, {
-  type CurriculumCardItem,
-  type CurriculumDeliverable,
-  type CurriculumModuleItem,
-  type CurriculumToolItem,
-} from '@/components/ui/curriculum-cards';
+import CurriculumCards, { type CurriculumCardItem } from '@/components/ui/curriculum-cards';
 import './program-four-year-curriculum.css';
 
-type YearSpec = {
-  title: string;
-  overview?: string;
-  subtitle: string;
-  description?: string;
-  tags: string[];
-  modules: [CurriculumModuleItem, CurriculumModuleItem];
-  tools: CurriculumToolItem[];
-  deliverables: [CurriculumDeliverable, CurriculumDeliverable, CurriculumDeliverable];
-};
-
-const yearSpecsByProgram: Record<string, [YearSpec, YearSpec, YearSpec, YearSpec]> = {
+const yearsByProgram: Record<
+  string,
+  [CurriculumCardItem, CurriculumCardItem, CurriculumCardItem, CurriculumCardItem]
+> = {
   'be-computer-science-engineering': [
     {
+      id: 'be-computer-science-engineering-year-01',
       title: 'Foundations',
-      overview: 'Programming & Problem Solving',
-      subtitle: 'Programming & Logic, 2026',
+      shortSubtitle: 'Programming & Problem Solving',
       description: 'Learn to break complex problems into steps and express solutions in production code.',
-      tags: ['Python', 'Linux', 'Git'],
+      coreOutcome:
+        'Master modular scripting, Unix terminal tooling, and responsive browser interfaces shipped from clean Git commits.',
+      portfolioMilestone: {
+        value: 'Public GitHub & Web Demo',
+        subtitle: 'Tested CLI utilities paired with a deployed frontend web application.',
+      },
+      workflowNote: 'CLI-first Linux workflows, Git branching, and weekly peer code reviews.',
       modules: [
         {
-          semester: 'Semester 01',
+          semester: 'SEMESTER 01',
           title: 'Computational Thinking & Logic',
           outcome: 'Introduction to Python, discrete mathematics, and digital logic design.',
           tags: ['Python', 'Linux', 'Git', 'Logic Design'],
-          icon: 'code',
         },
         {
-          semester: 'Semester 02',
+          semester: 'SEMESTER 02',
           title: 'Object-Oriented Software & Web',
           outcome: 'Object-oriented programming, C foundations, and responsive frontend systems.',
           tags: ['C Programming', 'OOP', 'Frontend UI', 'Data Logic'],
-          icon: 'layers',
         },
       ],
       tools: [
@@ -49,32 +40,52 @@ const yearSpecsByProgram: Record<string, [YearSpec, YearSpec, YearSpec, YearSpec
         { id: 'github', name: 'GitHub', role: 'Code Hosting' },
         { id: 'linux', name: 'Linux', role: 'OS & Shell' },
         { id: 'figma', name: 'Figma', role: 'UI Wireframes' },
+        { id: 'cursor', name: 'Cursor', role: 'AI Code Editor' },
+        { id: 'bash', name: 'GNU Bash', role: 'Shell Scripting' },
       ],
       deliverables: [
-        { label: 'Shipped Build', value: 'CLI Utilities & Web App', icon: 'rocket' },
-        { label: 'Studio Load', value: '220+ Lab Hours', icon: 'terminal' },
-        { label: 'Assessment', value: 'Live Code Walkthroughs', icon: 'compass' },
+        {
+          label: 'SHIPPED BUILD',
+          value: 'CLI Utilities & Web App',
+          subtitle: 'Build, test, and package terminal tools and a dynamic web application.',
+        },
+        {
+          label: 'ASSESSMENT',
+          value: 'Live Code Walkthroughs',
+          subtitle: 'Direct verification and peer reviews of functioning codebases.',
+        },
+        {
+          label: 'LAB HOURS',
+          value: '220+ Lab Hours',
+          subtitle: 'Hands-on studio & engineering hours',
+        },
       ],
     },
     {
+      id: 'be-computer-science-engineering-year-02',
       title: 'Data Structures',
-      overview: 'Core Systems & Algorithms',
-      subtitle: 'Algorithms & Systems, 2026',
-      tags: ['C++', 'Java', 'SQL'],
+      shortSubtitle: 'Core Systems & Algorithms',
+      description:
+        'Master algorithmic complexity, memory efficiency, relational databases, and typed backend APIs.',
+      coreOutcome:
+        'Reason rigorously about time/space complexity while backing typed REST APIs with indexed relational schemas.',
+      portfolioMilestone: {
+        value: 'Benchmarked API Monorepo',
+        subtitle: 'Open-source query benchmark suite and documented Postman API specs.',
+      },
+      workflowNote: 'Complexity profiling, SQL EXPLAIN plans, and schema-first API tests.',
       modules: [
         {
-          semester: 'Semester 03',
+          semester: 'SEMESTER 03',
           title: 'Algorithms & Memory Efficiency',
           outcome: 'Trees, graphs, dynamic programming, and complexity analysis in C++ and Java.',
           tags: ['C++', 'Trees & Graphs', 'Complexity', 'Testing'],
-          icon: 'cpu',
         },
         {
-          semester: 'Semester 04',
+          semester: 'SEMESTER 04',
           title: 'Relational Data & Backend APIs',
           outcome: 'Database normalization, query tuning, and type-safe backend services.',
           tags: ['PostgreSQL', 'TypeScript', 'REST APIs', 'Indexing'],
-          icon: 'boxes',
         },
       ],
       tools: [
@@ -83,105 +94,158 @@ const yearSpecsByProgram: Record<string, [YearSpec, YearSpec, YearSpec, YearSpec
         { id: 'postgresql', name: 'PostgreSQL', role: 'Relational DB' },
         { id: 'typescript', name: 'TypeScript', role: 'Typed APIs' },
         { id: 'postman', name: 'Postman', role: 'API Testing' },
-        { id: 'bash', name: 'GNU Bash', role: 'Automation' },
+        { id: 'react', name: 'React', role: 'Frontend UI' },
+        { id: 'nodejs', name: 'Node.js', role: 'API Runtime' },
+        { id: 'copilot', name: 'GitHub Copilot', role: 'AI Pair Dev' },
       ],
       deliverables: [
-        { label: 'Shipped Build', value: 'Query Engine & API Suite', icon: 'rocket' },
-        { label: 'Studio Load', value: '240+ Lab Hours', icon: 'terminal' },
-        { label: 'Assessment', value: 'Benchmark & Schema Review', icon: 'compass' },
+        {
+          label: 'SHIPPED BUILD',
+          value: 'Query Engine & API Suite',
+          subtitle: 'Design and benchmark indexed relational schemas and high-throughput APIs.',
+        },
+        {
+          label: 'ASSESSMENT',
+          value: 'Benchmark & Schema Review',
+          subtitle: 'Runtime profiling, memory audits, and query plan verification.',
+        },
+        {
+          label: 'LAB HOURS',
+          value: '240+ Lab Hours',
+          subtitle: 'Hands-on algorithmic & database labs',
+        },
       ],
     },
     {
+      id: 'be-computer-science-engineering-year-03',
       title: 'Architecture & Systems',
-      overview: 'Operating Systems & Databases',
-      subtitle: 'Operating Systems & AI, 2026',
-      tags: ['OS', 'PyTorch', 'Cloud'],
+      shortSubtitle: 'Operating Systems & Databases',
+      description:
+        'Engineer concurrent operating system internals, network protocols, and fault-tolerant distributed storage.',
+      coreOutcome:
+        'Design concurrent, memory-safe Rust & C engines built to survive process restarts and network partitions.',
+      portfolioMilestone: {
+        value: 'Distributed Cluster Lab',
+        subtitle: 'Containerized multi-node cluster tested under chaos failure drills.',
+      },
+      workflowNote: 'Linux profiling, containerized local clusters, and load benchmarking.',
       modules: [
         {
-          semester: 'Semester 05',
-          title: 'Operating Systems & Concurrency',
-          outcome: 'Process scheduling, virtual memory, distributed caching, and containerized runtime.',
-          tags: ['Kernel', 'Concurrency', 'Docker', 'Caching'],
-          icon: 'terminal',
+          semester: 'SEMESTER 05',
+          title: 'OS & Distributed Systems',
+          outcome: 'Concurrency, inter-process communication, and fault-tolerant distributed storage.',
+          tags: ['Concurrency', 'IPC', 'Distributed Storage', 'Linux Kernel'],
         },
         {
-          semester: 'Semester 06',
-          title: 'Cloud Services & Applied AI',
-          outcome: 'Full-stack microservices, cloud deployment, and neural model integration.',
-          tags: ['Node.js', 'PyTorch', 'AWS', 'NoSQL'],
-          icon: 'sparkles',
+          semester: 'SEMESTER 06',
+          title: 'Database Internals & Networks',
+          outcome: 'Query execution engines, network protocols, caching layers, and clustering.',
+          tags: ['Query Engines', 'Protocols', 'Clustering', 'Caching'],
         },
       ],
       tools: [
+        { id: 'rust', name: 'Rust', role: 'Systems Programming' },
+        { id: 'c', name: 'C', role: 'OS Internals' },
         { id: 'docker', name: 'Docker', role: 'Containers' },
-        { id: 'pytorch', name: 'PyTorch', role: 'Deep Learning' },
-        { id: 'redis', name: 'Redis', role: 'In-Memory Cache' },
-        { id: 'nodejs', name: 'Node.js', role: 'Runtime' },
         { id: 'aws', name: 'AWS', role: 'Cloud Infra' },
-        { id: 'mongodb', name: 'MongoDB', role: 'Document Store' },
+        { id: 'redis', name: 'Redis', role: 'In-Memory Store' },
+        { id: 'kubernetes', name: 'Kubernetes', role: 'Orchestration' },
+        { id: 'nginx', name: 'Nginx', role: 'Reverse Proxy' },
+        { id: 'anthropic', name: 'Claude AI', role: 'System Design' },
       ],
       deliverables: [
-        { label: 'Shipped Build', value: 'Distributed Microservice', icon: 'rocket' },
-        { label: 'Studio Load', value: '260+ Lab Hours', icon: 'terminal' },
-        { label: 'Assessment', value: 'Architecture Critique', icon: 'shield' },
+        {
+          label: 'SHIPPED BUILD',
+          value: 'Distributed Storage Engine',
+          subtitle: 'Implement replicated key-value storage with consensus and fault recovery.',
+        },
+        {
+          label: 'ASSESSMENT',
+          value: 'System Architecture Review',
+          subtitle: 'Load testing, failure injection, and architecture defense.',
+        },
+        {
+          label: 'LAB HOURS',
+          value: '260+ Lab Hours',
+          subtitle: 'Systems kernel & distributed cluster labs',
+        },
       ],
     },
     {
+      id: 'be-computer-science-engineering-year-04',
       title: 'Software Engineering',
-      overview: 'Computer Networks & Capstone',
-      subtitle: 'Capstone & Systems, 2026',
-      tags: ['System Design', 'DevOps', 'Capstone'],
+      shortSubtitle: 'Computer Networks & Capstone',
+      description:
+        'Architect, secure, and deploy production-grade enterprise software and full-stack capstone systems.',
+      coreOutcome:
+        'Ship an end-to-end production system with Infrastructure as Code, CI/CD gates, and live telemetry alerts.',
+      portfolioMilestone: {
+        value: 'Live Production Capstone',
+        subtitle: 'Hardened cloud deployment verified on uptime SLAs before industry leads.',
+      },
+      workflowNote: 'Terraform IaC modules, GitHub Actions CI/CD, and Prometheus metrics.',
       modules: [
         {
-          semester: 'Semester 07',
-          title: 'Distributed Networks & DevOps',
-          outcome: 'TCP/IP internals, automated CI/CD pipelines, infrastructure as code, and observability.',
-          tags: ['Kubernetes', 'CI/CD', 'Telemetry', 'Networking'],
-          icon: 'gitbranch',
+          semester: 'SEMESTER 07',
+          title: 'Systems Engineering & Security',
+          outcome: 'Enterprise architecture, application security, automated CI/CD, and observability.',
+          tags: ['Enterprise Arch', 'Security', 'CI/CD', 'Monitoring'],
         },
         {
-          semester: 'Semester 08',
-          title: 'Production Engineering Capstone',
-          outcome: 'Design, ship, monitor, and defend a real-world software product with industry mentors.',
-          tags: ['System Design', 'Security', 'Edge Deploy', 'Demo Day'],
-          icon: 'rocket',
+          semester: 'SEMESTER 08',
+          title: 'Capstone & Production Ship',
+          outcome: 'End-to-end production software product deployed and scaled for real-world users.',
+          tags: ['Capstone', 'Production Deploy', 'DevOps', 'Scaling'],
         },
       ],
       tools: [
-        { id: 'kubernetes', name: 'Kubernetes', role: 'Orchestration' },
+        { id: 'go', name: 'Go', role: 'Cloud Services' },
         { id: 'terraform', name: 'Terraform', role: 'Infra as Code' },
-        { id: 'githubactions', name: 'GitHub Actions', role: 'CI/CD' },
-        { id: 'vercel', name: 'Vercel', role: 'Edge Deploy' },
-        { id: 'prometheus', name: 'Prometheus', role: 'Metrics' },
-        { id: 'grafana', name: 'Grafana', role: 'Observability' },
+        { id: 'kubernetes', name: 'Kubernetes', role: 'Cluster Ops' },
+        { id: 'githubactions', name: 'GitHub Actions', role: 'CI/CD Pipelines' },
+        { id: 'docker', name: 'Docker', role: 'Deployment' },
+        { id: 'prometheus', name: 'Prometheus', role: 'Observability' },
+        { id: 'grafana', name: 'Grafana', role: 'Telemetry UI' },
+        { id: 'cursor', name: 'Cursor', role: 'AI Engineering' },
       ],
       deliverables: [
-        { label: 'Shipped Build', value: 'Production Capstone App', icon: 'rocket' },
-        { label: 'Studio Load', value: '300+ Studio Hours', icon: 'boxes' },
-        { label: 'Assessment', value: 'Industry Panel Demo Day', icon: 'shield' },
+        {
+          label: 'SHIPPED BUILD',
+          value: 'Production Capstone System',
+          subtitle: 'Ship a multi-tenant, monitored production application with automated pipelines.',
+        },
+        {
+          label: 'ASSESSMENT',
+          value: 'Production Review & Code Ship',
+          subtitle: 'Security audit, uptime SLA verification, and live demo ship.',
+        },
+        {
+          label: 'LAB HOURS',
+          value: '280+ Lab Hours',
+          subtitle: 'Production engineering & capstone studio',
+        },
       ],
     },
   ],
 
   'btech-artificial-intelligence-data-science-aids': [
     {
+      id: 'btech-artificial-intelligence-data-science-aids-year-01',
       title: 'Data Logic',
-      subtitle: 'Python & Data Handling, 2026',
-      tags: ['Python', 'NumPy', 'SQL'],
+      shortSubtitle: 'Python, Matrices & SQL',
+      description: 'Write programs to collect, clean, model, and explore real datasets.',
       modules: [
         {
-          semester: 'Semester 01',
+          semester: 'SEMESTER 01',
           title: 'Pythonic Computing & Matrices',
           outcome: 'Vectorized computing, linear algebra workflows, and reproducible notebooks.',
           tags: ['Python', 'NumPy', 'Linear Algebra', 'Git'],
-          icon: 'code',
         },
         {
-          semester: 'Semester 02',
+          semester: 'SEMESTER 02',
           title: 'Data Wrangling & Relational SQL',
           outcome: 'Data cleaning pipelines, joins, aggregations, and schema modelling.',
           tags: ['Pandas', 'PostgreSQL', 'ETL Basics', 'Data Cleaning'],
-          icon: 'boxes',
         },
       ],
       tools: [
@@ -193,29 +257,40 @@ const yearSpecsByProgram: Record<string, [YearSpec, YearSpec, YearSpec, YearSpec
         { id: 'vscode', name: 'VS Code', role: 'IDE' },
       ],
       deliverables: [
-        { label: 'Shipped Build', value: 'Automated ETL Notebook', icon: 'rocket' },
-        { label: 'Studio Load', value: '220+ Lab Hours', icon: 'terminal' },
-        { label: 'Assessment', value: 'Dataset Audit & Review', icon: 'compass' },
+        {
+          label: 'SHIPPED BUILD',
+          value: 'Automated ETL Notebook',
+          subtitle: 'Reproducible pipeline cleaning real-world datasets',
+        },
+        {
+          label: 'ASSESSMENT',
+          value: 'Dataset Audit & Review',
+          subtitle: 'Verified on data quality and SQL schema accuracy',
+        },
+        {
+          label: 'LAB HOURS',
+          value: '220+ Lab Hours',
+          subtitle: 'Hands-on studio & engineering hours',
+        },
       ],
     },
     {
+      id: 'btech-artificial-intelligence-data-science-aids-year-02',
       title: 'Statistical AI',
-      subtitle: 'Probability & Analytics, 2026',
-      tags: ['Pandas', 'Stats', 'EDA'],
+      shortSubtitle: 'Inference & Classical ML',
+      description: 'Summarise datasets and use statistical reasoning to investigate real questions.',
       modules: [
         {
-          semester: 'Semester 03',
+          semester: 'SEMESTER 03',
           title: 'Statistical Inference & Experimentation',
           outcome: 'Probability distributions, A/B testing, hypothesis validation, and regression.',
           tags: ['Hypothesis Testing', 'Probability', 'Bayesian', 'EDA'],
-          icon: 'flask',
         },
         {
-          semester: 'Semester 04',
+          semester: 'SEMESTER 04',
           title: 'Classical ML & Feature Craft',
           outcome: 'Feature pipelines, ensemble trees, clustering, and evaluation metrics.',
           tags: ['Scikit-Learn', 'Feature Eng.', 'Clustering', 'Metrics'],
-          icon: 'cpu',
         },
       ],
       tools: [
@@ -227,29 +302,40 @@ const yearSpecsByProgram: Record<string, [YearSpec, YearSpec, YearSpec, YearSpec
         { id: 'github', name: 'GitHub', role: 'Collaboration' },
       ],
       deliverables: [
-        { label: 'Shipped Build', value: 'Interactive BI Forecast App', icon: 'rocket' },
-        { label: 'Studio Load', value: '240+ Lab Hours', icon: 'terminal' },
-        { label: 'Assessment', value: 'Model Metric Benchmark', icon: 'compass' },
+        {
+          label: 'SHIPPED BUILD',
+          value: 'Interactive BI Forecast App',
+          subtitle: 'Live Streamlit & BI dashboard with trained models',
+        },
+        {
+          label: 'ASSESSMENT',
+          value: 'Model Metric Benchmark',
+          subtitle: 'Scored on validation rigor and feature design',
+        },
+        {
+          label: 'LAB HOURS',
+          value: '240+ Lab Hours',
+          subtitle: 'Hands-on studio & engineering hours',
+        },
       ],
     },
     {
+      id: 'btech-artificial-intelligence-data-science-aids-year-03',
       title: 'ML Systems',
-      subtitle: 'Supervised & Deep Learning, 2026',
-      tags: ['PyTorch', 'Scikit', 'NLP'],
+      shortSubtitle: 'Deep Learning & Big Data',
+      description: 'Explore how deep neural models learn from data and scale across cloud warehouses.',
       modules: [
         {
-          semester: 'Semester 05',
+          semester: 'SEMESTER 05',
           title: 'Deep Neural Networks & NLP',
           outcome: 'CNNs, transformers, embeddings, and domain fine-tuning with PyTorch.',
           tags: ['PyTorch', 'Transformers', 'NLP', 'Embeddings'],
-          icon: 'sparkles',
         },
         {
-          semester: 'Semester 06',
+          semester: 'SEMESTER 06',
           title: 'Distributed Big Data & Warehouses',
           outcome: 'Large-scale streaming and batch pipelines across modern cloud data lakes.',
           tags: ['Apache Spark', 'Snowflake', 'Data Lakes', 'FastAPI'],
-          icon: 'layers',
         },
       ],
       tools: [
@@ -261,29 +347,40 @@ const yearSpecsByProgram: Record<string, [YearSpec, YearSpec, YearSpec, YearSpec
         { id: 'docker', name: 'Docker', role: 'Packaging' },
       ],
       deliverables: [
-        { label: 'Shipped Build', value: 'Live NLP Inference Service', icon: 'rocket' },
-        { label: 'Studio Load', value: '260+ Lab Hours', icon: 'terminal' },
-        { label: 'Assessment', value: 'Pipeline Load Testing', icon: 'shield' },
+        {
+          label: 'SHIPPED BUILD',
+          value: 'Live NLP Inference Service',
+          subtitle: 'Containerized transformer API backed by cloud data',
+        },
+        {
+          label: 'ASSESSMENT',
+          value: 'Pipeline Load Testing',
+          subtitle: 'Audited on batch throughput and serving latency',
+        },
+        {
+          label: 'LAB HOURS',
+          value: '260+ Lab Hours',
+          subtitle: 'Hands-on studio & engineering hours',
+        },
       ],
     },
     {
+      id: 'btech-artificial-intelligence-data-science-aids-year-04',
       title: 'AI Studio',
-      subtitle: 'Visualisation & Capstone, 2026',
-      tags: ['MLOps', 'BI', 'Capstone'],
+      shortSubtitle: 'MLOps & Decision Capstone',
+      description: 'Communicate insights through visualisations and deploy production AI systems.',
       modules: [
         {
-          semester: 'Semester 07',
+          semester: 'SEMESTER 07',
           title: 'MLOps, Drift & Experiment Tracking',
           outcome: 'Model registries, automated retraining workflows, and production monitoring.',
           tags: ['MLflow', 'Databricks', 'Feature Store', 'CI/CD'],
-          icon: 'gitbranch',
         },
         {
-          semester: 'Semester 08',
+          semester: 'SEMESTER 08',
           title: 'Applied AI & Decision Capstone',
           outcome: 'Ship an end-to-end data product combining live telemetry, ML, and executive BI.',
           tags: ['Agents', 'Cloud Deploy', 'AI Ethics', 'Capstone'],
-          icon: 'rocket',
         },
       ],
       tools: [
@@ -295,32 +392,43 @@ const yearSpecsByProgram: Record<string, [YearSpec, YearSpec, YearSpec, YearSpec
         { id: 'anthropic', name: 'Anthropic', role: 'LLM Eval' },
       ],
       deliverables: [
-        { label: 'Shipped Build', value: 'End-to-End AI Product', icon: 'rocket' },
-        { label: 'Studio Load', value: '300+ Studio Hours', icon: 'boxes' },
-        { label: 'Assessment', value: 'Industry Panel Demo Day', icon: 'shield' },
+        {
+          label: 'SHIPPED BUILD',
+          value: 'End-to-End AI Product',
+          subtitle: 'Monitored AI application launched for real users',
+        },
+        {
+          label: 'ASSESSMENT',
+          value: 'Industry Panel Demo Day',
+          subtitle: 'Presented live to AI engineering practitioners',
+        },
+        {
+          label: 'LAB HOURS',
+          value: '280+ Lab Hours',
+          subtitle: 'Hands-on studio & engineering hours',
+        },
       ],
     },
   ],
 
   'be-computer-science-engineering-aiml': [
     {
+      id: 'be-computer-science-engineering-aiml-year-01',
       title: 'Foundations',
-      subtitle: 'Computing & Python Logic, 2026',
-      tags: ['Python', 'Linear Alg', 'Git'],
+      shortSubtitle: 'Python & Tensor Maths',
+      description: 'Build confidence with programming, tensor mathematics, and computational thinking.',
       modules: [
         {
-          semester: 'Semester 01',
+          semester: 'SEMESTER 01',
           title: 'Computational Logic & Linear Algebra',
           outcome: 'Python engineering, matrix operations, and mathematical foundations for ML.',
           tags: ['Python', 'Linear Algebra', 'Git', 'Linux'],
-          icon: 'code',
         },
         {
-          semester: 'Semester 02',
+          semester: 'SEMESTER 02',
           title: 'Structured Software & Calculus',
-          outcome: 'Multivariable optimization, C/C++ basics, and interactive notebook tooling.',
+          outcome: 'Multivariable optimization, C++ basics, and interactive notebook tooling.',
           tags: ['Calculus', 'NumPy', 'C++', 'OOP'],
-          icon: 'flask',
         },
       ],
       tools: [
@@ -332,29 +440,40 @@ const yearSpecsByProgram: Record<string, [YearSpec, YearSpec, YearSpec, YearSpec
         { id: 'linux', name: 'Linux', role: 'Shell & CLI' },
       ],
       deliverables: [
-        { label: 'Shipped Build', value: 'Gradient Descent Visualizer', icon: 'rocket' },
-        { label: 'Studio Load', value: '220+ Lab Hours', icon: 'terminal' },
-        { label: 'Assessment', value: 'Code & Math Walkthrough', icon: 'compass' },
+        {
+          label: 'SHIPPED BUILD',
+          value: 'Gradient Descent Visualizer',
+          subtitle: 'Interactive matrix and optimization workbench',
+        },
+        {
+          label: 'ASSESSMENT',
+          value: 'Code & Math Walkthrough',
+          subtitle: 'Verified through live algorithmic demonstrations',
+        },
+        {
+          label: 'LAB HOURS',
+          value: '220+ Lab Hours',
+          subtitle: 'Hands-on studio & engineering hours',
+        },
       ],
     },
     {
+      id: 'be-computer-science-engineering-aiml-year-02',
       title: 'Algorithms',
-      subtitle: 'Structures & Optimisation, 2026',
-      tags: ['C++', 'Graphs', 'Math'],
+      shortSubtitle: 'Search, Graphs & ML Pipelines',
+      description: 'Choose data structures and analyse search, graph, and optimization algorithms.',
       modules: [
         {
-          semester: 'Semester 03',
+          semester: 'SEMESTER 03',
           title: 'Search, Graphs & Heuristic AI',
           outcome: 'Graph traversal, A* search, constraint satisfaction, and algorithm optimization.',
           tags: ['C++', 'Graphs', 'Heuristics', 'Optimization'],
-          icon: 'cpu',
         },
         {
-          semester: 'Semester 04',
+          semester: 'SEMESTER 04',
           title: 'Statistical Learning & Data Pipelines',
           outcome: 'Supervised models, cross-validation, and high-throughput SQL/Python pipelines.',
           tags: ['Scikit-Learn', 'Pandas', 'PostgreSQL', 'Validation'],
-          icon: 'boxes',
         },
       ],
       tools: [
@@ -366,29 +485,40 @@ const yearSpecsByProgram: Record<string, [YearSpec, YearSpec, YearSpec, YearSpec
         { id: 'cursor', name: 'Cursor', role: 'AI Coding' },
       ],
       deliverables: [
-        { label: 'Shipped Build', value: 'Heuristic Pathfinding Engine', icon: 'rocket' },
-        { label: 'Studio Load', value: '240+ Lab Hours', icon: 'terminal' },
-        { label: 'Assessment', value: 'Benchmark & Ablation Lab', icon: 'compass' },
+        {
+          label: 'SHIPPED BUILD',
+          value: 'Heuristic Pathfinding Engine',
+          subtitle: 'C++ graph solver paired with SQL data pipelines',
+        },
+        {
+          label: 'ASSESSMENT',
+          value: 'Benchmark & Ablation Lab',
+          subtitle: 'Evaluated on runtime bounds and model accuracy',
+        },
+        {
+          label: 'LAB HOURS',
+          value: '240+ Lab Hours',
+          subtitle: 'Hands-on studio & engineering hours',
+        },
       ],
     },
     {
+      id: 'be-computer-science-engineering-aiml-year-03',
       title: 'Neural Nets',
-      subtitle: 'Deep Learning & Vision, 2026',
-      tags: ['PyTorch', 'Transformers', 'CV'],
+      shortSubtitle: 'Vision & Foundation Models',
+      description: 'Train deep learning architectures for computer vision and foundation models.',
       modules: [
         {
-          semester: 'Semester 05',
+          semester: 'SEMESTER 05',
           title: 'Deep Architectures & Computer Vision',
           outcome: 'Backpropagation from scratch, CNNs, object detection, and real-time vision.',
           tags: ['PyTorch', 'OpenCV', 'TensorFlow', 'Vision'],
-          icon: 'sparkles',
         },
         {
-          semester: 'Semester 06',
+          semester: 'SEMESTER 06',
           title: 'Transformers & Foundation Models',
           outcome: 'Attention mechanisms, LoRA fine-tuning, retrieval augmentation, and GPU workflows.',
           tags: ['Hugging Face', 'Transformers', 'RAG', 'Docker'],
-          icon: 'layers',
         },
       ],
       tools: [
@@ -400,29 +530,40 @@ const yearSpecsByProgram: Record<string, [YearSpec, YearSpec, YearSpec, YearSpec
         { id: 'fastapi', name: 'FastAPI', role: 'Model Serving' },
       ],
       deliverables: [
-        { label: 'Shipped Build', value: 'Fine-Tuned Vision/LLM API', icon: 'rocket' },
-        { label: 'Studio Load', value: '260+ Lab Hours', icon: 'terminal' },
-        { label: 'Assessment', value: 'Model Eval & Latency Audit', icon: 'shield' },
+        {
+          label: 'SHIPPED BUILD',
+          value: 'Fine-Tuned Vision & LLM API',
+          subtitle: 'GPU-packaged inference endpoint with RAG search',
+        },
+        {
+          label: 'ASSESSMENT',
+          value: 'Model Eval & Latency Audit',
+          subtitle: 'Checked on benchmark scores and GPU throughput',
+        },
+        {
+          label: 'LAB HOURS',
+          value: '260+ Lab Hours',
+          subtitle: 'Hands-on studio & engineering hours',
+        },
       ],
     },
     {
+      id: 'be-computer-science-engineering-aiml-year-04',
       title: 'Applied AI',
-      subtitle: 'Production Models & Ethics, 2026',
-      tags: ['Agents', 'Inference', 'Capstone'],
+      shortSubtitle: 'Agents & Safety Capstone',
+      description: 'Ship agentic AI applications with low-latency inference and safety safeguards.',
       modules: [
         {
-          semester: 'Semester 07',
+          semester: 'SEMESTER 07',
           title: 'Agentic Systems & Low-Latency Inference',
           outcome: 'Tool-calling AI agents, eval harnesses, quantization, and cloud GPU serving.',
           tags: ['LangChain', 'Agents', 'Eval Suites', 'Quantization'],
-          icon: 'gitbranch',
         },
         {
-          semester: 'Semester 08',
+          semester: 'SEMESTER 08',
           title: 'Responsible AI & Production Capstone',
           outcome: 'Launch a guarded, monitored AI application with safety benchmarks and live users.',
           tags: ['AI Safety', 'MLflow', 'Cloud Deploy', 'Demo Day'],
-          icon: 'rocket',
         },
       ],
       tools: [
@@ -434,32 +575,43 @@ const yearSpecsByProgram: Record<string, [YearSpec, YearSpec, YearSpec, YearSpec
         { id: 'vercel', name: 'Vercel', role: 'AI Frontend' },
       ],
       deliverables: [
-        { label: 'Shipped Build', value: 'Autonomous Agent Product', icon: 'rocket' },
-        { label: 'Studio Load', value: '300+ Studio Hours', icon: 'boxes' },
-        { label: 'Assessment', value: 'Safety & Eval Defense', icon: 'shield' },
+        {
+          label: 'SHIPPED BUILD',
+          value: 'Autonomous Agent Product',
+          subtitle: 'Live guarded AI agent with eval harness',
+        },
+        {
+          label: 'ASSESSMENT',
+          value: 'Safety & Eval Defense',
+          subtitle: 'Defended before AI researchers and engineering leads',
+        },
+        {
+          label: 'LAB HOURS',
+          value: '280+ Lab Hours',
+          subtitle: 'Hands-on studio & engineering hours',
+        },
       ],
     },
   ],
 
   'be-computer-science-business-systems-csbs': [
     {
+      id: 'be-computer-science-business-systems-csbs-year-01',
       title: 'Computing Core',
-      subtitle: 'Software & Business Logic, 2026',
-      tags: ['Python', 'Web', 'Git'],
+      shortSubtitle: 'Logic, Product & Web UI',
+      description: 'Learn software engineering and product thinking tailored to business applications.',
       modules: [
         {
-          semester: 'Semester 01',
+          semester: 'SEMESTER 01',
           title: 'Software Logic & Problem Framing',
           outcome: 'Programming fundamentals paired with structured user and business problem discovery.',
           tags: ['Python', 'Git', 'Logic', 'User Needs'],
-          icon: 'code',
         },
         {
-          semester: 'Semester 02',
+          semester: 'SEMESTER 02',
           title: 'Interactive Web & Design Systems',
           outcome: 'Modern web interfaces, component architecture, and rapid product prototyping.',
           tags: ['React', 'Figma', 'TypeScript', 'Prototyping'],
-          icon: 'layers',
         },
       ],
       tools: [
@@ -471,29 +623,40 @@ const yearSpecsByProgram: Record<string, [YearSpec, YearSpec, YearSpec, YearSpec
         { id: 'git', name: 'Git', role: 'Version Control' },
       ],
       deliverables: [
-        { label: 'Shipped Build', value: 'Clickable SaaS Prototype', icon: 'rocket' },
-        { label: 'Studio Load', value: '220+ Lab Hours', icon: 'terminal' },
-        { label: 'Assessment', value: 'Product Pitch & Code Review', icon: 'compass' },
+        {
+          label: 'SHIPPED BUILD',
+          value: 'Clickable SaaS Prototype',
+          subtitle: 'Responsive React web interface and spec doc',
+        },
+        {
+          label: 'ASSESSMENT',
+          value: 'Product Pitch & Code Review',
+          subtitle: 'Verified on usability and clean component code',
+        },
+        {
+          label: 'LAB HOURS',
+          value: '220+ Lab Hours',
+          subtitle: 'Hands-on studio & engineering hours',
+        },
       ],
     },
     {
+      id: 'be-computer-science-business-systems-csbs-year-02',
       title: 'Info Systems',
-      subtitle: 'Databases & Workflows, 2026',
-      tags: ['SQL', 'ERP', 'APIs'],
+      shortSubtitle: 'Enterprise Data & APIs',
+      description: 'Explore how organisations capture, integrate, and manage information across workflows.',
       modules: [
         {
-          semester: 'Semester 03',
+          semester: 'SEMESTER 03',
           title: 'Enterprise Data & Information Systems',
           outcome: 'Relational database modelling, transactional integrity, and organizational workflows.',
           tags: ['PostgreSQL', 'Data Models', 'Transactions', 'ERP'],
-          icon: 'boxes',
         },
         {
-          semester: 'Semester 04',
+          semester: 'SEMESTER 04',
           title: 'Service Integration & API Contracts',
           outcome: 'Connecting payment, CRM, and internal services using documented REST APIs.',
           tags: ['Node.js', 'Postman', 'Swagger', 'Webhooks'],
-          icon: 'cpu',
         },
       ],
       tools: [
@@ -505,29 +668,40 @@ const yearSpecsByProgram: Record<string, [YearSpec, YearSpec, YearSpec, YearSpec
         { id: 'github', name: 'GitHub', role: 'Team Delivery' },
       ],
       deliverables: [
-        { label: 'Shipped Build', value: 'Multi-Role Workflow Portal', icon: 'rocket' },
-        { label: 'Studio Load', value: '240+ Lab Hours', icon: 'terminal' },
-        { label: 'Assessment', value: 'Schema & API Audit', icon: 'compass' },
+        {
+          label: 'SHIPPED BUILD',
+          value: 'Multi-Role Workflow Portal',
+          subtitle: 'Integrated business portal with documented APIs',
+        },
+        {
+          label: 'ASSESSMENT',
+          value: 'Schema & API Audit',
+          subtitle: 'Verified on transactional safety and contracts',
+        },
+        {
+          label: 'LAB HOURS',
+          value: '240+ Lab Hours',
+          subtitle: 'Hands-on studio & engineering hours',
+        },
       ],
     },
     {
+      id: 'be-computer-science-business-systems-csbs-year-03',
       title: 'Product Analytics',
-      subtitle: 'Strategy & Data Modelling, 2026',
-      tags: ['Analytics', 'Cloud', 'BI'],
+      shortSubtitle: 'Telemetry & Cloud Ops',
+      description: 'Use telemetry and cloud data models to guide business decisions and operations.',
       modules: [
         {
-          semester: 'Semester 05',
+          semester: 'SEMESTER 05',
           title: 'Decision Intelligence & Telemetry',
           outcome: 'Product funnels, cohort analytics, and executive dashboards backed by clean SQL.',
           tags: ['Snowflake', 'Metabase', 'Pandas', 'Funnels'],
-          icon: 'flask',
         },
         {
-          semester: 'Semester 06',
+          semester: 'SEMESTER 06',
           title: 'Cloud Platforms & AI Operations',
           outcome: 'Deploying scalable business apps with automated AI copilots and cloud backends.',
           tags: ['AWS', 'Docker', 'AI Copilots', 'Firebase'],
-          icon: 'sparkles',
         },
       ],
       tools: [
@@ -539,29 +713,40 @@ const yearSpecsByProgram: Record<string, [YearSpec, YearSpec, YearSpec, YearSpec
         { id: 'firebase', name: 'Firebase', role: 'Realtime Sync' },
       ],
       deliverables: [
-        { label: 'Shipped Build', value: 'Executive Analytics Suite', icon: 'rocket' },
-        { label: 'Studio Load', value: '260+ Lab Hours', icon: 'terminal' },
-        { label: 'Assessment', value: 'Case Study & KPI Review', icon: 'shield' },
+        {
+          label: 'SHIPPED BUILD',
+          value: 'Executive Analytics Suite',
+          subtitle: 'Live warehouse telemetry and forecasting app',
+        },
+        {
+          label: 'ASSESSMENT',
+          value: 'Case Study & KPI Review',
+          subtitle: 'Evaluated on decision clarity and cloud uptime',
+        },
+        {
+          label: 'LAB HOURS',
+          value: '260+ Lab Hours',
+          subtitle: 'Hands-on studio & engineering hours',
+        },
       ],
     },
     {
+      id: 'be-computer-science-business-systems-csbs-year-04',
       title: 'Enterprise Build',
-      subtitle: 'Delivery & Capstone Launch, 2026',
-      tags: ['Architecture', 'Agile', 'Capstone'],
+      shortSubtitle: 'SaaS Architecture & Launch',
+      description: 'Shape and ship a production technology solution around user needs and scale.',
       modules: [
         {
-          semester: 'Semester 07',
+          semester: 'SEMESTER 07',
           title: 'Enterprise Architecture & Delivery',
           outcome: 'Designing resilient multi-tenant systems, SLAs, and release pipelines.',
           tags: ['Next.js', 'Multi-Tenant', 'CI/CD', 'SLAs'],
-          icon: 'gitbranch',
         },
         {
-          semester: 'Semester 08',
+          semester: 'SEMESTER 08',
           title: 'Venture & Enterprise Capstone',
           outcome: 'Ship a customer-validated digital product with live metrics and go-to-market plan.',
           tags: ['Product Launch', 'Observability', 'Strategy', 'Demo Day'],
-          icon: 'rocket',
         },
       ],
       tools: [
@@ -573,32 +758,43 @@ const yearSpecsByProgram: Record<string, [YearSpec, YearSpec, YearSpec, YearSpec
         { id: 'copilot', name: 'Copilot', role: 'Dev Velocity' },
       ],
       deliverables: [
-        { label: 'Shipped Build', value: 'Launched B2B/SaaS Venture', icon: 'rocket' },
-        { label: 'Studio Load', value: '300+ Studio Hours', icon: 'boxes' },
-        { label: 'Assessment', value: 'Founder & Jury Pitch', icon: 'shield' },
+        {
+          label: 'SHIPPED BUILD',
+          value: 'Launched B2B/SaaS Venture',
+          subtitle: 'Multi-tenant web product running in production',
+        },
+        {
+          label: 'ASSESSMENT',
+          value: 'Founder & Jury Pitch',
+          subtitle: 'Defended before product and engineering leaders',
+        },
+        {
+          label: 'LAB HOURS',
+          value: '280+ Lab Hours',
+          subtitle: 'Hands-on studio & engineering hours',
+        },
       ],
     },
   ],
 
   'btech-information-technology-it': [
     {
+      id: 'btech-information-technology-it-year-01',
       title: 'App Basics',
-      subtitle: 'Programming & Web Apps, 2026',
-      tags: ['Python', 'HTML/CSS', 'Git'],
+      shortSubtitle: 'Scripting & Frontend Apps',
+      description: 'Write programs and design responsive applications around everyday digital needs.',
       modules: [
         {
-          semester: 'Semester 01',
+          semester: 'SEMESTER 01',
           title: 'Application Logic & Shell Scripting',
           outcome: 'Python scripting, Linux navigation, and everyday automation workflows.',
           tags: ['Python', 'Linux', 'Bash', 'Git'],
-          icon: 'code',
         },
         {
-          semester: 'Semester 02',
+          semester: 'SEMESTER 02',
           title: 'Modern Frontend & Component UI',
           outcome: 'Accessible web interfaces, responsive layouts, and interactive browser apps.',
           tags: ['React', 'Figma', 'Responsive UI', 'GitHub'],
-          icon: 'layers',
         },
       ],
       tools: [
@@ -610,29 +806,40 @@ const yearSpecsByProgram: Record<string, [YearSpec, YearSpec, YearSpec, YearSpec
         { id: 'figma', name: 'Figma', role: 'UI Design' },
       ],
       deliverables: [
-        { label: 'Shipped Build', value: 'Responsive Web Utility', icon: 'rocket' },
-        { label: 'Studio Load', value: '220+ Lab Hours', icon: 'terminal' },
-        { label: 'Assessment', value: 'Live App Walkthrough', icon: 'compass' },
+        {
+          label: 'SHIPPED BUILD',
+          value: 'Responsive Web Utility',
+          subtitle: 'Accessible browser app backed by shell tools',
+        },
+        {
+          label: 'ASSESSMENT',
+          value: 'Live App Walkthrough',
+          subtitle: 'Verified through live UI and CLI demos',
+        },
+        {
+          label: 'LAB HOURS',
+          value: '220+ Lab Hours',
+          subtitle: 'Hands-on studio & engineering hours',
+        },
       ],
     },
     {
+      id: 'btech-information-technology-it-year-02',
       title: 'Data & APIs',
-      subtitle: 'Databases & Info Systems, 2026',
-      tags: ['TypeScript', 'SQL', 'REST'],
+      shortSubtitle: 'Databases & Full-Stack Auth',
+      description: 'Explore how applications store, authenticate, and exchange data reliably.',
       modules: [
         {
-          semester: 'Semester 03',
+          semester: 'SEMESTER 03',
           title: 'Information Systems & SQL Design',
           outcome: 'Designing reliable relational and document databases for high-traffic apps.',
           tags: ['PostgreSQL', 'MongoDB', 'Indexing', 'Backups'],
-          icon: 'boxes',
         },
         {
-          semester: 'Semester 04',
+          semester: 'SEMESTER 04',
           title: 'Full-Stack APIs & Authentication',
           outcome: 'Building type-safe REST services, auth flows, and automated API test suites.',
           tags: ['TypeScript', 'Node.js', 'Postman', 'Auth'],
-          icon: 'cpu',
         },
       ],
       tools: [
@@ -644,29 +851,40 @@ const yearSpecsByProgram: Record<string, [YearSpec, YearSpec, YearSpec, YearSpec
         { id: 'firebase', name: 'Firebase', role: 'Auth & Sync' },
       ],
       deliverables: [
-        { label: 'Shipped Build', value: 'Authenticated Web Portal', icon: 'rocket' },
-        { label: 'Studio Load', value: '240+ Lab Hours', icon: 'terminal' },
-        { label: 'Assessment', value: 'API Contract Verification', icon: 'compass' },
+        {
+          label: 'SHIPPED BUILD',
+          value: 'Authenticated Web Portal',
+          subtitle: 'Full-stack TypeScript app with SQL & NoSQL stores',
+        },
+        {
+          label: 'ASSESSMENT',
+          value: 'API Contract Verification',
+          subtitle: 'Tested against automated auth and schema suites',
+        },
+        {
+          label: 'LAB HOURS',
+          value: '240+ Lab Hours',
+          subtitle: 'Hands-on studio & engineering hours',
+        },
       ],
     },
     {
+      id: 'btech-information-technology-it-year-03',
       title: 'Cloud Security',
-      subtitle: 'Networks & Protection, 2026',
-      tags: ['Linux', 'Docker', 'AWS'],
+      shortSubtitle: 'Networks & Edge Infrastructure',
+      description: 'Connect applications across resilient networks, reverse proxies, and cloud platforms.',
       modules: [
         {
-          semester: 'Semester 05',
+          semester: 'SEMESTER 05',
           title: 'Connected Networks & Edge Routing',
           outcome: 'DNS, TLS, reverse proxies, load balancing, and packet-level troubleshooting.',
           tags: ['Nginx', 'Cloudflare', 'DNS/TLS', 'Networking'],
-          icon: 'terminal',
         },
         {
-          semester: 'Semester 06',
+          semester: 'SEMESTER 06',
           title: 'Cloud Infrastructure & Containers',
           outcome: 'Containerized deployments, IAM policies, and resilient multi-region hosting.',
           tags: ['Docker', 'AWS', 'Azure', 'IAM'],
-          icon: 'shield',
         },
       ],
       tools: [
@@ -678,29 +896,40 @@ const yearSpecsByProgram: Record<string, [YearSpec, YearSpec, YearSpec, YearSpec
         { id: 'redis', name: 'Redis', role: 'Session Cache' },
       ],
       deliverables: [
-        { label: 'Shipped Build', value: 'Hardened Cloud Service', icon: 'rocket' },
-        { label: 'Studio Load', value: '260+ Lab Hours', icon: 'terminal' },
-        { label: 'Assessment', value: 'Network & Failover Drill', icon: 'shield' },
+        {
+          label: 'SHIPPED BUILD',
+          value: 'Hardened Cloud Service',
+          subtitle: 'TLS-secured reverse proxy and container deployment',
+        },
+        {
+          label: 'ASSESSMENT',
+          value: 'Network & Failover Drill',
+          subtitle: 'Tested live for routing resilience and security',
+        },
+        {
+          label: 'LAB HOURS',
+          value: '260+ Lab Hours',
+          subtitle: 'Hands-on studio & engineering hours',
+        },
       ],
     },
     {
+      id: 'btech-information-technology-it-year-04',
       title: 'Platform Eng.',
-      subtitle: 'Scalable Delivery & Capstone, 2026',
-      tags: ['CI/CD', 'Reliability', 'Capstone'],
+      shortSubtitle: 'SRE, CI/CD & Capstone',
+      description: 'Automate scalable cloud delivery, reliability engineering, and live observability.',
       modules: [
         {
-          semester: 'Semester 07',
+          semester: 'SEMESTER 07',
           title: 'Platform Automation & SRE',
           outcome: 'Kubernetes clusters, CI/CD pipelines, Terraform modules, and incident response.',
           tags: ['Kubernetes', 'Terraform', 'Jenkins', 'SRE'],
-          icon: 'gitbranch',
         },
         {
-          semester: 'Semester 08',
+          semester: 'SEMESTER 08',
           title: 'Connected Systems Capstone',
           outcome: 'Architect, automate, and monitor an enterprise-ready cloud application.',
           tags: ['Grafana', 'Observability', 'Zero-Downtime', 'Demo Day'],
-          icon: 'rocket',
         },
       ],
       tools: [
@@ -712,32 +941,43 @@ const yearSpecsByProgram: Record<string, [YearSpec, YearSpec, YearSpec, YearSpec
         { id: 'grafana', name: 'Grafana', role: 'Dashboards' },
       ],
       deliverables: [
-        { label: 'Shipped Build', value: 'Zero-Downtime Cloud Stack', icon: 'rocket' },
-        { label: 'Studio Load', value: '300+ Studio Hours', icon: 'boxes' },
-        { label: 'Assessment', value: 'SRE Game-Day & Demo', icon: 'shield' },
+        {
+          label: 'SHIPPED BUILD',
+          value: 'Zero-Downtime Cloud Stack',
+          subtitle: 'Kubernetes & Terraform platform with live metrics',
+        },
+        {
+          label: 'ASSESSMENT',
+          value: 'SRE Game-Day & Demo',
+          subtitle: 'Validated under live incident recovery drills',
+        },
+        {
+          label: 'LAB HOURS',
+          value: '280+ Lab Hours',
+          subtitle: 'Hands-on studio & engineering hours',
+        },
       ],
     },
   ],
 
   'be-computer-science-engineering-cyber-security': [
     {
+      id: 'be-computer-science-engineering-cyber-security-year-01',
       title: 'Core Code',
-      subtitle: 'Computing & Systems Logic, 2026',
-      tags: ['C', 'Python', 'Linux'],
+      shortSubtitle: 'Memory Safety & Linux',
+      description: 'Understand how software behaves at memory and operating system level.',
       modules: [
         {
-          semester: 'Semester 01',
+          semester: 'SEMESTER 01',
           title: 'Low-Level C & Memory Safety',
           outcome: 'Pointers, stack/heap internals, and understanding how software fails at memory level.',
           tags: ['C Language', 'Memory Model', 'Python', 'Git'],
-          icon: 'code',
         },
         {
-          semester: 'Semester 02',
+          semester: 'SEMESTER 02',
           title: 'Linux Internals & Shell Automation',
           outcome: 'Permissions, process isolation, system logs, and defensive scripting.',
           tags: ['Linux', 'Bash', 'Permissions', 'Audit Logs'],
-          icon: 'terminal',
         },
       ],
       tools: [
@@ -749,29 +989,40 @@ const yearSpecsByProgram: Record<string, [YearSpec, YearSpec, YearSpec, YearSpec
         { id: 'git', name: 'Git', role: 'Version Control' },
       ],
       deliverables: [
-        { label: 'Shipped Build', value: 'Log Parser & Audit CLI', icon: 'rocket' },
-        { label: 'Studio Load', value: '220+ Lab Hours', icon: 'terminal' },
-        { label: 'Assessment', value: 'Binary & Memory Lab', icon: 'shield' },
+        {
+          label: 'SHIPPED BUILD',
+          value: 'Log Parser & Audit CLI',
+          subtitle: 'Automated Linux permission & log inspection tool',
+        },
+        {
+          label: 'ASSESSMENT',
+          value: 'Binary & Memory Lab',
+          subtitle: 'Evaluated on debugging stack/heap safety flaws',
+        },
+        {
+          label: 'LAB HOURS',
+          value: '220+ Lab Hours',
+          subtitle: 'Hands-on studio & engineering hours',
+        },
       ],
     },
     {
+      id: 'be-computer-science-engineering-cyber-security-year-02',
       title: 'Net Defense',
-      subtitle: 'OS & Network Internals, 2026',
-      tags: ['TCP/IP', 'Kernel', 'Shell'],
+      shortSubtitle: 'Protocols & OS Hardening',
+      description: 'Inspect network protocols, harden operating systems, and run isolated ranges.',
       modules: [
         {
-          semester: 'Semester 03',
+          semester: 'SEMESTER 03',
           title: 'Packet Analysis & Protocol Security',
           outcome: 'Deep packet inspection, firewall rules, TLS handshakes, and DNS defense.',
           tags: ['Wireshark', 'TCP/IP', 'TLS/SSL', 'Firewalls'],
-          icon: 'cpu',
         },
         {
-          semester: 'Semester 04',
+          semester: 'SEMESTER 04',
           title: 'OS Hardening & Lab Environments',
           outcome: 'Kernel hardening, isolated virtual ranges, and offensive/defensive baselines.',
           tags: ['Kali Linux', 'Kernel', 'Sandboxing', 'Access Control'],
-          icon: 'shield',
         },
       ],
       tools: [
@@ -783,29 +1034,40 @@ const yearSpecsByProgram: Record<string, [YearSpec, YearSpec, YearSpec, YearSpec
         { id: 'postgresql', name: 'PostgreSQL', role: 'Auth & Auditing' },
       ],
       deliverables: [
-        { label: 'Shipped Build', value: 'Hardened Network Perimeter', icon: 'rocket' },
-        { label: 'Studio Load', value: '240+ Lab Hours', icon: 'terminal' },
-        { label: 'Assessment', value: 'Blue-Team Capture Lab', icon: 'shield' },
+        {
+          label: 'SHIPPED BUILD',
+          value: 'Hardened Network Perimeter',
+          subtitle: 'Containerized range with TLS proxy and firewalling',
+        },
+        {
+          label: 'ASSESSMENT',
+          value: 'Blue-Team Capture Lab',
+          subtitle: 'Scored on live packet forensics and containment',
+        },
+        {
+          label: 'LAB HOURS',
+          value: '240+ Lab Hours',
+          subtitle: 'Hands-on studio & engineering hours',
+        },
       ],
     },
     {
+      id: 'be-computer-science-engineering-cyber-security-year-03',
       title: 'AppSec',
-      subtitle: 'Threat Modelling & Testing, 2026',
-      tags: ['Crypto', 'OWASP', 'Audits'],
+      shortSubtitle: 'Crypto & Pen Testing',
+      description: 'Study applied cryptography, threat modelling, and web penetration testing.',
       modules: [
         {
-          semester: 'Semester 05',
+          semester: 'SEMESTER 05',
           title: 'Applied Cryptography & Zero Trust',
           outcome: 'Symmetric/asymmetric primitives, key management, JWT security, and identity.',
           tags: ['Cryptography', 'Zero Trust', 'Identity', 'PKI'],
-          icon: 'flask',
         },
         {
-          semester: 'Semester 06',
+          semester: 'SEMESTER 06',
           title: 'Web & API Penetration Testing',
           outcome: 'Identifying OWASP Top 10 flaws, intercepting traffic, and patching vulnerable APIs.',
           tags: ['OWASP', 'Burp Suite', 'API Security', 'Code Audit'],
-          icon: 'layers',
         },
       ],
       tools: [
@@ -817,29 +1079,40 @@ const yearSpecsByProgram: Record<string, [YearSpec, YearSpec, YearSpec, YearSpec
         { id: 'aws', name: 'AWS', role: 'Cloud IAM' },
       ],
       deliverables: [
-        { label: 'Shipped Build', value: 'Full AppSec Audit Report', icon: 'rocket' },
-        { label: 'Studio Load', value: '260+ Lab Hours', icon: 'terminal' },
-        { label: 'Assessment', value: 'Red vs Blue Simulation', icon: 'shield' },
+        {
+          label: 'SHIPPED BUILD',
+          value: 'Full AppSec Audit Report',
+          subtitle: 'Exploit reproductions paired with code patches',
+        },
+        {
+          label: 'ASSESSMENT',
+          value: 'Red vs Blue Simulation',
+          subtitle: 'Tested against OWASP API exploitation scenarios',
+        },
+        {
+          label: 'LAB HOURS',
+          value: '260+ Lab Hours',
+          subtitle: 'Hands-on studio & engineering hours',
+        },
       ],
     },
     {
+      id: 'be-computer-science-engineering-cyber-security-year-04',
       title: 'SecOps Studio',
-      subtitle: 'Response & Resilient Design, 2026',
-      tags: ['SIEM', 'Forensics', 'Capstone'],
+      shortSubtitle: 'DevSecOps & Incident Defense',
+      description: 'Apply secure design, DevSecOps automation, and live incident response at scale.',
       modules: [
         {
-          semester: 'Semester 07',
+          semester: 'SEMESTER 07',
           title: 'DevSecOps, SIEM & Threat Hunting',
           outcome: 'Automated security gates in CI/CD, Kubernetes policy enforcement, and live telemetry.',
           tags: ['DevSecOps', 'SIEM', 'Container Sec', 'Incident Ops'],
-          icon: 'gitbranch',
         },
         {
-          semester: 'Semester 08',
+          semester: 'SEMESTER 08',
           title: 'Resilient Systems & Security Capstone',
           outcome: 'Architect, stress-test, and defend a production platform before an industry jury.',
           tags: ['Forensics', 'Risk Assessment', 'Compliance', 'Demo Day'],
-          icon: 'rocket',
         },
       ],
       tools: [
@@ -851,15 +1124,25 @@ const yearSpecsByProgram: Record<string, [YearSpec, YearSpec, YearSpec, YearSpec
         { id: 'anthropic', name: 'Anthropic', role: 'AI Threat Triage' },
       ],
       deliverables: [
-        { label: 'Shipped Build', value: 'SOC-Monitored Platform', icon: 'rocket' },
-        { label: 'Studio Load', value: '300+ Studio Hours', icon: 'boxes' },
-        { label: 'Assessment', value: 'Live Incident Defense', icon: 'shield' },
+        {
+          label: 'SHIPPED BUILD',
+          value: 'SOC-Monitored Platform',
+          subtitle: 'Kubernetes & IaC stack with live SIEM alerts',
+        },
+        {
+          label: 'ASSESSMENT',
+          value: 'Live Incident Defense',
+          subtitle: 'Defended before security architects and SOC leads',
+        },
+        {
+          label: 'LAB HOURS',
+          value: '280+ Lab Hours',
+          subtitle: 'Hands-on studio & engineering hours',
+        },
       ],
     },
   ],
 };
-
-const semesterRanges = ['01–02', '03–04', '05–06', '07–08'];
 
 export default function ProgramFourYearCurriculum({
   program,
@@ -867,47 +1150,9 @@ export default function ProgramFourYearCurriculum({
   program: Program;
   applyHref?: string;
 }) {
-  const specs =
-    yearSpecsByProgram[program.slug] ?? yearSpecsByProgram['be-computer-science-engineering'];
+  const items =
+    yearsByProgram[program.slug] ?? yearsByProgram['be-computer-science-engineering'];
+  const programLabel = `${program.degree} ${program.title}`.toUpperCase();
 
-  const cards: CurriculumCardItem[] = program.curriculum.map((entry, idx) => {
-    const spec = specs[idx];
-    const num = String(idx + 1).padStart(2, '0');
-    return {
-      id: `${program.slug}-year-${num}`,
-      semesters: semesterRanges[idx],
-      overview: spec.overview ?? entry.title,
-      title: spec.title,
-      subtitle: spec.subtitle,
-      description: spec.description ?? entry.description,
-      modules: spec.modules,
-      tools: spec.tools,
-      deliverables: spec.deliverables,
-      tags: spec.tags,
-    };
-  });
-
-  return (
-    <section
-      id="four-year-curriculum"
-      className="four-year-curriculum"
-      aria-labelledby="four-year-curriculum-heading"
-    >
-      <CurriculumCards items={cards}>
-        <header className="pcur-explorer__heading">
-          <p className="pcur__eyebrow">
-            {program.degree} {program.title} / 4-YEAR CURRICULUM
-          </p>
-          <h2 id="four-year-curriculum-heading" className="pcur__heading">
-            Four Years.
-            <span className="pcur__highlight">Structured to Ship.</span>
-          </h2>
-          <p className="pcur__subtitle">
-            A project-first engineering journey from foundational code to production systems.
-            Build, test, and ship real-world software every semester.
-          </p>
-        </header>
-      </CurriculumCards>
-    </section>
-  );
+  return <CurriculumCards items={items} programLabel={programLabel} />;
 }

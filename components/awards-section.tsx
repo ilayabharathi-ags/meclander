@@ -95,12 +95,18 @@ const awardMetrics = [
 
 const timesEmblem = sitePath('/awards/times-education-emblem.png');
 
-export default function AwardsSection({ variant = 'default' }: { variant?: 'default' | 'home' }) {
+export default function AwardsSection({
+  variant = 'default',
+  id,
+}: {
+  variant?: 'default' | 'home';
+  id?: string;
+}) {
   const reducedMotion = useReducedMotion();
 
   if (variant === 'home') {
     return (
-      <section className="home-awards" aria-labelledby="awards-title">
+      <section id={id} className="home-awards" aria-labelledby="awards-title">
         <motion.div
           className="home-awards-panel"
           initial={reducedMotion ? false : { opacity: 0, y: 24 }}

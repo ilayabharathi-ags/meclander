@@ -105,7 +105,7 @@ html { scrollbar-color: var(--mec-muted-text) var(--mec-background); }
 .mec-landing .mec-header .mec-contact-link:hover {
   transform: none;
 }
-.mec-landing .mec-header :is(.mec-contact-link, .mec-mobile-contact)[aria-current='page'] {
+.mec-landing .mec-header :is(.mec-nav-link, .mec-nav-trigger, .mec-contact-link, .mec-mobile-contact)[aria-current='page'] {
   box-shadow: 0 0 0 2px var(--mec-accent), 0 2px 9px #17201420;
 }
 .mec-landing .mec-header .mec-mobile-apply {

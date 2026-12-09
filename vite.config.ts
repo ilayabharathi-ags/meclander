@@ -44,7 +44,7 @@ export default defineConfig(async () => {
   if (process.env.MEC_TARGET === 'linode') {
     return {
       define: { 'process.env.NEXT_PUBLIC_MEC_BASE_PATH': JSON.stringify('/dummy') },
-      optimizeDeps: { exclude: ['lucide-react'] },
+      optimizeDeps: { exclude: ['lucide-react', '@base-ui/react'] },
       css: { postcss: { plugins: [tailwindcss()] } },
       plugins: [vinext()],
     };
@@ -54,7 +54,7 @@ export default defineConfig(async () => {
   const { cloudflare } = await import('@cloudflare/vite-plugin');
 
   return {
-    optimizeDeps: { exclude: ['lucide-react'] },
+    optimizeDeps: { exclude: ['lucide-react', '@base-ui/react'] },
     css: { postcss: { plugins: [tailwindcss()] } },
     server: isCodexSeatbeltSandbox
       ? { watch: { useFsEvents: false, usePolling: true } }

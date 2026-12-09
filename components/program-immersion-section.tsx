@@ -1,177 +1,171 @@
-import { SiAnthropic, SiCursor, SiDocker, SiFigma, SiGithub, SiGithubcopilot, SiHuggingface, SiJupyter, SiNotion, SiPython, SiVercel } from 'react-icons/si';
-import type { IconType } from 'react-icons';
-import FlowArt, { FlowSection } from '@/components/ui/story-scroll';
+import ImmersionFlowShowcase, {
+  type ImmersionFlowCard,
+} from '@/components/immersion-flow-showcase';
 import type { Program } from '@/lib/programs';
-import './program-immersion-section.css';
 
-function ImmersionIcons({ icons }: { icons: IconType[] }) {
-  return (
-    <div className="mec-immersion-icons" aria-hidden="true">
-      {icons.map((Icon, index) => (
-        <span key={index}><Icon focusable="false" /></span>
-      ))}
-    </div>
-  );
-}
+export default function ProgramImmersionSection({ program }: { program: Program }) {
+  const cards: ImmersionFlowCard[] = [
+    {
+      id: 'immersion',
+      themeClass: 'mec-immersion-section--white',
+      ariaLabel: `01 — Immersion Philosophy for ${program.degree} ${program.title}`,
+      number: '01',
+      heading: 'IMMERSION',
+      headlineLine1: 'Learn Without Walls',
+      headlineLine2Prefix: 'Through',
+      headlineEmphasis: 'Active Studios.',
+      photoSrc: '/hero-poster.webp',
+      photoAlt: 'Students collaborating inside Madras Engineering College build studio',
+      photoPosition: 'center 62%',
+      photoKicker: 'FIRST SEMESTER ONWARD',
+      photoHeadline: '200+ Studio Sprint Hours',
+      midColumns: [
+        {
+          eyebrow: 'EVERY FRIDAY',
+          title: 'Peer Code Critiques',
+          copy: 'Structured pull-request reviews focused on system reliability, code clarity, and live prototype demos every week.',
+        },
+        {
+          eyebrow: 'WEEKLY SPRINTS',
+          title: 'Continuous Code Shipping',
+          copy: 'Students work in cross-semester squads, shipping weekly production prototypes reviewed directly by mentors and engineering leads.',
+        },
+      ],
+      ledgerFooterLabel: 'CORE WORKFLOW',
+      ledgerFooterValue: 'Python · TypeScript · React · Git · Linux · AI Co-Pilots',
+      statA: {
+        label: 'APPLIED STUDIO HOURS',
+        sublabel: 'Hands-on sprint studio hours per cohort.',
+        value: '200+ hrs',
+      },
+      openStats: [
+        { value: '130+', label: 'Teams' },
+        { value: '42', label: 'Live MVPs' },
+        { value: '18', label: 'Hackathons' },
+        { value: '100%', label: 'Demoed' },
+      ],
+    },
+    {
+      id: 'sprints',
+      themeClass: 'mec-immersion-section--dark',
+      ariaLabel: '02 — Studio Immersion',
+      number: '02',
+      heading: 'STUDIO SPRINTS',
+      headlineLine1: 'Turn Core Ideas Into',
+      headlineLine2Prefix: 'Real',
+      headlineEmphasis: 'Working Software.',
+      photoSrc: '/images/learning-journey/year-2.jpg',
+      photoAlt: 'Student engineer testing a software prototype on campus',
+      photoPosition: 'center 25%',
+      photoKicker: 'MENTOR-GUIDED CLINICS',
+      photoHeadline: 'Build a Real Product in College',
+      midColumns: [
+        {
+          eyebrow: 'PARTNER BRIEFS',
+          title: 'Problem Discovery Briefs',
+          copy: 'Teams dissect authentic engineering bottlenecks and validate schemas before writing full-stack production services.',
+        },
+        {
+          eyebrow: 'DEMO REVIEWS',
+          title: 'Mentor Demo Audits',
+          copy: 'Senior engineering practitioners benchmark latency, test coverage, and live usability leading into Demo Day.',
+        },
+      ],
+      ledgerFooterLabel: 'DELIVERY STACK',
+      ledgerFooterValue: 'Next.js · FastAPI · PostgreSQL · Supabase · Playwright · Vercel',
+      statA: {
+        label: 'INDUSTRY BRIEFS',
+        sublabel: 'Real problem briefs scoped with engineering teams.',
+        value: '64+ Builds',
+      },
+      openStats: [
+        { value: '03', label: 'Sprint Stages' },
+        { value: '6 Wks', label: 'Sprint Cycle' },
+        { value: '24', label: 'Industry Mentors' },
+        { value: '100%', label: 'Verified Deploys' },
+      ],
+    },
+    {
+      id: 'how-it-works',
+      themeClass: 'mec-immersion-section--white',
+      ariaLabel: '03 — How Immersion Works',
+      number: '03',
+      heading: 'HOW IMMERSION WORKS',
+      headlineLine1: 'Show Up, Build',
+      headlineLine2Prefix: 'And Ship',
+      headlineEmphasis: 'Every Semester.',
+      photoSrc: '/images/learning-journey/year-3.jpg',
+      photoAlt: 'Engineering undergraduate walking on campus with laptop',
+      photoPosition: 'center 20%',
+      photoKicker: 'SHADOW · PROTOTYPE · LAUNCH',
+      photoHeadline: '12 Months of Residency Practice',
+      midColumns: [
+        {
+          eyebrow: 'YEAR 01 — 02',
+          title: 'Foundations & Tooling Fluency',
+          copy: 'Early semesters pair systems labs with disciplined pull-request critiques so clean engineering habits form immediately.',
+        },
+        {
+          eyebrow: 'YEAR 03 — 04',
+          title: 'Systems Labs & Residencies',
+          copy: 'Upper-year engineers build distributed storage, containerized clusters, and production capstones with industry partners.',
+        },
+      ],
+      ledgerFooterLabel: 'SYSTEMS TOOLING',
+      ledgerFooterValue: 'Docker · Redis · Cloudflare · CI/CD · Model Inference · Linux',
+      statA: {
+        label: 'SHIPPING VELOCITY',
+        sublabel: 'Cumulative shipped milestones across terms.',
+        value: '8 Semesters',
+      },
+      openStats: [
+        { value: '50+', label: 'Peer Mentors' },
+        { value: '32', label: 'Core Labs' },
+        { value: '12 mo', label: 'Residency' },
+        { value: '100%', label: 'Audited Code' },
+      ],
+    },
+    {
+      id: 'ecosystem',
+      themeClass: 'mec-immersion-section--black',
+      ariaLabel: '04 — Immersion Impact',
+      number: '04',
+      heading: 'THE ECOSYSTEM',
+      headlineLine1: 'Built For The Future',
+      headlineLine2Prefix: 'Of Engineering &',
+      headlineEmphasis: 'Startups.',
+      photoSrc: '/images/mec-campus-building.jpg',
+      photoAlt: 'Madras Engineering College architectural campus building',
+      photoPosition: 'center center',
+      photoKicker: 'MEC INNOVATION CAMPUS',
+      photoHeadline: '100% Portfolio-Backed Graduates',
+      midColumns: [
+        {
+          eyebrow: 'SHIPPED PROOF',
+          title: 'Production Systems Repos',
+          copy: 'Graduates enter engineering interviews backed by live deployments, benchmarked repositories, and documented postmortems.',
+        },
+        {
+          eyebrow: 'VENTURE & CAREERS',
+          title: 'Incubator & Placement Loops',
+          copy: 'Dedicated venture studios support early customer discovery alongside hiring loops anchored on verified builds.',
+        },
+      ],
+      ledgerFooterLabel: 'CLOUD & AI INFRA',
+      ledgerFooterValue: 'Kubernetes · AWS · Terraform · Grafana · PyTorch · Vector Stores',
+      statA: {
+        label: 'ECOSYSTEM STACKS',
+        sublabel: 'Cloud, systems & venture engineering tools.',
+        value: '20+ Tools',
+      },
+      openStats: [
+        { value: '100%', label: 'Applied' },
+        { value: 'K8s', label: 'Orchestration' },
+        { value: '3', label: 'Pathways' },
+        { value: '100%', label: 'Verified Repos' },
+      ],
+    },
+  ];
 
-export default function ProgramImmersionSection({
-  program,
-}: {
-  program: Program;
-}) {
-  return (
-    <FlowArt className="mec-immersion-art" aria-label="Program immersion journey">
-      <FlowSection
-        aria-label="01 — Immersion Philosophy"
-        className="mec-immersion-section mec-immersion-section--white"
-      >
-        <p className="mec-immersion-eyebrow">01 — Immersion</p>
-        <hr className="mec-immersion-rule" />
-        <div className="mec-immersion-heading-wrap">
-          <h2 className="mec-immersion-display">
-            Learn
-            <br />
-            Without Walls
-          </h2>
-          <ImmersionIcons icons={[SiPython, SiJupyter, SiHuggingface]} />
-        </div>
-        <hr className="mec-immersion-rule" />
-        <p className="mec-immersion-lead mec-immersion-lead--bottom">
-          Every {program.degree} student in {program.title} steps out of passive lectures into
-          active engineering studios, live sprints, and real problem statements from semester one.
-        </p>
-      </FlowSection>
-
-      <FlowSection
-        aria-label="02 — Studio Immersion"
-        className="mec-immersion-section mec-immersion-section--dark"
-      >
-        <p className="mec-immersion-eyebrow">02 — Studio Sprints</p>
-        <hr className="mec-immersion-rule" />
-        <div className="mec-immersion-heading-wrap">
-          <h2 className="mec-immersion-display">
-            Build First
-            <br />
-            Always
-          </h2>
-          <ImmersionIcons icons={[SiFigma, SiCursor, SiAnthropic]} />
-        </div>
-        <hr className="mec-immersion-rule" />
-        <p className="mec-immersion-lead">
-          {program.sectionTitle} Dedicated immersion blocks turn core concepts into working
-          software, architectures, and deployed prototypes.
-        </p>
-        <hr className="mec-immersion-rule" />
-        <div className="mec-immersion-grid">
-          <div>
-            <h3>Discovery Sprints</h3>
-            <p>
-              Investigate real industry problem statements before writing code, validating user needs
-              and system constraints.
-            </p>
-          </div>
-          <div>
-            <h3>Mentor Clinics</h3>
-            <p>
-              Weekly architecture critiques and pair debugging with practicing engineers, founders,
-              and faculty leads.
-            </p>
-          </div>
-          <div>
-            <h3>Demo Days</h3>
-            <p>
-              Present live builds each semester to industry panels, alumni builders, and visiting
-              startup teams.
-            </p>
-          </div>
-        </div>
-      </FlowSection>
-
-      <FlowSection
-        aria-label="03 — How Immersion Works"
-        className="mec-immersion-section mec-immersion-section--lime"
-      >
-        <p className="mec-immersion-eyebrow">03 — How immersion works</p>
-        <hr className="mec-immersion-rule" />
-        <div className="mec-immersion-heading-wrap">
-          <h2 className="mec-immersion-display">
-            Show Up.
-            <br />
-            Ship Real.
-          </h2>
-          <ImmersionIcons icons={[SiGithub, SiGithubcopilot, SiVercel]} />
-        </div>
-        <hr className="mec-immersion-rule" />
-        <p className="mec-immersion-lead">
-          From guided foundations in year one to autonomous industry residencies by graduation.
-        </p>
-        <hr className="mec-immersion-rule" />
-        <div className="mec-immersion-grid">
-          <div>
-            <h3>01 — Shadow</h3>
-            <p>
-              Observe production engineering workflows, real incident debugging, and campus lab
-              tooling from day one.
-            </p>
-          </div>
-          <div>
-            <h3>02 — Prototype</h3>
-            <p>
-              Convert semester modules into deployed team experiments using modern cloud, AI, and
-              testing stacks.
-            </p>
-          </div>
-          <div>
-            <h3>03 — Launch</h3>
-            <p>
-              Graduate with a verified body of shipped systems, startup ventures, or research tracks.
-            </p>
-          </div>
-        </div>
-      </FlowSection>
-
-      <FlowSection
-        aria-label="04 — Immersion Impact"
-        className="mec-immersion-section mec-immersion-section--black"
-      >
-        <p className="mec-immersion-eyebrow">04 — The ecosystem</p>
-        <hr className="mec-immersion-rule" />
-        <div className="mec-immersion-heading-wrap">
-          <h2 className="mec-immersion-display">
-            Built For
-            <br />
-            The Future
-          </h2>
-          <ImmersionIcons icons={[SiNotion, SiHuggingface, SiDocker]} />
-        </div>
-        <hr className="mec-immersion-rule" />
-        <p className="mec-immersion-lead">
-          {program.entrepreneurship}
-        </p>
-        <hr className="mec-immersion-rule" />
-        <div className="mec-immersion-grid">
-          <div>
-            <h3>8 Semesters</h3>
-            <p>
-              Progressive studio immersion woven into every semester alongside core academic rigor.
-            </p>
-          </div>
-          <div>
-            <h3>20+ Tools</h3>
-            <p>
-              Free student developer credits across cloud infrastructure, AI APIs, and modern dev
-              workflows.
-            </p>
-          </div>
-          <div>
-            <h3>100% Applied</h3>
-            <p>
-              Every graduate builds a tangible portfolio across systems engineering and product
-              execution.
-            </p>
-          </div>
-        </div>
-      </FlowSection>
-    </FlowArt>
-  );
+  return <ImmersionFlowShowcase cards={cards} ariaLabel="Program immersion journey" />;
 }

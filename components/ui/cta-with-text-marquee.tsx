@@ -2,68 +2,7 @@
 
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
-import { type CSSProperties, type ReactNode, useEffect, useRef } from 'react';
-
-interface VerticalMarqueeProps {
-  children: ReactNode;
-  pauseOnHover?: boolean;
-  reverse?: boolean;
-  className?: string;
-  speed?: number;
-  onItemsRef?: (items: HTMLElement[]) => void;
-}
-
-export function VerticalMarquee({
-  children,
-  pauseOnHover = false,
-  reverse = false,
-  className,
-  speed = 30,
-  onItemsRef,
-}: VerticalMarqueeProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (onItemsRef && containerRef.current) {
-      const items = Array.from(
-        containerRef.current.querySelectorAll('.marquee-item'),
-      ) as HTMLElement[];
-      onItemsRef(items);
-    }
-  }, [onItemsRef]);
-
-  return (
-    <div
-      ref={containerRef}
-      className={cn('group flex flex-col overflow-hidden', className)}
-      style={
-        {
-          '--duration': `${speed}s`,
-        } as CSSProperties
-      }
-    >
-      <div
-        className={cn(
-          'flex shrink-0 flex-col animate-marquee-vertical motion-reduce:animate-none',
-          reverse && '[animation-direction:reverse]',
-          pauseOnHover && 'group-hover:[animation-play-state:paused]',
-        )}
-      >
-        {children}
-      </div>
-      <div
-        className={cn(
-          'flex shrink-0 flex-col animate-marquee-vertical motion-reduce:hidden',
-          reverse && '[animation-direction:reverse]',
-          pauseOnHover && 'group-hover:[animation-play-state:paused]',
-        )}
-        aria-hidden="true"
-      >
-        {children}
-      </div>
-    </div>
-  );
-}
+import { type CSSProperties, type ReactNode } from 'react';
 
 const defaultMarqueeItems = [
   'Lead capture',
@@ -88,7 +27,6 @@ export type CTAWithVerticalMarqueeProps = {
   secondaryCta?: CtaMarqueeAction;
   items?: string[];
   speed?: number;
-  pauseOnHover?: boolean;
   footerNote?: {
     label: string;
     href?: string;
@@ -105,129 +43,97 @@ export default function CTAWithVerticalMarquee({
   primaryCta = { label: 'START WITH ONE AGENT', href: '/contact-us' },
   secondaryCta = { label: 'GET A FIXED QUOTE', href: '/programs' },
   items = defaultMarqueeItems,
-  speed = 20,
-  pauseOnHover = true,
+  speed = 28,
   footerNote = null,
   className,
 }: CTAWithVerticalMarqueeProps) {
-  const marqueeRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const marqueeContainer = marqueeRef.current;
-    if (!marqueeContainer) return;
-
-    let frame = 0;
-
-    const updateOpacity = () => {
-      const marqueeNodes = marqueeContainer.querySelectorAll('.marquee-item');
-      const containerRect = marqueeContainer.getBoundingClientRect();
-      if (!containerRect.height) return;
-      const centerY = containerRect.top + containerRect.height / 2;
-      const maxDistance = containerRect.height / 2;
-
-      marqueeNodes.forEach((node) => {
-        const itemRect = node.getBoundingClientRect();
-        const itemCenterY = itemRect.top + itemRect.height / 2;
-        const distance = Math.abs(centerY - itemCenterY);
-        const normalizedDistance = Math.min(distance / maxDistance, 1);
-        const opacity = 1 - normalizedDistance * 0.78;
-        (node as HTMLElement).style.opacity = opacity.toFixed(3);
-      });
-    };
-
-    const tick = () => {
-      updateOpacity();
-      frame = requestAnimationFrame(tick);
-    };
-
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, []);
-
   const HeadingTag = headingAs;
+  const unitItems = items.length < 8 ? [...items, ...items] : items;
+  const duplicatedItems = [...unitItems, ...unitItems];
 
   return (
     <div
       className={cn(
-        'w-full min-h-[78svh] bg-background text-foreground flex items-center justify-center px-[var(--mec-page-gutter)] py-20 lg:py-28 overflow-hidden',
+        'w-full min-h-screen bg-black text-foreground flex items-stretch justify-center px-[var(--mec-page-gutter)] py-0 overflow-hidden',
         className,
       )}
     >
-      <div className="w-full max-w-[1680px] animate-fade-in-up">
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-12 lg:gap-24 items-center">
+      <div className="w-full max-w-[1680px] flex flex-col justify-center">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-12 lg:gap-20 items-stretch w-full">
           {/* Left Content */}
-          <div className="space-y-7 lg:space-y-9 max-w-2xl">
+          <div className="space-y-7 lg:space-y-9 max-w-2xl self-center pt-12 pb-2 lg:py-16">
             {eyebrow ? (
               <p className="type-eyebrow text-[var(--mec-accent)]">{eyebrow}</p>
             ) : null}
 
             <HeadingTag
               id={headingId}
-              className="!text-[clamp(2.5rem,4.6vw,4.75rem)] font-semibold !leading-[1.05] !tracking-[-0.04em] text-foreground animate-fade-in-up [animation-delay:150ms]"
+              className="!text-[clamp(2.5rem,4.6vw,4.75rem)] font-semibold !leading-[1.05] !tracking-[-0.04em] text-foreground"
             >
               {heading}
             </HeadingTag>
 
-            <p className="!text-[clamp(1.0625rem,1.3vw,1.375rem)] text-muted-foreground !leading-[1.55] max-w-[44ch] animate-fade-in-up [animation-delay:300ms]">
+            <p className="!text-[clamp(1.0625rem,1.3vw,1.375rem)] text-muted-foreground !leading-[1.55] max-w-[44ch]">
               {description}
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 pt-2 animate-fade-in-up [animation-delay:450ms]">
+            <div className="flex flex-wrap items-center gap-4 pt-2">
               <Link
                 href={primaryCta.href}
-                className="group relative inline-flex min-h-14 items-center justify-center px-8 py-4 bg-foreground !text-background rounded-lg text-sm sm:text-[15px] font-semibold tracking-wider uppercase overflow-hidden transition-all duration-300 hover:scale-[1.03] hover:bg-[var(--mec-accent)] hover:!text-[var(--mec-button-text)] hover:shadow-lg"
+                className="group relative inline-flex min-h-14 items-center justify-center px-8 py-4 bg-foreground !text-background rounded-lg text-sm sm:text-[15px] font-semibold tracking-wider uppercase overflow-hidden transition-colors duration-200 hover:bg-[var(--mec-accent)] hover:!text-[var(--mec-button-text)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[var(--mec-accent)]"
               >
                 <span className="relative z-10">{primaryCta.label}</span>
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-[200%] group-hover:translate-x-[200%] transition-transform duration-700"
-                />
               </Link>
 
               {secondaryCta ? (
                 <Link
                   href={secondaryCta.href}
-                  className="group relative inline-flex min-h-14 items-center justify-center px-8 py-4 bg-[#16181c] !text-foreground rounded-lg text-sm sm:text-[15px] font-semibold tracking-wider uppercase border border-white/18 overflow-hidden transition-all duration-300 hover:scale-[1.03] hover:border-[var(--mec-accent)]/70 hover:!text-[var(--mec-accent)] hover:shadow-lg"
+                  className="group relative inline-flex min-h-14 items-center justify-center px-8 py-4 bg-[#16181c] !text-foreground rounded-lg text-sm sm:text-[15px] font-semibold tracking-wider uppercase border border-white/18 overflow-hidden transition-colors duration-200 hover:border-[var(--mec-accent)]/70 hover:!text-[var(--mec-accent)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[var(--mec-accent)]"
                 >
                   <span className="relative z-10">{secondaryCta.label}</span>
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-[200%] group-hover:translate-x-[200%] transition-transform duration-700"
-                  />
                 </Link>
               ) : null}
             </div>
           </div>
 
-          {/* Right Vertical Marquee */}
+          {/* Right Vertical Marquee — non-interactive continuous auto-scroll with fade masks */}
           <div
-            ref={marqueeRef}
-            className="relative h-[440px] sm:h-[580px] lg:h-[720px] flex items-center justify-center animate-fade-in-up [animation-delay:300ms]"
+            className="relative h-[80vh] lg:h-screen w-full overflow-hidden pointer-events-none select-none"
+            aria-label="Program highlights and career tracks"
           >
-            <div className="relative w-full h-full">
-              <VerticalMarquee speed={speed} pauseOnHover={pauseOnHover} className="h-full">
-                {items.map((item, idx) => (
+            <div
+              className="relative h-full w-full overflow-hidden"
+              style={{
+                maskImage:
+                  'linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%)',
+                WebkitMaskImage:
+                  'linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%)',
+              }}
+            >
+              <div
+                className="mec-vertical-marquee-track"
+                style={{ '--marquee-duration': `${speed}s` } as CSSProperties}
+              >
+                {duplicatedItems.map((item, idx) => (
                   <div
                     key={`${item}-${idx}`}
-                    className="text-4xl sm:text-6xl lg:text-[4.25rem] xl:text-[5rem] font-light leading-[1.08] tracking-tight py-5 sm:py-7 lg:py-8 text-foreground marquee-item select-none"
+                    aria-hidden={idx >= items.length ? 'true' : undefined}
+                    className="text-[1.625rem] sm:text-3xl lg:text-[2.65rem] xl:text-[3rem] font-medium text-white tracking-tight leading-[1.18] marquee-item"
                   >
                     {item}
                   </div>
                 ))}
-              </VerticalMarquee>
-
-              {/* Top vignette */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute top-0 left-0 right-0 h-32 sm:h-44 lg:h-56 bg-gradient-to-b from-background via-background/60 to-transparent z-10"
-              />
-
-              {/* Bottom vignette */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute bottom-0 left-0 right-0 h-32 sm:h-44 lg:h-56 bg-gradient-to-t from-background via-background/60 to-transparent z-10"
-              />
+              </div>
             </div>
+
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-28 sm:h-36 bg-gradient-to-b from-black to-transparent z-10"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-28 sm:h-36 bg-gradient-to-t from-black to-transparent z-10"
+            />
           </div>
         </div>
 

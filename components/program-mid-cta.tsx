@@ -17,7 +17,10 @@ export default function ProgramMidCta({
   ];
 
   return (
-    <section className="mec-mid-cta" aria-labelledby="mec-mid-cta-title">
+    <section
+      className="mec-mid-cta !py-0 bg-black"
+      aria-labelledby="mec-mid-cta-title"
+    >
       <CTAWithVerticalMarquee
         heading={
           <>
@@ -36,7 +39,7 @@ export default function ProgramMidCta({
           href: '/programs',
         }}
         items={marqueeItems}
-        speed={22}
+        speed={28}
       />
     </section>
   );
