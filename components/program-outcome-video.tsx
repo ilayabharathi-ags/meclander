@@ -4,10 +4,6 @@ import {
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
-  Laptop,
-  Layers,
-  Trophy,
-  Users,
 } from 'lucide-react';
 import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -31,11 +27,12 @@ interface OutcomeVideoItem {
   posterUrl: string;
 }
 
-const OUTCOME_STATS = [
-  { id: 'internships', icon: Laptop },
-  { id: 'industry-mentors', icon: Users },
-  { id: 'real-projects', icon: Layers },
-  { id: 'hackathons-won', icon: Trophy },
+const OUTCOME_CARD_IDS = [
+  'internships',
+  'industry-mentors',
+  'real-projects',
+  'learn-build-launch',
+  'hackathons-won',
 ];
 
 const OUTCOME_VIDEOS: OutcomeVideoItem[] = [
@@ -151,11 +148,10 @@ export default function ProgramOutcomeVideo({
   const [failedIndex, setFailedIndex] = useState<number | null>(null);
 
   const activeItem = OUTCOME_VIDEOS[activeIndex];
-  const stats = OUTCOME_STATS.flatMap(({ id, icon }) => {
-    const metric = config.stats.find((stat) => stat.id === id);
-    return metric ? [{ metric, icon }] : [];
-  });
-  const allVerified = stats.every(({ metric }) => metric.verified);
+  const statsById = new Map(config.stats.map((metric) => [metric.id, metric]));
+  const allVerified = OUTCOME_CARD_IDS.every(
+    (id) => statsById.get(id)?.verified !== false,
+  );
 
   const pauseAllVideos = useCallback((exceptIndex?: number) => {
     videoRefs.current.forEach((video, index) => {
@@ -356,21 +352,33 @@ export default function ProgramOutcomeVideo({
               className="outcome-video__stats-grid"
               data-sample={!allVerified ? 'true' : undefined}
             >
-              {stats.map(({ metric, icon: Icon }) => (
-                <article
-                  key={metric.id}
-                  className="outcome-bento__card"
-                  data-featured={metric.id === 'internships' || undefined}
-                >
-                  <dl className="outcome-bento__stat-meta">
-                    <dt className="outcome-bento__stat-label">{metric.label}</dt>
-                    <dd className="outcome-bento__stat-number">
-                      <OutcomeMetricNumber metric={metric} />
-                    </dd>
-                  </dl>
-                  <Icon className="outcome-bento__icon" aria-hidden="true" />
-                </article>
-              ))}
+              {OUTCOME_CARD_IDS.map((id) => {
+                if (id === 'learn-build-launch') {
+                  return (
+                    <article key={id} className="outcome-bento__card" data-card={id}>
+                      <h3>Learn. Build. Launch.</h3>
+                      <p>
+                        From classroom learning to real-world products, our
+                        students turn ideas into meaningful outcomes.
+                      </p>
+                    </article>
+                  );
+                }
+
+                const metric = statsById.get(id);
+                if (!metric) return null;
+
+                return (
+                  <article key={id} className="outcome-bento__card" data-card={id}>
+                    <dl className="outcome-bento__stat-meta">
+                      <dt className="outcome-bento__stat-label">{metric.label}</dt>
+                      <dd className="outcome-bento__stat-number">
+                        <OutcomeMetricNumber metric={metric} />
+                      </dd>
+                    </dl>
+                  </article>
+                );
+              })}
             </div>
 
             <div className="outcome-video__cta-row">
