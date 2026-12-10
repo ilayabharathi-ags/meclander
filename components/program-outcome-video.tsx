@@ -13,6 +13,7 @@ import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { VideoPlayGlyph } from '@/components/ui/video-play-button';
 import { campusVideos } from '@/lib/campus-videos';
+import { companyLogos } from '@/lib/company-logos';
 import {
   DEFAULT_OUTCOME_CONFIG,
   type OutcomeSectionConfig,
@@ -36,15 +37,6 @@ const OUTCOME_STATS = [
   { id: 'real-projects', icon: Layers },
   { id: 'hackathons-won', icon: Trophy },
 ];
-
-const OUTCOME_LOGOS = [
-  { name: 'Microsoft', file: 'microsoft-on-white.svg' },
-  { name: 'Google', file: 'google.svg' },
-  { name: 'Amazon', file: 'amazon-on-white.svg' },
-  { name: 'IBM', file: 'ibm.svg' },
-];
-
-const bootCampVideo = campusVideos.find(({ id }) => id === 'bootcamp')!;
 
 const OUTCOME_VIDEOS: OutcomeVideoItem[] = [
   {
@@ -145,7 +137,6 @@ export default function ProgramOutcomeVideo({
   program?: Program;
   config?: OutcomeSectionConfig;
 }) {
-  const overviewVideoRef = useRef<HTMLVideoElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const cardRef = useRef<HTMLElement | null>(null);
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
@@ -395,30 +386,13 @@ export default function ProgramOutcomeVideo({
             </div>
           </div>
 
-          <div className="outcome-video__middle">
-            <ul className="outcome-video__logos" aria-label="Industry logos">
-              {OUTCOME_LOGOS.map(({ name, file }) => (
-                <li key={file}>
-                  <img src={sitePath(`/company-logos/${file}`)} alt={name} loading="lazy" />
-                </li>
-              ))}
-            </ul>
-            <figure className="outcome-video__overview">
-              <video
-                ref={overviewVideoRef}
-                src={bootCampVideo.video}
-                poster={bootCampVideo.poster}
-                aria-labelledby="outcome-video-overview-caption"
-                controls
-                playsInline
-                preload="none"
-                onPlay={() => pauseAllVideos()}
-              />
-              <figcaption id="outcome-video-overview-caption">
-                {bootCampVideo.title}
-              </figcaption>
-            </figure>
-          </div>
+          <ul className="outcome-video__logos" aria-label="Industry logos">
+            {companyLogos.map(([name, file]) => (
+              <li key={file}>
+                <img src={sitePath(`/company-logos/${file}`)} alt={name} loading="lazy" />
+              </li>
+            ))}
+          </ul>
 
           <aside
             className="outcome-video__media-col"
@@ -464,7 +438,6 @@ export default function ProgramOutcomeVideo({
                         className="outcome-video__video"
                         aria-label={item.cardTitle}
                         onPlay={() => {
-                          overviewVideoRef.current?.pause();
                           setStartedSlides((current) =>
                             current[index] ? current : { ...current, [index]: true },
                           );

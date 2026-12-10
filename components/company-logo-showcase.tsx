@@ -1,3 +1,4 @@
+import { companyLogos } from '@/lib/company-logos';
 import { sitePath } from '@/lib/site-path';
 import { SkillLogoMarquee } from '@/components/ui/logo-clouds';
 import { DatabaseZap, Factory, Network, Table2, Workflow } from 'lucide-react';
@@ -10,11 +11,6 @@ import {
 } from '@/components/ui/tech-icons';
 import logoSizes from './company-logo-sizes.json';
 import './company-logo-showcase.css';
-
-const companyLogos = [["Google","google.svg"],["Microsoft","microsoft.svg"],["Amazon","amazon.svg"],["Meta","meta.svg"],["Adobe","adobe.webp"],["Intel","intel.webp"],["Salesforce","salesforce.webp"],["Cisco","cisco.webp"],["Oracle","oracle.webp"],["Atlassian","atlassian.webp"],["PayPal","paypal.webp"],["LinkedIn","linkedin.webp"],["Dell","dell.png"],["SAP","sap.webp"],["Qualcomm","qualcomm.webp"],["VMware","vmware.webp"],["Red Hat","redhat.webp"],["Siemens","siemens.webp"],
-  ["IBM","ibm.svg"],["GitHub","github.svg"],["Autodesk","autodesk.svg"],["Figma","figma.svg"],
-  ["ServiceNow","service-now.webp"],["HPE","hpe.webp"],
-];
 
 const skills = [
   ["HTML5", SiHtml5, "#e34f26"],
@@ -121,7 +117,7 @@ export default function CompanyLogoShowcase({
       <ul className="company-showcase-grid" aria-label="Companies">
         {companyLogos.map(([name, file]) => (
           <li className="company-showcase-logo" key={name}>
-            <img src={sitePath(`/company-logos/${file}`)} alt={name} loading="lazy" style={{ width: logoSizes[file as keyof typeof logoSizes].width }} />
+            <img src={sitePath(`/company-logos/${file}`)} alt={name} loading="lazy" style={{ width: logoSizes[file].width }} />
           </li>
         ))}
       </ul>
