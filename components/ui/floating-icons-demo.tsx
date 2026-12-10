@@ -2,8 +2,8 @@
 
 import * as React from 'react';
 import { ClaudeAI, Github, OpenAI } from '@/components/ui/brand-logos';
-import { FaAws } from 'react-icons/fa';
 import {
+  FaAws,
   SiAndroid,
   SiAngular,
   SiAnthropic,
@@ -54,8 +54,8 @@ import {
   SiTypescript,
   SiVercel,
   SiVuedotjs,
-} from 'react-icons/si';
-import { VscVscode } from 'react-icons/vsc';
+  VscVscode,
+} from '@/components/ui/tech-icons';
 import {
   FloatingIconsHero,
   type FloatingIconItem,

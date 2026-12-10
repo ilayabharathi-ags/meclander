@@ -1,5 +1,5 @@
 "use client";
-import { VideoPlayGlyph } from '@/components/ui/video-play-button';
+import { VideoPlayButton, VideoPlayGlyph } from '@/components/ui/video-play-button';
 
 /* oxlint-disable jsx-a11y/media-has-caption -- Existing campus videos have no supplied caption tracks. */
 
@@ -17,12 +17,15 @@ const metrics = [
 
 export default function StartupSection() {
   const [active, setActive] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const [startedIds, setStartedIds] = useState<Record<string, boolean>>({});
   const player = useRef<HTMLVideoElement>(null);
   const selectors = useRef<(HTMLButtonElement | null)[]>([]);
   const item = campusVideos[active];
   const select = (index: number) => {
     if (index === active) return;
     player.current?.pause();
+    setPlaying(false);
     setActive(index);
     selectors.current[index]?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
   };
@@ -51,17 +54,42 @@ export default function StartupSection() {
             <h3 className="" aria-live="polite">{item.title}</h3>
             <span className="tabular-nums text-white/45">{String(active + 1).padStart(2, "0")} / {String(campusVideos.length).padStart(2, "0")}</span>
           </div>
-          <video
-            key={item.id}
-            ref={player}
-            src={item.video}
-            poster={item.poster}
-            controls
-            playsInline
-            preload="metadata"
-            aria-label={item.title}
-            className="block aspect-[4/3] w-full rounded-2xl bg-black object-contain"
-          />
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-black">
+            {!startedIds[item.id] && (
+              <Image
+                src={item.poster}
+                alt=""
+                aria-hidden="true"
+                fill
+                unoptimized
+                loading="lazy"
+                sizes="(max-width: 1279px) 95vw, 900px"
+                className="object-contain"
+              />
+            )}
+            <video
+              key={item.id}
+              ref={player}
+              src={item.video}
+              controls
+              playsInline
+              preload="none"
+              aria-label={item.title}
+              onPlay={() => {
+                setStartedIds((current) => current[item.id] ? current : { ...current, [item.id]: true });
+                setPlaying(true);
+              }}
+              onPause={() => setPlaying(false)}
+              onEnded={() => setPlaying(false)}
+              className="relative block size-full object-contain"
+            />
+            {!playing && (
+              <VideoPlayButton
+                label={item.title}
+                onClick={() => void player.current?.play().catch(() => {})}
+              />
+            )}
+          </div>
           <div className="mt-5 flex items-center justify-between gap-3 px-2">
             <p className="uppercase text-white/50">Life at MEC</p>
             <div className="flex gap-2">

@@ -2,6 +2,7 @@
 @import 'tw-animate-css';
 
 @theme inline {
+  --font-sans: var(--font-primary);
   --color-background: var(--mec-background);
   --color-foreground: var(--mec-text);
   --color-card: var(--mec-card);
@@ -228,3 +229,67 @@ html,body{min-width:320px;overflow-x:clip}
 .mec-landing:has(main > .mec-hero-background:first-child) .mec-menu-button,
 .mec-landing:has(main > .mec-hero-background:first-child) .mec-nav-trigger,
 .mec-landing:has(main > .mec-hero-background:first-child) .mec-nav-link{color:#fff}
+
+/* Dynamic circuit line animations for AnimatedSection CTA */
+@keyframes dashMove {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  25% {
+    stroke-dashoffset: 300;
+  }
+  50% {
+    stroke-dashoffset: 600;
+  }
+  75% {
+    stroke-dashoffset: 900;
+  }
+  100% {
+    stroke-dashoffset: 1200;
+  }
+}
+
+@keyframes slideMask {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(380%);
+  }
+}
+
+.line-background {
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 2.5;
+}
+
+.line-animation-path {
+  stroke: #d9ff00;
+  stroke-width: 3.5;
+  stroke-dasharray: 84 var(--path-length, 240);
+  stroke-dashoffset: 0;
+  animation: dashMove 7s linear infinite;
+}
+
+.line-animation-path.reverse {
+  animation-direction: reverse;
+}
+
+.mask-rect {
+  animation: slideMask 4.2s linear infinite;
+}
+
+.mask-rect-wave-2 {
+  animation-delay: -2.1s;
+}
+
+.mask-rect-reverse {
+  animation-direction: reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line-animation-path,
+  .mask-rect {
+    animation: none;
+  }
+}

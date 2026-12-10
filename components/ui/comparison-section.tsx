@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { sitePath } from '@/lib/site-path';
 import { Check, X } from "lucide-react";
 
@@ -30,7 +31,7 @@ export default function ComparisonSection() {
           <div className="grid grid-cols-[minmax(0,1fr)_92px_82px] border-b-[0.5px] border-border md:grid-cols-[minmax(0,1fr)_180px_130px] xl:grid-cols-[minmax(0,1fr)_230px_160px]">
             <div className="flex items-end p-4 text-left uppercase text-muted-foreground md:p-5">What students receive</div>
             <div className="flex min-h-16 items-center justify-center bg-[var(--lime)] p-3 md:min-h-16 md:p-3">
-              <img src={sitePath("/mec-shield.png")} alt="Madras Engineering College" className="h-9 w-auto md:h-11" />
+              <Image src={sitePath("/mec-shield.png")} alt="Madras Engineering College" width={73} height={100} unoptimized loading="lazy" decoding="async" className="h-9 w-auto md:h-11" />
             </div>
             <div className="flex items-center justify-center p-3 text-center uppercase text-muted-foreground md:p-6">Others</div>
           </div>

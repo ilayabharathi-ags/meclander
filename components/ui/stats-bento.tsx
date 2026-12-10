@@ -6,6 +6,7 @@ import OutcomeVideoCarousel from "@/components/ui/outcome-video-carousel";
 import "./stats-bento.css";
 
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 import { campusVideos } from "@/lib/campus-videos";
@@ -14,6 +15,7 @@ import { sampleStartups } from "@/lib/sample-startups";
 
 export const StatsBento = ({ label = "Internship Outcome", threeColumns = false, startupProfiles = false, homeTheme = false }: { homeTheme?: boolean; label?: string; threeColumns?: boolean; startupProfiles?: boolean }) => {
   const [playingId, setPlayingId] = useState<string | null>(null);
+  const [startedIds, setStartedIds] = useState<Record<string, boolean>>({});
   const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
 
   const carouselRef = useRef<HTMLDivElement>(null);
@@ -116,8 +118,12 @@ export const StatsBento = ({ label = "Internship Outcome", threeColumns = false,
     });
 
     if (selectedVideo.paused) {
-      await selectedVideo.play();
-      setPlayingId(id);
+      try {
+        await selectedVideo.play();
+        setPlayingId(id);
+      } catch {
+        setPlayingId(null);
+      }
     } else {
       selectedVideo.pause();
       setPlayingId(null);
@@ -200,18 +206,35 @@ export const StatsBento = ({ label = "Internship Outcome", threeColumns = false,
                   key={videoKey}
                   className="mec-video-frame group relative snap-start overflow-hidden rounded-3xl bg-neutral-900"
                 >
+                  {!startedIds[videoKey] && (
+                    <Image
+                      src={item.poster}
+                      alt=""
+                      aria-hidden="true"
+                      fill
+                      unoptimized
+                      loading="lazy"
+                      sizes="(max-width: 767px) 92vw, 414px"
+                      className="object-cover"
+                    />
+                  )}
                   <video
                     ref={(node) => { videoRefs.current[videoKey] = node; }}
                     src={item.video}
-                    poster={item.poster}
                     className="absolute inset-0 size-full object-cover"
                     playsInline
                     data-playing={isPlaying || undefined}
-                    preload={homeTheme ? "none" : "metadata"}
-                    onPlay={() => setPlayingId(videoKey)}
+                    preload="none"
+                    aria-label={item.title}
+                    onPlay={() => {
+                      setStartedIds((current) => current[videoKey] ? current : { ...current, [videoKey]: true });
+                      setPlayingId(videoKey);
+                    }}
                     onEnded={() => setPlayingId(null)}
                     onPause={() => setPlayingId((current) => current === videoKey ? null : current)}
-                  />
+                  >
+                    <track kind="captions" />
+                  </video>
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/10" />
                   <button
                     type="button"

@@ -1,8 +1,32 @@
 import { sites } from '@openai/sites-vite-plugin';
 import tailwindcss from '@tailwindcss/postcss';
 import vinext from 'vinext';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import hostingConfig from './.openai/hosting.json';
+
+// Keep non-route-owned vinext shims (such as navigation.js) out of the entry
+// chunk so dynamic imports from next/link retain exports like
+// getPrefetchInterceptionContext and navigateClientSide in production builds.
+const vinextClientShimChunks: Plugin = {
+  name: 'vinext:client-shim-chunks',
+  configEnvironment(name, config) {
+    if (name !== 'client') return;
+    const output = config.build?.rolldownOptions?.output;
+    const outputs = Array.isArray(output) ? output : output ? [output] : [];
+    for (const out of outputs) {
+      const splitting = out.codeSplitting;
+      if (splitting && typeof splitting === 'object' && Array.isArray(splitting.groups)) {
+        splitting.groups.unshift({
+          name(id) {
+            if (id.replaceAll('\\', '/').includes('/vinext/dist/shims/navigation.js')) {
+              return 'vinext-navigation';
+            }
+          },
+        });
+      }
+    }
+  },
+};
 
 const SITE_CREATOR_PLACEHOLDER_DATABASE_ID =
   '00000000-0000-4000-8000-000000000000';
@@ -41,12 +65,23 @@ export default defineConfig(async () => {
   process.env.WRANGLER_LOG_PATH ??= '.wrangler/logs';
   process.env.MINIFLARE_REGISTRY_PATH ??= '.wrangler/registry';
 
+  const serverConfig = {
+    host: '::',
+    forwardConsole: false,
+    watch: {
+      ...(isCodexSeatbeltSandbox
+        ? { useFsEvents: false, usePolling: true }
+        : {}),
+      ignored: ['**/dist/**', '**/.next/**', '**/.wrangler/**', '**/video/**'],
+    },
+  };
+
   if (process.env.MEC_TARGET === 'linode') {
     return {
       define: { 'process.env.NEXT_PUBLIC_MEC_BASE_PATH': JSON.stringify('/dummy') },
-      optimizeDeps: { exclude: ['lucide-react', '@base-ui/react'] },
       css: { postcss: { plugins: [tailwindcss()] } },
-      plugins: [vinext()],
+      server: serverConfig,
+      plugins: [vinext(), vinextClientShimChunks],
     };
   }
 
@@ -54,13 +89,11 @@ export default defineConfig(async () => {
   const { cloudflare } = await import('@cloudflare/vite-plugin');
 
   return {
-    optimizeDeps: { exclude: ['lucide-react', '@base-ui/react'] },
     css: { postcss: { plugins: [tailwindcss()] } },
-    server: isCodexSeatbeltSandbox
-      ? { watch: { useFsEvents: false, usePolling: true } }
-      : undefined,
+    server: serverConfig,
     plugins: [
       vinext(),
+      vinextClientShimChunks,
       sites(),
       cloudflare({
         viteEnvironment: { name: 'rsc', childEnvironments: ['ssr'] },

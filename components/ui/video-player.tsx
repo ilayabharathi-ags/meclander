@@ -1,6 +1,7 @@
 "use client";
 import { VideoPlayButton } from '@/components/ui/video-play-button';
 
+import Image from "next/image";
 import { useRef, useState } from "react";
 
 import { motion, useReducedMotion } from "framer-motion";
@@ -17,6 +18,7 @@ type VideoPlayerProps = {
 export default function VideoPlayer({ src, poster, captionsSrc, title = "Featured video", className }: VideoPlayerProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [hasStarted, setHasStarted] = useState(false);
   const [error, setError] = useState("");
   const reducedMotion = useReducedMotion();
 
@@ -38,23 +40,37 @@ export default function VideoPlayer({ src, poster, captionsSrc, title = "Feature
         className,
       )}
     >
+      {poster && !hasStarted ? (
+        <Image
+          src={poster}
+          alt=""
+          aria-hidden="true"
+          fill
+          unoptimized
+          loading="lazy"
+          sizes="(max-width: 767px) 92vw, 1024px"
+          className="object-cover"
+        />
+      ) : null}
       <video
         ref={videoRef}
         src={src}
-        poster={poster}
         muted
         playsInline
-        preload="metadata"
+        preload="none"
         aria-label={title}
         className="absolute inset-0 size-full object-cover"
-        onPlay={() => setIsPlaying(true)}
+        onPlay={() => {
+          setHasStarted(true);
+          setIsPlaying(true);
+        }}
         onPause={() => setIsPlaying(false)}
         onEnded={() => setIsPlaying(false)}
         onError={() => setError("This video is unavailable. Please try again later.")}
       >
         {captionsSrc ? <track kind="captions" src={captionsSrc} srcLang="en" label="English" default /> : null}
       </video>
-      <VideoPlayButton playing={isPlaying} onClick={() => void togglePlay()} />
+      <VideoPlayButton playing={isPlaying} label={title} onClick={() => void togglePlay()} />
       {error && (
         <p role="alert" className="absolute inset-x-4 top-4 rounded-lg bg-black/85 p-3 text-center text-white">
           {error}

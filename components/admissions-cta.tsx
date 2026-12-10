@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { sitePath } from '@/lib/site-path';
 import { ArrowRight, PhoneCall } from 'lucide-react';
 
@@ -5,7 +6,7 @@ export default function AdmissionsCta({ showContactActions = false }: { showCont
   return (
     <section className="mec-admissions-cta" aria-label="Take your next step with MEC">
       <div className="mec-admissions-cta-panel">
-        <img src={sitePath("/hero-poster.webp")} alt="Madras Engineering College student community" />
+        <Image src={sitePath("/hero-poster.webp")} alt="Madras Engineering College student community" width={2898} height={1918} unoptimized loading="lazy" decoding="async" />
         <div className="mec-admissions-cta-photo-caption"><span>THE MEC COMMUNITY</span><p>Your next chapter<br />starts here.</p></div>
         <div className="mec-admissions-cta-copy">
           <p className="mec-admissions-cta-label">Admissions 2026</p>

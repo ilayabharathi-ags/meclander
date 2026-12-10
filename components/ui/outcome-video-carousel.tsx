@@ -2,6 +2,7 @@
 
 import { VideoPlayButton } from '@/components/ui/video-play-button';
 
+import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
@@ -16,6 +17,7 @@ export default function OutcomeVideoCarousel({ videos }: { videos: VideoItem[] }
   const selected = useRef(1);
   const [active, setActive] = useState(1);
   const [playingIndex, setPlayingIndex] = useState<number | null>(null);
+  const [startedIndices, setStartedIndices] = useState<Record<number, boolean>>({});
 
   const pauseAll = useCallback(() => {
     videoRefs.current.forEach((video) => video?.pause());
@@ -87,25 +89,49 @@ export default function OutcomeVideoCarousel({ videos }: { videos: VideoItem[] }
       >
         {videos.map((item, index) => (
           <div key={item.id} className="mec-video-frame relative snap-center snap-always overflow-hidden rounded-3xl bg-black">
+            {!startedIndices[index] && (
+              <Image
+                src={item.poster}
+                alt=""
+                aria-hidden="true"
+                fill
+                unoptimized
+                loading="lazy"
+                sizes="(max-width: 767px) 92vw, 414px"
+                className="object-contain"
+              />
+            )}
             <video
               ref={(node) => { videoRefs.current[index] = node; }}
               src={item.video}
-              poster={item.poster}
               muted
               playsInline
               controls={active === index}
-              preload="metadata"
+              preload="none"
               tabIndex={active === index ? 0 : -1}
               aria-label={item.title}
               onPlay={(event) => {
                 if (selected.current !== index || moving.current || !visible.current) event.currentTarget.pause();
-                else setPlayingIndex(index);
+                else {
+                  setStartedIndices((current) => current[index] ? current : { ...current, [index]: true });
+                  setPlayingIndex(index);
+                }
               }}
               onPause={() => setPlayingIndex(current => current === index ? null : current)}
               onEnded={() => setPlayingIndex(current => current === index ? null : current)}
               className="absolute inset-0 size-full object-contain"
             />
-            {active === index && playingIndex !== index && <VideoPlayButton label={item.title} onClick={() => { void videoRefs.current[index]?.play().catch(() => {}); }} />}
+            {active === index && playingIndex !== index && (
+              <VideoPlayButton
+                label={item.title}
+                onClick={() => {
+                  selected.current = index;
+                  moving.current = false;
+                  visible.current = true;
+                  void videoRefs.current[index]?.play().catch(() => {});
+                }}
+              />
+            )}
             {active !== index && <button type="button" onClick={() => goTo(index)} className="absolute inset-0 rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white" aria-label={`Watch ${item.title}`} />}
           </div>
         ))}

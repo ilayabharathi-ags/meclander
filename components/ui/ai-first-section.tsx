@@ -1,9 +1,7 @@
 import { Anthropic, ClaudeAI, Figma, Github, GoogleCloud, GoogleGemini, Meta, Notion, OpenAI } from "@/components/ui/brand-logos";
 import { Bot, FlaskConical, Laptop, Layers } from "lucide-react";
-import { FaAws } from "react-icons/fa";
-import { SiDocker, SiFirebase, SiGooglecolab, SiHuggingface, SiLangchain, SiStackblitz, SiVercel } from "react-icons/si";
 import type { CSSProperties, ReactNode } from "react";
-import { VscVscode } from "react-icons/vsc";
+import { FaAws, SiDocker, SiFirebase, SiGooglecolab, SiHuggingface, SiLangchain, SiStackblitz, SiVercel, VscVscode } from "@/components/ui/tech-icons";
 import "./ai-first-section.css";
 
 type ToolLogo = { name: string } & (

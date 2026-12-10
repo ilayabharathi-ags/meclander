@@ -4,6 +4,7 @@ import * as React from 'react';
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import './floating-icons-hero.css';
 
 export interface FloatingIconItem {
   id: number;
@@ -26,15 +27,20 @@ export interface FloatingIconsHeroProps {
   headingId?: string;
 }
 
+type TileTarget = {
+  el: HTMLDivElement;
+  setOffset: (nx: number, ny: number) => void;
+};
+
 const FloatingIconTile = ({
-  mouseRef,
+  tilesRef,
   iconData,
   index,
   reducedMotion,
   bare,
   sizeMode = 'default',
 }: {
-  mouseRef: React.RefObject<{ x: number; y: number }>;
+  tilesRef: React.RefObject<Set<TileTarget>>;
   iconData: FloatingIconItem;
   index: number;
   reducedMotion: boolean;
@@ -50,35 +56,22 @@ const FloatingIconTile = ({
   const springY = useSpring(y, { stiffness: 300, damping: 20 });
 
   React.useEffect(() => {
-    if (reducedMotion) return;
+    const el = ref.current;
+    if (!el || reducedMotion) return;
 
-    const handleMouseMove = (event: MouseEvent) => {
-      mouseRef.current.x = event.clientX;
-      mouseRef.current.y = event.clientY;
-      const el = ref.current;
-      if (!el) return;
-
-      const rect = el.getBoundingClientRect();
-      const centerX = rect.left + rect.width / 2;
-      const centerY = rect.top + rect.height / 2;
-      const dx = event.clientX - centerX;
-      const dy = event.clientY - centerY;
-      const distance = Math.hypot(dx, dy);
-
-      if (distance < 150 && distance > 0) {
-        const angle = Math.atan2(dy, dx);
-        const force = (1 - distance / 150) * 50;
-        x.set(-Math.cos(angle) * force);
-        y.set(-Math.sin(angle) * force);
-      } else {
-        x.set(0);
-        y.set(0);
-      }
+    const target: TileTarget = {
+      el,
+      setOffset: (nx: number, ny: number) => {
+        x.set(nx);
+        y.set(ny);
+      },
     };
-
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, [x, y, mouseRef, reducedMotion]);
+    const registry = tilesRef.current;
+    registry.add(target);
+    return () => {
+      registry.delete(target);
+    };
+  }, [tilesRef, x, y, reducedMotion]);
 
   const duration = 5 + (index % 5) * 0.9;
 
@@ -99,9 +92,10 @@ const FloatingIconTile = ({
         iconData.className,
       )}
     >
-      <motion.div
+      <div
         className={cn(
           'floating-icons-hero__badge flex items-center justify-center',
+          isInFlow ? 'floating-icons-hero__badge--float-sm' : 'floating-icons-hero__badge--float',
           !bare &&
             'w-12 h-12 sm:w-14 sm:h-14 lg:w-[68px] lg:h-[68px] p-2.5 sm:p-3 rounded-2xl lg:rounded-3xl bg-white shadow-[0_14px_34px_-8px_rgba(6,19,55,0.28)] border border-black/10',
           bare &&
@@ -114,27 +108,7 @@ const FloatingIconTile = ({
             sizeMode === 'mobile' &&
             'w-9 h-9 p-0 bg-transparent border-0 shadow-none drop-shadow-[0_6px_12px_rgba(6,19,55,0.14)]',
         )}
-        animate={
-          reducedMotion
-            ? undefined
-            : isInFlow
-              ? {
-                  y: [0, -4, 0, 4, 0],
-                  x: [0, 3, 0, -3, 0],
-                  rotate: [0, 2.5, 0, -2.5, 0],
-                }
-              : {
-                  y: [0, -8, 0, 8, 0],
-                  x: [0, 6, 0, -6, 0],
-                  rotate: [0, 4, 0, -4, 0],
-                }
-        }
-        transition={{
-          duration,
-          repeat: Infinity,
-          repeatType: 'mirror',
-          ease: 'easeInOut',
-        }}
+        style={{ '--mec-float-dur': `${duration}s` } as React.CSSProperties}
       >
         <iconData.icon
           className={cn(
@@ -145,7 +119,7 @@ const FloatingIconTile = ({
             bare && sizeMode === 'mobile' && 'w-8 h-8',
           )}
         />
-      </motion.div>
+      </div>
     </motion.div>
   );
 };
@@ -177,7 +151,10 @@ const FloatingIconsHero = React.forwardRef<
     },
     ref,
   ) => {
-    const mouseRef = React.useRef({ x: 0, y: 0 });
+    const pointerRef = React.useRef({ x: 0, y: 0 });
+    const tilesRef = React.useRef<Set<TileTarget>>(new Set());
+    const rafRef = React.useRef(0);
+    const containerRef = React.useRef<HTMLElement | null>(null);
     const reducedMotion = !!useReducedMotion();
     const Heading = embedded ? 'h2' : 'h1';
     const useBareIcons = bareIcons ?? embedded;
@@ -185,10 +162,108 @@ const FloatingIconsHero = React.forwardRef<
     const hasMobileGrid = Boolean(embedded && mobileIcons && mobileIcons.length > 0);
     const desktopIcons = isSplit ? (splitIcons ?? icons) : icons;
 
-    const handleMouseMove = (event: React.MouseEvent<HTMLElement>) => {
-      mouseRef.current.x = event.clientX;
-      mouseRef.current.y = event.clientY;
-    };
+    const setContainerRef = React.useCallback(
+      (node: HTMLElement | null) => {
+        containerRef.current = node;
+        if (typeof ref === 'function') {
+          ref(node);
+        } else if (ref) {
+          ref.current = node;
+        }
+      },
+      [ref],
+    );
+
+    React.useEffect(() => {
+      const node = containerRef.current;
+      if (!node || typeof IntersectionObserver === 'undefined') return;
+
+      let active = false;
+      let hasOffset = false;
+
+      const resetOffsets = () => {
+        if (rafRef.current) {
+          cancelAnimationFrame(rafRef.current);
+          rafRef.current = 0;
+        }
+        if (!hasOffset) return;
+        hasOffset = false;
+        for (const target of tilesRef.current) {
+          target.setOffset(0, 0);
+        }
+      };
+
+      const onWindowMouseMove = (event: MouseEvent) => {
+        pointerRef.current.x = event.clientX;
+        pointerRef.current.y = event.clientY;
+        if (reducedMotion || rafRef.current) return;
+        rafRef.current = requestAnimationFrame(() => {
+          rafRef.current = 0;
+          const { x: px, y: py } = pointerRef.current;
+          const heroRect = node.getBoundingClientRect();
+          if (
+            px < heroRect.left - 150 ||
+            px > heroRect.right + 150 ||
+            py < heroRect.top - 150 ||
+            py > heroRect.bottom + 150
+          ) {
+            resetOffsets();
+            return;
+          }
+
+          const measured: Array<{ target: TileTarget; dx: number; dy: number; dist: number }> = [];
+          for (const target of tilesRef.current) {
+            const rect = target.el.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0) continue;
+            const dx = px - (rect.left + rect.width / 2);
+            const dy = py - (rect.top + rect.height / 2);
+            measured.push({ target, dx, dy, dist: Math.hypot(dx, dy) });
+          }
+
+          let anyMoved = false;
+          for (const item of measured) {
+            if (item.dist < 150 && item.dist > 0) {
+              const angle = Math.atan2(item.dy, item.dx);
+              const force = (1 - item.dist / 150) * 50;
+              item.target.setOffset(-Math.cos(angle) * force, -Math.sin(angle) * force);
+              anyMoved = true;
+            } else {
+              item.target.setOffset(0, 0);
+            }
+          }
+          hasOffset = anyMoved;
+        });
+      };
+
+      const setListening = (listen: boolean) => {
+        if (listen === active) return;
+        active = listen;
+        if (listen && !reducedMotion) {
+          window.addEventListener('mousemove', onWindowMouseMove, { passive: true });
+          window.addEventListener('blur', resetOffsets);
+        } else {
+          window.removeEventListener('mousemove', onWindowMouseMove);
+          window.removeEventListener('blur', resetOffsets);
+          resetOffsets();
+        }
+      };
+
+      const io = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          if (!entry) return;
+          node.dataset.heroOffscreen = entry.isIntersecting ? 'false' : 'true';
+          setListening(entry.isIntersecting);
+        },
+        { rootMargin: '120px 0px' },
+      );
+      io.observe(node);
+
+      return () => {
+        io.disconnect();
+        setListening(false);
+      };
+    }, [reducedMotion]);
 
     const inner = (
       <>
@@ -202,7 +277,7 @@ const FloatingIconsHero = React.forwardRef<
             {desktopIcons.map((iconData, index) => (
               <FloatingIconTile
                 key={iconData.id}
-                mouseRef={mouseRef}
+                tilesRef={tilesRef}
                 iconData={iconData}
                 index={index}
                 reducedMotion={reducedMotion}
@@ -293,7 +368,7 @@ const FloatingIconsHero = React.forwardRef<
             {desktopIcons.map((iconData, index) => (
               <FloatingIconTile
                 key={iconData.id}
-                mouseRef={mouseRef}
+                tilesRef={tilesRef}
                 iconData={iconData}
                 index={index}
                 reducedMotion={reducedMotion}
@@ -309,7 +384,7 @@ const FloatingIconsHero = React.forwardRef<
             {mobileIcons.map((iconData, index) => (
               <FloatingIconTile
                 key={iconData.id}
-                mouseRef={mouseRef}
+                tilesRef={tilesRef}
                 iconData={iconData}
                 index={index}
                 reducedMotion={reducedMotion}
@@ -325,8 +400,7 @@ const FloatingIconsHero = React.forwardRef<
     if (embedded) {
       return (
         <div
-          ref={ref as React.Ref<HTMLDivElement>}
-          onMouseMove={handleMouseMove}
+          ref={setContainerRef as React.Ref<HTMLDivElement>}
           className={cn(
             'floating-icons-hero relative w-full flex-1 flex items-center justify-center bg-transparent',
             className,
@@ -340,8 +414,7 @@ const FloatingIconsHero = React.forwardRef<
 
     return (
       <section
-        ref={ref}
-        onMouseMove={handleMouseMove}
+        ref={setContainerRef}
         className={cn(
           'floating-icons-hero relative w-full h-screen min-h-[700px] flex items-center justify-center overflow-hidden bg-background',
           className,

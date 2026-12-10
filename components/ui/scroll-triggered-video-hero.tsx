@@ -100,7 +100,7 @@ const VideoBackground = ({ currentChapterIndex }: { currentChapterIndex: number 
             src={chapter.videoUrl}
             className="h-full w-full object-cover"
             poster={sitePath("/hero-poster.webp")}
-            preload="metadata"
+            preload={index === currentChapterIndex ? "metadata" : "none"}
             autoPlay
             muted
             loop

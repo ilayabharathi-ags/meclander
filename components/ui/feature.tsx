@@ -1,6 +1,7 @@
 "use client";
 import { VideoPlayGlyph } from '@/components/ui/video-play-button';
 
+import Image from "next/image";
 import { useRef, useState } from "react";
 import { Check } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -15,6 +16,7 @@ const benefits = [
 function Feature({ showAverageOffer = true, logoPanel }: { showAverageOffer?: boolean; logoPanel?: React.ReactNode }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [hasStarted, setHasStarted] = useState(false);
   const togglePlayback = async () => {
     const video = videoRef.current;
     if (!video) return;
@@ -67,19 +69,35 @@ function Feature({ showAverageOffer = true, logoPanel }: { showAverageOffer?: bo
             </dl>
           )}
         </div>
-        <div className="mec-video-frame relative mx-auto overflow-hidden rounded-3xl">
+        <div className="mec-video-frame relative mx-auto overflow-hidden rounded-3xl bg-black">
+          {!hasStarted && (
+            <Image
+              src={campusVideos[0].poster}
+              alt=""
+              aria-hidden="true"
+              fill
+              unoptimized
+              loading="lazy"
+              sizes="(max-width: 767px) 92vw, 414px"
+              className="object-cover"
+            />
+          )}
           <video
             ref={videoRef}
-            className="absolute inset-0 size-full bg-black object-cover"
+            className="absolute inset-0 size-full object-cover"
             src={campusVideos[0].video}
-            poster={campusVideos[0].poster}
-            onPlay={() => setIsPlaying(true)}
+            onPlay={() => {
+              setHasStarted(true);
+              setIsPlaying(true);
+            }}
             onPause={() => setIsPlaying(false)}
             onEnded={() => setIsPlaying(false)}
             playsInline
             preload="none"
             aria-label="Student Life at MEC"
-          />
+          >
+            <track kind="captions" />
+          </video>
           <button
             type="button"
             onClick={togglePlayback}
@@ -93,11 +111,14 @@ function Feature({ showAverageOffer = true, logoPanel }: { showAverageOffer?: bo
           {!isPlaying && (
             <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-6 pb-6 pt-16">
               <div className="flex items-center gap-3">
-                <img
+                <Image
                   src="https://cdn.21st.dev/assets/mirror/59/5926d7983d8b49d335297de31e17ff824d4ca1da7ccad81d69d05768cb9e8f36.jpg"
                   alt="Sample student profile"
-                  className="size-12 shrink-0 rounded-full object-cover"
+                  width={48}
+                  height={48}
+                  unoptimized
                   loading="lazy"
+                  className="size-12 shrink-0 rounded-full object-cover"
                 />
                 <div>
                   <p className="text-white">Arjun Kumar</p>
@@ -111,7 +132,7 @@ function Feature({ showAverageOffer = true, logoPanel }: { showAverageOffer?: bo
         {logoPanel ?? <ul className="grid min-w-0 grid-cols-3 gap-px overflow-hidden rounded-2xl bg-secondary" aria-label="Placement program company logos">
           {placementLogos.slice(0, 21).map((logo, index) => (
             <li key={logo.src} className={`flex justify-center bg-white px-4 ${index < 3 ? "h-[66px] items-start pb-5" : "h-24 items-center py-5"}`}>
-              <img src={logo.src} alt={logo.name} loading="lazy" className="h-9 w-24 max-w-full object-contain" />
+              <Image src={logo.src} alt={logo.name} width={96} height={36} unoptimized loading="lazy" className="h-9 w-24 max-w-full object-contain" />
             </li>
           ))}
           <li className="col-span-3 flex h-24 items-center justify-center gap-2 bg-card text-muted-foreground">

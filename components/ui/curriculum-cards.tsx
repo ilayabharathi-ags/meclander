@@ -9,9 +9,10 @@ import {
   useTransform,
 } from 'framer-motion';
 import { useCallback, useLayoutEffect, useRef, useState } from 'react';
-import type { IconType } from 'react-icons';
-import { FaAws, FaJava } from 'react-icons/fa';
 import {
+  type IconType,
+  FaAws,
+  FaJava,
   SiAnthropic,
   SiApachespark,
   SiBurpsuite,
@@ -67,8 +68,9 @@ import {
   SiTypescript,
   SiVercel,
   SiWireshark,
-} from 'react-icons/si';
-import { VscAzure, VscVscode } from 'react-icons/vsc';
+  VscAzure,
+  VscVscode,
+} from '@/components/ui/tech-icons';
 
 export type CurriculumToolKey =
   | 'python'
@@ -583,7 +585,7 @@ export default function CurriculumCards({
                       className={
                         isActive
                           ? 'border-b-2 border-[#D9FF00] px-2 py-0.5 text-xs font-extrabold text-[#D9FF00] tabular-nums'
-                          : 'px-2 py-0.5 text-xs font-semibold text-zinc-600 tabular-nums transition-colors hover:text-zinc-300'
+                          : 'px-2 py-0.5 text-xs font-semibold text-zinc-400 tabular-nums transition-colors hover:text-zinc-200'
                       }
                     >
                       {yearNumber(navIdx)}
@@ -731,10 +733,19 @@ export default function CurriculumCards({
                       <div className="mb-2 text-xs font-semibold tracking-[0.2em] text-zinc-500 uppercase xl:text-sm">
                         PRACTICAL
                       </div>
-                      <div className="mb-2 text-[1.95rem] leading-[1.05] font-extrabold tracking-tight xl:text-[2.25rem] 2xl:text-[2.9rem]">
-                        <span className="text-[#D9FF00]">P</span>
-                        <span className="text-white">ractical</span>
-                      </div>
+                      <AnimatePresence mode="wait" initial={false}>
+                        <motion.div
+                          key={`col3-head-${activeItem.id}`}
+                          initial={{ opacity: 0, y: 12 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -10 }}
+                          transition={{ duration: 0.22, delay: 0.11, ease: [0.22, 1, 0.36, 1] }}
+                          className="mb-2 text-[1.95rem] leading-[1.05] font-extrabold tracking-tight xl:text-[2.25rem] 2xl:text-[2.9rem]"
+                        >
+                          <span className="text-[#D9FF00]">P</span>
+                          <span className="text-white">ractical</span>
+                        </motion.div>
+                      </AnimatePresence>
                       <div className="max-w-[260px] text-sm leading-relaxed text-zinc-400 2xl:text-base">
                         Applied engineering &amp; production builds.
                       </div>

@@ -1,16 +1,13 @@
 import { sitePath } from '@/lib/site-path';
 import { SkillLogoMarquee } from '@/components/ui/logo-clouds';
 import { DatabaseZap, Factory, Network, Table2, Workflow } from 'lucide-react';
-import { DiMsqlServer } from 'react-icons/di';
-import { FaCss3Alt } from 'react-icons/fa';
 import {
-  SiApachespark, SiBootstrap, SiDatabricks, SiDocker, SiExpress, SiGrafana, SiHelm,
-  SiHtml5, SiJavascript, SiJenkins, SiJson, SiJsonwebtokens, SiKubernetes,
-  SiMongodb, SiNginx, SiNodedotjs, SiPostgresql, SiPostman,
-  SiPrometheus, SiPython, SiReact, SiSnowflake, SiSwagger, SiTerraform, SiYaml,
-} from 'react-icons/si';
-import { TbApi, TbInfinity, TbSql } from 'react-icons/tb';
-import { VscAzure } from 'react-icons/vsc';
+  DiMsqlServer, FaCss3Alt, SiApachespark, SiBootstrap, SiDatabricks, SiDocker,
+  SiExpress, SiGrafana, SiHelm, SiHtml5, SiJavascript, SiJenkins, SiJson,
+  SiJsonwebtokens, SiKubernetes, SiMongodb, SiNginx, SiNodedotjs, SiPostgresql,
+  SiPostman, SiPrometheus, SiPython, SiReact, SiSnowflake, SiSwagger,
+  SiTerraform, SiYaml, TbApi, TbInfinity, TbSql, VscAzure,
+} from '@/components/ui/tech-icons';
 import logoSizes from './company-logo-sizes.json';
 import './company-logo-showcase.css';
 

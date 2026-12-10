@@ -1,4 +1,4 @@
-import { SiClaude, SiGooglegemini, SiPerplexity, SiHuggingface, SiReplit, SiGithubcopilot, SiCursor, SiOllama, SiDeepseek, SiMistralai, SiWindsurf, SiV0, SiElevenlabs, SiLangchain, SiN8N, SiReplicate, SiDify, SiGradio, SiGooglejules, SiLanggraph, SiTensorflow, SiPytorch, SiKeras, SiScikitlearn, SiKaggle, SiJupyter, SiStreamlit, SiMlflow, SiGooglecolab, SiDatabricks } from "react-icons/si";
+import { SiClaude, SiGooglegemini, SiPerplexity, SiHuggingface, SiReplit, SiGithubcopilot, SiCursor, SiOllama, SiDeepseek, SiMistralai, SiWindsurf, SiV0, SiElevenlabs, SiLangchain, SiN8N, SiReplicate, SiDify, SiGradio, SiGooglejules, SiLanggraph, SiTensorflow, SiPytorch, SiKeras, SiScikitlearn, SiKaggle, SiJupyter, SiStreamlit, SiMlflow, SiGooglecolab, SiDatabricks } from "@/components/ui/tech-icons";
 
 export const LOGOS = [
   { name: "Claude", Icon: SiClaude, color: "#D97757" },

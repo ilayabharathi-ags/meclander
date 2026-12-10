@@ -33,13 +33,14 @@ export function ColorfulCampusBridge() {
           lift={0}
           trigger="manual"
           isFilled
+          style={{ backgroundImage: 'var(--mec-campus-gradient)' }}
           className="campus-colorful-card w-full !cursor-default rounded-[20px] p-7 sm:p-10 lg:px-14 lg:py-12"
         >
           <div className="campus-colorful-card-inner grid gap-7 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.35fr)] lg:items-center lg:gap-12">
             <div className="flex flex-col items-start gap-4">
               <div className="flex items-center gap-3">
                 <span className="campus-colorful-spectrum-bar inline-block shrink-0" aria-hidden="true" />
-                <p className="campus-colorful-card-eyebrow inline-flex items-center gap-1.5 font-mono">
+                <p className="campus-colorful-card-eyebrow inline-flex items-center gap-1.5">
                   <Sparkles className="size-3.5 shrink-0" aria-hidden="true" />
                   Life in Full Spectrum
                 </p>

@@ -1,0 +1,58 @@
+@keyframes mec-icon-float {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(6px, -8px, 0) rotate(4deg);
+  }
+  50% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  75% {
+    transform: translate3d(-6px, 8px, 0) rotate(-4deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+@keyframes mec-icon-float-sm {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(3px, -4px, 0) rotate(2.5deg);
+  }
+  50% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  75% {
+    transform: translate3d(-3px, 4px, 0) rotate(-2.5deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+.floating-icons-hero__badge--float {
+  animation: mec-icon-float var(--mec-float-dur, 6s) ease-in-out infinite;
+  will-change: transform;
+}
+
+.floating-icons-hero__badge--float-sm {
+  animation: mec-icon-float-sm var(--mec-float-dur, 6s) ease-in-out infinite;
+  will-change: transform;
+}
+
+.floating-icons-hero[data-hero-offscreen='true'] .floating-icons-hero__badge {
+  animation-play-state: paused;
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-icons-hero__badge--float,
+  .floating-icons-hero__badge--float-sm {
+    animation: none;
+    will-change: auto;
+  }
+}
