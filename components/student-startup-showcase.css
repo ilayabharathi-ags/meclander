@@ -1,0 +1,197 @@
+.mec-landing .student-startups {
+  --startup-accent: var(--mec-accent, #c6ff35);
+  --startup-border: #31372c;
+  --startup-muted: #b0b5aa;
+  max-width: 1720px;
+  margin-inline: auto;
+  padding: clamp(64px, 9vw, 136px) var(--mec-page-gutter);
+  color: #f5f5f2;
+}
+
+.student-startups__header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: clamp(24px, 4vw, 54px);
+}
+
+.mec-landing .student-startups__header h2 {
+  margin: 8px 0 0;
+  font-size: clamp(36px, 4vw, 72px);
+  line-height: .99;
+  letter-spacing: -.05em;
+}
+
+.student-startups__header h2 span,
+.student-startups__details .type-eyebrow {
+  color: var(--startup-accent);
+}
+
+.student-startups__header a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-block: 8px;
+  border-bottom: 1px solid var(--startup-accent);
+  font-weight: 600;
+}
+
+.student-startups__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr);
+  gap: clamp(18px, 2.5vw, 40px);
+  align-items: start;
+}
+
+.student-startups__feature {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--startup-border);
+  border-radius: 20px;
+  background: #111410;
+}
+
+.student-startups__screen {
+  --play-size: 60px;
+  --play-icon-size: 23px;
+  --media-control-background: var(--startup-accent);
+  --media-control-foreground: #111410;
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: #060706;
+}
+
+.student-startups__screen > :is(img, video) {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.student-startups__screen > img {
+  object-fit: cover;
+  opacity: .72;
+}
+
+.student-startups__screen > video {
+  object-fit: contain;
+}
+
+.mec-landing .student-startups__screen p[role='status'] {
+  position: absolute;
+  inset-inline: 12px;
+  bottom: 12px;
+  padding: 8px;
+  background: #111410;
+  color: #fff;
+  text-align: center;
+  pointer-events: none;
+}
+
+.student-startups__feature figcaption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  color: var(--startup-muted);
+  font-size: 14px;
+}
+
+.student-startups__content {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.student-startups__details {
+  padding: clamp(20px, 2.5vw, 40px);
+  border: 1px solid var(--startup-border);
+  border-radius: 20px;
+  background: linear-gradient(135deg, #1a2113, #111410 75%);
+}
+
+.mec-landing .student-startups__details h3 {
+  margin: 8px 0;
+  font-size: clamp(26px, 2.6vw, 46px);
+  line-height: 1.05;
+  letter-spacing: -.04em;
+}
+
+.mec-landing .student-startups__credit,
+.mec-landing .student-startups__summary {
+  margin: 0;
+  color: var(--startup-muted);
+}
+
+.mec-landing .student-startups__summary {
+  margin-top: 18px;
+  color: inherit;
+}
+
+.student-startups__details dl {
+  margin: 20px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--startup-border);
+  font-size: 14px;
+}
+
+.student-startups__details dt {
+  color: var(--startup-muted);
+}
+
+.student-startups__details dd {
+  margin: 4px 0 0;
+  font-weight: 600;
+}
+
+.student-startups__list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mec-landing .student-startups__list button {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--startup-border);
+  border-radius: 12px;
+  background: #111410;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mec-landing .student-startups__list button:hover,
+.mec-landing .student-startups__list button[aria-pressed='true'] {
+  border-color: var(--startup-accent);
+}
+
+.student-startups__list button[aria-pressed='true'] svg {
+  color: var(--startup-accent);
+}
+
+.student-startups__list img {
+  width: 52px;
+  height: 42px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.student-startups__list small {
+  display: block;
+  color: var(--startup-muted);
+}
+
+@media (max-width: 790px) {
+  .student-startups__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

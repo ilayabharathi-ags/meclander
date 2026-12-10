@@ -19,7 +19,7 @@
   scroll-margin-top: var(--ov-nav-offset);
   padding-block: var(--ov-block-padding) !important;
   padding-inline: clamp(32px, 3.6vw, 64px) !important;
-  margin-block: 0 !important;
+  margin-block: clamp(48px, 8svh, 112px) 0 !important;
   overflow-x: clip;
   background-color: var(--ov-bg) !important;
   color: var(--ov-ink);
@@ -31,16 +31,15 @@
 
 .outcome-video__split {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.35fr) minmax(0, 1fr);
   min-height: calc(100svh - var(--ov-nav-offset) - 2 * var(--ov-block-padding));
-  gap: clamp(20px, 2.5vw, 44px);
+  gap: clamp(16px, 1.5vw, 28px);
   align-items: stretch;
 }
 
 .outcome-video__left {
   display: flex;
   flex-direction: column;
-  justify-content: center;
   gap: clamp(16px, 2.2svh, 28px);
   min-width: 0;
 }
@@ -93,93 +92,64 @@
 
 .outcome-video__stats-grid {
   display: grid;
-  grid-auto-rows: minmax(clamp(128px, 17svh, 188px), auto);
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.outcome-bento__card {
-  --card-stat-color: var(--ov-ink);
-  grid-column: span 6;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  padding: clamp(12px, 1.1vw, 20px);
-  border: 1px solid var(--ov-border-neutral);
-  border-radius: 12px;
-  background: #111315;
-  color: var(--ov-ink);
-}
-
-.outcome-bento__card[data-card='internships'] {
-  --card-stat-color: var(--ov-accent);
-}
-
-.outcome-bento__card:is([data-card='real-projects'], [data-card='hackathons-won']) {
-  grid-column: span 3;
-}
-
-.outcome-bento__card[data-card='learn-build-launch'] {
-  justify-content: center;
-  background: color-mix(in srgb, var(--ov-accent) 5%, #111315);
-}
-
-.outcome-bento__stat-meta {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  justify-content: center;
-  gap: 8px;
+  grid-template-columns: max-content minmax(0, 1fr);
+  max-width: 560px;
+  gap: clamp(28px, 4.2svh, 54px) clamp(12px, 1vw, 20px);
   margin: 0;
 }
 
-.mec-landing .outcome-video dd.outcome-bento__stat-number {
+.outcome-video__stat {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+}
+
+.outcome-video__stat[data-stat='internships'] {
+  color: var(--ov-accent);
+}
+
+.mec-landing .outcome-video dd.outcome-video__stat-number {
   order: -1;
   margin: 0;
-  color: var(--card-stat-color);
-  font-size: clamp(26px, 2.75vw, 52px);
+  color: inherit;
+  font-size: clamp(30px, 3.1vw, 64px);
   font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.05em;
   font-variant-numeric: tabular-nums;
 }
 
-.mec-landing .outcome-video dt.outcome-bento__stat-label {
+.mec-landing .outcome-video dt.outcome-video__stat-label {
   margin: 0;
-  color: var(--ov-muted);
-  font-size: clamp(12px, 1vw, 16px);
+  color: var(--ov-ink);
+  font-size: clamp(15px, 1.35vw, 24px);
   font-weight: 600;
   line-height: 1.25;
 }
 
-.mec-landing .outcome-video .outcome-bento__card h3 {
-  margin: 0;
-  color: inherit;
-  font-size: clamp(14px, 1.15vw, 20px);
-  line-height: 1.2;
-}
-
-.mec-landing .outcome-video .outcome-bento__card p {
-  margin: 8px 0 0;
+.outcome-video__stat-description {
+  display: block;
+  margin-top: 4px;
   color: var(--ov-muted);
-  font-size: clamp(12px, 0.95vw, 16px);
-  line-height: 1.4;
+  font-size: clamp(12px, 0.9vw, 16px);
+  font-weight: 400;
+  line-height: 1.35;
 }
 
 .outcome-video__logos {
   display: grid;
-  align-content: space-between;
   min-width: 0;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: clamp(8px, 1.2vw, 24px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(32px, 1fr);
+  gap: clamp(10px, 1.4svh, 20px) clamp(10px, 1.25vw, 24px);
   margin: 0;
-  padding: 0;
+  padding: clamp(8px, 1.8svh, 24px) 0;
   list-style: none;
 }
 
 .outcome-video__logos li {
   display: grid;
-  min-height: clamp(46px, 6.2svh, 74px);
   place-items: center;
 }
 
@@ -188,6 +158,28 @@
   max-width: 92px;
   height: clamp(20px, 2vw, 32px);
   object-fit: contain;
+}
+
+@media (min-width: 1600px) {
+  .outcome-video__logos {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.outcome-video__logos img[alt='GitHub'] {
+  filter: brightness(0) invert(1);
+}
+
+.outcome-video__logos img:is(
+    [alt='LinkedIn'],
+    [alt='Red Hat'],
+    [alt='Autodesk'],
+    [alt='ServiceNow'],
+    [alt='HPE'],
+    [alt='VMware'],
+    [alt='PayPal']
+  ) {
+  filter: drop-shadow(0 0 1px rgb(255 255 255 / 90%));
 }
 
 .outcome-video__media-col {
@@ -507,7 +499,8 @@
 
   .outcome-video__logos {
     align-self: center;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    padding: 0;
   }
 
   .outcome-video__media-card {
@@ -529,15 +522,6 @@
 
   .mec-landing .outcome-video h2.outcome-video__title {
     font-size: clamp(32px, 9vw, 40px);
-  }
-
-  .outcome-bento__card:is([data-card='real-projects'], [data-card='hackathons-won']) {
-    grid-column: span 6;
-  }
-
-  .outcome-bento__card[data-card='learn-build-launch'] {
-    grid-column: 1 / -1;
-    grid-row: 3;
   }
 }
 

@@ -24,3 +24,23 @@ export const companyLogos = [
   ['ServiceNow', 'service-now.webp'],
   ['HPE', 'hpe.webp'],
 ] as const;
+
+export const outcomeCompanyLogos = [
+  ...companyLogos,
+  ['Akamai', 'akamai.webp'],
+  ['Applied Materials', 'applied-materials.webp'],
+  ['Check Point', 'check-point.png'],
+  ['CrowdStrike', 'crowdstrike.webp'],
+  ['Dropbox', 'dropbox.svg'],
+  ['Fortinet', 'fortinet.webp'],
+  ['Informatica', 'informatica.png'],
+  ['Mercedes-Benz', 'mercedes-benz.webp'],
+  ['Micron', 'micron.webp'],
+  ['Palo Alto Networks', 'palo-alto.webp'],
+  ['SentinelOne', 'sentinelone.webp'],
+  ['Spotify', 'spotify.svg'],
+  ['Synopsys', 'synopsys.webp'],
+  ['Texas Instruments', 'texas-instruments.webp'],
+  ['Thales', 'thales.webp'],
+  ['Zoom', 'zoom.svg'],
+] as const;

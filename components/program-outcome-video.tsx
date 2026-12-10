@@ -9,7 +9,7 @@ import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { VideoPlayGlyph } from '@/components/ui/video-play-button';
 import { campusVideos } from '@/lib/campus-videos';
-import { companyLogos } from '@/lib/company-logos';
+import { outcomeCompanyLogos } from '@/lib/company-logos';
 import {
   DEFAULT_OUTCOME_CONFIG,
   type OutcomeSectionConfig,
@@ -27,11 +27,10 @@ interface OutcomeVideoItem {
   posterUrl: string;
 }
 
-const OUTCOME_CARD_IDS = [
+const OUTCOME_STAT_IDS = [
   'internships',
   'industry-mentors',
   'real-projects',
-  'learn-build-launch',
   'hackathons-won',
 ];
 
@@ -149,7 +148,7 @@ export default function ProgramOutcomeVideo({
 
   const activeItem = OUTCOME_VIDEOS[activeIndex];
   const statsById = new Map(config.stats.map((metric) => [metric.id, metric]));
-  const allVerified = OUTCOME_CARD_IDS.every(
+  const allVerified = OUTCOME_STAT_IDS.every(
     (id) => statsById.get(id)?.verified !== false,
   );
 
@@ -348,38 +347,33 @@ export default function ProgramOutcomeVideo({
               </p>
             </header>
 
-            <div
+            <dl
               className="outcome-video__stats-grid"
               data-sample={!allVerified ? 'true' : undefined}
             >
-              {OUTCOME_CARD_IDS.map((id) => {
-                if (id === 'learn-build-launch') {
-                  return (
-                    <article key={id} className="outcome-bento__card" data-card={id}>
-                      <h3>Learn. Build. Launch.</h3>
-                      <p>
-                        From classroom learning to real-world products, our
-                        students turn ideas into meaningful outcomes.
-                      </p>
-                    </article>
-                  );
-                }
-
+              {OUTCOME_STAT_IDS.map((id) => {
                 const metric = statsById.get(id);
                 if (!metric) return null;
 
                 return (
-                  <article key={id} className="outcome-bento__card" data-card={id}>
-                    <dl className="outcome-bento__stat-meta">
-                      <dt className="outcome-bento__stat-label">{metric.label}</dt>
-                      <dd className="outcome-bento__stat-number">
-                        <OutcomeMetricNumber metric={metric} />
-                      </dd>
-                    </dl>
-                  </article>
+                  <div key={id} className="outcome-video__stat" data-stat={id}>
+                    <dt className="outcome-video__stat-label">
+                      {metric.label}
+                      {metric.description && (
+                        <span className="outcome-video__stat-description">
+                          {metric.description[0]}
+                          <br />
+                          {metric.description[1]}
+                        </span>
+                      )}
+                    </dt>
+                    <dd className="outcome-video__stat-number">
+                      <OutcomeMetricNumber metric={metric} />
+                    </dd>
+                  </div>
                 );
               })}
-            </div>
+            </dl>
 
             <div className="outcome-video__cta-row">
               <a href={config.ctaHref} className="outcome-video__cta">
@@ -395,7 +389,7 @@ export default function ProgramOutcomeVideo({
           </div>
 
           <ul className="outcome-video__logos" aria-label="Industry logos">
-            {companyLogos.map(([name, file]) => (
+            {outcomeCompanyLogos.map(([name, file]) => (
               <li key={file}>
                 <img src={sitePath(`/company-logos/${file}`)} alt={name} loading="lazy" />
               </li>

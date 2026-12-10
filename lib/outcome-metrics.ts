@@ -3,6 +3,7 @@ export interface OutcomeStatMetric {
   value: number;
   suffix?: string;
   label: string;
+  description?: readonly [string, string];
   /**
    * Must remain false until the metric is verified against MEC's institutional records.
    */
@@ -18,14 +19,15 @@ export interface OutcomeSectionConfig {
 
 export const DEFAULT_OUTCOME_CONFIG: OutcomeSectionConfig = {
   eyebrow: 'The Outcome',
-  ctaLabel: 'Explore Student Outcomes',
-  ctaHref: '#graduate-outcomes',
+  ctaLabel: 'Read Student Stories',
+  ctaHref: '#student-testimonials',
   stats: [
     {
       id: 'internships',
       value: 20,
       suffix: '+',
       label: 'Internships',
+      description: ['Apply classroom skills', 'in a workplace setting.'],
       verified: false,
     },
     {
@@ -33,6 +35,7 @@ export const DEFAULT_OUTCOME_CONFIG: OutcomeSectionConfig = {
       value: 50,
       suffix: '+',
       label: 'Industry Mentors',
+      description: ['Get feedback from', 'working professionals.'],
       verified: false,
     },
     {
@@ -40,12 +43,14 @@ export const DEFAULT_OUTCOME_CONFIG: OutcomeSectionConfig = {
       value: 64,
       suffix: '+',
       label: 'Real Projects',
+      description: ['Put ideas to work', 'by building prototypes.'],
       verified: false,
     },
     {
       id: 'hackathons-won',
       value: 18,
       label: 'Hackathons Won',
+      description: ['Solve timed challenges', 'and pitch solutions.'],
       verified: false,
     },
     {

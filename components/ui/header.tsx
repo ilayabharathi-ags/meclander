@@ -13,7 +13,7 @@ import {
 } from '@/components/ui/navigation-menu';
 import { ArrowRight, Menu, MoveRight, X } from 'lucide-react';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 const navigationItems = [
   {
@@ -51,38 +51,17 @@ const navigationItems = [
 
 export function Header1() {
   const [isOpen, setOpen] = useState(false);
-  const [visible, setVisible] = useState(true);
   const [scrolled, setScrolled] = useState(false);
-  const lastYRef = useRef(0);
   const pathname = usePathname();
   const contactHref = sitePath('/contact-us');
   const isContactPage = pathname === '/contact-us' || pathname === contactHref;
 
   useEffect(() => {
-    lastYRef.current = window.scrollY;
     let frame = 0;
 
     const syncScroll = () => {
       frame = 0;
-      const y = window.scrollY;
-      const delta = y - lastYRef.current;
-
-      if (y <= 72) {
-        setScrolled(false);
-        setVisible(true);
-        lastYRef.current = y;
-        return;
-      }
-
-      setScrolled(true);
-      if (delta === 0) {
-        lastYRef.current = y;
-        return;
-      }
-      if (Math.abs(delta) < 6) return;
-
-      setVisible(delta < 0);
-      lastYRef.current = y;
+      setScrolled(window.scrollY > 72);
     };
 
     const onScroll = () => {
@@ -101,7 +80,7 @@ export function Header1() {
   return (
     <header
       className="mec-header"
-      data-visible={visible || isOpen}
+      data-visible={!scrolled || isOpen}
       data-scrolled={scrolled}
     >
       <div className="mec-header-inner shell">

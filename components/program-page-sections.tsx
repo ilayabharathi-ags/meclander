@@ -8,7 +8,7 @@ import VanishRun from '@/components/ui/hero-ascii-tunnel';
 import ProgramMidCta from '@/components/program-mid-cta';
 import ProgramOutcomeVideo from '@/components/program-outcome-video';
 import Testimonial from '@/components/ui/testimonial';
-import ProgramGraduateOutcomes from '@/components/program-graduate-outcomes';
+import StudentStartupShowcase from '@/components/student-startup-showcase';
 import BlocksSection from '@/components/ui/blocks-section';
 import CareerNextStepCta from '@/components/ui/career-next-step-cta';
 import HomeFaqSection from '@/components/ui/faq1';
@@ -68,12 +68,12 @@ export default function ProgramPageSections({ program }: { program: Program }) {
         Get started
       </Link>
     </VanishRun>
-    <BlocksSection actionHref={contactHref} />
-    <ProgramMidCta program={program} actionHref={contactHref} />
     <ProgramOutcomeVideo program={program} />
     <Testimonial />
-    <ProgramGraduateOutcomes />
+    <StudentStartupShowcase />
+    <ProgramMidCta />
     <CareerNextStepCta programsHref={sitePath('/programs')} admissionsHref={sitePath(contactHref)} />
     <HomeFaqSection programFaqs={isGeneralCse ? undefined : programFaqs} />
+    <BlocksSection actionHref={contactHref} />
   </>;
 }

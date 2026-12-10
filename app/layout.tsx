@@ -6,7 +6,7 @@ import './design-tokens.css';
 import './typography.css';
 import { Header1 } from '@/components/ui/header';
 import Footer4 from '@/components/ui/footer-section-4';
-import { MessageCircle, Phone } from 'lucide-react';
+import { FaWhatsapp } from 'react-icons/fa';
 
 export const metadata: Metadata = {
   title: 'Madras Engineering College | Build What Comes Next',
@@ -50,8 +50,7 @@ export default function RootLayout({
             rel="noreferrer"
             aria-label="Chat with Madras Engineering College on WhatsApp"
           >
-            <MessageCircle className="mec-whatsapp-bubble" />
-            <Phone className="mec-whatsapp-phone" />
+            <FaWhatsapp className="mec-whatsapp-icon" aria-hidden="true" />
             <i aria-hidden="true" />
           </a>
         </div>

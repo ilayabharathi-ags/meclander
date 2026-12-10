@@ -226,9 +226,9 @@
   .placement-skills { height: 100%; grid-auto-rows: minmax(0, 1fr); }
 }
 
-:is(.company-showcase-logo, .outcome-video__logos) img[alt="GitHub"] {
+.company-showcase-logo img[alt="GitHub"] {
   filter: brightness(0) invert(1);
 }
-:is(.company-showcase-logo, .outcome-video__logos) img:is([alt="LinkedIn"], [alt="Red Hat"], [alt="Autodesk"], [alt="ServiceNow"], [alt="HPE"], [alt="VMware"], [alt="PayPal"]) {
+.company-showcase-logo img:is([alt="LinkedIn"], [alt="Red Hat"], [alt="Autodesk"], [alt="ServiceNow"], [alt="HPE"], [alt="VMware"], [alt="PayPal"]) {
   filter: drop-shadow(0 0 1px rgb(255 255 255 / 90%));
 }

@@ -460,7 +460,6 @@ export default function CurriculumCards({
 
   const scrollToYear = useCallback(
     (index: number) => {
-      setActiveYear(index);
       const track = trackRef.current;
       if (!track) return;
       const rect = track.getBoundingClientRect();
@@ -558,18 +557,12 @@ export default function CurriculumCards({
               className="h-px w-full shrink-0 origin-center bg-white/10"
             />
 
-            {/* Main 4-Column Curriculum Area */}
-            <div
-              className={`flex min-h-0 flex-1 flex-col lg:grid lg:grid-cols-12 ${
-                canInteract ? 'pointer-events-auto' : 'pointer-events-none'
-              }`}
+            <motion.nav
+              style={{ opacity: col1Opacity, y: col1Y }}
+              className="flex shrink-0 items-center justify-between border-b border-zinc-800/80 px-5 py-2.5 lg:hidden"
+              aria-label="Curriculum years"
+              inert={!canInteract}
             >
-              {/* Mobile top year selector (lg switches to static left Column 1) */}
-              <motion.nav
-                style={{ opacity: col1Opacity, y: col1Y }}
-                className="flex shrink-0 items-center justify-between border-b border-zinc-800/80 px-5 py-2.5 lg:hidden"
-                aria-label="Curriculum years"
-              >
               <span className="text-[10px] font-semibold tracking-[0.2em] text-zinc-500 uppercase">
                 YEARS
               </span>
@@ -595,43 +588,38 @@ export default function CurriculumCards({
               </div>
             </motion.nav>
 
-              {/* Column 1: Active Year & 4-line Summary */}
-              <motion.aside
-                style={{ opacity: col1Opacity, y: col1Y }}
-                className="hidden h-full flex-col justify-start border-r border-zinc-800/80 px-8 pt-5 pb-5 lg:col-span-3 lg:flex xl:px-10 xl:pt-6 xl:pb-6 2xl:px-12 2xl:pt-10 2xl:pb-12"
-                aria-label="Active curriculum year summary"
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={activeItem.id}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                className="flex min-h-0 flex-1 flex-col lg:grid lg:grid-cols-12"
+                inert={!canInteract}
               >
-                <div className="shrink-0 lg:min-h-[152px] xl:min-h-[160px] 2xl:min-h-[196px]">
-                  <div className="mb-2 text-xs font-semibold tracking-[0.2em] text-zinc-500 uppercase xl:text-sm">
-                    YEARS
-                  </div>
-                  <AnimatePresence mode="wait" initial={false}>
-                    <motion.div
-                      key={activeItem.id}
-                      initial={{ opacity: 0, y: 12 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -10 }}
-                      transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                {/* Column 1: Active Year & 4-line Summary */}
+                <motion.aside
+                  style={{ opacity: col1Opacity, y: col1Y }}
+                  className="hidden h-full flex-col justify-start border-r border-zinc-800/80 px-8 pt-5 pb-5 lg:col-span-3 lg:flex xl:px-10 xl:pt-6 xl:pb-6 2xl:px-12 2xl:pt-10 2xl:pb-12"
+                  aria-label="Active curriculum year summary"
+                >
+                  <div className="shrink-0 lg:min-h-[152px] xl:min-h-[160px] 2xl:min-h-[196px]">
+                    <div className="mb-2 text-xs font-semibold tracking-[0.2em] text-zinc-500 uppercase xl:text-sm">
+                      YEARS
+                    </div>
+                    <div
                       className="mb-2 text-[1.95rem] leading-[1.05] font-extrabold tracking-tight xl:text-[2.25rem] 2xl:text-[2.9rem]"
                     >
                       <span className="text-white">Year</span>{' '}
                       <span className="text-[#D9FF00] tabular-nums">{activeNum}</span>
-                    </motion.div>
-                  </AnimatePresence>
-                  <div className="text-sm leading-relaxed text-zinc-400 2xl:text-base">
-                    Progressive engineering track.
+                    </div>
+                    <div className="text-sm leading-relaxed text-zinc-400 2xl:text-base">
+                      Progressive engineering track.
+                    </div>
                   </div>
-                </div>
-                <div className="lg:mt-5 xl:mt-6 2xl:mt-10">
-                  <AnimatePresence mode="wait" initial={false}>
-                    <motion.div
-                      key={activeItem.id}
-                      initial={{ opacity: 0, y: 14 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -10 }}
-                      transition={{ duration: 0.22, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
-                      className="relative"
-                    >
+                  <div className="lg:mt-5 xl:mt-6 2xl:mt-10">
+                    <div className="relative">
                       <span
                         className="absolute top-0.5 bottom-0.5 -left-8 w-[3px] bg-[#D9FF00] xl:-left-10 xl:w-1 2xl:-left-12"
                         aria-hidden="true"
@@ -639,125 +627,101 @@ export default function CurriculumCards({
                       <div className="text-sm leading-relaxed text-zinc-400 xl:text-[15px] 2xl:text-base">
                         {formatYearSummary(activeItem)}
                       </div>
-                    </motion.div>
-                  </AnimatePresence>
-                </div>
-              </motion.aside>
+                    </div>
+                  </div>
+                </motion.aside>
 
-              {/* Right-Side Dynamic Content Stage (Columns 2, 3, 4) */}
-              <div className="min-h-0 flex-1 overflow-hidden lg:col-span-9 lg:h-full">
-                <article
-                  id={`program-year-${activeNum}`}
-                  className="flex h-full flex-col justify-between overflow-y-auto px-5 py-3 sm:px-8 sm:py-6 lg:grid lg:grid-cols-9 lg:overflow-hidden lg:p-0"
-                >
-                  {/* Column 2: CLASS + Year Header at top, Semesters aligned straight across */}
-                  <motion.div
-                    style={{ opacity: col2Opacity, y: col2Y }}
-                    className="flex flex-col justify-start lg:col-span-4 lg:h-full lg:border-r lg:border-zinc-800/80 lg:px-8 lg:pt-5 lg:pb-5 xl:px-10 xl:pt-6 xl:pb-6 2xl:px-12 2xl:pt-10 2xl:pb-12"
+                {/* Right-Side Dynamic Content Stage (Columns 2, 3, 4) */}
+                <div className="min-h-0 flex-1 overflow-hidden lg:col-span-9 lg:h-full">
+                  <article
+                    id={`program-year-${activeNum}`}
+                    className="flex h-full flex-col justify-between overflow-y-auto px-5 py-3 sm:px-8 sm:py-6 lg:grid lg:grid-cols-9 lg:overflow-hidden lg:p-0"
                   >
-                    <AnimatePresence mode="wait" initial={false}>
-                      <motion.div
-                        key={`col2-${activeItem.id}`}
-                        initial={{ opacity: 0, y: 16 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -12 }}
-                        transition={{ duration: 0.24, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-                      >
-                        <div className="shrink-0 lg:min-h-[152px] xl:min-h-[160px] 2xl:min-h-[196px]">
-                          <div className="mb-1 text-[10px] font-semibold tracking-[0.2em] text-zinc-500 uppercase sm:mb-2 sm:text-xs xl:text-sm">
-                            CLASS
-                          </div>
-                          <h3 className="mb-1.5 flex items-baseline gap-2.5 !text-2xl !leading-[1.05] !font-extrabold !tracking-tight sm:mb-2 sm:!text-4xl lg:!text-[1.95rem] xl:!text-[2.25rem] 2xl:!text-[2.9rem]">
-                            <span
-                              className="shrink-0 whitespace-nowrap text-[#D9FF00] tabular-nums"
-                              aria-hidden="true"
-                            >
-                              {activeNum}
-                            </span>
-                            <span className="text-white">{activeItem.title}</span>
-                          </h3>
-                          <div className="mb-3 text-xs leading-relaxed text-zinc-400 sm:mb-4 lg:mb-0 lg:text-sm 2xl:text-base">
-                            {activeItem.description}
-                          </div>
+                    {/* Column 2: CLASS + Year Header at top, Semesters aligned straight across */}
+                    <motion.div
+                      style={{ opacity: col2Opacity, y: col2Y }}
+                      className="flex flex-col justify-start lg:col-span-4 lg:h-full lg:border-r lg:border-zinc-800/80 lg:px-8 lg:pt-5 lg:pb-5 xl:px-10 xl:pt-6 xl:pb-6 2xl:px-12 2xl:pt-10 2xl:pb-12"
+                    >
+                      <div className="shrink-0 lg:min-h-[152px] xl:min-h-[160px] 2xl:min-h-[196px]">
+                        <div className="mb-1 text-[10px] font-semibold tracking-[0.2em] text-zinc-500 uppercase sm:mb-2 sm:text-xs xl:text-sm">
+                          CLASS
                         </div>
-
-                        <div className="space-y-3 sm:space-y-4 lg:mt-5 lg:space-y-4 xl:mt-6 xl:space-y-4 2xl:mt-10 2xl:space-y-7">
-                          {activeItem.modules.map((mod) => (
-                            <section key={mod.semester}>
-                              <div className="mb-0.5 text-[10px] font-bold tracking-[0.16em] text-[#D9FF00] uppercase sm:mb-1 sm:text-xs xl:text-[13px] 2xl:text-sm">
-                                {mod.semester}
-                              </div>
-                              <h4 className="mb-0.5 !text-sm !leading-snug !font-bold text-white sm:mb-1 sm:!text-xl xl:!text-[1.2rem] 2xl:!text-2xl">
-                                {mod.title}
-                              </h4>
-                              <div className="mb-2 text-xs leading-snug text-zinc-400 sm:mb-2 lg:text-[13px] xl:text-[14px] 2xl:mb-3.5 2xl:leading-relaxed">
-                                {mod.outcome}
-                              </div>
-                              <ul className="flex flex-wrap gap-1.5 sm:gap-1.5" aria-label="Topics">
-                                {mod.tags.map((tag) => (
-                                  <li
-                                    key={tag}
-                                    className="rounded-full border border-zinc-800 bg-[#121215] px-2.5 py-0.5 text-[10px] text-zinc-300 sm:px-3 sm:py-0.5 sm:text-xs xl:text-[13px] 2xl:px-3.5 2xl:py-1 2xl:text-sm"
-                                  >
-                                    {tag}
-                                  </li>
-                                ))}
-                              </ul>
-                            </section>
-                          ))}
-
-                          <section className="hidden lg:block">
-                            <div className="mb-0.5 text-[10px] font-bold tracking-[0.16em] text-[#D9FF00] uppercase lg:text-xs xl:text-[13px] 2xl:text-sm">
-                              ENGINEERING WORKFLOW
-                            </div>
-                            <h4 className="mb-0.5 !text-sm !leading-snug !font-bold text-white lg:!text-[1.1rem] xl:!text-[1.2rem] 2xl:!text-2xl">
-                              Studio &amp; Review Cadence
-                            </h4>
-                            <div className="text-xs leading-snug text-zinc-400 lg:text-[13px] xl:text-[14px] 2xl:leading-relaxed">
-                              {activeItem.workflowNote ??
-                                activeItem.coreOutcome ??
-                                activeItem.description}
-                            </div>
-                          </section>
+                        <h3 className="mb-1.5 flex items-baseline gap-2.5 !text-2xl !leading-[1.05] !font-extrabold !tracking-tight sm:mb-2 sm:!text-4xl lg:!text-[1.95rem] xl:!text-[2.25rem] 2xl:!text-[2.9rem]">
+                          <span
+                            className="shrink-0 whitespace-nowrap text-[#D9FF00] tabular-nums"
+                            aria-hidden="true"
+                          >
+                            {activeNum}
+                          </span>
+                          <span className="text-white">{activeItem.title}</span>
+                        </h3>
+                        <div className="mb-3 text-xs leading-relaxed text-zinc-400 sm:mb-4 lg:mb-0 lg:text-sm 2xl:text-base">
+                          {activeItem.description}
                         </div>
-                      </motion.div>
-                    </AnimatePresence>
-                  </motion.div>
-
-                  {/* Column 3: PRACTICAL Header at top, 4 Deliverables stretched vertically */}
-                  <motion.div
-                    style={{ opacity: col3Opacity, y: col3Y }}
-                    className="mt-3 lg:col-span-3 lg:mt-0 lg:flex lg:h-full lg:flex-col lg:justify-start lg:border-r lg:border-zinc-800/80 lg:px-8 lg:pt-5 lg:pb-5 xl:px-10 xl:pt-6 xl:pb-6 2xl:px-12 2xl:pt-10 2xl:pb-12"
-                  >
-                    <div className="hidden shrink-0 lg:block lg:min-h-[152px] xl:min-h-[160px] 2xl:min-h-[196px]">
-                      <div className="mb-2 text-xs font-semibold tracking-[0.2em] text-zinc-500 uppercase xl:text-sm">
-                        PRACTICAL
                       </div>
-                      <AnimatePresence mode="wait" initial={false}>
-                        <motion.div
-                          key={`col3-head-${activeItem.id}`}
-                          initial={{ opacity: 0, y: 12 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: -10 }}
-                          transition={{ duration: 0.22, delay: 0.11, ease: [0.22, 1, 0.36, 1] }}
+
+                      <div className="space-y-3 sm:space-y-4 lg:mt-5 lg:space-y-4 xl:mt-6 xl:space-y-4 2xl:mt-10 2xl:space-y-7">
+                        {activeItem.modules.map((mod) => (
+                          <section key={mod.semester}>
+                            <div className="mb-0.5 text-[10px] font-bold tracking-[0.16em] text-[#D9FF00] uppercase sm:mb-1 sm:text-xs xl:text-[13px] 2xl:text-sm">
+                              {mod.semester}
+                            </div>
+                            <h4 className="mb-0.5 !text-sm !leading-snug !font-bold text-white sm:mb-1 sm:!text-xl xl:!text-[1.2rem] 2xl:!text-2xl">
+                              {mod.title}
+                            </h4>
+                            <div className="mb-2 text-xs leading-snug text-zinc-400 sm:mb-2 lg:text-[13px] xl:text-[14px] 2xl:mb-3.5 2xl:leading-relaxed">
+                              {mod.outcome}
+                            </div>
+                            <ul className="flex flex-wrap gap-1.5 sm:gap-1.5" aria-label="Topics">
+                              {mod.tags.map((tag) => (
+                                <li
+                                  key={tag}
+                                  className="rounded-full border border-zinc-800 bg-[#121215] px-2.5 py-0.5 text-[10px] text-zinc-300 sm:px-3 sm:py-0.5 sm:text-xs xl:text-[13px] 2xl:px-3.5 2xl:py-1 2xl:text-sm"
+                                >
+                                  {tag}
+                                </li>
+                              ))}
+                            </ul>
+                          </section>
+                        ))}
+
+                        <section className="hidden lg:block">
+                          <div className="mb-0.5 text-[10px] font-bold tracking-[0.16em] text-[#D9FF00] uppercase lg:text-xs xl:text-[13px] 2xl:text-sm">
+                            ENGINEERING WORKFLOW
+                          </div>
+                          <h4 className="mb-0.5 !text-sm !leading-snug !font-bold text-white lg:!text-[1.1rem] xl:!text-[1.2rem] 2xl:!text-2xl">
+                            Studio &amp; Review Cadence
+                          </h4>
+                          <div className="text-xs leading-snug text-zinc-400 lg:text-[13px] xl:text-[14px] 2xl:leading-relaxed">
+                            {activeItem.workflowNote ??
+                              activeItem.coreOutcome ??
+                              activeItem.description}
+                          </div>
+                        </section>
+                      </div>
+                    </motion.div>
+
+                    {/* Column 3: PRACTICAL Header at top, 4 Deliverables stretched vertically */}
+                    <motion.div
+                      style={{ opacity: col3Opacity, y: col3Y }}
+                      className="mt-3 lg:col-span-3 lg:mt-0 lg:flex lg:h-full lg:flex-col lg:justify-start lg:border-r lg:border-zinc-800/80 lg:px-8 lg:pt-5 lg:pb-5 xl:px-10 xl:pt-6 xl:pb-6 2xl:px-12 2xl:pt-10 2xl:pb-12"
+                    >
+                      <div className="hidden shrink-0 lg:block lg:min-h-[152px] xl:min-h-[160px] 2xl:min-h-[196px]">
+                        <div className="mb-2 text-xs font-semibold tracking-[0.2em] text-zinc-500 uppercase xl:text-sm">
+                          PRACTICAL
+                        </div>
+                        <div
                           className="mb-2 text-[1.95rem] leading-[1.05] font-extrabold tracking-tight xl:text-[2.25rem] 2xl:text-[2.9rem]"
                         >
                           <span className="text-[#D9FF00]">P</span>
                           <span className="text-white">ractical</span>
-                        </motion.div>
-                      </AnimatePresence>
-                      <div className="max-w-[260px] text-sm leading-relaxed text-zinc-400 2xl:text-base">
-                        Applied engineering &amp; production builds.
+                        </div>
+                        <div className="max-w-[260px] text-sm leading-relaxed text-zinc-400 2xl:text-base">
+                          Applied engineering &amp; production builds.
+                        </div>
                       </div>
-                    </div>
 
-                    <AnimatePresence mode="wait" initial={false}>
-                      <motion.div
-                        key={`col3-${activeItem.id}`}
-                        initial={{ opacity: 0, y: 18 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -12 }}
-                        transition={{ duration: 0.24, delay: 0.11, ease: [0.22, 1, 0.36, 1] }}
+                      <div
                         className="grid grid-cols-3 gap-3 lg:mt-5 lg:flex lg:flex-col lg:gap-0 lg:space-y-4 xl:mt-6 xl:space-y-5 2xl:mt-10 2xl:space-y-7"
                       >
                         {activeDeliverables.map((metric, metricIdx) => (
@@ -776,49 +740,35 @@ export default function CurriculumCards({
                             </div>
                           </div>
                         ))}
-                      </motion.div>
-                    </AnimatePresence>
-                  </motion.div>
-
-                  {/* Column 4: TOOLS Header at top, Colored Tools & Stack staggered per column */}
-                  <motion.div
-                    style={{ opacity: col4Opacity, y: col4Y }}
-                    className="mt-3 lg:col-span-2 lg:mt-0 lg:flex lg:h-full lg:flex-col lg:justify-start lg:px-5 lg:pt-5 lg:pb-5 xl:px-7 xl:pt-6 xl:pb-6 2xl:px-9 2xl:pt-10 2xl:pb-12"
-                  >
-                    <div className="hidden shrink-0 lg:block lg:min-h-[152px] xl:min-h-[160px] 2xl:min-h-[196px]">
-                      <div className="mb-2 text-xs font-semibold tracking-[0.2em] text-zinc-500 uppercase xl:text-sm">
-                        TOOLS
                       </div>
-                      <AnimatePresence mode="wait" initial={false}>
-                        <motion.div
-                          key={`col4-head-${activeItem.id}`}
-                          initial={{ opacity: 0, y: 12 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: -10 }}
-                          transition={{ duration: 0.22, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                    </motion.div>
+
+                    {/* Column 4: TOOLS Header at top, Colored Tools & Stack */}
+                    <motion.div
+                      style={{ opacity: col4Opacity, y: col4Y }}
+                      className="mt-3 lg:col-span-2 lg:mt-0 lg:flex lg:h-full lg:flex-col lg:justify-start lg:px-5 lg:pt-5 lg:pb-5 xl:px-7 xl:pt-6 xl:pb-6 2xl:px-9 2xl:pt-10 2xl:pb-12"
+                    >
+                      <div className="hidden shrink-0 lg:block lg:min-h-[152px] xl:min-h-[160px] 2xl:min-h-[196px]">
+                        <div className="mb-2 text-xs font-semibold tracking-[0.2em] text-zinc-500 uppercase xl:text-sm">
+                          TOOLS
+                        </div>
+                        <div
                           className="mb-2 text-[1.95rem] leading-[1.05] font-extrabold tracking-tight whitespace-nowrap xl:text-[2.25rem] 2xl:text-[2.85rem]"
                         >
                           <span className="text-[#D9FF00] tabular-nums">
                             {String(activeTools.length).padStart(2, '0')}
                           </span>{' '}
                           <span className="text-white">Tools</span>
-                        </motion.div>
-                      </AnimatePresence>
-                      <div className="text-sm leading-relaxed text-zinc-400 2xl:text-base">
-                        Core production stack.
+                        </div>
+                        <div className="text-sm leading-relaxed text-zinc-400 2xl:text-base">
+                          Core production stack.
+                        </div>
                       </div>
-                    </div>
 
-                    <div className="mb-2 text-[10px] font-semibold tracking-[0.18em] text-zinc-500 uppercase lg:hidden">
-                      TOOLS &amp; STACK
-                    </div>
-                    <AnimatePresence mode="wait" initial={false}>
-                      <motion.ul
-                        key={`col4-${activeItem.id}`}
-                        initial={{ opacity: 0, y: 16 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -12 }}
-                        transition={{ duration: 0.24, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                      <div className="mb-2 text-[10px] font-semibold tracking-[0.18em] text-zinc-500 uppercase lg:hidden">
+                        TOOLS &amp; STACK
+                      </div>
+                      <ul
                         className="grid grid-cols-3 gap-x-3 gap-y-2 lg:mt-5 lg:block lg:space-y-3 xl:mt-6 xl:space-y-3.5 2xl:mt-10 2xl:space-y-4.5"
                         aria-label="Tools and stack"
                       >
@@ -826,15 +776,8 @@ export default function CurriculumCards({
                           const meta = toolIconMap[tool.id];
                           const ToolIcon = meta.Icon;
                           return (
-                            <motion.li
-                              key={`${tool.id}-${toolIdx}`}
-                              initial={{ opacity: 0, y: 8 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              transition={{
-                                duration: 0.18,
-                                delay: 0.16 + toolIdx * 0.022,
-                                ease: [0.22, 1, 0.36, 1],
-                              }}
+                            <li
+                              key={tool.id}
                               className={`items-center gap-2 lg:gap-3 ${
                                 toolIdx >= 6 ? 'hidden lg:flex' : 'flex min-w-0'
                               }`}
@@ -854,15 +797,15 @@ export default function CurriculumCards({
                                   {tool.role}
                                 </span>
                               </span>
-                            </motion.li>
+                            </li>
                           );
                         })}
-                      </motion.ul>
-                    </AnimatePresence>
-                  </motion.div>
-                </article>
-              </div>
-            </div>
+                      </ul>
+                    </motion.div>
+                  </article>
+                </div>
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
       </div>

@@ -1,21 +1,18 @@
 'use client';
 
 import CTAWithVerticalMarquee from '@/components/ui/cta-with-text-marquee';
-import type { Program } from '@/lib/programs';
+import { sitePath } from '@/lib/site-path';
 
-export default function ProgramMidCta({
-  program,
-  actionHref,
-}: {
-  program: Program;
-  actionHref: string;
-}) {
-  const marqueeItems = [
-    ...program.careers,
-    'Campus Build Studios',
-    'Faculty Mentorship',
-  ];
+const startupSteps = [
+  'Find a real problem',
+  'Talk to potential users',
+  'Build a prototype',
+  'Test with early users',
+  'Refine your product',
+  'Pitch your idea',
+];
 
+export default function ProgramMidCta() {
   return (
     <section
       className="mec-mid-cta !py-0 bg-black"
@@ -24,21 +21,21 @@ export default function ProgramMidCta({
       <CTAWithVerticalMarquee
         heading={
           <>
-            Guidance built for every{' '}
-            <span className="text-[var(--mec-accent)]">engineering ambition.</span>
+            Turn your idea into{' '}
+            <span className="text-[var(--mec-accent)]">a startup.</span>
           </>
         }
         headingId="mec-mid-cta-title"
-        description={`Book a free admissions conversation to explore ${program.title}, tour campus build studios, and plan your next chapter at MEC.`}
+        description="Explore entrepreneurship at MEC. Start with a problem worth solving, build a prototype, and use feedback from real users to decide what to build next."
         primaryCta={{
-          label: 'BOOK A FREE CALL',
-          href: actionHref,
+          label: 'EXPLORE STARTUPS',
+          href: sitePath('/startup'),
         }}
         secondaryCta={{
-          label: 'EXPLORE PROGRAMS',
-          href: '/programs',
+          label: 'TALK ABOUT YOUR IDEA',
+          href: sitePath('/contact-us?interest=Startup+and+entrepreneurship'),
         }}
-        items={marqueeItems}
+        items={startupSteps}
         speed={28}
       />
     </section>
