@@ -78,7 +78,7 @@ export default defineConfig(async () => {
 
   if (process.env.MEC_TARGET === 'linode') {
     return {
-      define: { 'process.env.NEXT_PUBLIC_MEC_BASE_PATH': JSON.stringify('/dummy') },
+      define: { 'process.env.NEXT_PUBLIC_MEC_BASE_PATH': JSON.stringify('/dummy/dummy-home') },
       css: { postcss: { plugins: [tailwindcss()] } },
       server: serverConfig,
       plugins: [vinext(), vinextClientShimChunks],

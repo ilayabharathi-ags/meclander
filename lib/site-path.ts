@@ -1,4 +1,4 @@
-export const homePath = process.env.NEXT_PUBLIC_MEC_BASE_PATH ? '/dummy-home' : '/home';
+export const homePath = process.env.NEXT_PUBLIC_MEC_BASE_PATH ? '/' : '/home';
 
 const basePath = process.env.NEXT_PUBLIC_MEC_BASE_PATH ?? '';
 

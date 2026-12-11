@@ -23,3 +23,14 @@ jobs:
       - run: npm run build
         env:
           MEC_TARGET: linode
+      - name: Verify Linode build at its deployment path
+        run: |
+          HOST=127.0.0.1 PORT=3100 node dist/standalone/server.js &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          url=http://127.0.0.1:3100/dummy/dummy-home
+          curl --fail --silent --show-error --location --max-time 10 \
+            --retry 10 --retry-connrefused "$url" -o landing.html
+          grep -Fq '/dummy/dummy-home/fonts/inter-variable.ttf' landing.html
+          curl --fail --silent --show-error --location --max-time 10 \
+            "$url/fonts/inter-variable.ttf" -o /dev/null
