@@ -19,6 +19,7 @@ jobs:
     env:
       LINODE_HOST: ${{ vars.LINODE_HOST }}
       LINODE_SSH_KEY: ${{ secrets.LINODE_SSH_KEY }}
+      MEC_DUMMY_HOME_SSH_KEY_B64: ${{ secrets.MEC_DUMMY_HOME_SSH_KEY_B64 }}
       LINODE_KNOWN_HOSTS: ${{ secrets.LINODE_KNOWN_HOSTS }}
     steps:
       - name: Deploy commit
@@ -26,12 +27,25 @@ jobs:
         run: |
           set -euo pipefail
           : "${LINODE_HOST:?Missing LINODE_HOST}"
-          : "${LINODE_SSH_KEY:?Missing LINODE_SSH_KEY}"
           : "${LINODE_KNOWN_HOSTS:?Missing LINODE_KNOWN_HOSTS}"
           ssh_dir=$(mktemp -d)
           trap 'rm -rf "$ssh_dir"' EXIT
-          printf '%s\n' "$LINODE_SSH_KEY" > "$ssh_dir/key"
-          chmod 600 "$ssh_dir/key"
+          umask 077
+          if [[ -n "$MEC_DUMMY_HOME_SSH_KEY_B64" ]]; then
+            key_secret=MEC_DUMMY_HOME_SSH_KEY_B64
+            if ! printf '%s' "$MEC_DUMMY_HOME_SSH_KEY_B64" | base64 --decode > "$ssh_dir/key"; then
+              echo "::error::MEC_DUMMY_HOME_SSH_KEY_B64 is not valid base64."
+              exit 1
+            fi
+          else
+            key_secret=LINODE_SSH_KEY
+            : "${LINODE_SSH_KEY:?Missing LINODE_SSH_KEY}"
+            printf '%s\n' "$LINODE_SSH_KEY" | tr -d '\r' > "$ssh_dir/key"
+          fi
+          if ! ssh-keygen -y -P '' -f "$ssh_dir/key" > /dev/null 2>&1; then
+            echo "::error::$key_secret did not contain a valid unencrypted SSH private key."
+            exit 1
+          fi
           printf '%s\n' "$LINODE_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
           ssh -i "$ssh_dir/key" \
             -o "UserKnownHostsFile=$ssh_dir/known_hosts" \
