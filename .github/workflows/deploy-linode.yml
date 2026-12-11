@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.ref == 'refs/heads/main' && vars.LINODE_HOST != ''
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: linode-preview
     env:
@@ -25,6 +25,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          : "${LINODE_HOST:?Missing LINODE_HOST}"
           : "${LINODE_SSH_KEY:?Missing LINODE_SSH_KEY}"
           : "${LINODE_KNOWN_HOSTS:?Missing LINODE_KNOWN_HOSTS}"
           ssh_dir=$(mktemp -d)
@@ -38,3 +39,11 @@ jobs:
             -o BatchMode=yes -o ConnectTimeout=15 \
             "mecdeploy@$LINODE_HOST" \
             "/usr/local/bin/deploy-meclander $GITHUB_SHA"
+
+      - name: Verify public deployment
+        run: |
+          curl --fail --silent --show-error --location --max-time 30 --retry 3 \
+            https://madrascollege.ac.in/dummy/dummy-home -o landing.html
+          grep -Fq '/dummy/dummy-home/fonts/inter-variable.ttf' landing.html
+          curl --fail --silent --show-error --location --max-time 30 --retry 3 \
+            https://madrascollege.ac.in/dummy/dummy-home/fonts/inter-variable.ttf -o /dev/null
