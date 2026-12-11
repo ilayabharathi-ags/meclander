@@ -259,3 +259,250 @@ body:has(.mec-home-page) {
 .mec-home-page .mec-admissions-cta .mec-admissions-cta-copy :is(h2, .mec-admissions-cta-accent, .home-section-description) {
   color: var(--mec-text);
 }
+
+.mec-engineering-experience {
+  --home-dark: #fff;
+  --home-ink: var(--mec-background);
+  --experience-line: color-mix(in srgb, var(--home-ink) 16%, var(--home-dark));
+  position: relative;
+  isolation: isolate;
+  background: var(--home-dark);
+  color: var(--home-ink);
+  display: grid;
+  gap: clamp(8px, 1vw, 16px);
+  padding: clamp(32px, 4vw, 64px) var(--mec-page-gutter) clamp(20px, 2.5vw, 40px);
+}
+
+.mec-home-page {
+  --experience-transition-gap: calc(clamp(32px, 4vw, 64px) + clamp(12px, 1.2vw, 24px));
+}
+
+.mec-landing main.mec-home-page > .home-awards:has(+ .mec-experience-transition) {
+  padding-bottom: var(--experience-transition-gap) !important;
+}
+
+.mec-landing main.mec-home-page > .career-next-step-section.mec-experience-transition {
+  padding-block: 0 !important;
+  background: linear-gradient(to bottom, var(--mec-background) 0 50%, #fff 50% 100%) !important;
+}
+
+.mec-landing main.mec-home-page > .mec-experience-transition + .mec-engineering-experience {
+  padding-top: calc(var(--experience-transition-gap) + clamp(32px, 4vw, 64px)) !important;
+}
+
+.mec-home-page > .mec-engineering-experience + .mec-stacking-journey {
+  padding-top: clamp(36px, 4vw, 64px);
+}
+
+.mec-engineering-experience__stripe {
+  position: absolute;
+  z-index: -1;
+  inset: 30% 0 0;
+  pointer-events: none;
+}
+
+.mec-engineering-experience__stripe::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--mec-accent) 40%, var(--home-dark));
+  clip-path: polygon(0 75%, 100% 0, 100% 24%, 0 99%);
+}
+
+.mec-engineering-experience__intro {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.mec-landing .mec-engineering-experience__eyebrow {
+  margin: 0 0 12px;
+  color: var(--home-ink);
+  font-size: clamp(11px, 1vw, 15px);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.mec-landing .mec-engineering-experience h2 {
+  margin: 0;
+  color: var(--home-ink);
+  font-size: clamp(24px, 2.6vw, 48px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -.035em;
+}
+
+.mec-engineering-experience h2 em {
+  display: block;
+  margin: 0 0 8px;
+  color: var(--home-ink);
+  font-size: clamp(34px, 5.5vw, 98px);
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: -.065em;
+  white-space: nowrap;
+}
+
+.mec-engineering-experience__number {
+  position: relative;
+  display: inline-block;
+  font-size: 1.5em;
+  line-height: .95;
+  font-variant-numeric: tabular-nums;
+}
+
+.mec-engineering-experience__number [aria-hidden] {
+  position: absolute;
+  inset: 0 0 auto auto;
+  opacity: 0;
+}
+
+.mec-engineering-experience [data-heading-word] {
+  display: inline-block;
+}
+
+.mec-engineering-experience__heading-copy {
+  display: block;
+  text-wrap: pretty;
+}
+
+.mec-engineering-experience__intro [data-experience-subtitle] {
+  margin: 12px 0 0;
+  color: var(--home-ink);
+}
+
+.mec-engineering-experience__years {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mec-engineering-experience__year {
+  --staircase-height: clamp(680px, 54vw, 880px);
+  --step-ratio: .45;
+  --step-padding: clamp(16px, 2.1vw, 38px);
+  min-width: 0;
+}
+
+.mec-engineering-experience__step {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 1.1vw, 20px);
+  min-block-size: calc(var(--staircase-height) * var(--step-ratio));
+  padding: var(--step-padding);
+  background: color-mix(in srgb, var(--mec-accent) 4%, var(--home-dark));
+  border: 1px solid var(--experience-line);
+  border-block-start: 5px solid var(--mec-accent);
+}
+
+.mec-engineering-experience__year:nth-child(2) { --step-ratio: .6; }
+.mec-engineering-experience__year:nth-child(3) { --step-ratio: .8; }
+.mec-engineering-experience__year:nth-child(4) { --step-ratio: 1; }
+
+.mec-landing .mec-engineering-experience__year-label {
+  margin: 0;
+  color: var(--home-ink);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.mec-landing .mec-engineering-experience h3 {
+  margin: 0;
+  color: var(--home-ink);
+  font-size: clamp(23px, 2.45vw, 42px);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+.mec-landing .mec-engineering-experience__description {
+  margin: 0;
+  color: var(--home-ink);
+  font-size: clamp(15px, 1.1vw, 19px);
+  line-height: 1.5;
+}
+
+.mec-landing .mec-engineering-experience__placement {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 12px;
+  margin: auto 0 0;
+  color: var(--home-ink);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.mec-engineering-experience__placement::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 28px;
+  height: 1px;
+  background: var(--experience-line);
+  transform: scaleX(var(--divider-scale, 1));
+  transform-origin: left;
+}
+
+.mec-engineering-experience__placement-number {
+  position: relative;
+  color: rgb(0 0 0 / 5%);
+  text-shadow: 0 1px 3px rgb(0 0 0 / 5%);
+  font-size: clamp(44px, 7vw, 168px);
+  font-weight: 400;
+  line-height: .8;
+  letter-spacing: -.07em;
+}
+
+.mec-engineering-experience__duration {
+  position: relative;
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 0 clamp(20px, 2.2vw, 40px) var(--step-padding);
+  color: var(--home-ink);
+  font-size: clamp(26px, 3.3vw, 58px);
+  line-height: 1;
+  letter-spacing: -.045em;
+  white-space: nowrap;
+}
+
+.mec-engineering-experience__duration span:first-child {
+  opacity: var(--duration-opacity, 1);
+}
+
+.mec-engineering-experience__duration span[aria-hidden] {
+  position: absolute;
+  inset: 0 0 auto auto;
+  white-space: nowrap;
+  opacity: var(--counter-opacity, 0);
+}
+
+@media (max-width: 1023px) {
+  .mec-engineering-experience__years {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .mec-engineering-experience__year {
+    --staircase-height: 560px;
+  }
+}
+
+@media (max-width: 599px) {
+  .mec-engineering-experience__years {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mec-engineering-experience__step {
+    min-block-size: auto;
+  }
+}

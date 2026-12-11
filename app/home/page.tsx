@@ -20,13 +20,88 @@ import { sitePath } from "@/lib/site-path";
 import { AiBootcamps } from "@/components/ui/ai-bootcamps";
 import BlocksSection from '@/components/ui/blocks-section';
 import CareerNextStepCta from '@/components/ui/career-next-step-cta';
+import EngineeringExperienceMotion from './engineering-experience-motion';
 import './design-consistency.css';
+
+const engineeringYears = [
+  {
+    year: '01',
+    title: 'Your first industry experience.',
+    description: 'Get exposure to real project work, industry tools and team collaboration.',
+    placement: 'Internship',
+    duration: 4,
+  },
+  {
+    year: '02',
+    title: 'Experience building real products.',
+    description: 'Work on product ideas, turn them into working solutions and experience product development in action.',
+    placement: 'Internship',
+    duration: 4,
+  },
+  {
+    year: '03',
+    title: 'Experience taking ownership.',
+    description: 'Handle real responsibilities, solve business problems and deliver industry-ready solutions.',
+    placement: 'Internship',
+    duration: 4,
+  },
+  {
+    year: '04',
+    title: 'A full year in the industry.',
+    description: 'Immerse yourself in a 12-month industry residency, work on high-impact projects and graduate with professional experience.',
+    placement: 'Industry residency',
+    duration: 12,
+  },
+];
 
 export default function Home() {
   return (
     <main className="mec-home-page bg-background">
       <FirstHomeHero />
       <AwardsSection variant="home" />
+      <CareerNextStepCta
+        headingId="experience-next-step"
+        className="mec-experience-transition"
+        admissionsHref={sitePath("/contact-us?interest=Admissions")}
+      />
+      <EngineeringExperienceMotion>
+        <div className="mec-engineering-experience__intro">
+          <p className="mec-engineering-experience__eyebrow">Experience beyond the classroom</p>
+          <h2 id="mec-experience-heading">
+            <em>
+              <span className="mec-engineering-experience__number">
+                <span>18</span><span aria-hidden="true">0</span>
+              </span>{' '}
+              <span data-heading-word>months</span>
+            </em>{' '}
+            <span className="mec-engineering-experience__heading-copy">
+              {'of software engineering experience.'.split(' ').map((word, index) => (
+                <span key={word}>{index > 0 && ' '}<span data-heading-word>{word}</span></span>
+              ))}
+            </span>
+          </h2>
+          <p data-experience-subtitle>Real projects. Real teams. Real industry experience.</p>
+        </div>
+        <ol className="mec-engineering-experience__years" aria-label="Four-year software engineering journey">
+          {engineeringYears.map(({ year, title, description, placement, duration }) => (
+            <li key={year} className="mec-engineering-experience__year">
+              <strong className="mec-engineering-experience__duration" data-duration={duration} data-duration-plus={duration === 4}>
+                <span>{duration} months{duration === 4 && '\u2009+'}</span>
+                <span aria-hidden="true">0 months{duration === 4 && '\u2009+'}</span>
+              </strong>
+              <div className="mec-engineering-experience__step">
+                <p className="mec-engineering-experience__year-label">Year {year}</p>
+                <h3>{title}</h3>
+                <p className="mec-engineering-experience__description">{description}</p>
+                <p className="mec-engineering-experience__placement">
+                  <span>{placement}</span>
+                  <span className="mec-engineering-experience__placement-number" aria-hidden="true">{duration}{duration === 4 && '+'}</span>
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </EngineeringExperienceMotion>
       <MecStackingJourney />
       <ProgramStack />
       <TidelineCta

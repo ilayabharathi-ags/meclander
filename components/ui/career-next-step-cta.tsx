@@ -1,6 +1,8 @@
 type CareerNextStepCtaProps = {
   programsHref?: string;
   admissionsHref?: string;
+  headingId?: string;
+  className?: string;
 };
 
 /**
@@ -9,11 +11,13 @@ type CareerNextStepCtaProps = {
 export default function CareerNextStepCta({
   programsHref = '#program-stack-title',
   admissionsHref = '/contact-us?interest=Admissions',
+  headingId = 'career-next-step',
+  className = '',
 }: CareerNextStepCtaProps) {
   return (
     <section
-      aria-labelledby="career-next-step"
-      className="career-next-step-section bg-[linear-gradient(to_bottom,var(--mec-background)_0_52%,#fff_52%_100%)] px-[var(--mec-page-gutter)] py-[var(--section-padding)]"
+      aria-labelledby={headingId}
+      className={`career-next-step-section bg-[linear-gradient(to_bottom,var(--mec-background)_0_52%,#fff_52%_100%)] px-[var(--mec-page-gutter)] py-[var(--section-padding)] ${className}`}
     >
       <div className="relative isolate mx-auto flex min-h-64 max-w-[1600px] items-end overflow-hidden rounded-3xl bg-[#d8ff80] px-7 py-9 text-[#171c16] sm:px-12 md:min-h-80 md:py-12">
         <div
@@ -26,7 +30,7 @@ export default function CareerNextStepCta({
           <div className="absolute right-[12%] top-[32%] size-20 rotate-45 rounded-2xl border border-current lg:size-28" />
         </div>
         <div className="relative max-w-xl md:w-3/5">
-          <h2 id="career-next-step" className="text-balance text-[#171c16]">
+          <h2 id={headingId} className="text-balance text-[#171c16]">
             Ready to build what comes next?
           </h2>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
