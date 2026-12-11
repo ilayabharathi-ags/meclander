@@ -1,60 +1,121 @@
-import { AiBootcamps } from "@/components/ui/ai-bootcamps";
-import StartupExplore from '@/components/startup-explore';
-import { Feature } from "@/components/ui/feature";
-import LearnFromIndustry from "@/components/ui/learn-from-industry";
-import StatsBento from '@/components/ui/stats-bento';
+import Link from 'next/link';
 import { CoverFlowCarousel } from '@/components/ui/3-d-coverflow-carousel';
+import StudentFounders from './student-founders';
+import { sitePath } from '@/lib/site-path';
+import '@/components/ui/mec-stacking-journey.css';
 import './startup-stories.css';
-import StartupTools from '@/components/startup-tools';
-import StartupSprint from '@/components/startup-sprint';
-import AiFirstSection from '@/components/ui/ai-first-section';
-import LearningMethodology from '@/components/learning-methodology';
-import StartupMindset from '@/components/startup-mindset';
-import { HeroSection03 } from '@/components/ui/hero-03';
-import TopicPage, { type TopicPageContent } from '@/components/topic-page';
+export const metadata = { title: 'Start Up | Madras Engineering College' };
+const process = [
+  { stage: 'Ideation', title: 'Start with a problem.', highlight: 'Find an idea worth building.', description: 'Observe what people struggle with, compare possible solutions, and choose a problem your team can work on.', image: 'startup-process/ideation.jpg' },
+  { stage: 'Validation', title: 'Talk to potential users.', highlight: 'Test your assumptions.', description: 'Show an early concept to the people who would use it. Find out what they need and where your idea falls short.', image: 'startup-process/validation.jpg' },
+  { stage: 'Product development', title: 'Build a first version.', highlight: 'Make the core feature work.', description: 'Turn your validated idea into a working prototype, test it with users, and improve it based on what you learn.', image: 'startup-process/prototype.jpg' },
+  { stage: 'Launch', title: 'Put it into use.', highlight: 'Learn from the first release.', description: 'Release your product to a small group. Watch how they use it, fix what gets in their way, and build from there.', image: 'startup-process/launch.jpg' },
+  { stage: 'Commercialization', title: 'Find a viable business model.', highlight: 'Plan for what comes next.', description: 'Test pricing, estimate costs, and work out how to reach customers and support them after launch.', image: 'startup-process/commercialization.jpg' },
+];
 
-export const metadata = { title: "Start Up | Madras Engineering College" };
-
-const content: TopicPageContent = {
-  "label": "Start Up",
-  "heading": "Start with an idea.",
-  "accent": "Build something real.",
-  "intro": "Explore technology entrepreneurship at MEC. Bring curiosity, test a problem and discover how an early idea can become a useful product.",
-  "sectionTitle": "From “what if” to a first prototype.",
-  "cards": [
-    {
-      "title": "Find a real problem",
-      "body": "Look closely at the people you want to help. Understand their needs before deciding what to build."
-    },
-    {
-      "title": "Make a first version",
-      "body": "Start small with a prototype that makes your idea tangible and gives people something to try."
-    },
-    {
-      "title": "Learn from feedback",
-      "body": "Use conversations and experiments to refine your product, priorities and next steps."
-    }
-  ],
-  "stepsTitle": "Your idea. Your starting point.",
-  "steps": [
-    {
-      "title": "Describe the problem",
-      "body": "Explain who faces the problem and why solving it matters."
-    },
-    {
-      "title": "Show your thinking",
-      "body": "Bring a sketch, demo or early prototype to start the conversation."
-    },
-    {
-      "title": "Explore support",
-      "body": "Ask the MEC team about current startup activities and ways to get involved."
-    }
-  ],
-  "cta": "Have an idea worth exploring?",
-  "action": "Talk about your idea",
-  "interest": "Startup and entrepreneurship"
-};
+const leagueCards = [
+  {
+    title: 'Find a problem',
+    description: 'Start with an everyday challenge on campus or in your community.',
+    image: 'entrepreneurship-student-cutout.png',
+  },
+  {
+    title: 'Build with peers',
+    description: 'Bring your ideas and skills together with other MEC students.',
+    image: 'startup-community-cutout.png',
+  },
+  {
+    title: 'Test a prototype',
+    description: 'Build a first version, put it in front of people, and improve it with their feedback.',
+    image: 'campusone-student-cutout.png',
+  },
+];
 
 export default function Page() {
-  return <TopicPage content={content} hero={<HeroSection03 />} exploreSection={<><StartupTools /><StartupExplore /></>} closingSection={<><AiFirstSection theme="startup" /><StartupSprint /><LearningMethodology /><AiBootcamps contactHref="/contact-us" /><LearnFromIndustry /><Feature /><div className="startup-outcomes"><StatsBento label="Culturals & Fun" startupProfiles /></div><div className="startup-stories"><CoverFlowCarousel /></div><StartupMindset /></>} />;
+  return (
+    <main className="startup-page">
+      <section className="startup-page__hero">
+        <div className="startup-page__hero-copy">
+          <h1>
+            Find Your People.
+            <br />
+            Build Your Startup.
+          </h1>
+          <p>
+            Connect with student builders, explore bold ideas,
+            <br />
+            and create something that matters.
+          </p>
+          <div className="startup-page__hero-actions">
+            <Link href={sitePath('/contact-us')}>
+              Join the Chairman’s League
+            </Link>
+          </div>
+        </div>
+        <img
+          className="startup-page__hero-image"
+          src={sitePath('/images/startup-community-cutout.png')}
+          alt="Illustrated group of smiling student builders"
+          fetchPriority="high"
+        />
+      </section>
+      <section className="startup-league" aria-labelledby="startup-league-heading">
+        <div className="startup-league__stage">
+          <h2 id="startup-league-heading">Chairman’s League</h2>
+          <ol className="startup-league__cards" aria-label="Chairman’s League steps">
+            {leagueCards.map(({ title, description, image }, index) => (
+              <li key={title} className="startup-league__card">
+                <span className="startup-league__number" aria-hidden="true">0{index + 1}</span>
+                <img src={sitePath(`/images/${image}`)} alt="" loading="lazy" />
+                <div>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+      <section className="startup-invite" aria-labelledby="startup-invite-heading">
+        <div className="startup-invite__panel">
+          <div className="startup-invite__copy">
+            <h2 id="startup-invite-heading">Build your startup<br />at MEC.</h2>
+            <p>Talk to us about your idea and the Chairman’s League.</p>
+            <Link href={sitePath('/contact-us')}>Get in touch <span aria-hidden="true">↗</span></Link>
+          </div>
+        </div>
+      </section>
+      <StudentFounders />
+      <section className="startup-process" aria-labelledby="startup-process-heading">
+        <h2 id="startup-process-heading">How We Build Startups</h2>
+        <ol className="startup-process__panels">
+          {process.map(({ stage, title, highlight, description, image }, index) => (
+            <li key={stage} className="mec-journey-card">
+              <div className="mec-journey-card-photo">
+                <img src={sitePath(`/images/${image}`)} alt="" loading="lazy" decoding="async" />
+              </div>
+              <div className="mec-journey-card-copy">
+                <p className="mec-journey-card-stage">
+                  <span className="mec-journey-card-number" aria-hidden="true">0{index + 1}</span>
+                  <span>{stage}</span>
+                </p>
+                <h3>{title}<br /><span>{highlight}</span></h3>
+                <p className="mec-journey-card-description">{description}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <CoverFlowCarousel className="startup-stories-carousel" />
+      <section>
+        <h2>Join the Chairman’s League</h2>
+        <p>
+          Tell us about your interests and the problem you want to work on. The
+          MEC team can share current eligibility requirements, selection steps
+          and registration details.
+        </p>
+        <Link href={sitePath('/contact-us')}>Ask about joining ↗</Link>
+      </section>
+    </main>
+  );
 }
