@@ -124,7 +124,7 @@
 }
 
 .curriculum-brace__card[data-active="true"] {
-  border-color: rgba(198, 255, 53, .52);
+  border-color: color-mix(in srgb, var(--mec-accent) 52%, transparent);
   background: #10130d;
 }
 

@@ -121,12 +121,6 @@ export default function AboutCampusLife() {
                 Plan a campus visit
                 <ArrowUpRight className="size-4 !text-[#10120d]" aria-hidden="true" />
               </Link>
-              <Link
-                href="/startup"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--mec-border)] bg-[#141a10] px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:border-[var(--lime)] hover:text-[var(--lime)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[var(--lime)]"
-              >
-                Explore Startup++
-              </Link>
             </div>
           </div>
         </div>

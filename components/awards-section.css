@@ -284,3 +284,195 @@
     transition: none;
   }
 }
+
+.mec-landing main > .home-awards--editorial {
+  --awards-ink: var(--mec-button-text);
+  --awards-rule: rgb(16 18 13 / 18%);
+  padding-block: clamp(48px, 6vw, 104px);
+  background: #fff;
+  color: var(--awards-ink);
+}
+
+.awards-editorial {
+  max-width: 1600px;
+  margin-inline: auto;
+  text-align: left;
+}
+
+.awards-editorial header > p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  color: var(--awards-ink);
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.awards-editorial header > p::before {
+  content: '';
+  width: 4px;
+  height: 1.45em;
+  background: var(--mec-accent);
+}
+
+.mec-landing .awards-editorial h2 {
+  margin: 0;
+  color: inherit;
+  font-size: clamp(38px, 5.3vw, 86px);
+  font-weight: 750;
+  line-height: 1.02;
+  letter-spacing: -.035em;
+}
+
+.awards-editorial h2 span {
+  display: table;
+  background: linear-gradient(transparent 74%, var(--mec-accent) 74% 95%, transparent 95%);
+}
+
+.awards-editorial__summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 660px;
+  margin: clamp(24px, 3.5vw, 52px) 0;
+}
+
+.awards-editorial__summary > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 6px;
+  padding-inline-end: 12px;
+}
+
+.awards-editorial__summary > div + div {
+  border-inline-start: 1px solid var(--awards-rule);
+  padding-inline-start: clamp(10px, 2vw, 28px);
+}
+
+.awards-editorial__summary dd {
+  margin: 0;
+  font-size: clamp(32px, 4vw, 58px);
+  font-weight: 750;
+  line-height: 1;
+}
+
+.awards-logo-carousel {
+  display: grid;
+  gap: 12px;
+  overflow: hidden;
+  padding-block: 16px;
+  border-block: 1px solid var(--awards-rule);
+}
+
+.awards-logo-carousel__row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+}
+
+.awards-logo-carousel__group {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 6px;
+}
+
+.awards-logo-carousel__group img {
+  width: min(16%, 100px);
+  height: clamp(29px, 4vw, 62px);
+  object-fit: contain;
+}
+
+@keyframes awards-logo-drift {
+  to { transform: translateX(-14%); }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .awards-logo-carousel__row {
+      animation: awards-logo-drift linear both;
+      animation-timeline: view();
+    }
+
+    .awards-logo-carousel__row + .awards-logo-carousel__row { animation-direction: reverse; }
+  }
+}
+
+.awards-editorial__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--awards-column-gap);
+  row-gap: 48px;
+  --awards-column-gap: clamp(40px, calc(20vw - 114px), 280px);
+  margin: clamp(32px, 4vw, 60px) 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.awards-editorial__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(14px, 2vw, 24px);
+}
+
+.awards-editorial__mark {
+  flex: 0 0 auto;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: clamp(90px, 9vw, 104px);
+  aspect-ratio: 1;
+}
+
+.awards-editorial__mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.awards-editorial__copy { flex: 1; min-width: 0; }
+
+.awards-editorial__list .awards-editorial__description {
+  margin-top: 5px;
+  color: #565954;
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  /* Match the outer rules to the visible edge of the artwork on the left. */
+  .awards-editorial__list li:nth-child(even) .awards-editorial__copy {
+    padding-inline-end: 8px;
+  }
+
+  .awards-editorial__list li:last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - var(--awards-column-gap)) / 2);
+  }
+}
+
+.mec-landing .awards-editorial__list h3 {
+  margin: 0 0 5px;
+  color: inherit;
+  font-size: clamp(19px, 1.8vw, 27px);
+  font-weight: 680;
+  line-height: 1.15;
+}
+
+.awards-editorial__list p { margin: 0; color: #4a4d48; }
+
+.awards-editorial__list .awards-editorial__label {
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--awards-rule);
+  color: var(--awards-ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+@media (max-width: 767px) {
+  .awards-editorial__list { grid-template-columns: minmax(0, 1fr); }
+}

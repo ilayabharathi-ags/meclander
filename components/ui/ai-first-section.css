@@ -9,8 +9,13 @@
 .ai-first-section[data-theme="startup"]>div>div:last-child>p{color:#57466e}
 
 .ai-home-redesign {
-  background: var(--mec-background);
-  color: var(--mec-text);
+  --ai-home-ink: #000;
+  --ai-home-accent: #416019;
+  color: var(--ai-home-ink);
+  color-scheme: light;
+}
+.mec-landing main.mec-home-page > section.ai-home-redesign {
+  background: #fff !important;
 }
 .ai-home-container.mec-container {
   width: 100%;
@@ -20,16 +25,19 @@
 .ai-home-redesign header {
   text-align: center;
 }
+.mec-home-page .ai-home-redesign .home-section-label {
+  color: var(--ai-home-ink);
+}
 .ai-home-redesign h2 {
   margin: 0;
+  color: var(--ai-home-ink);
 }
 .ai-home-redesign h2 span {
   display: block;
-  color: var(--mec-accent);
 }
 .ai-home-intro {
   margin: var(--space-medium) auto 0;
-  color: var(--mec-secondary-text);
+  color: var(--ai-home-ink);
   text-wrap: balance;
 }
 .ai-home-intro span {
@@ -74,15 +82,15 @@
   height: 28px;
   margin-block-end: var(--space-standard);
   margin-inline: auto;
-  color: var(--mec-accent);
+  color: var(--ai-home-accent);
 }
 .ai-home-features h3 {
   margin: 0 0 var(--space-compact);
-  color: var(--mec-text);
+  color: var(--ai-home-ink);
 }
 .ai-home-features p {
   margin: 0;
-  color: var(--mec-secondary-text);
+  color: var(--ai-home-ink);
   text-wrap: balance;
 }
 .ai-home-orbit {
@@ -107,10 +115,7 @@
   display: grid;
   width: 23cqw;
   place-items: center;
-  background:var(--mec-card);
-  color: var(--mec-accent);
-  border: 1px solid var(--mec-border);
-  box-shadow: 0 6px 20px #17201416;
+  color: var(--ai-home-ink);
 }
 .ai-home-orbit-ring {
   --orbit-radius: calc(19cqw + var(--ring-index) * 12cqw);

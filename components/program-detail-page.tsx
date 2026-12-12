@@ -7,7 +7,7 @@ import './program-detail-page.css';
 export default function ProgramDetailPage({ program }: { program: Program }) {
   return (
     <PageShell>
-      <div className="program-detail-page">
+      <div className="program-detail-page" data-program={program.slug}>
         <ProgramHero program={program} />
         <ProgramPageSections program={program} />
       </div>

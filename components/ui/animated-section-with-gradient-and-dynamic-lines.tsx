@@ -179,7 +179,7 @@ export default function AnimatedSection({
               </defs>
               <path
                 d="M0 1H107.5L182.528 97H1154L1229.03 1H1336"
-                stroke="#d9ff00"
+                stroke="var(--mec-accent, #d9ff00)"
                 strokeWidth="3.5"
                 mask={`url(#${uid}-gradient-mask-2)`}
               />
@@ -228,7 +228,7 @@ export default function AnimatedSection({
               </defs>
               <path
                 d="M0 97H107.5L182.528 1H1154L1229.03 97H1336"
-                stroke="#d9ff00"
+                stroke="var(--mec-accent, #d9ff00)"
                 strokeWidth="3.5"
                 mask={`url(#${uid}-gradient-mask-3)`}
               />
@@ -277,7 +277,7 @@ export default function AnimatedSection({
               </defs>
               <path
                 d="M1336 76H1156.43L1081.4 1H254.595L179.567 76H0"
-                stroke="#d9ff00"
+                stroke="var(--mec-accent, #d9ff00)"
                 strokeWidth="3.2"
                 mask={`url(#${uid}-gradient-mask-4)`}
               />
@@ -306,7 +306,7 @@ export default function AnimatedSection({
         >
           {headingLead}
           <br />
-          <span className="text-[#d9ff00]">
+          <span className="text-[var(--mec-accent)]">
             {headingHighlight}
           </span>
         </h2>
@@ -317,7 +317,7 @@ export default function AnimatedSection({
             color: '#0a0a0a',
             fontSize: 'clamp(1.0625rem, 1.3vw, 1.25rem)',
           }}
-          className="inline-flex items-center justify-center py-4.5 px-10 bg-white text-[#0a0a0a] rounded-lg font-bold tracking-tight transition-[transform,box-shadow,background-color] duration-200 ease-in-out hover:-translate-y-0.5 hover:bg-[#d9ff00] hover:shadow-lg focus-visible:outline-2 focus-visible:outline-[#d9ff00] focus-visible:outline-offset-4"
+          className="inline-flex items-center justify-center py-4.5 px-10 bg-white text-[#0a0a0a] rounded-lg font-bold tracking-tight transition-[transform,box-shadow,background-color] duration-200 ease-in-out hover:-translate-y-0.5 hover:bg-[var(--mec-accent)] hover:shadow-lg focus-visible:outline-2 focus-visible:outline-[var(--mec-accent)] focus-visible:outline-offset-4"
         >
           {ctaLabel}
         </Link>

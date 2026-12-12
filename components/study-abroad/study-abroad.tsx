@@ -122,7 +122,7 @@ export default function StudyAbroad() {
   </section>
   <section className="study-wrap study-section" id="build-your-profile">
    <div className="study-profile">
-    <header className="study-profile-heading"><div><span className="study-eyebrow">MORE THAN YOUR GRADES</span><h2>Build a profile<br /><em>that’s yours.</em></h2></div><div><p>Real experience. Things you’ve built. People you’ve helped. Make your time at MEC a story worth sharing.</p><Link className="study-text-link" href="/startup">Explore learning at MEC <ArrowUpRight data-icon-size="default"/></Link></div></header>
+    <header className="study-profile-heading"><div><span className="study-eyebrow">MORE THAN YOUR GRADES</span><h2>Build a profile<br /><em>that’s yours.</em></h2></div><div><p>Real experience. Things you’ve built. People you’ve helped. Make your time at MEC a story worth sharing.</p><Link className="study-text-link" href="/home">Explore learning at MEC <ArrowUpRight data-icon-size="default"/></Link></div></header>
     <div className="study-profile-grid">{[
      { icon: BriefcaseBusiness, title: 'Internships', tag: 'EXPERIENCE', text: 'Work with real teams. Turn industry experience into lessons you can share.' },
      { icon: GitBranch, title: 'Git & open source', tag: 'CONTRIBUTE', text: 'Make meaningful commits. Document your progress and contribute to shared code.' },

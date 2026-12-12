@@ -1,4 +1,5 @@
 section[data-home-theme]{color:#172014}
+section[data-home-theme] > div { display: flow-root; }
 section[data-home-theme] h2{color:#172014}
 .stats-home-highlight{position:relative;display:inline-block;isolation:isolate}
 .stats-home-highlight:after{content:"";position:absolute;z-index:-1;left:-.02em;right:-.02em;bottom:.04em;height:.32em;border-radius:2px;background:var(--lime);transform:rotate(-2deg)}
@@ -15,3 +16,75 @@ section[data-home-theme] .opacity-30{opacity:.12}
 .stats-home-video-bleed>div{padding-left:var(--mec-page-gutter);scroll-padding-inline:var(--mec-page-gutter)}
 
 .stats-infinite-track{gap:10px;scroll-behavior:auto;overflow-anchor:none;scroll-snap-type:none}
+
+.stats-mec-banner {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 3vw, 52px);
+  min-height: clamp(230px, 32vw, 500px);
+  margin-block: 48px;
+  margin-inline: calc(-1 * var(--mec-page-gutter));
+  overflow: hidden;
+  padding: clamp(24px, 6vw, 92px) var(--mec-page-gutter);
+  background: radial-gradient(ellipse at top right, #8158ec, transparent 68%), linear-gradient(115deg, #3f20a7, #552cbf);
+  color: #fff;
+}
+
+@media (min-width: 768px) {
+  .stats-mec-banner { margin-block: 96px; }
+}
+
+.stats-mec-banner::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: auto -8% -26% -10%;
+  height: 48%;
+  border-radius: 48% 55% 0 0;
+  background: rgb(180 149 255 / 25%);
+  transform: rotate(3deg);
+}
+
+.stats-mec-banner__watermark {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  right: 0;
+  width: auto;
+  height: 110%;
+  max-width: none;
+  transform: translate(50%, -50%);
+  filter: brightness(0) saturate(100%) invert(80%) sepia(35%) saturate(880%) hue-rotate(203deg);
+  opacity: .33;
+  pointer-events: none;
+}
+
+.stats-mec-banner__crest {
+  width: clamp(44px, 7vw, 108px);
+  height: auto;
+  flex: none;
+  filter: brightness(0) invert(1);
+}
+
+.stats-mec-banner__text {
+  min-width: 0;
+  padding-inline-start: clamp(14px, 3vw, 44px);
+  border-inline-start: 1px solid rgb(255 255 255 / 75%);
+}
+
+.mec-landing .stats-mec-banner__text :is(p, h2) {
+  margin: 0;
+  color: #fff;
+  line-height: 1.12;
+  letter-spacing: -.035em;
+}
+
+.mec-landing .stats-mec-banner__text p { font-size: clamp(18px, 3vw, 53px); }
+.mec-landing .stats-mec-banner__text h2 {
+  margin-top: 6px;
+  font-size: clamp(23px, 3.55vw, 64px);
+  font-weight: 750;
+}

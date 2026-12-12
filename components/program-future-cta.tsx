@@ -21,8 +21,14 @@ const programShortCodes: Record<string, string> = {
   'be-computer-science-engineering-cyber-security': 'Cyber Security',
 };
 
+const WAVE_CREST_PATH =
+  'M 0 2 C 130 2 230 28 360 28 C 490 28 590 2 720 2 C 850 2 950 28 1080 28 C 1210 28 1310 2 1440 2 C 1570 2 1670 28 1800 28 C 1930 28 2030 2 2160 2 C 2290 2 2390 28 2520 28 C 2650 28 2750 2 2880 2 L 2880 34 L 0 34 Z';
+
+const WAVE_TROUGH_PATH =
+  'M 0 28 C 130 28 230 2 360 2 C 490 2 590 28 720 28 C 850 28 950 2 1080 2 C 1210 2 1310 28 1440 28 C 1570 28 1670 2 1800 2 C 1930 2 2030 28 2160 28 C 2290 28 2390 2 2520 2 C 2650 2 2750 28 2880 28 L 2880 34 L 0 34 Z';
+
 /**
- * Full-viewport tideline CTA section featuring a rising neon-lime wave,
+ * Full-viewport tideline CTA section featuring a rising accent wave,
  * waterline floating CTAs, and an interactive field of floating technology icons.
  */
 export default function ProgramFutureCta({
@@ -40,18 +46,25 @@ export default function ProgramFutureCta({
 }) {
   const sectionRef = useRef<HTMLElement>(null);
   const [seen, setSeen] = useState(false);
+  const [inView, setInView] = useState(false);
 
   useEffect(() => {
     const section = sectionRef.current;
-    if (!section || typeof IntersectionObserver === 'undefined') return;
+    if (!section || typeof IntersectionObserver === 'undefined') {
+      setSeen(true);
+      setInView(true);
+      return;
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting) return;
-        setSeen(true);
-        observer.disconnect();
+        if (!entry) return;
+        setInView(entry.isIntersecting);
+        if (entry.isIntersecting) {
+          setSeen(true);
+        }
       },
-      { threshold: 0.12 },
+      { threshold: 0.04, rootMargin: '120px 0px' },
     );
 
     observer.observe(section);
@@ -67,6 +80,7 @@ export default function ProgramFutureCta({
       className="program-future-cta"
       data-variant={variant}
       data-seen={seen}
+      data-inview={inView}
       aria-labelledby={headingId}
     >
       <div className="program-future-cta__top">
@@ -82,7 +96,26 @@ export default function ProgramFutureCta({
       </div>
 
       <div className="program-future-cta__bottom">
-        <div className="program-future-cta__water program-future-cta__water-back" aria-hidden="true" />
+        <div className="program-future-cta__ocean" aria-hidden="true">
+          <div className="program-future-cta__tide program-future-cta__tide--back">
+            <div className="program-future-cta__wave-track program-future-cta__wave-track--back">
+              <svg viewBox="0 0 2880 32" preserveAspectRatio="none">
+                <path d={WAVE_TROUGH_PATH} />
+              </svg>
+            </div>
+            <div className="program-future-cta__wave-fill" />
+          </div>
+
+          <div className="program-future-cta__tide program-future-cta__tide--front">
+            <div className="program-future-cta__wave-track program-future-cta__wave-track--front">
+              <svg viewBox="0 0 2880 32" preserveAspectRatio="none">
+                <path d={WAVE_CREST_PATH} />
+              </svg>
+            </div>
+            <div className="program-future-cta__wave-fill" />
+          </div>
+        </div>
+
         <div className="program-future-cta__water">
           <FloatingIconsHero
             embedded

@@ -9,9 +9,9 @@ const sessions = [
   { title: "Making your work stand out", description: "Tell the story behind your projects and build a portfolio that shows how you think.", category: "Portfolio & career readiness", highlight: "stand out", image: "3b/3b6a929c98b85177bcc2eb4606a71b7487011128756dbf0adda24e803ca70ed7.jpg" },
 ];
 
-export default function AboutMentorSessions() {
+export default function AboutMentorSessions({ flushBottom = false }: { flushBottom?: boolean }) {
   return (
-    <section id="mentor-sessions" aria-labelledby="mentor-sessions-heading" className="relative isolate overflow-hidden bg-card px-[var(--mec-page-gutter)] py-20 text-foreground md:py-28">
+    <section id="mentor-sessions" aria-labelledby="mentor-sessions-heading" data-flush-bottom={flushBottom || undefined} className={`relative isolate overflow-hidden bg-card px-[var(--mec-page-gutter)] text-foreground ${flushBottom ? "pt-20 md:pt-28" : "py-20 md:py-28"}`}>
       <header className="mx-auto mb-12 max-w-4xl text-center md:mb-16">
         <p className="home-section-label">Technology verticals</p><h2 id="mentor-sessions-heading" className="mentor-home-heading">Technology Vertical<br /><em className="mentor-home-highlight">learning.</em></h2>
         <p className="mx-auto mt-5 max-w-2xl text-muted-foreground">A fresh perspective on what you build. Explore ideas, get feedback and connect classroom learning with practical challenges.</p>

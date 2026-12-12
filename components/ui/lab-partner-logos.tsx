@@ -1,0 +1,36 @@
+import Image from 'next/image';
+import { sitePath } from '@/lib/site-path';
+import { SiInfosys, SiTcs, SiZoho } from '@/components/ui/tech-icons';
+
+const partners = [
+  { name: 'Siemens', file: 'siemens.webp', width: 136, height: 22 },
+  { name: 'Zoho', Icon: SiZoho },
+  { name: 'PayPal', file: 'paypal.webp', width: 118, height: 32 },
+  { name: 'TCS Research', Icon: SiTcs },
+  { name: 'Infosys', Icon: SiInfosys },
+  { name: 'Oracle', file: 'oracle.webp', width: 136, height: 18 },
+  { name: 'Intel', file: 'intel.webp', width: 72, height: 47 },
+  { name: 'Cisco', file: 'cisco.webp', width: 80, height: 42 },
+] as const;
+
+export default function LabPartnerLogos() {
+  return (
+    <ul className="mec-lb-partner-list" aria-label="Featured partner companies">
+      {partners.map((partner) => (
+        <li key={partner.name}>
+          {'Icon' in partner ? (
+            <partner.Icon role="img" aria-label={partner.name} />
+          ) : (
+            <Image
+              src={sitePath(`/company-logos/${partner.file}`)}
+              alt={partner.name}
+              width={partner.width}
+              height={partner.height}
+              unoptimized
+            />
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}

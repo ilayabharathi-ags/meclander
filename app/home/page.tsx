@@ -1,4 +1,3 @@
-import AwardsSection from "@/components/awards-section";
 import FirstHomeHero from '@/components/first-home-hero';
 import './hero.css';
 import './section-headings.css';
@@ -14,6 +13,7 @@ import MecStackingJourney from '@/components/ui/mec-stacking-journey';
 import FAQSection from '@/components/ui/faq1';
 import Testimonial from '@/components/ui/testimonial';
 import ProgramStack from '@/components/ui/program-stack';
+import LabToProduction from '@/components/ui/lab-to-production';
 import AiFirstSection from '@/components/ui/ai-first-section';
 import { TidelineCta } from "@/components/ui/tideline-cta";
 import { sitePath } from "@/lib/site-path";
@@ -58,7 +58,6 @@ export default function Home() {
   return (
     <main className="mec-home-page bg-background">
       <FirstHomeHero />
-      <AwardsSection variant="home" />
       <CareerNextStepCta
         headingId="experience-next-step"
         className="mec-experience-transition"
@@ -104,7 +103,9 @@ export default function Home() {
       </EngineeringExperienceMotion>
       <MecStackingJourney />
       <ProgramStack />
+      <LabToProduction />
       <TidelineCta
+        theme="paper"
         eyebrow="Your next step"
         headline={<>Your next chapter.<br /><span data-tideline-stop>Starts here.</span></>}
         sub="Find the right program for you. Talk to our admissions team about your next step at MEC."
@@ -119,7 +120,7 @@ export default function Home() {
       <AiFirstSection theme="home" />
       <BlocksSection />
       <AboutLearningComparison />
-      <AboutMentorSessions />
+      <AboutMentorSessions flushBottom />
       <StatsBento label="Culturals & Fun" startupProfiles homeTheme />
       <Testimonial />
       <AdmissionsCta />

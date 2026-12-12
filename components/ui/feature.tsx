@@ -6,6 +6,7 @@ import { useRef, useState } from "react";
 import { Check } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { campusVideos } from "@/lib/campus-videos";
+import { placementOffers } from "@/lib/placement-offers";
 import { placementLogos } from "@/lib/placement-logos";
 const benefits = [
   { title: "Learn through projects", description: "Turn classroom concepts into working prototypes and practical solutions." },
@@ -51,14 +52,14 @@ function Feature({ showAverageOffer = true, logoPanel }: { showAverageOffer?: bo
           </ul>
           {showAverageOffer ? (
             <p className="mt-3 flex w-full flex-wrap items-baseline justify-center gap-x-2 rounded-2xl bg-card px-4 py-6 text-center text-muted-foreground">
-              Average <strong className="text-foreground">₹8 LPA*</strong> offer
+              Average <strong className="text-foreground">{placementOffers.average}</strong> offer
             </p>
           ) : (
             <dl aria-label="Placement statistics" className="mt-2 grid grid-cols-2 gap-2 sm:gap-3">
               {[
                 { label: "Companies hiring", value: "100+" },
-                { label: "Average offer", value: "₹8 LPA*" },
-                { label: "Highest offer", value: "₹24 LPA" },
+                { label: "Average offer", value: placementOffers.average },
+                { label: "Highest offer", value: placementOffers.highest },
                 { label: "Placement rate", value: "92%" },
               ].map(({ label, value }) => (
                 <div key={label} className="flex min-w-0 flex-col-reverse justify-end gap-2 rounded-2xl border border-border bg-card px-3 py-4 sm:px-4">

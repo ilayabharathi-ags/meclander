@@ -10,6 +10,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 import { campusVideos } from "@/lib/campus-videos";
+import { sitePath } from "@/lib/site-path";
 
 import { sampleStartups } from "@/lib/sample-startups";
 
@@ -131,21 +132,32 @@ export const StatsBento = ({ label = "Internship Outcome", threeColumns = false,
   };
 
   return (
-    <section data-home-theme={homeTheme || undefined} className={threeColumns
+    <section data-home-theme={homeTheme || undefined} className={homeTheme
+      ? "bg-card px-[var(--mec-page-gutter)] pb-24 text-foreground"
+      : threeColumns
       ? "grid min-h-screen w-full grid-cols-[15%_70%_15%] items-center overflow-hidden bg-card py-24 text-foreground"
       : "flex min-h-screen flex-col justify-center bg-card px-[var(--mec-page-gutter)] py-24 text-foreground"}>
       <div className={threeColumns ? "col-start-2 min-w-0" : "w-full"}>
-      <div className="mb-10 flex w-full flex-col items-center text-center md:mb-14">
+      {homeTheme ? (
+        <header className="stats-mec-banner">
+          <Image src={sitePath('/mec-shield.png')} alt="" width={73} height={100} unoptimized className="stats-mec-banner__watermark" />
+          <Image src={sitePath('/mec-shield.png')} alt="" width={73} height={100} unoptimized className="stats-mec-banner__crest" />
+          <div className="stats-mec-banner__text">
+            <p>Not your typical engineering college</p>
+            <h2>Madras Engineering College</h2>
+          </div>
+        </header>
+      ) : <div className="mb-10 flex w-full flex-col items-center text-center md:mb-14">
         <p className="mb-3 uppercase text-muted-foreground">
           {label}
         </p>
         <h2 className="max-w-5xl text-foreground">
-          More than a degree.<br /><span className={homeTheme ? "stats-home-highlight" : undefined}>A launchpad</span>
+          More than a degree.<br />A launchpad
         </h2>
         <p className="mt-5 max-w-3xl text-muted-foreground">
           Learn through industry-led programs, ambitious projects and a campus experience designed to turn potential into real-world impact.
         </p>
-      </div>
+      </div>}
 
       {threeColumns ? (
         <OutcomeVideoCarousel videos={campusVideos} />

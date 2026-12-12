@@ -7,7 +7,6 @@ import ProgramImmersionSection from '@/components/program-immersion-section';
 import VanishRun from '@/components/ui/hero-ascii-tunnel';
 import ProgramOutcomeVideo from '@/components/program-outcome-video';
 import Testimonial from '@/components/ui/testimonial';
-import StudentStartupShowcase from '@/components/student-startup-showcase';
 import CareerNextStepCta from '@/components/ui/career-next-step-cta';
 import HomeFaqSection from '@/components/ui/faq1';
 import type { Program } from '@/lib/programs';
@@ -44,7 +43,7 @@ export default function ProgramPageSections({ program }: { program: Program }) {
         className="m-0 font-sans font-bold text-white text-balance"
       >
         Build at the speed of{' '}
-        <span className="text-[#d9ff00]">thought</span>
+        <span className="text-[var(--mec-accent)]">thought</span>
       </h2>
       <p
         style={{
@@ -61,14 +60,13 @@ export default function ProgramPageSections({ program }: { program: Program }) {
           color: '#0a0a0a',
           fontSize: 'clamp(1rem, 1.25vw, 1.1875rem)',
         }}
-        className="mt-2 inline-flex items-center justify-center rounded-lg bg-[#d9ff00] px-10 py-4 font-sans font-bold tracking-tight transition-[transform,background-color] duration-150 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-2 focus-visible:outline-[#d9ff00] focus-visible:outline-offset-4"
+        className="mt-2 inline-flex items-center justify-center rounded-lg bg-[var(--mec-accent)] px-10 py-4 font-sans font-bold tracking-tight transition-[transform,background-color] duration-150 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-2 focus-visible:outline-[var(--mec-accent)] focus-visible:outline-offset-4"
       >
         Get started
       </Link>
     </VanishRun>
     <ProgramOutcomeVideo program={program} />
     <Testimonial />
-    <StudentStartupShowcase />
     <CareerNextStepCta programsHref={sitePath('/programs')} admissionsHref={sitePath(contactHref)} />
     <HomeFaqSection programFaqs={isGeneralCse ? undefined : programFaqs} />
   </>;

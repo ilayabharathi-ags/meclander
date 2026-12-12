@@ -28,8 +28,8 @@ export default function ProgramMidCta() {
         headingId="mec-mid-cta-title"
         description="Explore entrepreneurship at MEC. Start with a problem worth solving, build a prototype, and use feedback from real users to decide what to build next."
         primaryCta={{
-          label: 'EXPLORE STARTUPS',
-          href: sitePath('/startup'),
+          label: 'EXPLORE PROGRAMS',
+          href: sitePath('/programs'),
         }}
         secondaryCta={{
           label: 'TALK ABOUT YOUR IDEA',

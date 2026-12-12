@@ -258,7 +258,7 @@ html { scrollbar-color: var(--mec-muted-text) var(--mec-background); }
 .mec-landing main {
   background-color: var(--mec-background);
 }
-.mec-landing main > section:not(.first-hero, .tlc),
+.mec-landing main > section:not(.first-hero, .tlc, .mec-lab-production, .home-awards--editorial, .ai-home-redesign),
 .mec-landing main .program-detail-page > section:not(.cse-program-hero, .mec-immersion-art) {
   background-color: var(--mec-background);
 }
@@ -302,7 +302,7 @@ html { scrollbar-color: var(--mec-muted-text) var(--mec-background); }
 
 /* Content surfaces share the page background. Media and interactive controls retain their own styling. */
 .mec-landing main :is(
-  section:not(.career-next-step-section, .home-faq-section, .contact-channels), [data-slot="card"], .tile, .step, .apply-card, .enquiry-panel,
+  section:not(.career-next-step-section, .home-faq-section, .contact-channels, .mec-lab-production, .home-awards--editorial), [data-slot="card"], .tile, .step, .apply-card, .enquiry-panel,
   .lime-panel, .page-cta, .cl-club-tile, .cl-festival-card,
   .cl-testimonial-quote, .cl-testimonial-video, .cl-visit-main,
   .mec-admissions-cta-panel, .mec-funding-panel, .mec-ai-story-panel,

@@ -34,8 +34,8 @@ const pathways = [
     meta: "Student Founders · Product Sprints",
     description:
       "Explore how student founders validate prototypes, pitch to industry panels, and ship early products from campus.",
-    action: "Explore Startup++",
-    href: "/startup",
+    action: "Ask about Startup++",
+    href: "/contact-us?interest=Startup+and+entrepreneurship",
     icon: Rocket,
   },
 ];

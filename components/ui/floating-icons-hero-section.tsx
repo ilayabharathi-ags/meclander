@@ -29,7 +29,11 @@ export interface FloatingIconsHeroProps {
 
 type TileTarget = {
   el: HTMLDivElement;
+  getOffset: () => { x: number; y: number };
   setOffset: (nx: number, ny: number) => void;
+  cx: number;
+  cy: number;
+  visible: boolean;
 };
 
 const FloatingIconTile = ({
@@ -52,8 +56,8 @@ const FloatingIconTile = ({
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  const springX = useSpring(x, { stiffness: 300, damping: 20 });
-  const springY = useSpring(y, { stiffness: 300, damping: 20 });
+  const springX = useSpring(x, { stiffness: 180, damping: 24, mass: 0.8 });
+  const springY = useSpring(y, { stiffness: 180, damping: 24, mass: 0.8 });
 
   React.useEffect(() => {
     const el = ref.current;
@@ -61,10 +65,14 @@ const FloatingIconTile = ({
 
     const target: TileTarget = {
       el,
+      getOffset: () => ({ x: x.get(), y: y.get() }),
       setOffset: (nx: number, ny: number) => {
         x.set(nx);
         y.set(ny);
       },
+      cx: 0,
+      cy: 0,
+      visible: false,
     };
     const registry = tilesRef.current;
     registry.add(target);
@@ -74,6 +82,7 @@ const FloatingIconTile = ({
   }, [tilesRef, x, y, reducedMotion]);
 
   const duration = 5 + (index % 5) * 0.9;
+  const delay = -((index * 1.13) % duration);
 
   return (
     <motion.div
@@ -100,15 +109,20 @@ const FloatingIconTile = ({
             'w-12 h-12 sm:w-14 sm:h-14 lg:w-[68px] lg:h-[68px] p-2.5 sm:p-3 rounded-2xl lg:rounded-3xl bg-white shadow-[0_14px_34px_-8px_rgba(6,19,55,0.28)] border border-black/10',
           bare &&
             sizeMode === 'default' &&
-            'w-11 h-11 sm:w-12 sm:h-12 lg:w-[54px] lg:h-[54px] p-0 bg-transparent border-0 shadow-none drop-shadow-[0_10px_18px_rgba(6,19,55,0.16)]',
+            'w-11 h-11 sm:w-12 sm:h-12 lg:w-[54px] lg:h-[54px] p-0 bg-transparent border-0 shadow-none',
           bare &&
             sizeMode === 'grid' &&
-            'w-9 h-9 md:w-9 md:h-9 lg:w-10 lg:h-10 xl:w-11 xl:h-11 p-0 bg-transparent border-0 shadow-none drop-shadow-[0_6px_14px_rgba(6,19,55,0.12)]',
+            'w-9 h-9 md:w-9 md:h-9 lg:w-10 lg:h-10 xl:w-11 xl:h-11 p-0 bg-transparent border-0 shadow-none',
           bare &&
             sizeMode === 'mobile' &&
-            'w-9 h-9 p-0 bg-transparent border-0 shadow-none drop-shadow-[0_6px_12px_rgba(6,19,55,0.14)]',
+            'w-9 h-9 p-0 bg-transparent border-0 shadow-none',
         )}
-        style={{ '--mec-float-dur': `${duration}s` } as React.CSSProperties}
+        style={
+          {
+            '--mec-float-dur': `${duration}s`,
+            '--mec-float-delay': `${delay.toFixed(2)}s`,
+          } as React.CSSProperties
+        }
       >
         <iconData.icon
           className={cn(
@@ -181,6 +195,21 @@ const FloatingIconsHero = React.forwardRef<
       let active = false;
       let hasOffset = false;
 
+      const measureRestPositions = () => {
+        const nodeRect = node.getBoundingClientRect();
+        for (const target of tilesRef.current) {
+          const rect = target.el.getBoundingClientRect();
+          if (rect.width === 0 || rect.height === 0) {
+            target.visible = false;
+            continue;
+          }
+          const cur = target.getOffset();
+          target.visible = true;
+          target.cx = rect.left - cur.x - nodeRect.left + rect.width / 2;
+          target.cy = rect.top - cur.y - nodeRect.top + rect.height / 2;
+        }
+      };
+
       const resetOffsets = () => {
         if (rafRef.current) {
           cancelAnimationFrame(rafRef.current);
@@ -211,39 +240,45 @@ const FloatingIconsHero = React.forwardRef<
             return;
           }
 
-          const measured: Array<{ target: TileTarget; dx: number; dy: number; dist: number }> = [];
-          for (const target of tilesRef.current) {
-            const rect = target.el.getBoundingClientRect();
-            if (rect.width === 0 || rect.height === 0) continue;
-            const dx = px - (rect.left + rect.width / 2);
-            const dy = py - (rect.top + rect.height / 2);
-            measured.push({ target, dx, dy, dist: Math.hypot(dx, dy) });
-          }
-
           let anyMoved = false;
-          for (const item of measured) {
-            if (item.dist < 150 && item.dist > 0) {
-              const angle = Math.atan2(item.dy, item.dx);
-              const force = (1 - item.dist / 150) * 50;
-              item.target.setOffset(-Math.cos(angle) * force, -Math.sin(angle) * force);
+          for (const target of tilesRef.current) {
+            if (!target.visible) continue;
+            const dx = px - (heroRect.left + target.cx);
+            const dy = py - (heroRect.top + target.cy);
+            const dist = Math.hypot(dx, dy);
+            if (dist < 150 && dist > 0) {
+              const angle = Math.atan2(dy, dx);
+              const force = (1 - dist / 150) * 44;
+              target.setOffset(-Math.cos(angle) * force, -Math.sin(angle) * force);
               anyMoved = true;
             } else {
-              item.target.setOffset(0, 0);
+              target.setOffset(0, 0);
             }
           }
           hasOffset = anyMoved;
         });
       };
 
+      const resizeObserver =
+        typeof ResizeObserver === 'undefined'
+          ? null
+          : new ResizeObserver(() => {
+              measureRestPositions();
+            });
+      resizeObserver?.observe(node);
+
       const setListening = (listen: boolean) => {
         if (listen === active) return;
         active = listen;
         if (listen && !reducedMotion) {
+          measureRestPositions();
           window.addEventListener('mousemove', onWindowMouseMove, { passive: true });
           window.addEventListener('blur', resetOffsets);
+          document.addEventListener('mouseleave', resetOffsets);
         } else {
           window.removeEventListener('mousemove', onWindowMouseMove);
           window.removeEventListener('blur', resetOffsets);
+          document.removeEventListener('mouseleave', resetOffsets);
           resetOffsets();
         }
       };
@@ -261,6 +296,7 @@ const FloatingIconsHero = React.forwardRef<
 
       return () => {
         io.disconnect();
+        resizeObserver?.disconnect();
         setListening(false);
       };
     }, [reducedMotion]);

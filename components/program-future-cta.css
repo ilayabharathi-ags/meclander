@@ -1,19 +1,5 @@
-@property --pf-phase {
-  syntax: '<angle>';
-  inherits: false;
-  initial-value: 0deg;
-}
-
-@property --pf-line {
-  syntax: '<length-percentage>';
-  inherits: true;
-  initial-value: 98%;
-}
-
 .program-future-cta,
 .mec-landing main .program-detail-page > .program-future-cta {
-  --pf-target: 16px;
-  --pf-line: 98%;
   --pf-gutter: var(--mec-page-gutter);
   position: relative;
   isolation: isolate;
@@ -46,48 +32,22 @@
   }
 }
 
-.program-future-cta[data-seen="true"] {
-  --pf-line: var(--pf-target);
-}
-
-@keyframes pf-fill {
-  from { --pf-line: 98%; }
-  to { --pf-line: var(--pf-target); }
-}
-
-@keyframes pf-swell {
-  to { --pf-phase: 360deg; }
-}
-
-@keyframes pf-float {
-  0%, 100% {
-    translate: 0 3px;
-    rotate: -0.7deg;
+/* Pure GPU-composited wave translation (zero clip-path / @property recalculation). */
+@keyframes pf-wave-left {
+  from {
+    transform: translate3d(0, 0, 0);
   }
-  50% {
-    translate: 0 -8px;
-    rotate: 0.7deg;
+  to {
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .program-future-cta[data-seen="true"] {
-    animation: pf-fill 2.2s cubic-bezier(0.3, 0.05, 0.25, 1) both;
+@keyframes pf-wave-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
   }
-
-  .program-future-cta[data-seen="true"] .program-future-cta__water:not(.program-future-cta__water-back) {
-    animation: pf-swell 4.2s linear infinite;
-  }
-
-  .program-future-cta[data-seen="true"] .program-future-cta__water-back {
-    animation: pf-swell 5.4s linear infinite reverse;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .program-future-cta,
-  .program-future-cta[data-seen="true"] {
-    --pf-line: var(--pf-target);
+  to {
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -112,10 +72,112 @@
   justify-content: stretch;
   min-height: clamp(580px, 88svh, 950px);
   isolation: isolate;
-  overflow: visible;
+  overflow: hidden;
   background-color: #000000;
   padding-block: 0;
   padding-inline: 0;
+}
+
+.program-future-cta__ocean {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.program-future-cta__tide {
+  position: absolute;
+  inset: 16px 0 0;
+  display: flex;
+  flex-direction: column;
+  transform: translate3d(0, 100%, 0);
+  will-change: transform;
+  contain: layout paint style;
+}
+
+.program-future-cta__tide--back {
+  inset-block-start: 6px;
+  z-index: 0;
+  color: color-mix(in srgb, var(--mec-accent) 40%, #101010);
+  transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.program-future-cta__tide--front {
+  inset-block-start: 16px;
+  z-index: 1;
+  color: var(--mec-accent);
+  transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.06s;
+}
+
+.program-future-cta[data-seen="true"] .program-future-cta__tide {
+  transform: translate3d(0, 0, 0);
+}
+
+.program-future-cta__wave-track {
+  flex: 0 0 auto;
+  width: 200%;
+  height: 28px;
+  will-change: transform;
+}
+
+.program-future-cta__wave-track svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+.program-future-cta__wave-fill {
+  flex: 1 1 auto;
+  margin-top: -1px;
+  background-color: currentColor;
+}
+
+.program-future-cta[data-seen="true"] .program-future-cta__wave-track--front {
+  animation: pf-wave-left 6.2s linear infinite;
+}
+
+.program-future-cta[data-seen="true"] .program-future-cta__wave-track--back {
+  animation: pf-wave-right 8.4s linear infinite;
+}
+
+.program-future-cta[data-inview="false"] .program-future-cta__wave-track {
+  animation-play-state: paused;
+}
+
+.program-future-cta__water {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.32s,
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.28s;
+}
+
+.program-future-cta[data-seen="true"] .program-future-cta__water {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .program-future-cta__tide,
+  .program-future-cta__water {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+    transition: none;
+    will-change: auto;
+  }
+
+  .program-future-cta[data-seen="true"] .program-future-cta__wave-track--front,
+  .program-future-cta[data-seen="true"] .program-future-cta__wave-track--back {
+    animation: none;
+    will-change: auto;
+  }
 }
 
 .program-future-cta__icons-hero {
@@ -131,7 +193,7 @@
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #212b15;
+  color: #202020;
 }
 
 .program-future-cta__icons-hero .floating-icons-hero__title {
@@ -140,7 +202,7 @@
   font-weight: 800;
   line-height: 1.03;
   letter-spacing: -0.035em;
-  color: #11170d;
+  color: #111;
 }
 
 .program-future-cta__icons-hero .floating-icons-hero__subtitle {
@@ -149,7 +211,7 @@
   font-size: clamp(17px, 1.45vw, 22px);
   font-weight: 500;
   line-height: 1.5;
-  color: #212b15;
+  color: #202020;
 }
 
 .program-future-cta__icons-hero .floating-icons-hero__cta {
@@ -161,98 +223,25 @@
   padding: clamp(14px, 1.15vw, 18px) clamp(32px, 2.5vw, 44px);
   border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  background-color: #0b1008;
+  background-color: #111;
   color: #ffffff;
   font-size: clamp(16px, 1.15vw, 19px);
   font-weight: 600;
   line-height: 1.2;
   text-decoration: none;
   box-shadow: 0 12px 26px -6px rgba(6, 19, 55, 0.36);
-  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  transition: background-color 0.15s ease, transform 0.15s ease;
 }
 
 .program-future-cta__icons-hero .floating-icons-hero__cta:hover {
-  background-color: #182112;
+  background-color: #292929;
   color: #ffffff;
   transform: translateY(-1px);
-  box-shadow: 0 16px 30px -6px rgba(6, 19, 55, 0.44);
 }
 
 .program-future-cta__icons-hero .floating-icons-hero__cta:focus-visible {
-  outline: 2px solid #061337;
+  outline: 2px solid #171717;
   outline-offset: 4px;
-}
-
-.program-future-cta__water {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  background-color: #d9ff00;
-  clip-path: polygon(
-    0% calc(var(--pf-line) + 14px * sin(0deg + var(--pf-phase))),
-    2% calc(var(--pf-line) + 14px * sin(14.4deg + var(--pf-phase))),
-    4% calc(var(--pf-line) + 14px * sin(28.8deg + var(--pf-phase))),
-    6% calc(var(--pf-line) + 14px * sin(43.2deg + var(--pf-phase))),
-    8% calc(var(--pf-line) + 14px * sin(57.6deg + var(--pf-phase))),
-    10% calc(var(--pf-line) + 14px * sin(72deg + var(--pf-phase))),
-    12% calc(var(--pf-line) + 14px * sin(86.4deg + var(--pf-phase))),
-    14% calc(var(--pf-line) + 14px * sin(100.8deg + var(--pf-phase))),
-    16% calc(var(--pf-line) + 14px * sin(115.2deg + var(--pf-phase))),
-    18% calc(var(--pf-line) + 14px * sin(129.6deg + var(--pf-phase))),
-    20% calc(var(--pf-line) + 14px * sin(144deg + var(--pf-phase))),
-    22% calc(var(--pf-line) + 14px * sin(158.4deg + var(--pf-phase))),
-    24% calc(var(--pf-line) + 14px * sin(172.8deg + var(--pf-phase))),
-    26% calc(var(--pf-line) + 14px * sin(187.2deg + var(--pf-phase))),
-    28% calc(var(--pf-line) + 14px * sin(201.6deg + var(--pf-phase))),
-    30% calc(var(--pf-line) + 14px * sin(216deg + var(--pf-phase))),
-    32% calc(var(--pf-line) + 14px * sin(230.4deg + var(--pf-phase))),
-    34% calc(var(--pf-line) + 14px * sin(244.8deg + var(--pf-phase))),
-    36% calc(var(--pf-line) + 14px * sin(259.2deg + var(--pf-phase))),
-    38% calc(var(--pf-line) + 14px * sin(273.6deg + var(--pf-phase))),
-    40% calc(var(--pf-line) + 14px * sin(288deg + var(--pf-phase))),
-    42% calc(var(--pf-line) + 14px * sin(302.4deg + var(--pf-phase))),
-    44% calc(var(--pf-line) + 14px * sin(316.8deg + var(--pf-phase))),
-    46% calc(var(--pf-line) + 14px * sin(331.2deg + var(--pf-phase))),
-    48% calc(var(--pf-line) + 14px * sin(345.6deg + var(--pf-phase))),
-    50% calc(var(--pf-line) + 14px * sin(360deg + var(--pf-phase))),
-    52% calc(var(--pf-line) + 14px * sin(374.4deg + var(--pf-phase))),
-    54% calc(var(--pf-line) + 14px * sin(388.8deg + var(--pf-phase))),
-    56% calc(var(--pf-line) + 14px * sin(403.2deg + var(--pf-phase))),
-    58% calc(var(--pf-line) + 14px * sin(417.6deg + var(--pf-phase))),
-    60% calc(var(--pf-line) + 14px * sin(432deg + var(--pf-phase))),
-    62% calc(var(--pf-line) + 14px * sin(446.4deg + var(--pf-phase))),
-    64% calc(var(--pf-line) + 14px * sin(460.8deg + var(--pf-phase))),
-    66% calc(var(--pf-line) + 14px * sin(475.2deg + var(--pf-phase))),
-    68% calc(var(--pf-line) + 14px * sin(489.6deg + var(--pf-phase))),
-    70% calc(var(--pf-line) + 14px * sin(504deg + var(--pf-phase))),
-    72% calc(var(--pf-line) + 14px * sin(518.4deg + var(--pf-phase))),
-    74% calc(var(--pf-line) + 14px * sin(532.8deg + var(--pf-phase))),
-    76% calc(var(--pf-line) + 14px * sin(547.2deg + var(--pf-phase))),
-    78% calc(var(--pf-line) + 14px * sin(561.6deg + var(--pf-phase))),
-    80% calc(var(--pf-line) + 14px * sin(576deg + var(--pf-phase))),
-    82% calc(var(--pf-line) + 14px * sin(590.4deg + var(--pf-phase))),
-    84% calc(var(--pf-line) + 14px * sin(604.8deg + var(--pf-phase))),
-    86% calc(var(--pf-line) + 14px * sin(619.2deg + var(--pf-phase))),
-    88% calc(var(--pf-line) + 14px * sin(633.6deg + var(--pf-phase))),
-    90% calc(var(--pf-line) + 14px * sin(648deg + var(--pf-phase))),
-    92% calc(var(--pf-line) + 14px * sin(662.4deg + var(--pf-phase))),
-    94% calc(var(--pf-line) + 14px * sin(676.8deg + var(--pf-phase))),
-    96% calc(var(--pf-line) + 14px * sin(691.2deg + var(--pf-phase))),
-    98% calc(var(--pf-line) + 14px * sin(705.6deg + var(--pf-phase))),
-    100% calc(var(--pf-line) + 14px * sin(720deg + var(--pf-phase))),
-    100% 102%,
-    0 102%
-  );
-}
-
-.program-future-cta__water-back {
-  --pf-phase: 120deg;
-  z-index: 0;
-  background-color: #526a2b;
-  pointer-events: none;
-  transform: translateY(-9px);
 }
 
 .program-future-cta__actions {
@@ -280,48 +269,46 @@
   font-weight: 600;
   white-space: nowrap;
   text-decoration: none;
-  will-change: translate, rotate;
   transition:
-    background-color 0.2s ease,
-    border-color 0.3s ease,
-    color 0.3s ease,
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+    background-color 0.15s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.15s ease;
 }
 
 .program-future-cta__primary {
-  background-color: #061337;
+  background-color: #171717;
   color: #ffffff;
   border: 1.5px solid rgba(255, 255, 255, 0.34);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
 }
 
 .program-future-cta__primary:hover {
-  background-color: #0c2159;
-  border-color: #d9ff00;
+  background-color: #292929;
+  border-color: var(--mec-accent);
   transform: translateY(-1px);
 }
 
 .program-future-cta__secondary {
   background-color: #ffffff;
-  color: #061337;
-  border: 1.5px solid #061337;
+  color: #171717;
+  border: 1.5px solid #171717;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
 }
 
 .program-future-cta[data-seen="true"] .program-future-cta__secondary {
-  color: #061337;
-  border-color: #061337;
+  color: #171717;
+  border-color: #171717;
 }
 
 .program-future-cta__secondary:hover {
-  background-color: #f2ffd4;
+  background-color: color-mix(in srgb, var(--mec-accent) 16%, white);
   transform: translateY(-1px);
 }
 
 .program-future-cta__primary:focus-visible,
 .program-future-cta__secondary:focus-visible {
-  outline: 2px solid #061337;
+  outline: 2px solid #171717;
   outline-offset: 4px;
 }
 

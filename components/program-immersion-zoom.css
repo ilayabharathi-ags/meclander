@@ -27,7 +27,7 @@
   width: min(86vw, 880px);
   height: min(64vw, 480px);
   border-radius: 999px;
-  background: radial-gradient(ellipse at center, rgba(198, 255, 53, .13), transparent 68%);
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--mec-accent) 13%, transparent), transparent 68%);
   filter: blur(28px);
   transform: translateX(-50%);
   pointer-events: none;

@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import Image from 'next/image';
 import { sitePath } from '@/lib/site-path';
+import IntegrationHero from '@/components/ui/integration-hero';
 import './awards-section.css';
 
 type ShieldAward = {
@@ -99,10 +100,52 @@ export default function AwardsSection({
   variant = 'default',
   id,
 }: {
-  variant?: 'default' | 'home';
+  variant?: 'default' | 'home' | 'editorial';
   id?: string;
 }) {
   const reducedMotion = useReducedMotion();
+
+  if (variant === 'editorial') {
+    const recognitions = [
+      { ...emergingAward, label: emergingAward.year, logo: '/awards/emerging-engineering.png', description: 'Recognition as an emerging engineering college.' },
+      { ...featuredAward, label: featuredAward.year, logo: '/awards/times-education-emblem.png', description: 'Recognition for campus infrastructure and sustainability.' },
+      { ...excellenceAward, label: excellenceAward.year, logo: '/awards/imarticus-learning-logo.jpg', description: 'Recognition for excellence from Imarticus Learning.' },
+      { id: 4, title: 'Anna University', issuer: 'Affiliated Institution', label: 'Affiliation', logo: '/awards/anna-university.png', description: 'Academic affiliation with Anna University in Chennai.' },
+      { id: 5, title: 'AICTE', issuer: 'Approved Institution', label: 'Approval', logo: '/awards/aicte.png', description: 'Approval from the All India Council for Technical Education.' },
+    ];
+
+    return (
+      <section id={id} className="home-awards home-awards--editorial" aria-labelledby="awards-title">
+        <div className="awards-editorial">
+          <header>
+            <p>Our Awards</p>
+            <h2 id="awards-title">Our Award-Winning <span>Journey</span></h2>
+            <dl className="awards-editorial__summary">
+              <div><dt>Awards</dt><dd>{awards.length}</dd></div>
+              <div><dt>University Affiliation</dt><dd>1</dd></div>
+              <div><dt>Regulatory Approval</dt><dd>1</dd></div>
+            </dl>
+          </header>
+          <IntegrationHero logos={recognitions.map((award) => award.logo)} />
+          <ul className="awards-editorial__list">
+            {recognitions.map((award) => (
+              <li key={award.id}>
+                <div className="awards-editorial__mark">
+                  <Image unoptimized src={sitePath(award.logo)} alt="" width={104} height={104} />
+                </div>
+                <div className="awards-editorial__copy">
+                  <p className="awards-editorial__label">{award.label}</p>
+                  <h3>{award.title}</h3>
+                  <p>{award.issuer}</p>
+                  <p className="awards-editorial__description">{award.description}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    );
+  }
 
   if (variant === 'home') {
     return (

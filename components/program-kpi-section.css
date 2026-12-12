@@ -461,14 +461,14 @@
 
 @keyframes program-year-dot-pulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(198, 255, 53, 0.55);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--mec-accent) 55%, transparent);
   }
 
   70% {
-    box-shadow: 0 0 0 10px rgba(198, 255, 53, 0);
+    box-shadow: 0 0 0 10px transparent;
   }
 
   100% {
-    box-shadow: 0 0 0 0 rgba(198, 255, 53, 0);
+    box-shadow: 0 0 0 0 transparent;
   }
 }

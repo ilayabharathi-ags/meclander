@@ -263,7 +263,7 @@ html,body{min-width:320px;overflow-x:clip}
 }
 
 .line-animation-path {
-  stroke: #d9ff00;
+  stroke: var(--curriculum-accent, #d9ff00);
   stroke-width: 3.5;
   stroke-dasharray: 84 var(--path-length, 240);
   stroke-dashoffset: 0;

@@ -50,6 +50,9 @@ body:has(.mec-home-page) {
   }
 }
 .mec-home-page .mec-admissions-cta .home-section-description { color: #435332; }
+.mec-landing main.mec-home-page > section.tlc.tlc--paper {
+  background: #fff !important;
+}
 .mec-home-page .tlc h2 { font-size: calc(var(--type-section) * 1.6); }
 .mec-home-page .tlc .tlc-eyebrow { font-size: calc(var(--type-eyebrow) * 1.35); }
 .mec-home-page .tlc .tlc-description { font-size: calc(var(--type-description) * 1.35); }
@@ -83,6 +86,15 @@ body:has(.mec-home-page) {
   margin-block: 0;
   padding-block: var(--home-section-inset);
   min-height: auto;
+}
+
+/* Override the shared section spacing where the banner supplies its own gaps. */
+.mec-landing main.mec-home-page > #mentor-sessions[data-flush-bottom] {
+  padding-block-end: 0 !important;
+}
+
+.mec-landing main.mec-home-page > section[data-home-theme] {
+  padding-block-start: 0 !important;
 }
 .mec-home-page > section.mec-bootcamps {
   padding-inline-start: calc(var(--mec-page-gutter) + var(--mec-header-start-inset));
@@ -142,7 +154,7 @@ body:has(.mec-home-page) {
   background-image: linear-gradient(to bottom, var(--home-dark) 0 52%, #fff 52% 100%);
 }
 
-.mec-home-page > .first-hero ~ section:has(~ .career-next-step-section) {
+.mec-home-page > .first-hero ~ section:not(.mec-lab-production, .home-awards--editorial, .ai-home-redesign, .tlc--paper):has(~ .career-next-step-section) {
   --muted-foreground: var(--home-muted);
   --primary: var(--lime);
   background: var(--home-dark) !important;

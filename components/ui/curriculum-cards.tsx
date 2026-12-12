@@ -522,7 +522,7 @@ export default function CurriculumCards({
                     className="flex w-fit max-w-full items-center gap-2 text-[10px] leading-snug font-semibold tracking-[0.18em] text-[#888888] uppercase sm:tracking-[0.2em] sm:whitespace-nowrap lg:text-xs"
                   >
                     <span
-                      className="inline-block h-1.5 w-1.5 shrink-0 bg-[#C8FF00]"
+                      className="inline-block h-1.5 w-1.5 shrink-0 bg-[var(--curriculum-accent,#C8FF00)]"
                       aria-hidden="true"
                     />
                     <span>{programLabel} / 4-YEAR CURRICULUM</span>
@@ -539,7 +539,7 @@ export default function CurriculumCards({
                     }}
                     className="w-fit text-xl leading-tight font-extrabold tracking-tight text-white sm:text-2xl sm:whitespace-nowrap lg:text-3xl xl:text-4xl 2xl:text-[2.65rem]"
                   >
-                    Four Years. <span className="text-[#C8FF00]">Structured to Ship.</span>
+                    Four Years. <span className="text-[var(--curriculum-accent,#C8FF00)]">Structured to Ship.</span>
                   </motion.h2>
                 </div>
               </div>
@@ -577,7 +577,7 @@ export default function CurriculumCards({
                       aria-current={isActive ? 'step' : undefined}
                       className={
                         isActive
-                          ? 'border-b-2 border-[#D9FF00] px-2 py-0.5 text-xs font-extrabold text-[#D9FF00] tabular-nums'
+                          ? 'border-b-2 border-[var(--curriculum-accent,#D9FF00)] px-2 py-0.5 text-xs font-extrabold text-[var(--curriculum-accent,#D9FF00)] tabular-nums'
                           : 'px-2 py-0.5 text-xs font-semibold text-zinc-400 tabular-nums transition-colors hover:text-zinc-200'
                       }
                     >
@@ -612,7 +612,7 @@ export default function CurriculumCards({
                       className="mb-2 text-[1.95rem] leading-[1.05] font-extrabold tracking-tight xl:text-[2.25rem] 2xl:text-[2.9rem]"
                     >
                       <span className="text-white">Year</span>{' '}
-                      <span className="text-[#D9FF00] tabular-nums">{activeNum}</span>
+                      <span className="text-[var(--curriculum-accent,#D9FF00)] tabular-nums">{activeNum}</span>
                     </div>
                     <div className="text-sm leading-relaxed text-zinc-400 2xl:text-base">
                       Progressive engineering track.
@@ -621,7 +621,7 @@ export default function CurriculumCards({
                   <div className="lg:mt-5 xl:mt-6 2xl:mt-10">
                     <div className="relative">
                       <span
-                        className="absolute top-0.5 bottom-0.5 -left-8 w-[3px] bg-[#D9FF00] xl:-left-10 xl:w-1 2xl:-left-12"
+                        className="absolute top-0.5 bottom-0.5 -left-8 w-[3px] bg-[var(--curriculum-accent,#D9FF00)] xl:-left-10 xl:w-1 2xl:-left-12"
                         aria-hidden="true"
                       />
                       <div className="text-sm leading-relaxed text-zinc-400 xl:text-[15px] 2xl:text-base">
@@ -648,7 +648,7 @@ export default function CurriculumCards({
                         </div>
                         <h3 className="mb-1.5 flex items-baseline gap-2.5 !text-2xl !leading-[1.05] !font-extrabold !tracking-tight sm:mb-2 sm:!text-4xl lg:!text-[1.95rem] xl:!text-[2.25rem] 2xl:!text-[2.9rem]">
                           <span
-                            className="shrink-0 whitespace-nowrap text-[#D9FF00] tabular-nums"
+                            className="shrink-0 whitespace-nowrap text-[var(--curriculum-accent,#D9FF00)] tabular-nums"
                             aria-hidden="true"
                           >
                             {activeNum}
@@ -663,7 +663,7 @@ export default function CurriculumCards({
                       <div className="space-y-3 sm:space-y-4 lg:mt-5 lg:space-y-4 xl:mt-6 xl:space-y-4 2xl:mt-10 2xl:space-y-7">
                         {activeItem.modules.map((mod) => (
                           <section key={mod.semester}>
-                            <div className="mb-0.5 text-[10px] font-bold tracking-[0.16em] text-[#D9FF00] uppercase sm:mb-1 sm:text-xs xl:text-[13px] 2xl:text-sm">
+                            <div className="mb-0.5 text-[10px] font-bold tracking-[0.16em] text-[var(--curriculum-accent,#D9FF00)] uppercase sm:mb-1 sm:text-xs xl:text-[13px] 2xl:text-sm">
                               {mod.semester}
                             </div>
                             <h4 className="mb-0.5 !text-sm !leading-snug !font-bold text-white sm:mb-1 sm:!text-xl xl:!text-[1.2rem] 2xl:!text-2xl">
@@ -686,7 +686,7 @@ export default function CurriculumCards({
                         ))}
 
                         <section className="hidden lg:block">
-                          <div className="mb-0.5 text-[10px] font-bold tracking-[0.16em] text-[#D9FF00] uppercase lg:text-xs xl:text-[13px] 2xl:text-sm">
+                          <div className="mb-0.5 text-[10px] font-bold tracking-[0.16em] text-[var(--curriculum-accent,#D9FF00)] uppercase lg:text-xs xl:text-[13px] 2xl:text-sm">
                             ENGINEERING WORKFLOW
                           </div>
                           <h4 className="mb-0.5 !text-sm !leading-snug !font-bold text-white lg:!text-[1.1rem] xl:!text-[1.2rem] 2xl:!text-2xl">
@@ -713,8 +713,7 @@ export default function CurriculumCards({
                         <div
                           className="mb-2 text-[1.95rem] leading-[1.05] font-extrabold tracking-tight xl:text-[2.25rem] 2xl:text-[2.9rem]"
                         >
-                          <span className="text-[#D9FF00]">P</span>
-                          <span className="text-white">ractical</span>
+                          <span className="text-[var(--curriculum-accent,#D9FF00)]">Practical</span>
                         </div>
                         <div className="max-w-[260px] text-sm leading-relaxed text-zinc-400 2xl:text-base">
                           Applied engineering &amp; production builds.
@@ -755,7 +754,7 @@ export default function CurriculumCards({
                         <div
                           className="mb-2 text-[1.95rem] leading-[1.05] font-extrabold tracking-tight whitespace-nowrap xl:text-[2.25rem] 2xl:text-[2.85rem]"
                         >
-                          <span className="text-[#D9FF00] tabular-nums">
+                          <span className="text-[var(--curriculum-accent,#D9FF00)] tabular-nums">
                             {String(activeTools.length).padStart(2, '0')}
                           </span>{' '}
                           <span className="text-white">Tools</span>

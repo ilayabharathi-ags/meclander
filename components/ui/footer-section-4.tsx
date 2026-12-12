@@ -22,7 +22,6 @@ const footerLinks = [
     links: [
       { label: "Home", href: "/home" },
       { label: "About Us", href: "/about" },
-      { label: "Build Your Startup", href: "/startup" },
       { label: "Campus Life", href: "/campus-life" },
       { label: "Study Abroad", href: "/study-abroad" },
       { label: "Admissions", href: "/contact-us?interest=Admissions" },

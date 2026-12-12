@@ -19,7 +19,7 @@ export default function CareerNextStepCta({
       aria-labelledby={headingId}
       className={`career-next-step-section bg-[linear-gradient(to_bottom,var(--mec-background)_0_52%,#fff_52%_100%)] px-[var(--mec-page-gutter)] py-[var(--section-padding)] ${className}`}
     >
-      <div className="relative isolate mx-auto flex min-h-64 max-w-[1600px] items-end overflow-hidden rounded-3xl bg-[#d8ff80] px-7 py-9 text-[#171c16] sm:px-12 md:min-h-80 md:py-12">
+      <div className="relative isolate mx-auto flex min-h-64 max-w-[1600px] items-end overflow-hidden rounded-3xl bg-[var(--career-next-step-bg,#d8ff80)] px-7 py-9 text-[#171c16] sm:px-12 md:min-h-80 md:py-12">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 right-0 -z-10 hidden w-1/2 overflow-hidden text-[#172419]/20 md:block"

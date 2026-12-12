@@ -76,8 +76,8 @@ const IMMERSION_PARALLAX_ITEMS: ParallaxFeatureItem[] = [
         copy: 'Defend product bets before alumni founders and operators.',
       },
     ],
-    ctaLabel: 'Explore Startup Track',
-    ctaHref: sitePath('/startup'),
+    ctaLabel: 'Ask about the Startup Track',
+    ctaHref: sitePath('/contact-us?interest=Startup+and+entrepreneurship'),
   },
   {
     id: 'technology',

@@ -36,12 +36,6 @@ const navigationItems = [
     items: [],
   },
   {
-    title: 'Build Your Startup',
-    href: '/startup',
-    description: '',
-    items: [],
-  },
-  {
     title: 'Campus Life',
     href: '/campus-life',
     description: '',

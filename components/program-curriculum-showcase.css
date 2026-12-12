@@ -9,7 +9,7 @@
   padding-block: clamp(72px, 9svh, 112px) clamp(88px, 11svh, 132px) !important;
   padding-inline: calc(var(--mec-page-gutter) + var(--mec-header-start-inset));
   background:
-    radial-gradient(ellipse 80% 65% at 50% 56%, rgba(198, 255, 53, .13), transparent 74%),
+    radial-gradient(ellipse 80% 65% at 50% 56%, color-mix(in srgb, var(--mec-accent) 13%, transparent), transparent 74%),
     #000;
   color: var(--mec-text);
 }
@@ -157,7 +157,7 @@
 
 .curriculum-showcase__slot[data-active="true"] .curriculum-showcase__shell {
   border-width: 1.5px;
-  border-color: rgba(198, 255, 53, .52);
+  border-color: color-mix(in srgb, var(--mec-accent) 52%, transparent);
   border-radius: 26px;
   box-shadow: 0 28px 70px rgba(0, 0, 0, .65);
 }

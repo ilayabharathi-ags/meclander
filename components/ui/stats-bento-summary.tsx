@@ -131,7 +131,7 @@ export default function StatsBentoSummary() {
             </article>
 
             <Link
-              href="/startup"
+              href="/contact-us?interest=Startup+and+entrepreneurship"
               className="group flex min-h-36 flex-col justify-between rounded-2xl border border-[var(--mec-border)] bg-[#0f130d] p-6 transition-colors duration-150 hover:border-[rgb(198_255_53/45%)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[var(--lime)] sm:col-span-3"
             >
               <div className="flex items-center justify-between gap-3">

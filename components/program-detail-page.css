@@ -1,3 +1,48 @@
+.program-detail-page {
+  --mec-accent: #70d9ff;
+  --lime: var(--mec-accent);
+  --curriculum-accent: var(--mec-accent);
+  --mec-border: color-mix(in srgb, var(--mec-accent) 21%, #131313);
+  --career-next-step-bg: color-mix(in srgb, var(--mec-accent) 72%, white);
+  background: var(--mec-background);
+}
+
+.program-detail-page:is(
+  [data-program="btech-artificial-intelligence-data-science-aids"],
+  [data-program="be-computer-science-engineering-aiml"]
+) {
+  --mec-accent: #c7a8ff;
+}
+
+.program-detail-page:is(
+  [data-program="be-computer-science-engineering-cyber-security"],
+  [data-program="be-computer-science-business-systems-csbs"]
+) {
+  --mec-accent: #ffc778;
+}
+
+.program-detail-page .cse-program-hero-kicker {
+  color: var(--mec-accent);
+}
+
+.program-detail-page .mec-immersion-art .flow-art-container {
+  --immersion-bg: var(--mec-background);
+  --immersion-rule: var(--mec-border);
+  --immersion-muted: var(--mec-secondary-text);
+  --immersion-kicker: var(--mec-accent);
+  --immersion-eyebrow: var(--mec-accent);
+  --immersion-highlight-line: color-mix(in srgb, var(--mec-accent) 42%, transparent);
+  color: var(--mec-text);
+}
+
+.program-detail-page .mec-imm-media-kicker {
+  color: var(--mec-accent);
+}
+
+.program-detail-page .mec-ascii-tunnel canvas {
+  color: color-mix(in srgb, var(--mec-accent) 75%, transparent);
+}
+
 .program-detail-page{--program-ink:#121610;--program-muted:#64685f;--program-line:#e6e8e1;color:var(--program-ink)}
 .program-detail-page .program-detail-hero{padding-top:52px}
 .program-back-link{display:inline-block;margin:0 0 26px;color:var(--program-muted);text-decoration:none}
