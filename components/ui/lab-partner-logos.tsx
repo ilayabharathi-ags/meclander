@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import type { CSSProperties } from 'react';
 import { sitePath } from '@/lib/site-path';
 import { SiInfosys, SiTcs, SiZoho } from '@/components/ui/tech-icons';
 
@@ -16,10 +17,13 @@ const partners = [
 export default function LabPartnerLogos() {
   return (
     <ul className="mec-lb-partner-list" aria-label="Featured partner companies">
-      {partners.map((partner) => (
-        <li key={partner.name}>
+      {partners.map((partner, index) => (
+        <li key={partner.name} style={{ '--lb-logo-delay': `${-(partners.length - index - 0.5) / partners.length * 32}s` } as CSSProperties}>
           {'Icon' in partner ? (
-            <partner.Icon role="img" aria-label={partner.name} />
+            <>
+              <partner.Icon aria-hidden="true" />
+              <span className="sr-only">{partner.name}</span>
+            </>
           ) : (
             <Image
               src={sitePath(`/company-logos/${partner.file}`)}

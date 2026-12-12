@@ -1,13 +1,9 @@
 import { ArrowUpRight } from 'lucide-react';
-import { placementOffers } from '@/lib/placement-offers';
+import Image from 'next/image';
+import { sitePath } from '@/lib/site-path';
+import LabPlacementStats from './lab-placement-stats';
 import LabPartnerLogos from './lab-partner-logos';
 import './lab-to-production.css';
-
-const metrics = [
-  { value: '92%', label: 'Pre-Placement Offer Rate' },
-  { value: '1,000+', label: 'Internship Opportunities' },
-  { value: '140+', label: 'Hiring Partners' },
-];
 
 export default function LabToProduction() {
   return (
@@ -16,6 +12,14 @@ export default function LabToProduction() {
       className="mec-lab-production scroll-mt-24"
       aria-labelledby="lab-production-heading"
     >
+      <Image
+        src={sitePath('/hero-poster.webp')}
+        alt=""
+        fill
+        unoptimized
+        sizes="100vw"
+        className="mec-lb-background"
+      />
       <div className="mec-lb-copy">
         <div className="mec-lb-circle">
           <div className="mec-lb-intro">
@@ -27,36 +31,11 @@ export default function LabToProduction() {
             <a className="mec-lb-placement-link" href="#placement-program">
               Explore the placement program <ArrowUpRight size={14} aria-hidden="true" />
             </a>
+            <LabPlacementStats />
             <div className="mec-lb-partners">
               <h3>Our Internship Partners</h3>
               <LabPartnerLogos />
             </div>
-          </div>
-        </div>
-
-        <div className="mec-lb-results">
-          <h3>Internship outcomes</h3>
-          <dl className="mec-lb-metrics">
-            {metrics.map(({ value, label }) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd>{value}</dd>
-              </div>
-            ))}
-          </dl>
-          <div className="mec-lb-offers">
-            <h3>Placement offers</h3>
-            <dl className="mec-lb-metrics">
-              <div>
-                <dt>Highest offer</dt>
-                <dd>{placementOffers.highest}</dd>
-              </div>
-              <div>
-                <dt>Average offer</dt>
-                <dd>{placementOffers.average}</dd>
-              </div>
-            </dl>
-            <p>LPA means lakh per annum. *Individual offers vary.</p>
           </div>
         </div>
       </div>
