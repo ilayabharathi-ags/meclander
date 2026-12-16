@@ -16,25 +16,40 @@ const partners = [
 
 export default function LabPartnerLogos() {
   return (
-    <ul className="mec-lb-partner-list" aria-label="Featured partner companies">
-      {partners.map((partner, index) => (
-        <li key={partner.name} style={{ '--lb-logo-delay': `${-(partners.length - index - 0.5) / partners.length * 32}s` } as CSSProperties}>
-          {'Icon' in partner ? (
-            <>
-              <partner.Icon aria-hidden="true" />
-              <span className="sr-only">{partner.name}</span>
-            </>
-          ) : (
-            <Image
-              src={sitePath(`/company-logos/${partner.file}`)}
-              alt={partner.name}
-              width={partner.width}
-              height={partner.height}
-              unoptimized
-            />
-          )}
-        </li>
-      ))}
-    </ul>
+    <div className="mec-lb-partner-viewport">
+      <div className="mec-lb-partner-track">
+        {[false, true].map((isClone) => (
+          <ul
+            key={isClone ? 'clone' : 'primary'}
+            className={isClone ? 'mec-lb-partner-list mec-lb-partner-list--clone' : 'mec-lb-partner-list'}
+            aria-hidden={isClone || undefined}
+            aria-label={isClone ? undefined : 'Featured partner companies'}
+          >
+            {partners.map((partner, index) => (
+              <li
+                key={partner.name}
+                style={{ '--lb-logo-delay': `${-(partners.length - index - 0.5) / partners.length * 32}s` } as CSSProperties}
+              >
+                {'Icon' in partner ? (
+                  <>
+                    <partner.Icon aria-hidden="true" />
+                    {!isClone && <span className="sr-only">{partner.name}</span>}
+                  </>
+                ) : (
+                  <Image
+                    src={sitePath(`/company-logos/${partner.file}`)}
+                    alt={isClone ? '' : partner.name}
+                    width={partner.width}
+                    height={partner.height}
+                    loading="eager"
+                    unoptimized
+                  />
+                )}
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
   );
 }

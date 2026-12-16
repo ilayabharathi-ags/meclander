@@ -2,7 +2,7 @@
   padding-top: 0 !important;
   padding-bottom: 0 !important;
   padding-block: 0 !important;
-  padding-inline: calc(var(--mec-page-gutter) + var(--mec-header-start-inset));
+  padding-inline: var(--mec-page-gutter);
   background: #000;
   color: var(--mec-text);
 }

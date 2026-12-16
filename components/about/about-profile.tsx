@@ -1,20 +1,14 @@
+import MobileListDisclosure from '@/components/ui/mobile-list-disclosure';
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import {
+  BedDouble, Briefcase, Bus, Cpu, FlaskConical, FolderOpen,
+  GraduationCap, Handshake, Rocket, Trophy, Users, Utensils,
+} from "lucide-react";
 import { sitePath } from "@/lib/site-path";
-
-const priorities = [
-  ["Engineering fundamentals", "Students build a grounding in computer science and engineering, then use it to make decisions in the lab and studio."],
-  ["Learning by building", "Studio sprints give teams room to prototype, test and improve their work against a concrete problem."],
-  ["Industry perspective", "Practitioners bring feedback on how engineering teams scope work, weigh trade-offs and deliver products."],
-];
-
-const teaching = [
-  ["Start with the foundations", "Core coursework gives students the concepts they need to reason about systems and explain their decisions."],
-  ["Put theory to work", "Lab work and team projects give students practice turning a specification into something they can test."],
-  ["Learn through feedback", "Studio reviews give students opportunities to explain their approach, get feedback and revise their work."],
-  ["Prepare for professional practice", "Internships, portfolio reviews and interview preparation help students connect their coursework with career opportunities."],
-];
+import AwardsSection from "@/components/awards-section";
+import ProgramStack from "@/components/ui/program-stack";
+import StatsBand from "@/components/ui/stats-band";
+import { programs } from "@/lib/programs";
 
 const outcomes = [
   ["92%", "Pre-placement offer rate"],
@@ -22,192 +16,127 @@ const outcomes = [
   ["140+", "Hiring partners"],
 ];
 
-const impact = [
-  { title: "Engineering programs", description: "See how core coursework, labs and projects fit into MEC’s degrees.", image: "/images/internships/lab-student.jpg", href: "/programs" },
-  { title: "Student entrepreneurship", description: "See how students develop ideas, test their assumptions and build prototypes.", image: "/images/startup-process/prototype.jpg", href: "/startup" },
-  { title: "Internships and placements", description: "Explore employer connections and preparation for professional practice.", image: "/images/startup-process/launch.jpg", href: "/placements" },
+const benefits = [
+  { title: "AI labs", icon: Cpu, description: "Use campus labs to practise with AI tools and test what you build." },
+  { title: "Collaborative studios", icon: FlaskConical, description: "Work with classmates on prototypes, demos, and team projects." },
+  { title: "Industry mentorship", icon: Handshake, description: "Get practical feedback from people working in engineering." },
+  { title: "Scholarships", icon: GraduationCap, description: "Speak with admissions about merit-based and need-based support." },
+  { title: "Hostel accommodation", icon: BedDouble, description: "Ask the college about campus accommodation options." },
+  { title: "College transport", icon: Bus, description: "Explore college bus routes across Chennai." },
+  { title: "Sports facilities", icon: Trophy, description: "Make time for sport and recreation on campus." },
+  { title: "Cultural clubs", icon: Users, description: "Meet students with shared interests and take part in campus events." },
+  { title: "Campus dining", icon: Utensils, description: "Get a meal between classes at the campus dining halls." },
+  { title: "Internship support", icon: Briefcase, description: "Work with the placement team to explore internships and connect with employers." },
+  { title: "Portfolio reviews", icon: FolderOpen, description: "Get feedback on how you present your projects to employers." },
+  { title: "Student entrepreneurship", icon: Rocket, description: "Develop startup ideas, test your assumptions, and build prototypes." },
 ];
+
+const teamMembers: { name: string; role: string; team: string; photo: string }[] = [
+  { name: "Dr. K. Srinivasan", role: "Principal", team: "Academic Leadership", photo: "/images/teams/k-srinivasan.jpg" },
+  { name: "Dr. Ilaya Bharathi", role: "Chairperson", team: "Governing Council", photo: "/images/teams/ilaya-bharathi.png" },
+  { name: "Dr. Lakshmi Prabha", role: "Member", team: "Governing Council", photo: "/images/teams/placeholder-1.jpg" },
+  { name: "Vinoth Pandian", role: "Member", team: "Governing Council", photo: "/images/teams/placeholder-2.jpg" },
+  { name: "Vivek", role: "Member", team: "Governing Council", photo: "/images/teams/placeholder-3.jpg" },
+  { name: "A. G. Sambath", role: "Member", team: "Governing Council", photo: "/images/teams/placeholder-4.jpg" },
+  { name: "Selva Santhi", role: "Member", team: "Governing Council", photo: "/images/teams/placeholder-5.jpg" },
+  { name: "Prasad Kholli", role: "Member", team: "Governing Council", photo: "/images/teams/placeholder-6.jpg" },
+  { name: "Ranjit Kumar", role: "Member", team: "Governing Council", photo: "/images/teams/placeholder-7.jpg" },
+  {
+    name: "Satyavathi Divadari",
+    role: "Founder & CEO, CyBe Global",
+    team: "Industry Mentorship",
+    photo: "https://summit.cybe.global/about/people/satyavathi-divadari.webp",
+  },
+];
+
+const sampleTeamMembers = [
+  { name: "Abhishek Bal", photo: "https://randomuser.me/api/portraits/men/14.jpg" },
+  { name: "Asmee Rajesh", photo: "https://randomuser.me/api/portraits/women/38.jpg" },
+  { name: "Rahul Fernandes", photo: "https://randomuser.me/api/portraits/men/58.jpg" },
+  { name: "Ryan Adiga", photo: "https://randomuser.me/api/portraits/men/75.jpg" },
+  { name: "Deeksha Kumari", photo: "https://randomuser.me/api/portraits/women/16.jpg" },
+  { name: "Raunak Gatty", photo: "https://randomuser.me/api/portraits/men/15.jpg" },
+  { name: "Divyesh Bhoja", photo: "https://randomuser.me/api/portraits/men/77.jpg" },
+  { name: "Shwetha Acharya", photo: "https://randomuser.me/api/portraits/women/10.jpg" },
+  { name: "Deeksha Bal", photo: "https://randomuser.me/api/portraits/women/55.jpg" },
+  { name: "Sumana Nair", photo: "https://randomuser.me/api/portraits/women/84.jpg" },
+  { name: "Lavanya Bhardwaj", photo: "https://randomuser.me/api/portraits/women/90.jpg" },
+  { name: "Arnav Saldanha", photo: "https://randomuser.me/api/portraits/men/92.jpg" },
+  { name: "Nisha Bharanya", photo: "https://randomuser.me/api/portraits/women/52.jpg" },
+  { name: "Aayushi Saniel", photo: "https://randomuser.me/api/portraits/women/68.jpg" },
+  { name: "Meera Shukla", photo: "https://randomuser.me/api/portraits/women/79.jpg" },
+  { name: "Pratyush Chatterjee", photo: "https://randomuser.me/api/portraits/men/58.jpg" },
+  { name: "Shambhavi Sheikh", photo: "https://randomuser.me/api/portraits/women/10.jpg" },
+  { name: "Girish Saha", photo: "https://randomuser.me/api/portraits/men/97.jpg" },
+  { name: "Prakruthi Prabhakaran", photo: "https://randomuser.me/api/portraits/women/40.jpg" },
+  { name: "Jayaraj Shah", photo: "https://randomuser.me/api/portraits/men/79.jpg" },
+  { name: "Dinella Uchil", photo: "https://randomuser.me/api/portraits/women/87.jpg" },
+  { name: "Hredhaan Kamath", photo: "https://randomuser.me/api/portraits/men/56.jpg" },
+  { name: "Hredhaan Acharya", photo: "https://randomuser.me/api/portraits/men/31.jpg" },
+  { name: "Vishishta Shetty", photo: "https://randomuser.me/api/portraits/women/73.jpg" },
+  { name: "Dhanush Vernekar", photo: "https://randomuser.me/api/portraits/men/6.jpg" },
+].map((member) => ({
+  ...member,
+  role: "Sample profile",
+  team: "",
+}));
 
 export default function AboutProfile() {
   return (
     <div className="ab-profile">
-      <section id="school-overview" aria-labelledby="school-overview-title">
-        <div className="ab-profile-wrap ab-profile-split">
-          <div>
-            <p className="ab-profile-label">About the college</p>
-            <h2 id="school-overview-title">An engineering education <em>built around practice.</em></h2>
-            <p>At Madras Engineering College in Chennai, students connect engineering fundamentals with hands-on projects, industry mentorship and entrepreneurship.</p>
-            <div className="ab-profile-links">
-              <Link href={sitePath("/programs")}>Explore programs <ArrowUpRight aria-hidden="true" /></Link>
-              <Link href={sitePath("/campus-life")}>Campus life <ArrowUpRight aria-hidden="true" /></Link>
-            </div>
-          </div>
-          <figure className="ab-profile-photo">
-            <Image src={sitePath("/images/mec-campus-building.jpg")} alt="Madras Engineering College campus in Chennai" width={640} height={480} unoptimized />
-            <figcaption><span>Chennai, Tamil Nadu</span><span>TNEA code 1203</span></figcaption>
-          </figure>
-        </div>
-      </section>
+      <StatsBand
+        id="student-achievement"
+        title={<>Small by Design. <span className="ab-heading-accent">Big on Ambition.</span></>}
+        description="Explore MEC’s engineering programs and the internship and placement opportunities available to students."
+        stats={[
+          { value: String(programs.length), label: "Engineering programs", detail: "Undergraduate degree options" },
+          { value: outcomes[0][0], label: outcomes[0][1], detail: "Offers ahead of final placements" },
+          { value: outcomes[1][0], label: outcomes[1][1], detail: "Learning through industry experience" },
+          { value: outcomes[2][0], label: outcomes[2][1], detail: "Employers in the placement network" },
+          { value: "4", label: "Years of study", detail: "Undergraduate engineering journey" },
+          { value: "200+", label: "Hours of hands-on AI learning", detail: "Practical learning and product sprints" },
+          { value: "1", label: "University affiliation", detail: "Anna University, Chennai" },
+          { value: "1", label: "Regulatory approval", detail: "All India Council for Technical Education" },
+        ]}
+      />
 
-      <section id="purpose" aria-labelledby="purpose-title">
-        <div className="ab-profile-wrap ab-purpose-feature">
-          <header>
-            <h2 id="purpose-title">Engineering starts <em>with curiosity.</em></h2>
-            <p>At MEC, ideas leave the classroom. Students work in teams, test their thinking in the lab and learn to explain the decisions behind what they build.</p>
+      <AwardsSection variant="home" id="achievements-accreditations" />
+
+      <section id="teams" aria-labelledby="teams-title">
+        <div className="ab-profile-wrap mec-container">
+          <header className="ab-team-heading">
+            <h2 id="teams-title"><span className="ab-heading-accent">Teams</span></h2>
+            <p>Meet the academic leaders, council members, and industry mentors who support students at MEC. Some profiles use stock portraits.</p>
           </header>
-          <figure className="ab-purpose-feature-image">
-            <Image src={sitePath("/images/entrepreneurship-student-cutout.png")} alt="" width={800} height={781} unoptimized />
-          </figure>
-          <div className="ab-purpose-feature-experience">
-            <h3>What defines the MEC experience?</h3>
-            <p>Engineering fundamentals give students a starting point. Studio projects ask them to use those fundamentals to solve problems, build prototypes and improve their work after feedback.</p>
-            <p>Industry mentors bring practical perspectives to that process, helping students explain their choices and prepare for work beyond the classroom.</p>
-          </div>
-          <div className="ab-purpose-feature-statement">
-            <h3>Our purpose</h3>
-            <p>We want students to become curious engineers, confident creators and responsible changemakers. Our aim is to connect what students know with what they can do through lab work, studio projects and collaboration.</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="identity" aria-labelledby="identity-title">
-        <div className="ab-profile-wrap">
-          <p className="ab-profile-label">Identity</p>
-          <h2 id="identity-title">What shapes an MEC education</h2>
-          <div className="ab-profile-stories">
-            {priorities.map(([title, description], index) => (
-              <article className="ab-profile-story" key={title}>
-                <div>
-                  <h3>{title}</h3>
-                  <p>{description}</p>
-                </div>
-                <Image
-                  src={sitePath(`/images/learning-journey/year-${index + 1}.jpg`)}
-                  alt=""
-                  width={640}
-                  height={480}
-                  unoptimized
-                />
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="teaching" aria-labelledby="teaching-title">
-        <div className="ab-profile-wrap ab-profile-split">
-          <div>
-            <p className="ab-profile-label">How we teach</p>
-            <h2 id="teaching-title">From coursework to working prototypes</h2>
-            <p>Students practise explaining what they built, how they tested it and what they would improve.</p>
-          </div>
-          <div className="ab-profile-list">
-            {teaching.map(([title, description]) => (
-              <article key={title}><h3>{title}</h3><p>{description}</p></article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="outcomes" aria-labelledby="outcomes-title">
-        <div className="ab-profile-wrap">
-          <p className="ab-profile-label">Engineering in practice</p>
-          <h2 id="outcomes-title">Internships and industry connections</h2>
-          <dl className="ab-profile-columns ab-profile-metrics">
-            {outcomes.map(([value, label]) => (
-              <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      <section id="affiliation-and-approval" aria-labelledby="affiliations-title">
-        <div className="ab-profile-wrap">
-          <div className="ab-profile-affiliations">
-            <div>
-              <h2 id="affiliations-title">Affiliation and approval</h2>
-              <p>MEC is affiliated with Anna University and approved by AICTE.</p>
-            </div>
-            <ul aria-label="Affiliation and approval bodies">
-              <li><Image src={sitePath("/awards/anna-university.png")} alt="Anna University" width={72} height={72} unoptimized /></li>
-              <li><Image src={sitePath("/awards/aicte.png")} alt="All India Council for Technical Education" width={72} height={72} unoptimized /></li>
+          <MobileListDisclosure label="team members">
+            <ul className="ab-team-directory">
+              {[...teamMembers, ...sampleTeamMembers].map(({ name, role, team, photo }, index) => (
+                <li key={name} className="ab-team-person" data-extra-item={index >= 4 ? '' : undefined}>
+                  <Image className="ab-team-avatar" src={sitePath(photo)} alt="" width={72} height={72} unoptimized />
+                  <h3>{name}</h3>
+                  <p>{role}{team && ` · ${team}`}</p>
+                </li>
+              ))}
             </ul>
-          </div>
+          </MobileListDisclosure>
         </div>
       </section>
-
-      <section id="research-and-impact" aria-labelledby="impact-title">
-        <div className="ab-profile-wrap">
-          <h2 id="impact-title">Research and making an impact</h2>
-          <p>Explore how MEC connects engineering study with prototypes, entrepreneurship and industry experience.</p>
-          <div className="ab-profile-columns ab-profile-features">
-            {impact.map(({ title, description, image, href }) => (
-              <article key={title}>
-                <Image src={sitePath(image)} alt="" width={480} height={270} unoptimized />
+      <ProgramStack heading={<>Job <span className="ab-heading-accent">Listing</span></>} sectionId="job-openings" />
+      <section id="perks-and-benefits" aria-labelledby="perks-and-benefits-title">
+        <div className="ab-profile-wrap mec-container ab-benefits">
+          <header>
+            <h2 id="perks-and-benefits-title">Perks &amp; <span className="ab-heading-accent">Benefits</span></h2>
+            <p>Explore the facilities and support available to MEC students.</p>
+          </header>
+          <ul className="ab-benefits-grid">
+            {benefits.map(({ title, icon: Icon, description }) => (
+              <li key={title}>
+                <Icon aria-hidden="true" size={26} strokeWidth={1.4} />
                 <h3>{title}</h3>
                 <p>{description}</p>
-                <Link href={sitePath(href)}>Explore {title.toLowerCase()} <ArrowUpRight aria-hidden="true" /></Link>
-              </article>
+              </li>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="student-achievement" aria-labelledby="achievement-title">
-        <div className="ab-profile-wrap ab-profile-split">
-          <figure className="ab-profile-photo">
-            <Image src={sitePath("/images/learning-journey/year-4.jpg")} alt="" width={640} height={480} unoptimized />
-          </figure>
-          <div>
-            <h2 id="achievement-title">Supporting student achievement</h2>
-            <p>Students can speak with the admissions team about merit-based scholarships, eligibility and the application process.</p>
-            <div className="ab-profile-links">
-              <Link href={sitePath("/contact-us?interest=Admissions")}>Ask about scholarships <ArrowUpRight aria-hidden="true" /></Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="leadership" aria-labelledby="leadership-title">
-        <div className="ab-profile-wrap">
-          <p className="ab-profile-label">Leadership</p>
-          <h2 id="leadership-title">The teams behind the student experience</h2>
-          <div className="ab-profile-columns ab-profile-leadership">
-            <article>
-              <h3>Academic Governance &amp; Faculty Board</h3>
-              <p>The board oversees the curriculum, examinations and lab progression across MEC’s undergraduate engineering programs.</p>
-            </article>
-            <article>
-              <h3>Career Development &amp; Placement Directorate</h3>
-              <p>The placement team builds relationships with employers and supports students through internships, portfolio reviews and interview preparation.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section id="next-step" aria-labelledby="next-step-title">
-        <div className="ab-profile-wrap ab-profile-split">
-          <div>
-            <p className="ab-profile-label">Next steps</p>
-            <h2 id="next-step-title">Find your path at MEC</h2>
-            <p>Explore the engineering programs or speak with the admissions team about applying.</p>
-          </div>
-          <div className="ab-profile-links">
-            <Link href={sitePath("/programs")}>Explore programs <ArrowUpRight aria-hidden="true" /></Link>
-            <Link href={sitePath("/contact-us?interest=Admissions")}>Admissions <ArrowUpRight aria-hidden="true" /></Link>
-            <Link href={sitePath("/contact-us")}>Contact MEC <ArrowUpRight aria-hidden="true" /></Link>
-          </div>
-        </div>
-      </section>
-      <section id="job-openings" aria-labelledby="job-openings-title">
-        <div className="ab-profile-wrap ab-profile-split">
-          <h2 id="job-openings-title">Job openings</h2>
-          <div>
-            <p>Interested in working at Madras Engineering College? Contact MEC to ask about current faculty, administrative or campus roles and how to apply.</p>
-            <div className="ab-profile-links">
-              <Link href={sitePath("/contact-us?interest=Job+openings")}>Enquire about openings <ArrowUpRight aria-hidden="true" /></Link>
-            </div>
-          </div>
+          </ul>
         </div>
       </section>
     </div>

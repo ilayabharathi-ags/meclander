@@ -1,6 +1,7 @@
 import { companyLogos } from '@/lib/company-logos';
 import { sitePath } from '@/lib/site-path';
 import { SkillLogoMarquee } from '@/components/ui/logo-clouds';
+import MobileListDisclosure from '@/components/ui/mobile-list-disclosure';
 import { DatabaseZap, Factory, Network, Table2, Workflow } from 'lucide-react';
 import {
   DiMsqlServer, FaCss3Alt, SiApachespark, SiBootstrap, SiDatabricks, SiDocker,
@@ -19,7 +20,7 @@ const skills = [
   ["JavaScript", SiJavascript, "#ba8900"],
   ["React.js", SiReact, "#087ea4"],
   ["Node.js", SiNodedotjs, "#43853d"],
-  ["Express.js", SiExpress, "#171717"],
+  ["Express.js", SiExpress, "#f5f5f2"],
   ["REST API", TbApi, "#137843"],
   ["JWT", SiJsonwebtokens, "#b02ba4"],
   ["MongoDB", SiMongodb, "#008c45"],
@@ -33,7 +34,7 @@ const skills = [
   ["Terraform", SiTerraform, "#7b42bc"],
   ["Jenkins", SiJenkins, "#d33833"],
   ["CI/CD", TbInfinity, "#6d28d9"],
-  ["JSON", SiJson, "#444444"],
+  ["JSON", SiJson, "#a3a3a3"],
   ["Postman", SiPostman, "#e94e1b"],
   ["Swagger", SiSwagger, "#598000"],
   ["YAML", SiYaml, "#cb171e"],
@@ -72,16 +73,26 @@ const placementSkills = new Set<string>([
   "Apache Spark", "Azure Data Factory (ADF)", "Azure Databricks", "Azure Data Engineering",
 ]);
 
+const placementSkillItems = skillLogos.filter(({ name }) => placementSkills.has(name));
+
 export function TechnicalSkillsGrid() {
   return (
-    <ul className="placement-skills" aria-label="Core technical skills">
-      {skillLogos.filter(({ name }) => placementSkills.has(name)).map(({ name, icon }) => (
-        <li key={name} className="placement-skill">
-          {icon}
-          <span>{name}</span>
-        </li>
-      ))}
-    </ul>
+    <div className="placement-skills-shell">
+      <MobileListDisclosure label="technical skills">
+        <ul className="placement-skills" aria-label="Core technical skills">
+          {placementSkillItems.map(({ name, icon }, index) => (
+            <li
+              key={name}
+              className="placement-skill"
+              data-extra-item={index >= 12 ? 'true' : undefined}
+            >
+              {icon}
+              <span>{name}</span>
+            </li>
+          ))}
+        </ul>
+      </MobileListDisclosure>
+    </div>
   );
 }
 
@@ -89,16 +100,18 @@ type CompanyLogoShowcaseProps = {
   id?: string;
   heading?: string;
   highlight?: string;
+  className?: string;
 };
 
 export default function CompanyLogoShowcase({
   id = "company-showcase-title",
   heading = "Build practical",
   highlight = "tech skills.",
+  className = "",
 }: CompanyLogoShowcaseProps = {}) {
   if (id === "company-showcase-title") {
     return (
-      <section id={id} className="skills-showcase px-[var(--mec-page-gutter)]" aria-labelledby="skills-heading">
+      <section id={id} className={`skills-showcase px-[var(--mec-page-gutter)] ${className}`} aria-labelledby="skills-heading">
         <header className="skills-showcase-copy program-stack-header">
           <p className="home-section-label">Skills</p>
           <h2 id="skills-heading">{heading}<br /><em>{highlight}</em></h2>
@@ -110,17 +123,23 @@ export default function CompanyLogoShowcase({
   }
 
   return (
-    <section className="company-showcase" aria-labelledby={id}>
+    <section className={`company-showcase ${className}`} aria-labelledby={id}>
       <p className="home-section-label">Build with AI</p>
       <h3 id={id}>{heading}<br /><span>{highlight}</span></h3>
       <p className="home-section-description">Explore the tools and ideas shaping the next generation of technology.</p>
-      <ul className="company-showcase-grid" aria-label="Companies">
-        {companyLogos.map(([name, file]) => (
-          <li className="company-showcase-logo" key={name}>
-            <img src={sitePath(`/company-logos/${file}`)} alt={name} loading="lazy" style={{ width: logoSizes[file].width }} />
-          </li>
-        ))}
-      </ul>
+      <MobileListDisclosure label="companies">
+        <ul className="company-showcase-grid" aria-label="Companies">
+          {companyLogos.map(([name, file], index) => (
+            <li
+              className="company-showcase-logo"
+              key={name}
+              data-extra-item={index >= 8 ? 'true' : undefined}
+            >
+              <img src={sitePath(`/company-logos/${file}`)} alt={name} loading="lazy" style={{ width: logoSizes[file].width }} />
+            </li>
+          ))}
+        </ul>
+      </MobileListDisclosure>
     </section>
   );
 }

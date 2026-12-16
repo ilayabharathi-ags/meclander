@@ -82,7 +82,7 @@ export default function AiFirstSection({ theme = "default" }: { theme?: "default
                     } as CSSProperties}>
                       <span className="ai-home-orbit-logo" role="img" aria-label={tool.name} title={tool.name}>
                         {"src" in tool ? (
-                          <img src={tool.src} alt="" width={48} height={48} loading="lazy" />
+                          <img src={tool.src} alt="" width={48} height={48} loading="eager" />
                         ) : (
                           <tool.Logo aria-hidden color={tool.color} />
                         )}
@@ -115,7 +115,7 @@ export default function AiFirstSection({ theme = "default" }: { theme?: "default
   }
   return (
     <section data-theme={theme} className="ai-first-section w-full bg-white px-[var(--mec-page-gutter)] py-24" aria-labelledby="mec-ai-first-title">
-      <div className="w-full overflow-hidden rounded-3xl bg-[linear-gradient(135deg,#8176db_40%,#000_100%)] p-6 text-white md:p-10 lg:p-[60px]">
+      <div className="w-full overflow-hidden rounded-3xl bg-[linear-gradient(135deg,#8176db_40%,#000_100%)] p-6 text-white md:p-10 lg:p-[3.75rem]">
         <header>
           <p className="mb-3 text-white/90">#aistartup #aicurriculum #newage</p>
           <h2 id="mec-ai-first-title" className="">
@@ -124,7 +124,7 @@ export default function AiFirstSection({ theme = "default" }: { theme?: "default
         </header>
         <div className="my-10 grid grid-cols-1 gap-4 min-[400px]:grid-cols-2 md:grid-cols-3 xl:grid-cols-6 lg:my-12">
           {features.map(({ icon, title, description }) => (
-            <article key={icon} className="rounded-2xl border border-white/10 bg-white/10 p-4 shadow-[0_4px_20px_rgba(0,0,0,0.07)] backdrop-blur-[12px]">
+            <article key={icon} className="rounded-2xl border border-white/10 bg-white/10 p-4 shadow-[0_0.25rem_1.25rem_rgba(0,0,0,0.07)] backdrop-blur-[0.75rem]">
               <img src={`https://www.madrascollege.ac.in/bucket/${icon}`} alt="" width={28} height={28} loading="lazy" className="mb-6 size-7 object-contain" />
               <h3 className="mb-3">{title[0]}<br />{title[1]}</h3>
               <p className="text-white/80">{description}</p>

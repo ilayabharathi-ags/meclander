@@ -13,18 +13,21 @@ body:has(.mec-home-page) {
   --home-ink: var(--mec-text);
   --home-muted: var(--mec-secondary-text);
   --home-highlight: var(--lime);
-  --home-section-gap: var(--section-padding);
-  --home-section-inset: var(--home-section-gap);
 }
 
 /* Full-width section titles share one scale; split layouts retain their smaller scale. */
 .mec-home-page :is(.company-showcase > h3, .awards-heading,
   #learning-comparison-heading, .program-stack-header h2, #mentor-sessions-heading,
   section[data-home-theme] h2, section[aria-roledescription="carousel"] h2,
-  #activities-heading, .mec-stacking-journey > header h2,
+  #activities-heading,
   .home-faq-section h2, .home-testimonials-section h2, #bootcamps-heading) {
   color: var(--home-ink);
   text-wrap: balance;
+}
+
+.mec-home-page section[data-home-theme] .stats-home-heading {
+  font-size: calc(var(--type-section) * 1.28);
+  line-height: 1.04;
 }
 
 /* Eyebrow / title / description rhythm. */
@@ -35,30 +38,50 @@ body:has(.mec-home-page) {
 }
 .mec-home-page :is(.home-section-description, .home-intro-description) {
   color: var(--home-muted);
-  margin-top: 24px;
+  margin-top: 1.5rem;
 }
-.mec-home-page .ai-home-redesign header .home-section-label { margin: 0 0 20px; }
-@media (min-width: 768px) {
-  .mec-home-page {
-    --home-feature-gutter: calc(var(--mec-page-gutter) + clamp(12px, 1.6vw, 34px));
-  }
-  .mec-home-page .tlc {
-    --tlc-gutter: var(--home-feature-gutter);
-  }
-  .mec-home-page #placement-program {
-    padding-inline: var(--home-feature-gutter);
-  }
-}
+.mec-home-page .ai-home-redesign header .home-section-label { margin: 0 0 1.25rem; }
 .mec-home-page .mec-admissions-cta .home-section-description { color: #435332; }
-.mec-landing main.mec-home-page > section.tlc.tlc--paper {
-  background: #fff !important;
-}
 .mec-home-page .tlc h2 { font-size: calc(var(--type-section) * 1.6); }
+.home-internships-admissions {
+  position: relative;
+  isolation: isolate;
+  background: #172014;
+}
+
+.home-internships-admissions-media {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  pointer-events: none;
+}
+
+.home-internships-admissions-media::before {
+  position: sticky;
+  inset-block-start: 0;
+  display: block;
+  block-size: 100svh;
+  background: var(--mec-hero-poster) center / cover no-repeat;
+  content: "";
+}
+
+.home-internships-admissions::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 35%, #0006 58%, #000c 100%);
+  pointer-events: none;
+  content: "";
+}
+
+.mec-home-page .home-internships-admissions > .tlc {
+  background: transparent;
+}
 .mec-home-page .tlc .tlc-eyebrow { font-size: calc(var(--type-eyebrow) * 1.35); }
 .mec-home-page .tlc .tlc-description { font-size: calc(var(--type-description) * 1.35); }
 .mec-home-page .tlc .tlc-action {
   font-size: calc(var(--type-button) * 1.2);
-  padding: 17px 26px;
+  padding: 1.0625rem 1.625rem;
 }
 @media (max-width: 600px) {
   .mec-home-page .tlc h2 { font-size: calc(var(--type-section) * 1.35); }
@@ -70,71 +93,40 @@ body:has(.mec-home-page) {
 .mec-home-page :is(.home-heading-highlight, .stats-home-highlight,
   .first-hero h2 em, .company-showcase h3 :is(em, span), .awards-heading em,
   .mec-difference-heading h2 em, .program-stack-header h2 em,
-  .mentor-home-highlight, .mec-stacking-journey em,
+  .mentor-home-highlight,
   .mec-funding h2 em)::after {
   bottom: .04em;
   height: .32em;
   left: -.02em;
   right: -.02em;
-  border-radius: 2px;
+  border-radius: 0.125rem;
   background: var(--home-highlight);
   transform: rotate(-2deg);
 }
 
-/* Split the gap across section edges so full-width backgrounds meet cleanly. */
-.mec-home-page > section:not(.first-hero, .tlc) {
-  margin-block: 0;
-  padding-block: var(--home-section-inset);
+.mec-home-page > section:not(.first-hero, .tlc, .mec-stacking-journey, .mec-impact-section) {
   min-height: auto;
 }
 
-/* Override the shared section spacing where the banner supplies its own gaps. */
-.mec-landing main.mec-home-page > #mentor-sessions[data-flush-bottom] {
-  padding-block-end: 0 !important;
-}
-
-.mec-landing main.mec-home-page > section[data-home-theme] {
-  padding-block-start: 0 !important;
-}
-.mec-home-page > section.mec-bootcamps {
-  padding-inline-start: calc(var(--mec-page-gutter) + var(--mec-header-start-inset));
-}
-@media (min-width: 1360px) {
-  .mec-home-page > section.mec-bootcamps {
-    /* Match the outer edge of the TNEA button, including its 4px margin. */
-    padding-inline-end: calc(var(--mec-page-gutter) + 4px);
-  }
-}
-@media (width >= 900px) {
-  .mec-home-page > section.mec-bootcamps { min-height:75svh; }
-}
 @media (width >= 1280px) {
   .mec-home-page > section.mec-bootcamps {
-    grid-template-columns: minmax(320px, 1fr) minmax(0, 3.1fr);
+    grid-template-columns: minmax(20rem, 1fr) minmax(0, 3.1fr);
   }
   .mec-home-page .mec-bootcamps-collection .mec-expanding-cards {
-    height: clamp(480px, 61svh, 700px);
+    height: clamp(30rem, 61svh, 43.75rem);
   }
 }
-.mec-home-page > .first-hero { padding-block-end: var(--home-section-inset); }
-.mec-home-page > .first-hero:has(+ .home-awards) { padding-block-end: 0; }
-.mec-landing main.mec-home-page > .home-awards {
-  padding-bottom: calc(var(--section-padding) + clamp(var(--space-standard), 2vw, var(--space-large))) !important;
-}
-
-
 /* Let the final sticky card release at the section boundary. */
 .mec-home-page .mec-stacking-cards { padding-bottom: 0; }
 .mec-home-page .mec-stacking-cards::after { content: none; }
 
-.mec-home-page .home-faq-section { padding-inline: var(--mec-page-gutter); }
-.mec-home-page :is(.first-hero-actions a, .admissions-cta-content a,
+.mec-home-page :is(.first-hero-actions a,
   .mec-career-explore, .mec-funding-copy > a) {
-  border-radius: 6px;
-  min-height: 52px;
+  border-radius: 0.375rem;
+  min-height: 3.25rem;
 }
 @media (max-width: 640px) {
-  .mec-home-page :is(.home-section-description, .home-intro-description) { margin-top: 20px; }
+  .mec-home-page :is(.home-section-description, .home-intro-description) { margin-top: 1.25rem; }
 }
 @media (max-width: 640px) {
 }
@@ -154,7 +146,7 @@ body:has(.mec-home-page) {
   background-image: linear-gradient(to bottom, var(--home-dark) 0 52%, #fff 52% 100%);
 }
 
-.mec-home-page > .first-hero ~ section:not(.mec-lab-production, .home-awards--editorial, .ai-home-redesign, .tlc--paper):has(~ .career-next-step-section) {
+.mec-home-page > .first-hero ~ section:not(.hero-quote-section, .mec-stacking-journey, .mec-impact-section, .home-awards--editorial, .ai-home-redesign, .admissions-cta):has(~ .career-next-step-section) {
   --muted-foreground: var(--home-muted);
   --primary: var(--lime);
   background: var(--home-dark) !important;
@@ -162,7 +154,7 @@ body:has(.mec-home-page) {
 
   & :is(.home-section-label, .home-section-description,
     .home-intro-description, .mec-career-eyebrow, .mec-career-opening-description,
-    .mec-bootcamps-badge, .admissions-cta-content p,
+    .mec-bootcamps-badge,
     .mec-difference-intro, p.text-neutral-600:where(#placement-program *)) {
     color: var(--home-muted);
   }
@@ -174,14 +166,14 @@ body:has(.mec-home-page) {
 
   & :is(.home-heading-highlight, .stats-home-highlight, .awards-heading em,
     .company-showcase h3 :is(em, span), .mec-difference-heading h2 em, .program-stack-header h2 em,
-    .mec-stacking-journey > header em, .mentor-home-highlight,
+    .mentor-home-highlight,
     .mec-career-opening-copy h2 span) {
     color: var(--lime);
   }
 
   & :is(.home-heading-highlight, .stats-home-highlight, .awards-heading em,
     .company-showcase h3 :is(em, span), .mec-difference-heading h2 em, .program-stack-header h2 em,
-    .mec-stacking-journey > header em, .mentor-home-highlight)::after {
+    .mentor-home-highlight)::after {
     background: transparent;
   }
 
@@ -249,23 +241,11 @@ body:has(.mec-home-page) {
   color: var(--mec-secondary-text);
 }
 
-/* Neutral surfaces frame the homepage journey and outcomes media. */
-.mec-home-page .mec-stacking-journey .mec-journey-card {
-  background-color: var(--home-dark);
-}
-
+/* Neutral surfaces frame the homepage outcomes media. */
 .mec-home-page .mec-career-outcomes :is(.mec-career-outcome-control, .mec-career-outcome-label) {
   background: #171717;
   color: #fff;
   border: 1px solid rgb(255 255 255 / 65%);
-}
-
-.mec-home-page .mec-stacking-journey .mec-journey-card h3 em {
-  color: var(--lime);
-}
-
-.mec-home-page .mec-stacking-journey .mec-journey-card h3 em::after {
-  background: transparent;
 }
 
 .mec-home-page .mec-admissions-cta .mec-admissions-cta-copy :is(h2, .mec-admissions-cta-accent, .home-section-description) {
@@ -281,29 +261,12 @@ body:has(.mec-home-page) {
   background: var(--home-dark);
   color: var(--home-ink);
   display: grid;
-  gap: clamp(8px, 1vw, 16px);
-  padding: clamp(32px, 4vw, 64px) var(--mec-page-gutter) clamp(20px, 2.5vw, 40px);
-}
-
-.mec-home-page {
-  --experience-transition-gap: calc(clamp(32px, 4vw, 64px) + clamp(12px, 1.2vw, 24px));
-}
-
-.mec-landing main.mec-home-page > .home-awards:has(+ .mec-experience-transition) {
-  padding-bottom: var(--experience-transition-gap) !important;
+  gap: clamp(0.5rem, 1vw, 1rem);
+  padding: clamp(2rem, 4vw, 4rem) var(--mec-page-gutter) clamp(1.25rem, 2.5vw, 2.5rem);
 }
 
 .mec-landing main.mec-home-page > .career-next-step-section.mec-experience-transition {
-  padding-block: 0 !important;
   background: linear-gradient(to bottom, var(--mec-background) 0 50%, #fff 50% 100%) !important;
-}
-
-.mec-landing main.mec-home-page > .mec-experience-transition + .mec-engineering-experience {
-  padding-top: calc(var(--experience-transition-gap) + clamp(32px, 4vw, 64px)) !important;
-}
-
-.mec-home-page > .mec-engineering-experience + .mec-stacking-journey {
-  padding-top: clamp(36px, 4vw, 64px);
 }
 
 .mec-engineering-experience__stripe {
@@ -327,9 +290,9 @@ body:has(.mec-home-page) {
 }
 
 .mec-landing .mec-engineering-experience__eyebrow {
-  margin: 0 0 12px;
+  margin: 0 0 0.75rem;
   color: var(--home-ink);
-  font-size: clamp(11px, 1vw, 15px);
+  font-size: clamp(0.6875rem, 1vw, 0.9375rem);
   letter-spacing: .1em;
   text-transform: uppercase;
 }
@@ -337,17 +300,17 @@ body:has(.mec-home-page) {
 .mec-landing .mec-engineering-experience h2 {
   margin: 0;
   color: var(--home-ink);
-  font-size: clamp(24px, 2.6vw, 48px);
-  font-weight: 500;
+  font-size: clamp(1.5rem, 2.6vw, 3rem);
+  font-weight: var(--weight-display);
   line-height: 1.12;
   letter-spacing: -.035em;
 }
 
 .mec-engineering-experience h2 em {
   display: block;
-  margin: 0 0 8px;
+  margin: 0 0 0.5rem;
   color: var(--home-ink);
-  font-size: clamp(34px, 5.5vw, 98px);
+  font-size: clamp(2.125rem, 5.5vw, 6.125rem);
   font-style: normal;
   font-weight: 700;
   letter-spacing: -.065em;
@@ -378,7 +341,7 @@ body:has(.mec-home-page) {
 }
 
 .mec-engineering-experience__intro [data-experience-subtitle] {
-  margin: 12px 0 0;
+  margin: 0.75rem 0 0;
   color: var(--home-ink);
 }
 
@@ -386,38 +349,42 @@ body:has(.mec-home-page) {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: end;
-  gap: 4px;
+  gap: 0.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .mec-engineering-experience__year {
-  --staircase-height: clamp(680px, 54vw, 880px);
+  --staircase-height: clamp(42.5rem, 54vw, 55rem);
   --step-ratio: .45;
-  --step-padding: clamp(16px, 2.1vw, 38px);
+  --step-padding: clamp(1rem, 2.1vw, 2.375rem);
   min-width: 0;
 }
 
 .mec-engineering-experience__step {
   display: flex;
   flex-direction: column;
-  gap: clamp(12px, 1.1vw, 20px);
+  gap: clamp(0.75rem, 1.1vw, 1.25rem);
   min-block-size: calc(var(--staircase-height) * var(--step-ratio));
   padding: var(--step-padding);
   background: color-mix(in srgb, var(--mec-accent) 4%, var(--home-dark));
   border: 1px solid var(--experience-line);
-  border-block-start: 5px solid var(--mec-accent);
+  border-block-start: 0.3125rem solid var(--mec-accent);
 }
 
 .mec-engineering-experience__year:nth-child(2) { --step-ratio: .6; }
 .mec-engineering-experience__year:nth-child(3) { --step-ratio: .8; }
 .mec-engineering-experience__year:nth-child(4) { --step-ratio: 1; }
 
+.mec-engineering-experience__connector {
+  display: none;
+}
+
 .mec-landing .mec-engineering-experience__year-label {
   margin: 0;
   color: var(--home-ink);
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: .14em;
   text-transform: uppercase;
@@ -426,7 +393,7 @@ body:has(.mec-home-page) {
 .mec-landing .mec-engineering-experience h3 {
   margin: 0;
   color: var(--home-ink);
-  font-size: clamp(23px, 2.45vw, 42px);
+  font-size: clamp(1.4375rem, 2.45vw, 2.625rem);
   font-weight: 700;
   line-height: 1.04;
   letter-spacing: -.045em;
@@ -436,7 +403,7 @@ body:has(.mec-home-page) {
 .mec-landing .mec-engineering-experience__description {
   margin: 0;
   color: var(--home-ink);
-  font-size: clamp(15px, 1.1vw, 19px);
+  font-size: clamp(0.9375rem, 1.1vw, 1.1875rem);
   line-height: 1.5;
 }
 
@@ -445,10 +412,10 @@ body:has(.mec-home-page) {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
-  gap: 12px;
+  gap: 0.75rem;
   margin: auto 0 0;
   color: var(--home-ink);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 650;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -457,7 +424,7 @@ body:has(.mec-home-page) {
 .mec-engineering-experience__placement::before {
   content: "";
   position: absolute;
-  inset: auto 0 28px;
+  inset: auto 0 1.75rem;
   height: 1px;
   background: var(--experience-line);
   transform: scaleX(var(--divider-scale, 1));
@@ -467,8 +434,8 @@ body:has(.mec-home-page) {
 .mec-engineering-experience__placement-number {
   position: relative;
   color: rgb(0 0 0 / 5%);
-  text-shadow: 0 1px 3px rgb(0 0 0 / 5%);
-  font-size: clamp(44px, 7vw, 168px);
+  text-shadow: 0 0.0625rem 0.1875rem rgb(0 0 0 / 5%);
+  font-size: clamp(2.75rem, 7vw, 10.5rem);
   font-weight: 400;
   line-height: .8;
   letter-spacing: -.07em;
@@ -479,9 +446,10 @@ body:has(.mec-home-page) {
   display: block;
   width: max-content;
   max-width: 100%;
-  margin: 0 0 clamp(20px, 2.2vw, 40px) var(--step-padding);
+  margin: 0 0 clamp(1.25rem, 2.2vw, 2.5rem) var(--step-padding);
   color: var(--home-ink);
-  font-size: clamp(26px, 3.3vw, 58px);
+  font-size: clamp(1.625rem, 3.3vw, 3.625rem);
+  font-variant-numeric: tabular-nums;
   line-height: 1;
   letter-spacing: -.045em;
   white-space: nowrap;
@@ -501,20 +469,133 @@ body:has(.mec-home-page) {
 @media (max-width: 1023px) {
   .mec-engineering-experience__years {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: 0.75rem;
   }
 
   .mec-engineering-experience__year {
-    --staircase-height: 560px;
+    --staircase-height: 35rem;
   }
 }
 
 @media (max-width: 599px) {
+  .mec-landing main.mec-home-page > .career-next-step-section.mec-experience-transition {
+    background: linear-gradient(to bottom, var(--mec-background) 0 50%, #f7f7f2 50% 100%) !important;
+  }
+
+  .mec-landing main.mec-home-page > section.mec-engineering-experience {
+    --home-dark: #f7f7f2;
+    --experience-line: #e2e4db;
+    gap: 1.5rem;
+    background: var(--home-dark);
+    padding: 2.25rem var(--mec-page-gutter) 2.75rem !important;
+  }
+
+  .mec-engineering-experience__stripe,
+  .mec-engineering-experience__duration {
+    display: none;
+  }
+
+  .mec-landing .mec-engineering-experience__eyebrow {
+    margin: 0 0 0.625rem;
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+  }
+
+  .mec-landing .mec-engineering-experience h2 {
+    font-size: clamp(1.4375rem, 6.4vw, 1.75rem);
+    line-height: 1.14;
+  }
+
+  .mec-engineering-experience h2 em {
+    margin: 0 0 0.375rem;
+    font-size: clamp(2rem, 8.8vw, 2.5rem);
+  }
+
+  .mec-engineering-experience__intro [data-experience-subtitle] {
+    margin-top: 0.625rem;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: #4b4f44;
+  }
+
   .mec-engineering-experience__years {
     grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .mec-engineering-experience__year {
+    --step-padding: 1.125rem;
   }
 
   .mec-engineering-experience__step {
     min-block-size: auto;
+    gap: 0.625rem;
+    padding: 1.125rem 1.125rem 1rem;
+    background: #ffffff;
+    border: 1px solid var(--experience-line);
+    border-block-start: 0.1875rem solid var(--mec-accent);
+    border-radius: 0.375rem;
+    box-shadow: none;
+  }
+
+  .mec-landing .mec-engineering-experience__year-label {
+    font-size: 0.71875rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #55594e;
+  }
+
+  .mec-landing .mec-engineering-experience h3 {
+    font-size: 1.3125rem;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+
+  .mec-landing .mec-engineering-experience__description {
+    font-size: 0.90625rem;
+    line-height: 1.5;
+    color: #363932;
+  }
+
+  .mec-landing .mec-engineering-experience__placement {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0.25rem 0 0;
+    padding-top: 0.625rem;
+    font-size: 0.6875rem;
+    font-weight: 650;
+    letter-spacing: 0.11em;
+    color: #4b4f44;
+  }
+
+  .mec-engineering-experience__placement::before {
+    inset: 0 0 auto;
+    height: 1px;
+  }
+
+  .mec-engineering-experience__placement-number {
+    display: block;
+    color: rgb(0 0 0 / 8%);
+    text-shadow: none;
+    font-size: 2.5rem;
+    font-weight: 400;
+    line-height: 0.85;
+    letter-spacing: -0.06em;
+  }
+
+  .mec-engineering-experience__connector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 2rem;
+    color: #191a1b;
+  }
+
+  .mec-landing .mec-engineering-experience svg.mec-engineering-experience__connector-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    display: block;
   }
 }

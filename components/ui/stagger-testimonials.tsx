@@ -120,8 +120,8 @@ function TestimonialCard({
           rotate(${isCenter ? 0 : position % 2 ? 2.5 : -2.5}deg)
         `,
         boxShadow: isCenter
-          ? '0px 10px 0px 4px rgba(255, 255, 255, 0.16), 0 28px 60px rgba(0, 0, 0, 0.72)'
-          : '0 18px 36px rgba(0, 0, 0, 0.55)',
+          ? '0 0.625rem 0 0.25rem rgba(255, 255, 255, 0.16), 0 1.75rem 3.75rem rgba(0, 0, 0, 0.72)'
+          : '0 1.125rem 2.25rem rgba(0, 0, 0, 0.55)',
       }}
     >
       <span
@@ -146,7 +146,7 @@ function TestimonialCard({
         height={56}
         className="mb-5 h-14 w-12 shrink-0 bg-[#1B1F2A] object-cover object-top"
         style={{
-          boxShadow: isCenter ? '3px 3px 0px #0B0C10' : '3px 3px 0px #000000',
+          boxShadow: isCenter ? '0.1875rem 0.1875rem 0 #0B0C10' : '0.1875rem 0.1875rem 0 #000000',
         }}
       />
       <p

@@ -1,6 +1,6 @@
 .mec-landing main .program-detail-page > .cse-hands-on {
   padding-block: clamp(32px, 4.5svh, 56px) !important;
-  padding-inline: calc(var(--mec-page-gutter) + var(--mec-header-start-inset));
+  padding-inline: var(--mec-page-gutter);
   background: #000;
   color: var(--mec-text);
 }

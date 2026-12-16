@@ -1,33 +1,34 @@
-.program-stack { padding:100px var(--mec-page-gutter); background:var(--mec-background); color:var(--mec-text); }
-.program-stack-inner { max-width:1120px; margin-inline:auto; }
-.program-stack-header { text-align:center; margin-bottom:60px; }
+.program-stack { padding:6.25rem var(--mec-page-gutter); background:var(--mec-background); color:var(--mec-text); }
+.program-stack-header { text-align:center; margin-bottom:3.75rem; }
 .program-stack-header .home-section-label { font-size:calc(var(--type-eyebrow) * 1.1); }
 .program-stack-header .home-section-description { font-size:calc(var(--type-description) * 1.1); }
 .program-stack-header h2 { margin:0; font-size:calc(var(--type-section) * 1.1); text-wrap:balance; }
 .program-stack-header h2 em { position:relative; z-index:0; display:inline-block; }
-.program-stack-header h2 em::after { content:''; position:absolute; z-index:-1; bottom:.055em; left:-.04em; right:-.04em; height:.36em; background:var(--lime); border-radius:2px; transform:rotate(-2deg); }
+.program-stack-header h2 em::after { content:''; position:absolute; z-index:-1; bottom:.055em; left:-.04em; right:-.04em; height:.36em; background:var(--lime); border-radius:0.125rem; transform:rotate(-2deg); }
 
-.program-table-wrap { width:100%; max-width:1040px; margin-inline:auto; }
+.program-table-wrap { width:100%; }
 .program-table { width:100%; border-collapse:collapse; text-align:left; table-layout:fixed; }
-.program-table th,.program-table td { padding:28px 0; vertical-align:middle; }
+.program-table th,.program-table td { padding:1.75rem 0; vertical-align:middle; }
 .program-table th,.program-table a { font-size:calc(var(--type-body) * 1.1); }
-.program-table-course { display:flex; align-items:baseline; gap:28px; padding-right:24px; }
-.program-table-number { flex:0 0 24px; color:var(--mec-secondary-text); font-variant-numeric:tabular-nums; }
+.program-table-course { display:flex; align-items:baseline; gap:1.75rem; padding-right:1.5rem; }
+.program-table-number { flex:0 0 1.5rem; color:var(--mec-secondary-text); font-variant-numeric:tabular-nums; }
 .program-table-name { min-width:0; color:var(--mec-text); overflow-wrap:anywhere; text-wrap:pretty; }
+.program-table-action-column { width: max(15%, 8rem); }
 .program-table-action { text-align:right; }
-.program-table a { display:inline-flex; align-items:center; justify-content:flex-end; min-height:44px; gap:14px; color:var(--mec-text); white-space:nowrap; }
-.program-table a svg { box-sizing:content-box; width:18px; height:18px; padding:10px; border-radius:50%; background:var(--mec-card); transition:background .18s; }
+.program-table a { display:inline-flex; align-items:center; justify-content:flex-end; min-height:2.75rem; gap:0.875rem; color:var(--mec-text); white-space:nowrap; }
+.program-table a svg { box-sizing:content-box; width:1.125rem; height:1.125rem; padding:0.625rem; border-radius:50%; background:var(--mec-card); transition:background .18s; }
 .program-table a:hover svg { background:var(--lime); }
-.program-table a:hover span { text-decoration:underline; text-underline-offset:4px; }
-.program-table a:focus-visible { outline:2px solid #527500; outline-offset:5px; border-radius:4px; }
+.program-table a:hover span { text-decoration:underline; text-underline-offset:0.25rem; }
+.program-table a:focus-visible { outline:2px solid #527500; outline-offset:0.3125rem; border-radius:0.25rem; }
 @media(max-width:700px) {
- .program-stack { padding-block:64px; }
- .program-stack-header { margin-bottom:44px; }
- .program-table th,.program-table td { padding-block:22px; }
- .program-table-course { gap:14px; padding-right:12px; }
- .program-table-number { flex-basis:18px; }
+ .program-stack { padding-block:4rem; }
+ .program-stack-header { margin-bottom:2.75rem; }
+ .program-table th,.program-table td { padding-block:1.375rem; }
+ .program-table-course { gap:0.875rem; padding-right:0.75rem; }
+ .program-table-number { flex-basis:1.125rem; }
+ .program-table-action-column { width: 2.75rem; }
  .program-table a span { display:none; }
- .program-table a svg { width:16px; height:16px; padding:8px; }
+ .program-table a svg { width:1rem; height:1rem; padding:0.5rem; }
 }
 @media(max-width:600px) { }
 @media(prefers-reduced-motion:reduce) { .program-table a svg { transition:none; } }

@@ -146,7 +146,7 @@ export default function ProgramYearOverview({
   }
 
   return (
-    <section ref={setRootRef} className="program-year-overview" aria-labelledby="program-year-title">
+    <section ref={setRootRef} className="program-year-overview mec-wide-layout" aria-labelledby="program-year-title">
       {content}
     </section>
   );

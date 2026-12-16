@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { sitePath } from "@/lib/site-path";
+import { routePath, sitePath } from "@/lib/site-path";
 
 export type ImageAccordionItem = {
   id: number | string;
@@ -173,7 +173,7 @@ export function LandingAccordionItem({
           {ctaLabel && ctaHref ? (
             <div className="mt-8">
               <Link
-                href={sitePath(ctaHref)}
+                href={routePath(ctaHref)}
                 className="inline-flex min-h-11 items-center rounded-full bg-[#C8FF00] px-6 py-2.5 text-sm font-semibold !text-[#10120D] transition-opacity duration-150 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#C8FF00]"
               >
                 {ctaLabel}

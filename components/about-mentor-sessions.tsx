@@ -9,16 +9,16 @@ const sessions = [
   { title: "Making your work stand out", description: "Tell the story behind your projects and build a portfolio that shows how you think.", category: "Portfolio & career readiness", highlight: "stand out", image: "3b/3b6a929c98b85177bcc2eb4606a71b7487011128756dbf0adda24e803ca70ed7.jpg" },
 ];
 
-export default function AboutMentorSessions({ flushBottom = false }: { flushBottom?: boolean }) {
+export default function AboutMentorSessions() {
   return (
-    <section id="mentor-sessions" aria-labelledby="mentor-sessions-heading" data-flush-bottom={flushBottom || undefined} className={`relative isolate overflow-hidden bg-card px-[var(--mec-page-gutter)] text-foreground ${flushBottom ? "pt-20 md:pt-28" : "py-20 md:py-28"}`}>
+    <section id="mentor-sessions" aria-labelledby="mentor-sessions-heading" className="relative isolate overflow-hidden bg-card px-[var(--mec-page-gutter)] py-[var(--section-padding)] text-foreground">
       <header className="mx-auto mb-12 max-w-4xl text-center md:mb-16">
         <p className="home-section-label">Technology verticals</p><h2 id="mentor-sessions-heading" className="mentor-home-heading">Technology Vertical<br /><em className="mentor-home-highlight">learning.</em></h2>
         <p className="mx-auto mt-5 max-w-2xl text-muted-foreground">A fresh perspective on what you build. Explore ideas, get feedback and connect classroom learning with practical challenges.</p>
       </header>
-      <div className="mx-auto grid max-w-[1600px] gap-5 md:grid-cols-2 xl:grid-cols-3 xl:grid-rows-2">
+      <div className="mx-auto grid max-w-[100rem] gap-5 md:grid-cols-2 xl:grid-cols-3 xl:grid-rows-2">
         {sessions.map((session, index) => (
-          <article key={session.title} className={`mentor-session-card relative isolate overflow-hidden rounded-2xl border border-border bg-card ${index === 0 ? "min-h-[460px] md:col-span-2 xl:col-span-1 xl:row-span-2" : "min-h-[300px]"}`}>
+          <article key={session.title} className={`mentor-session-card relative isolate overflow-hidden rounded-2xl border border-border bg-card ${index === 0 ? "min-h-[28.75rem] md:col-span-2 xl:col-span-1 xl:row-span-2" : "min-h-[18.75rem]"}`}>
             <div className={`relative z-10 flex h-full flex-col p-7 lg:p-8 ${index === 0 ? "w-[75%] pb-12" : "w-[67%]"}`}>
               <h3 className="">{session.title.slice(0, -session.highlight.length)}<span className="mentor-home-highlight">{session.highlight}</span></h3>
               <p className="mt-5 text-muted-foreground">{session.description}</p>

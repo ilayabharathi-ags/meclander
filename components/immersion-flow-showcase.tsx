@@ -59,7 +59,7 @@ export default function ImmersionFlowShowcase({
   ariaLabel: string;
 }) {
   return (
-    <FlowArt className="mec-immersion-art" aria-label={ariaLabel}>
+    <FlowArt fitTallPanels className="mec-immersion-art mec-wide-layout" aria-label={ariaLabel}>
       {cards.map((card) => (
         <FlowSection
           key={card.id}

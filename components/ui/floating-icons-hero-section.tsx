@@ -106,10 +106,10 @@ const FloatingIconTile = ({
           'floating-icons-hero__badge flex items-center justify-center',
           isInFlow ? 'floating-icons-hero__badge--float-sm' : 'floating-icons-hero__badge--float',
           !bare &&
-            'w-12 h-12 sm:w-14 sm:h-14 lg:w-[68px] lg:h-[68px] p-2.5 sm:p-3 rounded-2xl lg:rounded-3xl bg-white shadow-[0_14px_34px_-8px_rgba(6,19,55,0.28)] border border-black/10',
+            'w-12 h-12 sm:w-14 sm:h-14 lg:w-[4.25rem] lg:h-[4.25rem] p-2.5 sm:p-3 rounded-2xl lg:rounded-3xl bg-white shadow-[0_0.875rem_2.125rem_-0.5rem_rgba(6,19,55,0.28)] border border-black/10',
           bare &&
             sizeMode === 'default' &&
-            'w-11 h-11 sm:w-12 sm:h-12 lg:w-[54px] lg:h-[54px] p-0 bg-transparent border-0 shadow-none',
+            'w-11 h-11 sm:w-12 sm:h-12 lg:w-[3.375rem] lg:h-[3.375rem] p-0 bg-transparent border-0 shadow-none',
           bare &&
             sizeMode === 'grid' &&
             'w-9 h-9 md:w-9 md:h-9 lg:w-10 lg:h-10 xl:w-11 xl:h-11 p-0 bg-transparent border-0 shadow-none',
@@ -351,7 +351,7 @@ const FloatingIconsHero = React.forwardRef<
               className={cn(
                 'floating-icons-hero__title tracking-tight font-bold',
                 embedded
-                  ? 'text-[clamp(40px,5.8vw,90px)] leading-[1.03] text-[#11170d]'
+                  ? 'text-[clamp(2.5rem,5.8vw,5.625rem)] leading-[1.03] text-[#11170d]'
                   : 'text-5xl md:text-7xl bg-gradient-to-b from-foreground to-foreground/70 text-transparent bg-clip-text',
               )}
             >
@@ -359,7 +359,7 @@ const FloatingIconsHero = React.forwardRef<
             </Heading>
             <p
               className={cn(
-                'floating-icons-hero__subtitle mt-4 sm:mt-5 max-w-lg text-[15px] sm:text-[17px] leading-relaxed',
+                'floating-icons-hero__subtitle mt-4 sm:mt-5 max-w-lg text-[0.9375rem] sm:text-[1.0625rem] leading-relaxed',
                 isSplit
                   ? 'text-[#212b15] font-medium'
                   : hasMobileGrid
@@ -389,7 +389,7 @@ const FloatingIconsHero = React.forwardRef<
                 render={<a href={ctaHref} aria-label={ctaText} />}
                 className={cn(
                   embedded
-                    ? 'floating-icons-hero__cta h-auto rounded-lg bg-[#0d120a] text-white hover:bg-[#1a2214] px-7 py-3.5 text-[15px] font-semibold shadow-[0_10px_24px_-6px_rgba(6,19,55,0.38)]'
+                    ? 'floating-icons-hero__cta h-auto rounded-lg bg-[#0d120a] text-white hover:bg-[#1a2214] px-7 py-3.5 text-[0.9375rem] font-semibold shadow-[0_0.625rem_1.5rem_-0.375rem_rgba(6,19,55,0.38)]'
                     : 'px-8 py-6 text-base font-semibold',
                 )}
               >
@@ -452,7 +452,7 @@ const FloatingIconsHero = React.forwardRef<
       <section
         ref={setContainerRef}
         className={cn(
-          'floating-icons-hero relative w-full h-screen min-h-[700px] flex items-center justify-center overflow-hidden bg-background',
+          'floating-icons-hero relative w-full h-screen min-h-[43.75rem] flex items-center justify-center overflow-hidden bg-background',
           className,
         )}
         {...props}

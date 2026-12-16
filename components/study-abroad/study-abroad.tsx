@@ -75,7 +75,7 @@ export default function StudyAbroad() {
  }, [carouselApi]);
  const selectRegion = (next: string) => setRegion(next);
  return <main className="study-page">
-  <section className="study-hero study-wrap">
+  <section className="study-hero study-wrap mec-wide-layout">
    <div className="study-hero-copy"><span className="study-eyebrow"><Globe2 data-icon-size="small" /> MEC / STUDY ABROAD</span>
     <h1>Your ambition.<br />A world of<br /><em>possibilities.</em></h1>
     <p>Start at MEC. See where you could go next. Explore international higher studies and make a plan that feels right for you.</p>
@@ -92,7 +92,7 @@ export default function StudyAbroad() {
   <section className="study-wrap study-section" id="destinations"><div className="study-section-heading"><div><span className="study-eyebrow">A WORLD TO EXPLORE</span><h2>Where will<br /><em>you go next?</em></h2></div><p>Different places. Different perspectives.<br />Start exploring a destination, then find the academic fit that matters to you.</p></div>
    <div className="study-gallery-toolbar">
     <fieldset className="study-gallery-filters" aria-label="Filter destinations by region">{regions.map(item => <button type="button" key={item} aria-pressed={region === item} onClick={() => selectRegion(item)}>{item === 'All' ? 'All destinations' : item}</button>)}</fieldset>
-    <span className="study-gallery-count">13 destinations. Your next chapter.</span>
+    <span className="study-gallery-count">{filteredDestinations.length} {filteredDestinations.length === 1 ? 'destination' : 'destinations'}</span>
    </div>
    <div className="study-destination-viewport" ref={carouselRef} id="destination-gallery"><div className="study-destination-gallery">
     {filteredDestinations.map(item => <Link className="study-destination-card" key={item.code} href={`/contact-us?interest=${encodeURIComponent('Study Abroad — '+item.name)}`} aria-label={`Discuss studying in ${item.name}`}>

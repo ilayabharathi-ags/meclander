@@ -15,7 +15,7 @@
   align-items: center;
   justify-content: center;
   min-height: 52svh;
-  padding: var(--section-padding) calc(var(--mec-page-gutter) + var(--mec-header-start-inset)) var(--section-padding);
+  padding: var(--section-padding) var(--mec-page-gutter) var(--section-padding);
   overflow: hidden;
   text-align: center;
 }

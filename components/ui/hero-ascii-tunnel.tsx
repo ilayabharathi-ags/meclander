@@ -60,6 +60,7 @@ export function VanishRun({
     ).matches;
 
     let fg = "currentColor";
+    let activeCellSize = cellSize;
     let cellW = cellSize;
     let cellH = cellSize;
     let cols = 0;
@@ -76,6 +77,9 @@ export function VanishRun({
     let rMaxCol = 0;
     let renderCx = 0;
     let renderCy = 0;
+    let worldA = WORLD_A;
+    let worldB = WORLD_B;
+    let isPortrait = false;
     let K1 = 0;
     let rootW = 0;
     let rootH = 0;
@@ -117,13 +121,13 @@ export function VanishRun({
       fg = getComputedStyle(canvas).color;
     };
 
-    const measureCell = (fontFamily: string) => {
+    const measureCell = (fontFamily: string, sizePx: number) => {
       const off = document.createElement("canvas");
       const octx = off.getContext("2d");
       if (!octx) return;
-      octx.font = `${cellSize}px ${fontFamily}`;
+      octx.font = `${sizePx}px ${fontFamily}`;
       cellW = Math.max(4, octx.measureText("MMMMMMMMMM").width / 10);
-      cellH = cellSize;
+      cellH = sizePx;
     };
 
     const resize = () => {
@@ -132,13 +136,16 @@ export function VanishRun({
         sized = false;
         return;
       }
+      isPortrait = width < height;
+      activeCellSize = width < 640 ? Math.min(cellSize, 10.5) : cellSize;
+
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.max(1, Math.round(width * dpr));
       canvas.height = Math.max(1, Math.round(height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const fontFamily = getComputedStyle(canvas).fontFamily;
-      measureCell(fontFamily);
-      ctx.font = `${cellSize}px ${fontFamily}`;
+      measureCell(fontFamily, activeCellSize);
+      ctx.font = `${activeCellSize}px ${fontFamily}`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
 
@@ -158,9 +165,21 @@ export function VanishRun({
       renderCx = renderW / 2;
       renderCy = renderH / 2;
       const minRenderPx = Math.min(renderW, renderH);
-      K1 = minRenderPx * 0.46;
 
-      pointsPerRing = Math.min(220, Math.max(48, Math.round(minRenderPx / 5)));
+      if (isPortrait) {
+        worldA = 0.94;
+        worldB = Math.min(1.48, Math.max(1.16, (renderH / renderW) * 0.72));
+        K1 = renderW * 0.56;
+        pointsPerRing = Math.min(
+          260,
+          Math.max(148, Math.round(Math.max(renderW, renderH) / 3.2)),
+        );
+      } else {
+        worldA = WORLD_A;
+        worldB = WORLD_B;
+        K1 = minRenderPx * 0.46;
+        pointsPerRing = Math.min(260, Math.max(110, Math.round(minRenderPx / 4.5)));
+      }
 
       depthBuf = new Float32Array(cols * rows);
       charBuf = new Uint8Array(cols * rows);
@@ -203,9 +222,9 @@ export function VanishRun({
           const cosT = Math.cos(theta);
           const sinT = Math.sin(theta);
           const wx =
-            WORLD_A * Math.sign(cosT) * Math.pow(Math.abs(cosT), SQUIRCLE_EXP);
+            worldA * Math.sign(cosT) * Math.pow(Math.abs(cosT), SQUIRCLE_EXP);
           const wy =
-            WORLD_B * Math.sign(sinT) * Math.pow(Math.abs(sinT), SQUIRCLE_EXP);
+            worldB * Math.sign(sinT) * Math.pow(Math.abs(sinT), SQUIRCLE_EXP);
 
           const px = cx + K1 * ooz * wx;
           const py = cy + K1 * ooz * wy;
@@ -231,10 +250,15 @@ export function VanishRun({
       const hasContentBox = hasContent && contentW > 0 && contentH > 0;
       const contentCx = rootW / 2;
       const contentCy = rootH / 2;
-      const innerHalfW = contentW / 2;
-      const innerHalfH = contentH / 2;
-      const edgeFeatherX = Math.min(120, Math.max(40, rootW * 0.08));
-      const edgeFeatherY = Math.min(140, Math.max(64, rootH * 0.14));
+      const innerHalfW = isPortrait ? contentW * 0.48 : contentW / 2;
+      const innerHalfH = isPortrait ? contentH * 0.52 : contentH / 2;
+      const contentFeather = isPortrait ? 30 : CONTENT_FEATHER_PX;
+      const edgeFeatherX = isPortrait
+        ? Math.min(44, Math.max(14, rootW * 0.05))
+        : Math.min(120, Math.max(40, rootW * 0.08));
+      const edgeFeatherY = isPortrait
+        ? Math.min(72, Math.max(28, rootH * 0.09))
+        : Math.min(140, Math.max(64, rootH * 0.14));
 
       ctx.fillStyle = fg;
       for (let row = rMinRow; row < rMaxRow; row++) {
@@ -243,7 +267,7 @@ export function VanishRun({
           const ci = charBuf[idx];
           if (ci === 0) continue;
           const li = ci - 1;
-          let alpha = (0.3 + (li / (RAMP.length - 1)) * 0.7) * ringFadeBuf[idx];
+          let alpha = (0.38 + (li / (RAMP.length - 1)) * 0.62) * ringFadeBuf[idx];
           const px = col * cellW + cellW / 2;
           const py = row * cellH + cellH / 2;
           const edgeAtten =
@@ -255,7 +279,7 @@ export function VanishRun({
             const dx = Math.max(Math.abs(px - contentCx) - innerHalfW, 0);
             const dy = Math.max(Math.abs(py - contentCy) - innerHalfH, 0);
             const dist = Math.sqrt(dx * dx + dy * dy);
-            const atten = smoothstep01(dist / CONTENT_FEATHER_PX);
+            const atten = smoothstep01(dist / contentFeather);
             if (atten <= 0.02) continue;
             alpha *= atten;
           }
@@ -361,12 +385,16 @@ export function VanishRun({
       <canvas
         ref={canvasRef}
         aria-hidden
+        style={{
+          fontFamily:
+            "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+        }}
         className="absolute inset-0 block h-full w-full text-white/75"
       />
       {children ? (
         <div
           ref={contentRef}
-          className="absolute left-1/2 top-1/2 z-10 flex w-full max-w-4xl flex-col items-center gap-5 sm:gap-6 px-6 text-center"
+          className="absolute left-1/2 top-1/2 z-10 flex w-max max-w-[min(calc(100vw-2.5rem),56rem)] flex-col items-center gap-4 sm:gap-6 px-4 text-center"
           style={{ transform: "translate(-50%, -50%)" }}
         >
           {children}

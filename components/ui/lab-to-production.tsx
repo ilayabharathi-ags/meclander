@@ -1,6 +1,4 @@
 import { ArrowUpRight } from 'lucide-react';
-import Image from 'next/image';
-import { sitePath } from '@/lib/site-path';
 import LabPlacementStats from './lab-placement-stats';
 import LabPartnerLogos from './lab-partner-logos';
 import './lab-to-production.css';
@@ -12,14 +10,6 @@ export default function LabToProduction() {
       className="mec-lab-production scroll-mt-24"
       aria-labelledby="lab-production-heading"
     >
-      <Image
-        src={sitePath('/hero-poster.webp')}
-        alt=""
-        fill
-        unoptimized
-        sizes="100vw"
-        className="mec-lb-background"
-      />
       <div className="mec-lb-copy">
         <div className="mec-lb-circle">
           <div className="mec-lb-intro">

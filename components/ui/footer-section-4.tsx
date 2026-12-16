@@ -14,7 +14,6 @@ const footerLinks = [
       { label: "AI & Machine Learning", href: "/programs/be-computer-science-engineering-aiml" },
       { label: "Cyber Security", href: "/programs/be-computer-science-engineering-cyber-security" },
       { label: "Computer Science & Business Systems", href: "/programs/be-computer-science-business-systems-csbs" },
-      { label: "Curriculum", href: "/home#curriculum" },
     ],
   },
   {
@@ -96,7 +95,7 @@ export default function Footer4() {
       preset="meadow"
       palette={footerPalette}
       height="auto"
-      maxWidth="1600px"
+      contentClassName="mec-container"
     >
       <StudentBuiltStrip />
     </MeadowRiseFooter>

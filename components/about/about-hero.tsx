@@ -5,8 +5,8 @@ export default function AboutHero() {
   return (
     <section id="about-institution" aria-labelledby="about-title" className="ab-hero-stage">
       <Image
-        src={sitePath("/images/mec-about-campus.png")}
-        alt="Madras Engineering College campus building"
+        src={sitePath("/hero-poster.webp")}
+        alt="Group photo of the MEC community in the build studio"
         fill
         priority
         unoptimized

@@ -1,7 +1,7 @@
 .bento-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(16px, 2vw, 24px);
+  gap: clamp(1rem, 2vw, 1.5rem);
 }
 
 .bento-card {
@@ -10,7 +10,7 @@
   flex-direction: column;
   overflow: hidden;
   border: 1px solid var(--mec-border);
-  border-radius: 26px;
+  border-radius: 1.625rem;
   background: var(--mec-background);
 }
 

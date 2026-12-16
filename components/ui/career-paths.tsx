@@ -1,5 +1,6 @@
 'use client';
 import { VideoPlayGlyph } from '@/components/ui/video-play-button';
+import { VideoFullscreenControl } from '@/components/ui/video-fullscreen-control';
 
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
@@ -65,7 +66,7 @@ function CareerFilm({ selected, choosePath, detailId, panel = false }: { selecte
   }, [visible, paused, selected]);
 
   return (
-    <div ref={filmRef} className={`mec-career-film${panel ? ' mec-career-film--panel' : ''}`}>
+    <div ref={filmRef} data-mec-video-surface="true" className={`mec-career-film${panel ? ' mec-career-film--panel' : ''}`}>
       <video key={footage.id} ref={videoRef} className="mec-career-film-video"
         src={visible ? footage.video : undefined} poster={footage.poster}
         muted loop playsInline preload="none" aria-hidden="true"
@@ -97,6 +98,7 @@ function CareerFilm({ selected, choosePath, detailId, panel = false }: { selecte
           </button>
         ))}
       </div>}
+      <VideoFullscreenControl containerRef={filmRef} videoRef={videoRef} playing={playing} label={path.title.join(' ')} />
     </div>
   );
 }

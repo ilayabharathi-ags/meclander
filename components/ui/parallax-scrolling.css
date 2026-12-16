@@ -1,7 +1,7 @@
-.mec-parallax{position:relative;width:100%;height:100svh;min-height:360px;overflow:hidden;isolation:isolate;background:#263d44;color:#fff}
+.mec-parallax{position:relative;width:100%;height:100svh;min-height:22.5rem;overflow:hidden;isolation:isolate;background:#263d44;color:#fff}
 .mec-campus-hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
 .mec-parallax-title{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;justify-content:center;padding:0 var(--mec-page-gutter) 10svh;text-align:center;pointer-events:none}
-.mec-parallax-hello{width:auto;max-width:100%;height:clamp(74px,11vw,156px);color:#fff;filter:drop-shadow(0 4px 28px rgba(0,0,0,.45))}
+.mec-parallax-hello{width:auto;max-width:100%;height:clamp(4.625rem,11vw,9.75rem);color:#fff;filter:drop-shadow(0 0.25rem 1.75rem rgba(0,0,0,.45))}
 .mec-parallax-title h1{margin:0;color:#fff}
 .mec-parallax-fade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.32),rgba(0,0,0,.22) 45%,rgba(0,0,0,.64) 75%,rgba(0,0,0,.76));pointer-events:none}
 @media(max-width:600px){.mec-parallax-title{padding-bottom:10svh}.mec-parallax-title h1{white-space:normal;text-align:center}}

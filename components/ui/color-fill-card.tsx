@@ -175,7 +175,7 @@ export const ColorFillCard: React.FC<ColorFillCardProps> = ({
         }
         onBlur?.(e);
       }}
-      className={`relative overflow-hidden box-border rounded-[18px] p-7 cursor-pointer outline-none select-none isolate transition-all duration-500 ${className}`}
+      className={`relative overflow-hidden box-border rounded-[1.125rem] p-7 cursor-pointer outline-none select-none isolate transition-all duration-500 ${className}`}
       style={{
         backgroundColor: baseColor,
         borderWidth: '1px',
@@ -184,7 +184,7 @@ export const ColorFillCard: React.FC<ColorFillCardProps> = ({
         transform: isFilled ? `translateY(${lift}px)` : 'translateY(0)',
         boxShadow:
           isFilled && glow
-            ? `0 16px 40px -10px ${glowColor}, 0 0 24px -4px ${glowColor}`
+            ? `0 1rem 2.5rem -0.625rem ${glowColor}, 0 0 1.5rem -0.25rem ${glowColor}`
             : 'none',
         ...style,
       }}
@@ -247,7 +247,7 @@ export const ColorFillCard: React.FC<ColorFillCardProps> = ({
         )}
         {description && (
           <p
-            className="m-0 text-[13.5px] leading-relaxed"
+            className="m-0 text-[0.84375rem] leading-relaxed"
             style={{
               color: isFilled ? fillSecondaryTextColor : secondaryTextColor,
               transition: `color ${duration}ms ${easing}`,

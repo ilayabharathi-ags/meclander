@@ -115,7 +115,7 @@ export default function Testimonial3({
         )}
       </header>
 
-      <div className={cn("relative w-full flex items-stretch justify-center", isSample ? "px-4 md:px-8 max-w-[1800px]" : "px-[var(--mec-page-gutter)] max-w-[calc(1600px+2*var(--mec-page-gutter))]")}>
+      <div className={cn("relative w-full flex items-stretch justify-center", isSample ? "px-4 md:px-8 max-w-[112.5rem]" : "px-[var(--mec-page-gutter)] max-w-[calc(100rem+2*var(--mec-page-gutter))]")}>
         <div className={cn("flex flex-row items-stretch justify-center w-full", !isSample && "md:gap-3")}>
           {visibleItems.map((item, index) => {
             const isCenter = item.offset === 0;
@@ -125,7 +125,7 @@ export default function Testimonial3({
                 {/* Outer cards join the row on wide screens. */}
                 {isSample && index > 0 && (
                   <div className={cn("hidden w-3 relative shrink-0", visibleItems.length === 5 && (index === 1 || index === 4) ? "xl:block" : "md:block")}>
-                    <div className="absolute inset-0 bg-[repeating-linear-gradient(315deg,currentColor_0,currentColor_1px,transparent_0,transparent_50%)] bg-[length:10px_10px] text-neutral-300 dark:text-muted-foreground opacity-50 h-full w-full" />
+                    <div className="absolute inset-0 bg-[repeating-linear-gradient(315deg,currentColor_0,currentColor_1px,transparent_0,transparent_50%)] bg-[length:0.625rem_0.625rem] text-neutral-300 dark:text-muted-foreground opacity-50 h-full w-full" />
                   </div>
                 )}
 
@@ -138,8 +138,8 @@ export default function Testimonial3({
                   transition={{ duration: reducedMotion ? 0 : 0.5, type: "spring" }}
                   style={{ willChange: "transform, opacity" }}
                   className={cn(
-                    "relative flex flex-col justify-between border p-6 2xl:p-8 min-h-[360px] w-full md:w-0 md:flex-1 min-w-0 shrink-0 rounded-none overflow-hidden",
-                    !isSample && "md:min-h-[380px] lg:p-9 xl:min-h-[400px]",
+                    "relative flex flex-col justify-between border p-6 2xl:p-8 min-h-[22.5rem] w-full md:w-0 md:flex-1 min-w-0 shrink-0 rounded-none overflow-hidden",
+                    !isSample && "md:min-h-[23.75rem] lg:p-9 xl:min-h-[25rem]",
                     isCenter
                       ? cn("bg-(--color-primary) border-(--color-primary) z-20", "text-primary-foreground")
                       : cn("hidden bg-card dark:bg-neutral-950 border-border dark:border-neutral-800 text-muted-foreground dark:text-neutral-300 z-0", Math.abs(item.offset) === 2 ? "xl:flex" : "md:flex"),

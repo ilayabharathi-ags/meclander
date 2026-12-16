@@ -1,20 +1,20 @@
 @keyframes mec-icon-float {
   0%,
   100% {
-    transform: translate3d(-4px, 6px, 0) rotate(-3deg);
+    transform: translate3d(-0.25rem, 0.375rem, 0) rotate(-3deg);
   }
   50% {
-    transform: translate3d(4px, -6px, 0) rotate(3deg);
+    transform: translate3d(0.25rem, -0.375rem, 0) rotate(3deg);
   }
 }
 
 @keyframes mec-icon-float-sm {
   0%,
   100% {
-    transform: translate3d(-2px, 3px, 0) rotate(-2deg);
+    transform: translate3d(-0.125rem, 0.1875rem, 0) rotate(-2deg);
   }
   50% {
-    transform: translate3d(2px, -3px, 0) rotate(2deg);
+    transform: translate3d(0.125rem, -0.1875rem, 0) rotate(2deg);
   }
 }
 

@@ -18,7 +18,7 @@
   width: 100%;
   min-height: 78vh;
   min-height: 78svh;
-  padding-bottom: 92px;
+  padding-bottom: 5.75rem;
   background: #172014;
   color: #f8faf4;
 }
@@ -34,14 +34,14 @@
     animation: tlc-fill 2.6s cubic-bezier(.3,.05,.25,1) both;
   }
 }
-.tlc-copy { padding: clamp(60px, 8vw, 124px) var(--tlc-gutter, var(--mec-page-gutter)) 24px; }
+.tlc-copy { padding: clamp(3.75rem, 8vw, 7.75rem) var(--mec-page-gutter) 1.5rem; }
 .tlc-eyebrow {
-  margin: 0 0 20px;
+  margin: 0 0 1.25rem;
   color: var(--lime);
   text-transform: uppercase;
 }
 .tlc h2 { max-width: 13ch; margin: 0; }
-.tlc-description { max-width: 46ch; margin: 22px 0 0; }
+.tlc-description { max-width: 46ch; margin: 1.375rem 0 0; }
 .tlc-water {
   position: absolute;
   inset: 0;
@@ -49,57 +49,57 @@
   color: #172014;
   pointer-events: none;
   clip-path: polygon(
-    0% calc(var(--tlc-line) + 9px * sin(0deg + var(--tlc-phase))),
-    2% calc(var(--tlc-line) + 9px * sin(36deg + var(--tlc-phase))),
-    4% calc(var(--tlc-line) + 9px * sin(72deg + var(--tlc-phase))),
-    6% calc(var(--tlc-line) + 9px * sin(108deg + var(--tlc-phase))),
-    8% calc(var(--tlc-line) + 9px * sin(144deg + var(--tlc-phase))),
-    10% calc(var(--tlc-line) + 9px * sin(180deg + var(--tlc-phase))),
-    12% calc(var(--tlc-line) + 9px * sin(216deg + var(--tlc-phase))),
-    14% calc(var(--tlc-line) + 9px * sin(252deg + var(--tlc-phase))),
-    16% calc(var(--tlc-line) + 9px * sin(288deg + var(--tlc-phase))),
-    18% calc(var(--tlc-line) + 9px * sin(324deg + var(--tlc-phase))),
-    20% calc(var(--tlc-line) + 9px * sin(360deg + var(--tlc-phase))),
-    22% calc(var(--tlc-line) + 9px * sin(396deg + var(--tlc-phase))),
-    24% calc(var(--tlc-line) + 9px * sin(432deg + var(--tlc-phase))),
-    26% calc(var(--tlc-line) + 9px * sin(468deg + var(--tlc-phase))),
-    28% calc(var(--tlc-line) + 9px * sin(504deg + var(--tlc-phase))),
-    30% calc(var(--tlc-line) + 9px * sin(540deg + var(--tlc-phase))),
-    32% calc(var(--tlc-line) + 9px * sin(576deg + var(--tlc-phase))),
-    34% calc(var(--tlc-line) + 9px * sin(612deg + var(--tlc-phase))),
-    36% calc(var(--tlc-line) + 9px * sin(648deg + var(--tlc-phase))),
-    38% calc(var(--tlc-line) + 9px * sin(684deg + var(--tlc-phase))),
-    40% calc(var(--tlc-line) + 9px * sin(720deg + var(--tlc-phase))),
-    42% calc(var(--tlc-line) + 9px * sin(756deg + var(--tlc-phase))),
-    44% calc(var(--tlc-line) + 9px * sin(792deg + var(--tlc-phase))),
-    46% calc(var(--tlc-line) + 9px * sin(828deg + var(--tlc-phase))),
-    48% calc(var(--tlc-line) + 9px * sin(864deg + var(--tlc-phase))),
-    50% calc(var(--tlc-line) + 9px * sin(900deg + var(--tlc-phase))),
-    52% calc(var(--tlc-line) + 9px * sin(936deg + var(--tlc-phase))),
-    54% calc(var(--tlc-line) + 9px * sin(972deg + var(--tlc-phase))),
-    56% calc(var(--tlc-line) + 9px * sin(1008deg + var(--tlc-phase))),
-    58% calc(var(--tlc-line) + 9px * sin(1044deg + var(--tlc-phase))),
-    60% calc(var(--tlc-line) + 9px * sin(1080deg + var(--tlc-phase))),
-    62% calc(var(--tlc-line) + 9px * sin(1116deg + var(--tlc-phase))),
-    64% calc(var(--tlc-line) + 9px * sin(1152deg + var(--tlc-phase))),
-    66% calc(var(--tlc-line) + 9px * sin(1188deg + var(--tlc-phase))),
-    68% calc(var(--tlc-line) + 9px * sin(1224deg + var(--tlc-phase))),
-    70% calc(var(--tlc-line) + 9px * sin(1260deg + var(--tlc-phase))),
-    72% calc(var(--tlc-line) + 9px * sin(1296deg + var(--tlc-phase))),
-    74% calc(var(--tlc-line) + 9px * sin(1332deg + var(--tlc-phase))),
-    76% calc(var(--tlc-line) + 9px * sin(1368deg + var(--tlc-phase))),
-    78% calc(var(--tlc-line) + 9px * sin(1404deg + var(--tlc-phase))),
-    80% calc(var(--tlc-line) + 9px * sin(1440deg + var(--tlc-phase))),
-    82% calc(var(--tlc-line) + 9px * sin(1476deg + var(--tlc-phase))),
-    84% calc(var(--tlc-line) + 9px * sin(1512deg + var(--tlc-phase))),
-    86% calc(var(--tlc-line) + 9px * sin(1548deg + var(--tlc-phase))),
-    88% calc(var(--tlc-line) + 9px * sin(1584deg + var(--tlc-phase))),
-    90% calc(var(--tlc-line) + 9px * sin(1620deg + var(--tlc-phase))),
-    92% calc(var(--tlc-line) + 9px * sin(1656deg + var(--tlc-phase))),
-    94% calc(var(--tlc-line) + 9px * sin(1692deg + var(--tlc-phase))),
-    96% calc(var(--tlc-line) + 9px * sin(1728deg + var(--tlc-phase))),
-    98% calc(var(--tlc-line) + 9px * sin(1764deg + var(--tlc-phase))),
-    100% calc(var(--tlc-line) + 9px * sin(1800deg + var(--tlc-phase))),
+    0% calc(var(--tlc-line) + 0.5625rem * sin(0deg + var(--tlc-phase))),
+    2% calc(var(--tlc-line) + 0.5625rem * sin(36deg + var(--tlc-phase))),
+    4% calc(var(--tlc-line) + 0.5625rem * sin(72deg + var(--tlc-phase))),
+    6% calc(var(--tlc-line) + 0.5625rem * sin(108deg + var(--tlc-phase))),
+    8% calc(var(--tlc-line) + 0.5625rem * sin(144deg + var(--tlc-phase))),
+    10% calc(var(--tlc-line) + 0.5625rem * sin(180deg + var(--tlc-phase))),
+    12% calc(var(--tlc-line) + 0.5625rem * sin(216deg + var(--tlc-phase))),
+    14% calc(var(--tlc-line) + 0.5625rem * sin(252deg + var(--tlc-phase))),
+    16% calc(var(--tlc-line) + 0.5625rem * sin(288deg + var(--tlc-phase))),
+    18% calc(var(--tlc-line) + 0.5625rem * sin(324deg + var(--tlc-phase))),
+    20% calc(var(--tlc-line) + 0.5625rem * sin(360deg + var(--tlc-phase))),
+    22% calc(var(--tlc-line) + 0.5625rem * sin(396deg + var(--tlc-phase))),
+    24% calc(var(--tlc-line) + 0.5625rem * sin(432deg + var(--tlc-phase))),
+    26% calc(var(--tlc-line) + 0.5625rem * sin(468deg + var(--tlc-phase))),
+    28% calc(var(--tlc-line) + 0.5625rem * sin(504deg + var(--tlc-phase))),
+    30% calc(var(--tlc-line) + 0.5625rem * sin(540deg + var(--tlc-phase))),
+    32% calc(var(--tlc-line) + 0.5625rem * sin(576deg + var(--tlc-phase))),
+    34% calc(var(--tlc-line) + 0.5625rem * sin(612deg + var(--tlc-phase))),
+    36% calc(var(--tlc-line) + 0.5625rem * sin(648deg + var(--tlc-phase))),
+    38% calc(var(--tlc-line) + 0.5625rem * sin(684deg + var(--tlc-phase))),
+    40% calc(var(--tlc-line) + 0.5625rem * sin(720deg + var(--tlc-phase))),
+    42% calc(var(--tlc-line) + 0.5625rem * sin(756deg + var(--tlc-phase))),
+    44% calc(var(--tlc-line) + 0.5625rem * sin(792deg + var(--tlc-phase))),
+    46% calc(var(--tlc-line) + 0.5625rem * sin(828deg + var(--tlc-phase))),
+    48% calc(var(--tlc-line) + 0.5625rem * sin(864deg + var(--tlc-phase))),
+    50% calc(var(--tlc-line) + 0.5625rem * sin(900deg + var(--tlc-phase))),
+    52% calc(var(--tlc-line) + 0.5625rem * sin(936deg + var(--tlc-phase))),
+    54% calc(var(--tlc-line) + 0.5625rem * sin(972deg + var(--tlc-phase))),
+    56% calc(var(--tlc-line) + 0.5625rem * sin(1008deg + var(--tlc-phase))),
+    58% calc(var(--tlc-line) + 0.5625rem * sin(1044deg + var(--tlc-phase))),
+    60% calc(var(--tlc-line) + 0.5625rem * sin(1080deg + var(--tlc-phase))),
+    62% calc(var(--tlc-line) + 0.5625rem * sin(1116deg + var(--tlc-phase))),
+    64% calc(var(--tlc-line) + 0.5625rem * sin(1152deg + var(--tlc-phase))),
+    66% calc(var(--tlc-line) + 0.5625rem * sin(1188deg + var(--tlc-phase))),
+    68% calc(var(--tlc-line) + 0.5625rem * sin(1224deg + var(--tlc-phase))),
+    70% calc(var(--tlc-line) + 0.5625rem * sin(1260deg + var(--tlc-phase))),
+    72% calc(var(--tlc-line) + 0.5625rem * sin(1296deg + var(--tlc-phase))),
+    74% calc(var(--tlc-line) + 0.5625rem * sin(1332deg + var(--tlc-phase))),
+    76% calc(var(--tlc-line) + 0.5625rem * sin(1368deg + var(--tlc-phase))),
+    78% calc(var(--tlc-line) + 0.5625rem * sin(1404deg + var(--tlc-phase))),
+    80% calc(var(--tlc-line) + 0.5625rem * sin(1440deg + var(--tlc-phase))),
+    82% calc(var(--tlc-line) + 0.5625rem * sin(1476deg + var(--tlc-phase))),
+    84% calc(var(--tlc-line) + 0.5625rem * sin(1512deg + var(--tlc-phase))),
+    86% calc(var(--tlc-line) + 0.5625rem * sin(1548deg + var(--tlc-phase))),
+    88% calc(var(--tlc-line) + 0.5625rem * sin(1584deg + var(--tlc-phase))),
+    90% calc(var(--tlc-line) + 0.5625rem * sin(1620deg + var(--tlc-phase))),
+    92% calc(var(--tlc-line) + 0.5625rem * sin(1656deg + var(--tlc-phase))),
+    94% calc(var(--tlc-line) + 0.5625rem * sin(1692deg + var(--tlc-phase))),
+    96% calc(var(--tlc-line) + 0.5625rem * sin(1728deg + var(--tlc-phase))),
+    98% calc(var(--tlc-line) + 0.5625rem * sin(1764deg + var(--tlc-phase))),
+    100% calc(var(--tlc-line) + 0.5625rem * sin(1800deg + var(--tlc-phase))),
     100% 100%, 0 100%
   );
 }
@@ -108,19 +108,19 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 18px;
-  margin-inline: var(--tlc-gutter, var(--mec-page-gutter));
-  padding: 15px 21px;
+  gap: 1.125rem;
+  margin-inline: var(--mec-page-gutter);
+  padding: 0.9375rem 1.3125rem;
   border: 1px solid #d4dec6;
-  border-radius: 999px;
+  border-radius: 999em;
   background: #fff;
   color: #172014;
-  box-shadow: 0 8px 24px #17201433;
+  box-shadow: 0 0.5rem 1.5rem #17201433;
 }
-.tlc-action:focus-visible { outline: 2px solid #526a2b; outline-offset: 4px; }
+.tlc-action:focus-visible { outline: 2px solid #526a2b; outline-offset: 0.25rem; }
 
 @media (min-width: 900px) {
-  .tlc-copy { padding-right: max(26%, var(--tlc-gutter, var(--mec-page-gutter))); }
+  .tlc-copy { padding-right: max(26%, var(--mec-page-gutter)); }
   .tlc-action {
     position: absolute;
     top: min(var(--tlc-line), 86%);
@@ -136,7 +136,7 @@
   to { --tlc-phase: 360deg; }
 }
 @keyframes tlc-bob {
-  to { translate: 0 7px; }
+  to { translate: 0 0.4375rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -152,21 +152,16 @@
 
 .tlc--paper { background: #f7faf0; color: #172014; }
 .tlc--paper .tlc-eyebrow { color: #384a2b; }
-.tlc-water-back { --tlc-phase: 120deg; background: #526a2b; transform: translateY(-7px); }
-.tlc-details { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 22px; }
+.tlc-water-back { --tlc-phase: 120deg; background: #526a2b; transform: translateY(-0.4375rem); }
+.tlc-details { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin-top: 1.375rem; }
 .tlc[data-motion="reduced"] { --tlc-line: var(--tlc-target); transition: none; }
 
-@media (min-width: 768px) {
-  .tlc--feature {
-    --tlc-gutter: calc(var(--mec-page-gutter) + clamp(12px, 1.6vw, 34px));
-  }
-}
 .tlc--feature h2 { font-size: calc(var(--type-section) * 1.6); }
 .tlc--feature .tlc-eyebrow { font-size: calc(var(--type-eyebrow) * 1.35); }
 .tlc--feature .tlc-description { font-size: calc(var(--type-description) * 1.35); }
 .tlc--feature .tlc-action {
   font-size: calc(var(--type-button) * 1.2);
-  padding: 17px 26px;
+  padding: 1.0625rem 1.625rem;
 }
 @media (max-width: 600px) {
   .tlc--feature h2 { font-size: calc(var(--type-section) * 1.35); }

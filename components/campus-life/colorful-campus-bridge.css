@@ -1,5 +1,5 @@
 /* Full-width ColorFillCard bridge straddling the Orbit and Student Story sections on /campus-life */
-.mec-landing main.campus-minimal-page > section.campus-colorful-bridge {
+.mec-landing main:is(.campus-minimal-page, .ab-buttery-page) > section.campus-colorful-bridge {
   position: relative;
   z-index: 5;
   padding-inline: var(--mec-page-gutter);
@@ -37,19 +37,19 @@
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 1600px;
+  max-width: 100rem;
   margin-inline: auto;
 }
 
 .campus-colorful-card {
-  box-shadow: 0 24px 60px rgb(0 0 0 / 72%) !important;
+  box-shadow: 0 1.5rem 3.75rem rgb(0 0 0 / 72%) !important;
 }
 
 @media (min-width: 1024px) {
   .campus-colorful-card {
     display: grid;
     align-items: center;
-    min-height: 302px;
+    min-height: 18.875rem;
   }
 }
 
@@ -58,9 +58,9 @@
 }
 
 .campus-colorful-spectrum-bar {
-  height: 3px;
-  width: 56px;
-  border-radius: 999px;
+  height: 0.1875rem;
+  width: 3.5rem;
+  border-radius: 999em;
   background: rgb(9 9 11 / 42%);
 }
 
@@ -68,7 +68,7 @@
   margin: 0;
   color: inherit;
   opacity: 0.84;
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -77,7 +77,7 @@
 .mec-landing .campus-colorful-card-title {
   margin: 0;
   color: inherit;
-  font-size: clamp(34px, 4vw, 56px);
+  font-size: clamp(2.125rem, 4vw, 3.5rem);
   font-weight: 650;
   line-height: 1.04;
   letter-spacing: -0.03em;
@@ -87,7 +87,7 @@
   margin: 0;
   color: inherit;
   opacity: 0.88;
-  font-size: clamp(15px, 1.18vw, 18px);
+  font-size: clamp(0.9375rem, 1.18vw, 1.125rem);
   line-height: 1.65;
 }
 

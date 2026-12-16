@@ -4,7 +4,7 @@ import { ArrowRight, PhoneCall } from 'lucide-react';
 
 export default function AdmissionsCta({ showContactActions = false }: { showContactActions?: boolean }) {
   return (
-    <section className="mec-admissions-cta" aria-label="Take your next step with MEC">
+    <section className="mec-admissions-cta mec-wide-layout" aria-label="Take your next step with MEC">
       <div className="mec-admissions-cta-panel">
         <Image src={sitePath("/hero-poster.webp")} alt="Madras Engineering College student community" width={2898} height={1918} unoptimized loading="lazy" decoding="async" />
         <div className="mec-admissions-cta-photo-caption"><span>THE MEC COMMUNITY</span><p>Your next chapter<br />starts here.</p></div>

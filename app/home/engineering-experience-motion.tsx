@@ -100,8 +100,8 @@ export default function EngineeringExperienceMotion({ children }: { children: Re
         });
       };
 
-      addSteps(headingTimeline, years.slice(0, columns), 0, 0.37);
-      for (let index = columns; index < years.length; index += columns) {
+      if (columns > 1) addSteps(headingTimeline, years.slice(0, columns), 0, 0.37);
+      for (let index = columns === 1 ? 0 : columns; index < years.length; index += columns) {
         const row = years.slice(index, index + columns);
         ScrollTrigger.create({
           trigger: row[0],
@@ -119,7 +119,7 @@ export default function EngineeringExperienceMotion({ children }: { children: Re
   }, []);
 
   return (
-    <section ref={section} className="mec-engineering-experience" aria-labelledby="mec-experience-heading">
+    <section ref={section} className="mec-engineering-experience mec-wide-layout" aria-labelledby="mec-experience-heading">
       <div className="mec-engineering-experience__stripe" aria-hidden="true" />
       {children}
     </section>

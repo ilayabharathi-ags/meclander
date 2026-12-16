@@ -1,68 +1,61 @@
 /* Shared type roles. Layout, colour, and motion remain with each component. */
 :root {
   --font-primary: 'Inter', Arial, sans-serif;
-  --type-hero: 80px;
-  --type-section: 56px;
-  --type-subheading: 32px;
-  --type-card: 24px;
-  --type-h5: 20px;
-  --type-h6: 16px;
-  --type-description: 18px;
-  --type-body: 16px;
-  --type-small: 14px;
-  --type-button: 15px;
-  --type-nav: 15px;
-  --type-footer-link: 15px;
+  --font-heading: var(--font-primary);
+  --type-hero: clamp(2.5rem, calc(1.125rem + 3.7vw), 5rem);
+  --type-section: clamp(2rem, calc(1.125rem + 2.4vw), 3.5rem);
+  --type-subheading: clamp(1.5rem, calc(1.1875rem + 0.9vw), 2rem);
+  --type-card: clamp(1.25rem, calc(1.0625rem + 0.5vw), 1.5rem);
+  --type-h5: 1.25rem;
+  --type-h6: 1rem;
+  --type-description: 1.125rem;
+  --type-body: 1rem;
+  --type-small: 0.875rem;
+  --type-button: 0.9375rem;
+  --type-nav: 0.9375rem;
+  --type-footer-link: 0.9375rem;
   --leading-copy: 1.6;
   --leading-display: 1.1;
   --leading-heading: 1.2;
-  --weight-display: 650;
+  --weight-display: 700;
   --weight-heading: 600;
-  --type-eyebrow: 12px;
-  --type-caption: 12px;
-  --icon-small: 16px;
-  --icon-default: 20px;
-  --icon-feature: 24px;
-  --icon-large: 32px;
-  --control-radius: 999px;
-  --field-radius: 8px;
-  --control-height: 44px;
-  --play-size: 64px;
-  --play-icon-size: 26px;
+  --type-eyebrow: 0.75rem;
+  --type-caption: 0.75rem;
+  --icon-small: 1rem;
+  --icon-default: 1.25rem;
+  --icon-feature: 1.5rem;
+  --icon-large: 2rem;
+  --control-radius: 999em;
+  --field-radius: 0.5rem;
+  --control-height: 2.75rem;
+  --play-size: 4rem;
+  --play-icon-size: 1.625rem;
   --media-control-background: #fff;
   --media-control-foreground: #111;
 }
 @media (width < 1024px) {
   :root {
-    --type-hero: 60px;
-    --type-section: 44px;
-    --type-subheading: 28px;
-    --type-card: 22px;
-    --type-h5: 18px;
-    --type-description: 17px;
-    --type-body: 15px;
-    --type-nav: 14px;
-    --type-footer-link: 14px;
+    --type-h5: 1.125rem;
+    --type-description: 1.0625rem;
+    --type-body: 0.9375rem;
+    --type-nav: 0.875rem;
+    --type-footer-link: 0.875rem;
   }
 }
 @media (width < 600px) {
   :root {
-    --type-hero: 40px;
-    --type-section: 32px;
-    --type-subheading: 24px;
-    --type-card: 20px;
-    --type-description: 16px;
-    --type-body: 14px;
-    --type-button: 14px;
-    --type-eyebrow: 11px;
-    --play-size: 48px;
-    --play-icon-size: 20px;
+    --type-description: 1rem;
+    --type-body: 0.9375rem;
+    --type-button: 0.875rem;
+    --type-eyebrow: 0.6875rem;
+    --play-size: 3rem;
+    --play-icon-size: 1.25rem;
   }
 }
-html { font-family: var(--font-primary); font-synthesis: none; }
+html { font-family: var(--font-primary); font-synthesis: style; }
 body, button, input, select, textarea, optgroup { font-family: var(--font-primary); }
 body { font-size: var(--type-body); font-weight: 400; line-height: var(--leading-copy); letter-spacing: normal; }
-h1, h2, h3, h4, h5, h6 { text-wrap: balance; overflow-wrap: anywhere; }
+h1, h2, h3, h4, h5, h6 { text-wrap: balance; overflow-wrap: anywhere; font-family: var(--font-heading); }
 h1, .type-h1 { font-size: var(--type-hero); font-weight: var(--weight-display); line-height: var(--leading-display); letter-spacing: -.05em; }
 h2, .type-h2 { font-size: var(--type-section); font-weight: var(--weight-display); line-height: var(--leading-display); letter-spacing: -.04em; }
 h3, .type-h3 { font-size: var(--type-subheading); font-weight: var(--weight-heading); line-height: var(--leading-heading); letter-spacing: -.025em; }
@@ -80,17 +73,17 @@ nav, nav a, nav button, .mec-nav-link, .mec-nav-trigger, .mec-mobile-menu a { fo
 input, textarea, select, option, label { font-size: var(--type-body); line-height: var(--leading-copy); }
 input::placeholder, textarea::placeholder { font: inherit; color: var(--mec-secondary-text); opacity: 1; }
 strong, b { font-weight: 700; }
-.type-stat, dd, [class$='-stat-value'] { font-size: var(--type-subheading); font-weight: var(--weight-heading); line-height: var(--leading-heading); letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
+.type-stat, dd, [class$='-stat-value'] { font-size: var(--type-subheading); font-weight: var(--weight-heading); line-height: var(--leading-heading); letter-spacing: -.025em; font-variant-numeric: lining-nums tabular-nums; }
 [data-slot='accordion-header'], [data-slot='accordion-trigger'], h3:has(> button) { font-size: var(--type-body); line-height: var(--leading-copy); font-weight: 600; letter-spacing: normal; }
 /* Lucide UI icons inherit their control's colour. Brand artwork is untouched. */
 svg.lucide { width: var(--icon-default); height: var(--icon-default); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; vertical-align: middle; }
 svg.lucide[data-icon-size='small'] { width: var(--icon-small); height: var(--icon-small); }
 svg.lucide[data-icon-size='feature'] { width: var(--icon-feature); height: var(--icon-feature); }
 svg.lucide[data-icon-size='large'] { width: var(--icon-large); height: var(--icon-large); }
-:where(button, a, input, select, textarea, summary, [tabindex]):focus-visible { outline: 2px solid var(--mec-accent); outline-offset: 4px; }
+:where(button, a, input, select, textarea, summary, [tabindex]):focus-visible { outline: 2px solid var(--mec-accent); outline-offset: 0.25rem; }
 :where(button, [role='button']) { cursor: pointer; }
 :where(button:disabled, [aria-disabled='true']) { cursor: not-allowed; opacity: .5; }
-:where([data-slot='input'], [data-slot='textarea'], .enquiry-form input, .enquiry-form select, .enquiry-form textarea) { min-height: var(--control-height); border: 1px solid var(--mec-border); border-radius: var(--field-radius); padding: 10px 12px; background: var(--mec-card); color: var(--mec-text); }
+:where([data-slot='input'], [data-slot='textarea'], .enquiry-form input, .enquiry-form select, .enquiry-form textarea) { min-height: var(--control-height); border: 1px solid var(--mec-border); border-radius: var(--field-radius); padding: 0.625rem 0.75rem; background: var(--mec-card); color: var(--mec-text); }
 /* Headings used as section labels keep their HTML level and share the H2 role. */
 .company-showcase > h3, .mentor-home-heading, .awards-heading { font-size: var(--type-section); font-weight: var(--weight-display); line-height: var(--leading-display); letter-spacing: -.04em; }
 /* Large playback targets remain centred even when captions sit at the bottom. */
@@ -104,8 +97,8 @@ svg.lucide[data-icon-size='large'] { width: var(--icon-large); height: var(--ico
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 10px 20px;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
   border-radius: var(--control-radius);
   border: 1px solid var(--mec-border);
   font-size: var(--type-button);

@@ -1,37 +1,61 @@
 .admissions-cta { padding:var(--section-padding) var(--mec-page-gutter); background:var(--mec-background); color:var(--mec-text); }
-.admissions-cta-inner { display:grid; grid-template-columns:1.35fr 1fr; align-items:center; gap:64px; max-width:1600px; margin-inline:auto; padding:64px; border:1px solid #e4e8df; border-radius:16px; background:var(--mec-card); }
+.admissions-cta-inner { display:grid; grid-template-columns:1.35fr 1fr; align-items:center; gap:4rem; max-width:100rem; margin-inline:auto; padding:4rem; border:1px solid #e4e8df; border-radius:1rem; background:var(--mec-card); }
 .admissions-cta h2 { margin:0; }
 .admissions-cta h2 em { position:relative; z-index:0; display:inline-block; }
-.admissions-cta h2 em::after { content:''; position:absolute; z-index:-1; bottom:.055em; left:-.04em; right:-.04em; height:.36em; background:var(--lime); border-radius:2px; transform:rotate(-2deg); }
-.admissions-cta-content { max-width:390px; justify-self:end; }
-.admissions-cta-content p { margin:0 0 28px; color:var(--mec-secondary-text); }
-.admissions-cta-content a { display:inline-flex; min-height:54px; align-items:center; justify-content:center; gap:28px; padding:16px 24px; border-radius:6px; background:#172014; color:#fff; text-decoration:none; transition:background .2s; }
-.admissions-cta-content a svg { width:20px; height:20px; color:var(--lime); }
+.admissions-cta h2 em::after { content:''; position:absolute; z-index:-1; bottom:.055em; left:-.04em; right:-.04em; height:.36em; background:var(--lime); border-radius:0.125rem; transform:rotate(-2deg); }
+.admissions-cta-content { max-width:24.375rem; justify-self:end; }
+.admissions-cta-content p { margin:0 0 1.75rem; color:var(--mec-secondary-text); }
+.admissions-cta-content a { display:inline-flex; min-height:3.375rem; align-items:center; justify-content:center; gap:1.75rem; padding:1rem 1.5rem; border-radius:0.375rem; background:#172014; color:#fff; text-decoration:none; transition:background .2s; }
+.admissions-cta-content a svg { width:1.25rem; height:1.25rem; color:var(--lime); }
 .admissions-cta-content a:hover { background:#33412a; }
-.admissions-cta-content a:focus-visible { outline:2px solid #527500; outline-offset:5px; }
+.admissions-cta-content a:focus-visible { outline:2px solid #527500; outline-offset:0.3125rem; }
 
-.program-detail-page .admissions-cta-inner {
+:is(.program-detail-page, .mec-home-page) .admissions-cta-inner {
   background: var(--mec-campus-gradient);
   border-color: rgb(255 255 255 / 60%);
-  border-radius: 20px;
+  border-radius: 1.25rem;
 }
 
-.program-detail-page .admissions-cta-content a {
+:is(.program-detail-page, .mec-home-page) .admissions-cta-content a {
   background: #09090b;
-  border-radius: 999px;
+  border-radius: 999em;
 }
 
-.program-detail-page .admissions-cta-content a:hover { background: #26262a; }
-.program-detail-page .admissions-cta-content a svg { color: currentColor; }
+:is(.program-detail-page, .mec-home-page) .admissions-cta-content a:hover { background: #26262a; }
+:is(.program-detail-page, .mec-home-page) .admissions-cta-content a svg { color: currentColor; }
 
-.program-detail-page .admissions-cta :is(h2, .home-section-label, .admissions-cta-content p) {
+:is(.program-detail-page, .mec-home-page) .admissions-cta :is(h2, .home-section-label, .admissions-cta-content p) {
   color: #172014;
 }
 
-.program-detail-page .admissions-cta h2 em::after {
+:is(.program-detail-page, .mec-home-page) .admissions-cta h2 em::after {
   content: none;
 }
 
-@media(max-width:900px) { .admissions-cta-inner { padding:40px; gap:36px; } }
-@media(max-width:700px) { .admissions-cta { padding-block:var(--section-padding); } .admissions-cta-inner { grid-template-columns:1fr; padding:36px 24px; gap:32px; } .admissions-cta-content { justify-self:start; } }
+.mec-home-page > .ai-home-redesign + .admissions-cta {
+  padding-block: var(--section-padding);
+  background: linear-gradient(to bottom, #fff 50%, var(--mec-background) 50%);
+}
+
+.mec-home-page .admissions-cta h2 em { font-style: normal; }
+
+@media (min-width: 1100px) {
+  .mec-home-page .admissions-cta-content {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.5rem, 3vw, 3.5rem);
+    max-width: none;
+    justify-self: stretch;
+  }
+
+  .mec-home-page .admissions-cta-inner {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr);
+  }
+
+  .mec-home-page .admissions-cta-content p { margin: 0; }
+  .mec-home-page .admissions-cta-content a { flex-shrink: 0; }
+}
+
+@media(max-width:900px) { .admissions-cta-inner { padding:2.5rem; gap:2.25rem; } }
+@media(max-width:700px) { .admissions-cta { padding-block:var(--section-padding); } .admissions-cta-inner { grid-template-columns:1fr; padding:2.25rem 1.5rem; gap:2rem; } .admissions-cta-content { justify-self:start; } }
 @media(prefers-reduced-motion:reduce) { .admissions-cta-content a { transition:none; } }

@@ -18,7 +18,7 @@ export default function Page() {
       <CampusStoryShowcase />
       <ColorfulCampusBridge />
       <CampusDiningSections />
-      <div id="campus-culturals">
+      <div id="campus-culturals" className="mec-wide-layout">
         <StatsBento label="Culturals & Fun" startupProfiles />
       </div>
       <CareerNextStepCta programsHref={sitePath("/programs")} admissionsHref={sitePath("/contact-us?interest=Campus+Life")} />

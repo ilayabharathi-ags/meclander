@@ -51,13 +51,13 @@ const reviewSlides = [
 
 export function CampusDiningSections() {
   return <div className="cl-page">
-    <section id="canteen-dining" className="cl-section cl-canteen" aria-labelledby="cl-canteen-title">
+    <section id="canteen-dining" className="cl-section cl-canteen mec-wide-layout" aria-labelledby="cl-canteen-title">
       <div className="cl-heading-row"><div><h2 id="cl-canteen-title">Good food.<br /><em>Great company.</em></h2></div><p className="cl-heading-note">Canteen & café at MEC.<br />A little break. A lot to catch up on.</p></div>
       <div className="cl-canteen-layout">
         <ZoomSlider sliderData={foodSlides} scaleOnHover textOnHover size={1} easeScrollPercentage={100} />
       </div>
     </section>
-    <section className="cl-section cl-plate-reviews" aria-labelledby="cl-plates-title">
+    <section className="cl-section cl-plate-reviews mec-wide-layout" aria-labelledby="cl-plates-title">
       <div className="cl-heading-row">
         <h2 id="cl-plates-title">Campus life.<br /><em>In their words.</em></h2>
         <p className="cl-heading-note">Voices &amp; moments from MEC</p>

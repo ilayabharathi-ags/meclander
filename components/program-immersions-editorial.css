@@ -27,7 +27,7 @@
   width: 100%;
   height: 100%;
   padding-block: clamp(72px, 8.6svh, 96px) clamp(24px, 3.4svh, 42px);
-  padding-inline: calc(var(--mec-page-gutter) + var(--mec-header-start-inset));
+  padding-inline: var(--mec-page-gutter);
   border-radius: 26px 26px 0 0;
   overflow: hidden;
 }

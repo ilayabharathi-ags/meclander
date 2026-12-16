@@ -1,20 +1,25 @@
+import type { ReactNode } from "react";
 import { sitePath } from '@/lib/site-path';
 import { ArrowUpRight } from 'lucide-react';
 import { programs } from '@/lib/programs';
 import './program-stack.css';
 
-export default function ProgramStack() {
+export default function ProgramStack({
+  heading,
+  sectionId = 'curriculum',
+}: { heading?: ReactNode; sectionId?: string } = {}) {
   return (
-    <section id="curriculum" className="program-stack scroll-mt-24" aria-labelledby="program-stack-title">
+    <section id={sectionId} className="program-stack scroll-mt-24" aria-labelledby="program-stack-title">
       <div className="program-stack-inner">
         <header className="program-stack-header">
-          <p className="home-section-label">Our programs</p><h2 id="program-stack-title">Find your Vibe.<br /><em>Build your Path.</em></h2>
-<p className="home-section-description">Explore engineering programs built around your interests and ambitions.</p>
+                    {!heading && <p className="home-section-label">Our programs</p>}
+          <h2 id="program-stack-title">{heading ?? <>Find your Vibe.<br /><em>Build your Path.</em></>}</h2>
+          <p className="home-section-description">Explore engineering programs built around your interests and ambitions.</p>
         </header>
         <section className="program-table-wrap" aria-label="Engineering programs">
           <table className="program-table">
             <caption className="sr-only">Explore our engineering degree programs</caption>
-            <colgroup><col style={{ width: '85%' }} /><col style={{ width: '15%' }} /></colgroup>
+            <colgroup><col /><col className="program-table-action-column" /></colgroup>
             <tbody>
               {programs.map((program, index) => (
                 <tr key={program.slug}>

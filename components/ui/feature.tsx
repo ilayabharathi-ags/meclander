@@ -1,5 +1,6 @@
 "use client";
 import { VideoPlayGlyph } from '@/components/ui/video-play-button';
+import { VideoFullscreenControl } from '@/components/ui/video-fullscreen-control';
 
 import Image from "next/image";
 import { useRef, useState } from "react";
@@ -14,7 +15,8 @@ const benefits = [
   { title: "Learn from industry", description: "Develop your ideas with feedback and real-world context." },
 ];
 
-function Feature({ showAverageOffer = true, logoPanel }: { showAverageOffer?: boolean; logoPanel?: React.ReactNode }) {
+function Feature({ showAverageOffer = true, logoPanel, className = "" }: { showAverageOffer?: boolean; logoPanel?: React.ReactNode; className?: string }) {
+  const frameRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [hasStarted, setHasStarted] = useState(false);
@@ -27,7 +29,7 @@ function Feature({ showAverageOffer = true, logoPanel }: { showAverageOffer?: bo
     }
   };
   return (
-    <section id="placement-program" className="w-full scroll-mt-24 bg-card px-[var(--mec-page-gutter)] mec-section text-foreground" aria-labelledby="platform-feature-heading">
+    <section id="placement-program" className={`w-full scroll-mt-24 bg-card px-[var(--mec-page-gutter)] mec-section text-foreground ${className}`} aria-labelledby="platform-feature-heading">
       <div className={`grid grid-cols-1 items-start gap-8 xl:grid-cols-[minmax(0,1fr)_var(--video-frame-width)_minmax(0,1fr)] ${showAverageOffer || logoPanel ? "" : "xl:items-end"}`}>
         <div className="flex flex-col gap-5">
           <div className="flex flex-col gap-4">
@@ -70,7 +72,7 @@ function Feature({ showAverageOffer = true, logoPanel }: { showAverageOffer?: bo
             </dl>
           )}
         </div>
-        <div className="mec-video-frame relative mx-auto overflow-hidden rounded-3xl bg-black">
+        <div ref={frameRef} data-mec-video-surface="true" className="mec-video-frame relative mx-auto overflow-hidden rounded-3xl bg-black">
           {!hasStarted && (
             <Image
               src={campusVideos[0].poster}
@@ -128,11 +130,12 @@ function Feature({ showAverageOffer = true, logoPanel }: { showAverageOffer?: bo
               </div>
             </div>
           )}
+          <VideoFullscreenControl containerRef={frameRef} videoRef={videoRef} playing={isPlaying} label="Student Life at MEC" />
         </div>
         <div className={logoPanel ? "min-w-0 lg:self-stretch" : "min-w-0"}>
         {logoPanel ?? <ul className="grid min-w-0 grid-cols-3 gap-px overflow-hidden rounded-2xl bg-secondary" aria-label="Placement program company logos">
           {placementLogos.slice(0, 21).map((logo, index) => (
-            <li key={logo.src} className={`flex justify-center bg-white px-4 ${index < 3 ? "h-[66px] items-start pb-5" : "h-24 items-center py-5"}`}>
+            <li key={logo.src} className={`flex justify-center bg-white px-4 ${index < 3 ? "h-[4.125rem] items-start pb-5" : "h-24 items-center py-5"}`}>
               <Image src={logo.src} alt={logo.name} width={96} height={36} unoptimized loading="lazy" className="h-9 w-24 max-w-full object-contain" />
             </li>
           ))}

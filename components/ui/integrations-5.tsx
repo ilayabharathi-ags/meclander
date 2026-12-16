@@ -283,7 +283,7 @@ export default function IntegrationsSection() {
       className="campus-orbit-section relative w-full overflow-hidden bg-black text-[var(--mec-text)]"
       aria-labelledby="campus-orbit-heading"
     >
-      <div className="relative z-10 mx-auto flex w-full max-w-[1600px] flex-1 flex-col justify-between gap-6">
+      <div className="relative z-10 mx-auto flex w-full max-w-[100rem] flex-1 flex-col justify-between gap-6">
         <div className="relative flex flex-1 items-center justify-center py-2">
           <div
             className={cn(
@@ -369,9 +369,9 @@ export default function IntegrationsSection() {
                                     );
                                   }}
                                   className={cn(
-                                    'group/badge pointer-events-auto relative flex size-10 cursor-pointer overflow-hidden rounded-full border-2 bg-[#0a0a0a] shadow-xl shadow-black/75 transition-all duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--mec-accent)] sm:size-[70px] lg:size-[90px] xl:size-[100px]',
+                                    'group/badge pointer-events-auto relative flex size-[var(--orbit-badge-size)] cursor-pointer overflow-hidden rounded-full border-2 bg-[#0a0a0a] shadow-xl shadow-black/75 transition-all duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--mec-accent)]',
                                     isActive
-                                      ? 'scale-[1.24] border-[var(--mec-accent)] shadow-[0_0_32px_rgba(198,255,53,0.38)]'
+                                      ? 'scale-[1.24] border-[var(--mec-accent)] shadow-[0_0_2rem_rgba(198,255,53,0.38)]'
                                       : hasAnyActive
                                         ? 'scale-90 border-white/10 opacity-25'
                                         : 'border-white/25 hover:border-[var(--mec-accent)]',
@@ -421,16 +421,16 @@ export default function IntegrationsSection() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{ duration: 0.45, ease: 'easeOut' }}
-                className="flex size-20 rounded-full border border-white/30 bg-black shadow-2xl sm:size-28 lg:size-[136px] xl:size-[152px] 2xl:size-[164px]"
+                className="flex size-20 rounded-full border border-white/30 bg-black shadow-2xl sm:size-28 lg:size-[8.5rem] xl:size-[9.5rem] 2xl:size-[10.25rem]"
               >
-                <div className="m-auto flex size-11 items-center justify-center sm:size-16 lg:size-20 xl:size-[88px] 2xl:size-24">
+                <div className="m-auto flex size-11 items-center justify-center sm:size-16 lg:size-20 xl:size-[5.5rem] 2xl:size-24">
                   <Image
                     src={sitePath('/mec-shield.png')}
                     alt="Madras Engineering College crest"
                     width={96}
                     height={96}
                     unoptimized
-                    className="size-10 object-contain brightness-0 invert sm:size-14 lg:size-[76px] xl:size-[84px] 2xl:size-[92px]"
+                    className="size-10 object-contain brightness-0 invert sm:size-14 lg:size-[4.75rem] xl:size-[5.25rem] 2xl:size-[5.75rem]"
                   />
                 </div>
               </motion.div>
@@ -447,7 +447,7 @@ export default function IntegrationsSection() {
                 exit={{ opacity: 0, scale: 0.94, y: 6 }}
                 transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                 className={cn(
-                  'campus-orbit-spotlight pointer-events-none absolute z-50 w-[min(94vw,420px)] rounded-2xl border border-white/15 bg-[#0a0a09]/95 p-4 shadow-[0_28px_90px_rgba(0,0,0,0.92)] backdrop-blur-xl sm:w-[440px] sm:p-5 md:z-40 md:w-[398px] lg:w-[660px] lg:rounded-3xl lg:p-6 2xl:w-[760px] 2xl:p-7',
+                  'campus-orbit-spotlight pointer-events-none absolute z-50 w-[min(94vw,26.25rem)] rounded-2xl border border-white/15 bg-[#0a0a09]/95 p-4 shadow-[0_1.75rem_5.625rem_rgba(0,0,0,0.92)] backdrop-blur-xl sm:w-[27.5rem] sm:p-5 md:z-40 md:w-[24.875rem] lg:w-[41.25rem] lg:rounded-3xl lg:p-6 2xl:w-[47.5rem] 2xl:p-7',
                   CARD_POSITION_CLASSES[activeSide],
                 )}
               >
@@ -462,7 +462,7 @@ export default function IntegrationsSection() {
                 >
                   <X className="size-3.5" aria-hidden="true" />
                 </button>
-                <div className="grid grid-cols-[128px_1fr] items-center gap-4 sm:grid-cols-[164px_1fr] sm:gap-5 md:grid-cols-[152px_1fr] lg:grid-cols-[264px_1fr] lg:gap-7 2xl:grid-cols-[308px_1fr]">
+                <div className="grid grid-cols-[8rem_1fr] items-center gap-4 sm:grid-cols-[10.25rem_1fr] sm:gap-5 md:grid-cols-[9.5rem_1fr] lg:grid-cols-[16.5rem_1fr] lg:gap-7 2xl:grid-cols-[19.25rem_1fr]">
                   <div className="campus-orbit-card-media relative aspect-square w-full overflow-hidden rounded-xl border border-white/15 bg-black lg:rounded-2xl">
                     <motion.div
                       key={`zoom-${activeClub.label}`}
@@ -487,23 +487,23 @@ export default function IntegrationsSection() {
                   </div>
 
                   <div className="flex min-w-0 flex-col gap-1.5 sm:gap-2">
-                    <span className="pr-7 font-mono text-[10px] font-medium tracking-[0.14em] text-[var(--mec-accent)] uppercase md:pr-0 lg:text-[11px]">
+                    <span className="pr-7 font-mono text-[0.625rem] font-medium tracking-[0.14em] text-[var(--mec-accent)] uppercase md:pr-0 lg:text-[0.6875rem]">
                       {activeClub.eyebrow}
                     </span>
-                    <h3 className="m-0 text-lg font-semibold leading-tight tracking-tight text-white sm:text-xl lg:text-3xl xl:text-[34px]">
+                    <h3 className="m-0 text-lg font-semibold leading-tight tracking-tight text-white sm:text-xl lg:text-3xl xl:text-[2.125rem]">
                       {activeClub.label}
                     </h3>
                     <p className="m-0 text-xs font-medium text-white/85 sm:text-sm lg:text-base xl:text-lg">
                       {activeClub.tagline}
                     </p>
-                    <p className="m-0 text-xs leading-relaxed text-[var(--mec-secondary-text)] sm:text-[13px] lg:text-[15px]">
+                    <p className="m-0 text-xs leading-relaxed text-[var(--mec-secondary-text)] sm:text-[0.8125rem] lg:text-[0.9375rem]">
                       {activeClub.description}
                     </p>
                     <div className="mt-1.5 flex flex-wrap gap-1.5 lg:mt-2 lg:gap-2">
                       {activeClub.topics.map((topic) => (
                         <span
                           key={topic}
-                          className="rounded-full border border-white/12 bg-white/[0.04] px-2.5 py-0.5 text-[10px] font-medium text-white/75 lg:px-3.5 lg:py-1 lg:text-xs"
+                          className="rounded-full border border-white/12 bg-white/[0.04] px-2.5 py-0.5 text-[0.625rem] font-medium text-white/75 lg:px-3.5 lg:py-1 lg:text-xs"
                         >
                           {topic}
                         </span>

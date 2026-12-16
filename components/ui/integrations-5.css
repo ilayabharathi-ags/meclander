@@ -6,8 +6,21 @@
 }
 
 .campus-orbit-stage {
-  width: min(100%, 1380px, 110svh);
+  --orbit-badge-size: 2.5rem;
+  width: min(100% - var(--orbit-badge-size), 86.25rem, 110svh);
   aspect-ratio: 2 / 1;
+}
+
+@media (width >= 640px) {
+  .campus-orbit-stage { --orbit-badge-size: 4.375rem; }
+}
+
+@media (width >= 1024px) {
+  .campus-orbit-stage { --orbit-badge-size: 5.625rem; }
+}
+
+@media (width >= 1280px) {
+  .campus-orbit-stage { --orbit-badge-size: 6.25rem; }
 }
 
 @keyframes campus-orbit-cw {
@@ -171,9 +184,9 @@
   top: 100%;
   width: 100%;
   aspect-ratio: 1 / 1;
-  border-radius: 999px;
+  border-radius: 999em;
   border: 1.5px solid rgb(198 255 53 / 62%);
-  box-shadow: 0 0 28px rgb(198 255 53 / 22%), inset 0 0 18px rgb(198 255 53 / 10%);
+  box-shadow: 0 0 1.75rem rgb(198 255 53 / 22%), inset 0 0 1.125rem rgb(198 255 53 / 10%);
   pointer-events: none;
   animation: campus-stage-wave 4.5s linear infinite;
 }
@@ -181,7 +194,7 @@
 .campus-orbit-wave--2 {
   animation-delay: -1.5s;
   border-color: rgb(255 255 255 / 45%);
-  box-shadow: 0 0 20px rgb(255 255 255 / 12%);
+  box-shadow: 0 0 1.25rem rgb(255 255 255 / 12%);
 }
 
 .campus-orbit-wave--3 {
@@ -190,8 +203,8 @@
 
 .campus-orbit-pulse {
   position: absolute;
-  inset: -5px;
-  border-radius: 999px;
+  inset: -0.3125rem;
+  border-radius: 999em;
   border: 1.5px solid rgb(198 255 53 / 65%);
   pointer-events: none;
   animation: campus-crest-pulse 3s cubic-bezier(0.22, 1, 0.36, 1) infinite;
@@ -209,7 +222,7 @@
 .campus-orbit-heading {
   margin: 0;
   color: var(--mec-text);
-  font-size: clamp(32px, 3.8vw, 56px);
+  font-size: clamp(2rem, 3.8vw, 3.5rem);
   line-height: 1.06;
   letter-spacing: -0.035em;
 }

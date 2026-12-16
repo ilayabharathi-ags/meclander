@@ -1,3 +1,5 @@
+import Link from 'next/link';
+import { Plus } from 'lucide-react';
 import FirstHomeHero from '@/components/first-home-hero';
 import './hero.css';
 import './section-headings.css';
@@ -9,10 +11,10 @@ import AdmissionsCta from '@/components/admissions-cta';
 import CompanyLogoShowcase, { TechnicalSkillsGrid } from '@/components/company-logo-showcase';
 import { Feature } from "@/components/ui/feature";
 import CareerPathCards from "@/components/ui/career-path-cards";
-import MecStackingJourney from '@/components/ui/mec-stacking-journey';
 import FAQSection from '@/components/ui/faq1';
 import Testimonial from '@/components/ui/testimonial';
 import ProgramStack from '@/components/ui/program-stack';
+import MecImpactCards from '@/components/ui/mec-impact-cards';
 import LabToProduction from '@/components/ui/lab-to-production';
 import AiFirstSection from '@/components/ui/ai-first-section';
 import { TidelineCta } from "@/components/ui/tideline-cta";
@@ -20,6 +22,7 @@ import { sitePath } from "@/lib/site-path";
 import { AiBootcamps } from "@/components/ui/ai-bootcamps";
 import BlocksSection from '@/components/ui/blocks-section';
 import CareerNextStepCta from '@/components/ui/career-next-step-cta';
+import HeroQuoteTestimonial from '@/components/ui/hero-quote-testimonial';
 import EngineeringExperienceMotion from './engineering-experience-motion';
 import './design-consistency.css';
 
@@ -58,9 +61,11 @@ export default function Home() {
   return (
     <main className="mec-home-page bg-background">
       <FirstHomeHero />
+      <HeroQuoteTestimonial />
       <CareerNextStepCta
         headingId="experience-next-step"
         className="mec-experience-transition"
+        programsHref="#program-stack-title"
         admissionsHref={sitePath("/contact-us?interest=Admissions")}
       />
       <EngineeringExperienceMotion>
@@ -82,7 +87,7 @@ export default function Home() {
           <p data-experience-subtitle>Real projects. Real teams. Real industry experience.</p>
         </div>
         <ol className="mec-engineering-experience__years" aria-label="Four-year software engineering journey">
-          {engineeringYears.map(({ year, title, description, placement, duration }) => (
+          {engineeringYears.map(({ year, title, description, placement, duration }, index) => (
             <li key={year} className="mec-engineering-experience__year">
               <strong className="mec-engineering-experience__duration" data-duration={duration} data-duration-plus={duration === 4}>
                 <span>{duration} months{duration === 4 && '\u2009+'}</span>
@@ -97,37 +102,49 @@ export default function Home() {
                   <span className="mec-engineering-experience__placement-number" aria-hidden="true">{duration}{duration === 4 && '+'}</span>
                 </p>
               </div>
+              {index < engineeringYears.length - 1 && (
+                <div className="mec-engineering-experience__connector" aria-hidden="true">
+                  <Plus className="mec-engineering-experience__connector-icon" strokeWidth={1.8} />
+                </div>
+              )}
             </li>
           ))}
         </ol>
       </EngineeringExperienceMotion>
-      <MecStackingJourney />
       <ProgramStack />
-      <LabToProduction />
-      <TidelineCta
-        theme="paper"
-        eyebrow="Your next step"
-        headline={<>Your next chapter.<br /><span data-tideline-stop>Starts here.</span></>}
-        sub="Find the right program for you. Talk to our admissions team about your next step at MEC."
-        action="Contact admissions"
-        href={sitePath("/contact-us?interest=Admissions")}
-      />
+      <MecImpactCards />
+      <div className="home-internships-admissions">
+        <div className="home-internships-admissions-media" aria-hidden="true" />
+        <LabToProduction />
+        <TidelineCta
+          className="mec-wide-layout"
+          eyebrow="Your next step"
+          headline={<>Your next chapter.<br /><span data-tideline-stop>Starts here.</span></>}
+          sub="Find the right program for you. Talk to our admissions team about your next step at MEC."
+          action="Contact admissions"
+          href={sitePath("/contact-us?interest=Admissions")}
+        />
+      </div>
       <Feature
+        className="mec-wide-layout"
         showAverageOffer={false}
         logoPanel={<TechnicalSkillsGrid />}
       />
-      <CompanyLogoShowcase id="build-with-ai-title" heading="Build what’s next" highlight="with AI." />
+      <CompanyLogoShowcase className="mec-wide-layout" id="build-with-ai-title" heading="Build what’s next" highlight="with AI." />
       <AiFirstSection theme="home" />
       <BlocksSection />
       <AboutLearningComparison />
-      <AboutMentorSessions flushBottom />
-      <StatsBento label="Culturals & Fun" startupProfiles homeTheme />
+      <AboutMentorSessions />
+      <StatsBento label={<>Life at<br /><span className="stats-home-highlight">MEC</span></>} startupProfiles homeTheme />
       <Testimonial />
       <AdmissionsCta />
       <AiBootcamps />
       <CareerPathCards outcomeLayout />
-      <CoverFlowCarousel />
-      <CareerNextStepCta admissionsHref={sitePath("/contact-us?interest=Admissions")} />
+      <CoverFlowCarousel className="mec-wide-layout" />
+      <CareerNextStepCta
+        programsHref="#program-stack-title"
+        admissionsHref={sitePath("/contact-us?interest=Admissions")}
+      />
       <FAQSection />
     </main>
   );

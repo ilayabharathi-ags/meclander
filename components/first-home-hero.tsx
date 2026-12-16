@@ -13,7 +13,7 @@ const companies = [
 
 export default function FirstHomeHero() {
   return (
-    <section className="first-hero" aria-labelledby="first-hero-title">
+    <section className="first-hero mec-wide-layout" aria-labelledby="first-hero-title">
       <div className="first-hero-stage">
         <div className="first-hero-main">
           <h1 id="first-hero-title" className="first-hero-headline">

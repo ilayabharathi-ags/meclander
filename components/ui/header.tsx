@@ -13,7 +13,7 @@ import {
 } from '@/components/ui/navigation-menu';
 import { ArrowRight, Menu, MoveRight, X } from 'lucide-react';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const navigationItems = [
   {
@@ -21,12 +21,12 @@ const navigationItems = [
     href: '/programs',
     description: 'Six future-focused engineering degrees built for the AI era.',
     items: [
-      { title: 'Computer Science & Engineering', href: '/programs/be-computer-science-engineering' },
-      { title: 'Information Technology', href: '/programs/btech-information-technology-it' },
-      { title: 'AI & Data Science', href: '/programs/btech-artificial-intelligence-data-science-aids' },
-      { title: 'AI & Machine Learning', href: '/programs/be-computer-science-engineering-aiml' },
-      { title: 'Cyber Security', href: '/programs/be-computer-science-engineering-cyber-security' },
-      { title: 'Computer Science & Business Systems', href: '/programs/be-computer-science-business-systems-csbs' },
+      { title: 'Computer Science & Engineering', mobileLabel: 'CSE', href: '/programs/be-computer-science-engineering' },
+      { title: 'Information Technology', mobileLabel: 'IT', href: '/programs/btech-information-technology-it' },
+      { title: 'AI & Data Science', mobileLabel: 'AI+DS', href: '/programs/btech-artificial-intelligence-data-science-aids' },
+      { title: 'AI & Machine Learning', mobileLabel: 'AI+ML', href: '/programs/be-computer-science-engineering-aiml' },
+      { title: 'Cyber Security', mobileLabel: 'CyberSec', href: '/programs/be-computer-science-engineering-cyber-security' },
+      { title: 'Computer Science & Business Systems', mobileLabel: 'CS+BS', href: '/programs/be-computer-science-business-systems-csbs' },
     ],
   },
   {
@@ -46,9 +46,23 @@ const navigationItems = [
 export function Header1() {
   const [isOpen, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
   const contactHref = sitePath('/contact-us');
   const isContactPage = pathname === '/contact-us' || pathname === contactHref;
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setOpen(false);
+      menuButton.current?.focus();
+    };
+
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [isOpen]);
 
   useEffect(() => {
     let frame = 0;
@@ -73,11 +87,12 @@ export function Header1() {
 
   return (
     <header
-      className="mec-header"
+      className="mec-header mec-wide-layout"
       data-visible={!scrolled || isOpen}
       data-scrolled={scrolled}
+      data-menu-open={isOpen ? 'true' : undefined}
     >
-      <div className="mec-header-inner shell">
+      <div className="mec-header-inner mec-container">
         <a className="mec-header-brand" href={sitePath("/home")} aria-label="Madras Engineering College home">
           <Image className="mec-logo-mark" src={sitePath("/mec-shield.png")} alt="" aria-hidden="true" width={73} height={100} unoptimized />
           <span className="mec-wordmark"><strong>Madras</strong><span>Engineering College</span></span>
@@ -110,7 +125,7 @@ export function Header1() {
                         >
                           {item.title}
                         </NavigationMenuTrigger>
-                        <NavigationMenuContent className="mec-nav-dropdown w-[500px] p-0 outline-none">
+                        <NavigationMenuContent className="mec-nav-dropdown w-[31.25rem] p-0 outline-none">
                           <div className="grid grid-cols-[.9fr_1.1fr] bg-popover text-popover-foreground">
                             <div className="flex min-h-64 flex-col justify-between bg-primary p-6 text-primary-foreground">
                               <div>
@@ -149,39 +164,98 @@ export function Header1() {
           </a>
           <span className="mec-apply-link">TNEA Code 1203</span>
           <Button
+            ref={menuButton}
             variant="ghost"
             size="icon"
             className="mec-menu-button min-[1360px]:hidden"
             onClick={() => setOpen(!isOpen)}
             aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={isOpen}
+            aria-controls="mec-mobile-navigation"
           >
             {isOpen ? <X className="size-5" /> : <Menu className="size-5" />}
           </Button>
         </div>
-
-        {isOpen && (
-          <div className="mec-mobile-menu min-[1360px]:hidden">
-            {navigationItems.map((item) => (
-              <div className="mec-mobile-group" key={item.title}>
-                {item.items.length === 0 ? <a href={sitePath(item.href)} onClick={() => setOpen(false)}>{item.title}<MoveRight /></a> : <>
-                  <p>{item.title}</p>
-                  {item.items?.map((subItem) => <a key={subItem.title} href={sitePath(subItem.href)} onClick={() => setOpen(false)}>{subItem.title}<MoveRight /></a>)}
-                </>}
-              </div>
-            ))}
-            <a
-              className="mec-mobile-apply mec-mobile-contact"
-              href={contactHref}
-              aria-current={isContactPage ? 'page' : undefined}
-              onClick={() => setOpen(false)}
-            >
-              Contact Us
-            </a>
-            <span className="mec-mobile-apply">TNEA Code 1203</span>
-          </div>
-        )}
       </div>
+      <div
+        className="mec-mobile-backdrop min-[1360px]:hidden"
+        aria-hidden="true"
+        onClick={() => {
+          setOpen(false);
+          menuButton.current?.focus();
+        }}
+      />
+      <nav
+        id="mec-mobile-navigation"
+        aria-label="Mobile navigation"
+        aria-hidden={!isOpen || undefined}
+        inert={!isOpen || undefined}
+        className="mec-mobile-menu min-[1360px]:hidden"
+      >
+        <div className="mec-mobile-drawer-top">
+          <button
+            type="button"
+            className="mec-mobile-close"
+            aria-label="Close navigation menu"
+            onClick={() => {
+              setOpen(false);
+              menuButton.current?.focus();
+            }}
+          >
+            <X className="size-5" aria-hidden="true" />
+          </button>
+        </div>
+        <div className="mec-mobile-programs">
+          {navigationItems[0].items.map((subItem) => {
+            const href = sitePath(subItem.href);
+            const isActive = pathname === subItem.href || pathname === href;
+            return (
+              <a
+                key={subItem.title}
+                href={href}
+                aria-current={isActive ? 'page' : undefined}
+                onClick={() => setOpen(false)}
+              >
+                {subItem.mobileLabel}
+              </a>
+            );
+          })}
+          <a
+            className="mec-mobile-apply-cta"
+            href={sitePath('/contact-us?interest=Admissions')}
+            onClick={() => setOpen(false)}
+          >
+            Apply Now
+          </a>
+        </div>
+        <div className="mec-mobile-secondary">
+          {navigationItems
+            .filter((item) => item.items.length === 0)
+            .map((item) => {
+              const href = sitePath(item.href);
+              const isActive = pathname === item.href || pathname === href;
+              return (
+                <a
+                  key={item.title}
+                  href={href}
+                  aria-current={isActive ? 'page' : undefined}
+                  onClick={() => setOpen(false)}
+                >
+                  <span>{item.title}</span>
+                  <ArrowRight className="mec-mobile-secondary-arrow" aria-hidden="true" />
+                </a>
+              );
+            })}
+          <a
+            href={contactHref}
+            aria-current={isContactPage ? 'page' : undefined}
+            onClick={() => setOpen(false)}
+          >
+            <span>Contact Us</span>
+            <ArrowRight className="mec-mobile-secondary-arrow" aria-hidden="true" />
+          </a>
+        </div>
+      </nav>
     </header>
   );
 }

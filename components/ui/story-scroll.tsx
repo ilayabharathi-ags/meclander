@@ -31,12 +31,14 @@ export function FlowSection({
 export interface FlowArtProps {
   children: ReactNode;
   className?: string;
+  fitTallPanels?: boolean;
   'aria-label'?: string;
 }
 
 export default function FlowArt({
   children,
   className,
+  fitTallPanels = false,
   'aria-label': label = 'MEC story',
 }: FlowArtProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -58,6 +60,18 @@ export default function FlowArt({
         );
         if (!isStickyStack) return;
 
+        const compact = window.matchMedia('(width < 1024px)');
+        const measurePanels = () => {
+          for (const section of sections) {
+            section.style.setProperty('--flow-panel-height', `${section.offsetHeight}px`);
+          }
+        };
+        const panelObserver = fitTallPanels ? new ResizeObserver(measurePanels) : undefined;
+        if (panelObserver) {
+          measurePanels();
+          sections.forEach((section) => panelObserver.observe(section));
+        }
+
         sections.forEach((section, index) => {
           gsap.set(section, { zIndex: index + 1 });
 
@@ -76,7 +90,9 @@ export default function FlowArt({
                 scrollTrigger: {
                   trigger: nextSection,
                   start: 'top bottom',
-                  end: 'top top',
+                  end: () => fitTallPanels && compact.matches
+                    ? `top ${parseFloat(getComputedStyle(section).top) || 0}px`
+                    : 'top top',
                   scrub: true,
                   invalidateOnRefresh: true,
                 },
@@ -85,13 +101,37 @@ export default function FlowArt({
           }
         });
 
+        let docRefreshFrame = 0;
+        const scheduleRefresh = () => {
+          if (docRefreshFrame) return;
+          docRefreshFrame = window.requestAnimationFrame(() => {
+            docRefreshFrame = 0;
+            ScrollTrigger.refresh();
+          });
+        };
+
+        const docObserver =
+          typeof ResizeObserver !== 'undefined'
+            ? new ResizeObserver(scheduleRefresh)
+            : null;
+        docObserver?.observe(document.body);
+        document.fonts?.ready.then(scheduleRefresh).catch(() => {});
+
         ScrollTrigger.refresh();
+        return () => {
+          if (docRefreshFrame) window.cancelAnimationFrame(docRefreshFrame);
+          docObserver?.disconnect();
+          panelObserver?.disconnect();
+          if (fitTallPanels) {
+            sections.forEach((section) => section.style.removeProperty('--flow-panel-height'));
+          }
+        };
       },
       containerRef,
     );
 
     return () => media.revert();
-  }, [count]);
+  }, [count, fitTallPanels]);
 
   return (
     <div ref={containerRef} aria-label={label} className={cn('mec-flow-art', className)}>

@@ -1,6 +1,9 @@
-import AboutHero from "@/components/about/about-hero";
+import AboutPurpose from "@/components/about/about-purpose";
 import AboutProfile from "@/components/about/about-profile";
+import { ColorfulCampusBridge } from "@/components/campus-life/colorful-campus-bridge";
+import CareerNextStepCta from "@/components/ui/career-next-step-cta";
 import FAQSection from "@/components/ui/faq1";
+import { sitePath } from "@/lib/site-path";
 import "./about.css";
 
 export const metadata = {
@@ -12,8 +15,13 @@ export const metadata = {
 export default function AboutPage() {
   return (
     <main className="ab-buttery-page bg-black">
-      <AboutHero />
+      <AboutPurpose />
+      <ColorfulCampusBridge />
       <AboutProfile />
+      <CareerNextStepCta
+        programsHref={sitePath("/programs")}
+        admissionsHref={sitePath("/contact-us?interest=Admissions")}
+      />
       <FAQSection />
     </main>
   );

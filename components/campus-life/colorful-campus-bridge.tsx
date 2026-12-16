@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import { ColorFillCard } from '@/components/ui/color-fill-card';
-import { sitePath } from '@/lib/site-path';
+import { homePath } from '@/lib/site-path';
 import './colorful-campus-bridge.css';
 
 /**
@@ -34,7 +34,7 @@ export function ColorfulCampusBridge() {
           trigger="manual"
           isFilled
           style={{ backgroundImage: 'var(--mec-campus-gradient)' }}
-          className="campus-colorful-card w-full !cursor-default rounded-[20px] p-7 sm:p-10 lg:px-14 lg:py-12"
+          className="campus-colorful-card w-full !cursor-default rounded-[1.25rem] p-7 sm:p-10 lg:px-14 lg:py-12"
         >
           <div className="campus-colorful-card-inner grid gap-7 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.35fr)] lg:items-center lg:gap-12">
             <div className="flex flex-col items-start gap-4">
@@ -58,7 +58,7 @@ export function ColorfulCampusBridge() {
               </p>
 
               <Link
-                href={sitePath('/home')}
+                href={homePath}
                 className="campus-colorful-home-btn inline-flex min-h-12 shrink-0 items-center justify-center gap-2.5 rounded-full bg-[#09090b] px-6 py-3 text-sm font-semibold text-white no-underline transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#09090b]"
               >
                 Back to Home

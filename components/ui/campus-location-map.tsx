@@ -66,7 +66,7 @@ export default function CampusLocationMap() {
   return (
     <section
       ref={sectionRef}
-      className="campus-visit"
+      className="campus-visit mec-wide-layout"
       data-panned={hasPanned ? 'true' : 'false'}
       data-hovered={isHovered ? 'true' : 'false'}
       aria-labelledby="campus-location-heading"

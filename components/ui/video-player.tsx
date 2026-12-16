@@ -1,5 +1,6 @@
 "use client";
 import { VideoPlayButton } from '@/components/ui/video-play-button';
+import { VideoFullscreenControl } from '@/components/ui/video-fullscreen-control';
 
 import Image from "next/image";
 import { useRef, useState } from "react";
@@ -16,6 +17,7 @@ type VideoPlayerProps = {
 };
 
 export default function VideoPlayer({ src, poster, captionsSrc, title = "Featured video", className }: VideoPlayerProps) {
+  const frameRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [hasStarted, setHasStarted] = useState(false);
@@ -32,6 +34,8 @@ export default function VideoPlayer({ src, poster, captionsSrc, title = "Feature
 
   return (
     <motion.div
+      ref={frameRef}
+      data-mec-video-surface="true"
       initial={reducedMotion ? false : { opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: reducedMotion ? 0 : 0.5 }}
@@ -71,6 +75,7 @@ export default function VideoPlayer({ src, poster, captionsSrc, title = "Feature
         {captionsSrc ? <track kind="captions" src={captionsSrc} srcLang="en" label="English" default /> : null}
       </video>
       <VideoPlayButton playing={isPlaying} label={title} onClick={() => void togglePlay()} />
+      <VideoFullscreenControl containerRef={frameRef} videoRef={videoRef} playing={isPlaying} label={title} />
       {error && (
         <p role="alert" className="absolute inset-x-4 top-4 rounded-lg bg-black/85 p-3 text-center text-white">
           {error}

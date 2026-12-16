@@ -1,18 +1,18 @@
 .awards-section {
-  padding: clamp(48px, 7vw, 96px) var(--mec-page-gutter);
+  padding: clamp(3rem, 7vw, 6rem) var(--mec-page-gutter);
   background: radial-gradient(ellipse at 50% 58%, #2c3b22, #172014 72%);
   color: #f8faf4;
 }
 .awards-layout {
-  max-width: 1360px;
+  max-width: 85rem;
   margin-inline: auto;
 }
 .awards-intro {
-  margin-bottom: clamp(28px, 5vw, 60px);
+  margin-bottom: clamp(1.75rem, 5vw, 3.75rem);
   text-align: center;
 }
 .awards-intro .home-section-label {
-  margin: 0 0 12px;
+  margin: 0 0 0.75rem;
   color: var(--lime);
   text-transform: uppercase;
 }
@@ -26,7 +26,7 @@
 .awards-showcase {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(24px, 4vw, 52px);
+  gap: clamp(1.5rem, 4vw, 3.25rem);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -40,8 +40,8 @@
   isolation: isolate;
   display: grid;
   justify-items: center;
-  padding-bottom: 36px;
-  margin-bottom: 20px;
+  padding-bottom: 2.25rem;
+  margin-bottom: 1.25rem;
 }
 .awards-podium::before,
 .awards-podium::after {
@@ -49,39 +49,39 @@
   position: absolute;
   inset-inline: 10%;
   bottom: 0;
-  height: 64px;
+  height: 4rem;
   clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
 }
 .awards-podium::before { background: var(--lime); }
 .awards-podium::after {
-  bottom: 5px;
+  bottom: 0.3125rem;
   background: linear-gradient(145deg, #4b6037, #24321f);
 }
 .awards-medallion-emblem {
   position: relative;
   z-index: 1;
-  width: clamp(120px, 13vw, 178px);
+  width: clamp(7.5rem, 13vw, 11.125rem);
   height: auto;
-  padding: 12px;
+  padding: 0.75rem;
   border: 2px solid var(--lime);
   border-radius: 50%;
   background: #fff;
 }
 .awards-entry-caption h3 {
-  margin: 0 0 6px;
+  margin: 0 0 0.375rem;
 }
 .awards-entry-level,
 .awards-entry-name {
   color: #c5cfbb;
 }
-.awards-entry-level { margin: 0 0 10px; }
+.awards-entry-level { margin: 0 0 0.625rem; }
 .awards-entry-name { margin: 0; }
 @media (width >= 700px) {
-  .awards-entry:nth-child(2) { margin-top: clamp(32px, 5vw, 72px); }
+  .awards-entry:nth-child(2) { margin-top: clamp(2rem, 5vw, 4.5rem); }
 }
 @media (width < 700px) {
   .awards-showcase { grid-template-columns: minmax(0, 1fr); }
-  .awards-podium { max-width: 280px; margin-inline: auto; }
+  .awards-podium { max-width: 17.5rem; margin-inline: auto; }
 }
 
 .home-awards {
@@ -94,10 +94,10 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(40px, 5vw, 68px);
-  max-width: 1600px;
+  gap: clamp(2.5rem, 5vw, 4.25rem);
+  max-width: 100rem;
   margin-inline: auto;
-  padding: clamp(32px, 4vw, 64px) 0;
+  padding: clamp(2rem, 4vw, 4rem) 0;
   border: 0;
   background: transparent;
   text-align: center;
@@ -106,11 +106,11 @@
 .home-awards-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  margin: 0 0 -18px;
-  padding: 6px 16px;
+  gap: 0.625rem;
+  margin: 0 0 -1.125rem;
+  padding: 0.375rem 1rem;
   border: 1px solid var(--mec-border);
-  border-radius: 999px;
+  border-radius: 999em;
   font-size: var(--type-eyebrow);
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -119,8 +119,8 @@
 }
 
 .home-awards-eyebrow span {
-  width: 7px;
-  height: 7px;
+  width: 0.4375rem;
+  height: 0.4375rem;
   border-radius: 50%;
   background: var(--lime);
 }
@@ -128,7 +128,7 @@
 .home-awards-headline {
   margin: 0;
   max-width: 30ch;
-  font-size: clamp(32px, 4vw, 62px);
+  font-size: clamp(2rem, 4vw, 3.875rem);
   font-weight: 600;
   line-height: 1.15;
   letter-spacing: -0.03em;
@@ -146,14 +146,14 @@
   flex-wrap: wrap;
   justify-content: center;
   align-items: stretch;
-  gap: clamp(18px, 2.8vw, 44px);
+  gap: clamp(1.125rem, 2.8vw, 2.75rem);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .home-awards-shield {
-  filter: drop-shadow(0 18px 36px rgb(0 0 0 / 50%));
+  filter: drop-shadow(0 1.125rem 2.25rem rgb(0 0 0 / 50%));
 }
 
 .home-awards-shield-card {
@@ -162,28 +162,28 @@
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  width: clamp(128px, 11.5vw, 176px);
-  min-height: clamp(158px, 14vw, 212px);
-  padding: 14px 12px 24px;
+  width: clamp(8rem, 11.5vw, 11rem);
+  min-height: clamp(9.875rem, 14vw, 13.25rem);
+  padding: 0.875rem 0.75rem 1.5rem;
   background: #ffffff;
   color: #171c16;
   clip-path: polygon(0 0, 100% 0, 100% 82%, 50% 100%, 0 82%);
-  border-radius: 8px 8px 0 0;
+  border-radius: 0.5rem 0.5rem 0 0;
   overflow: hidden;
 }
 
 .home-awards-shield-cap {
   position: absolute;
   inset: 0 0 auto 0;
-  height: 6px;
+  height: 0.375rem;
 }
 
 .home-awards-shield-logo {
   display: grid;
   place-items: center;
-  width: clamp(44px, 4vw, 60px);
-  height: clamp(44px, 4vw, 60px);
-  margin-top: 6px;
+  width: clamp(2.75rem, 4vw, 3.75rem);
+  height: clamp(2.75rem, 4vw, 3.75rem);
+  margin-top: 0.375rem;
 }
 
 .home-awards-shield-logo img {
@@ -194,8 +194,8 @@
 
 .home-awards-shield-title {
   display: block;
-  margin-block: 6px;
-  font-size: clamp(12.5px, 1vw, 15px);
+  margin-block: 0.375rem;
+  font-size: clamp(0.78125rem, 1vw, 0.9375rem);
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.015em;
@@ -207,9 +207,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: calc(100% + 24px);
-  padding: 4px 8px;
-  font-size: clamp(10px, 0.8vw, 11.5px);
+  width: calc(100% + 1.5rem);
+  padding: 0.25rem 0.5rem;
+  font-size: clamp(0.625rem, 0.8vw, 0.71875rem);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -217,8 +217,8 @@
 }
 
 .home-awards-shield-year {
-  margin-top: 4px;
-  font-size: clamp(11px, 0.85vw, 13px);
+  margin-top: 0.25rem;
+  font-size: clamp(0.6875rem, 0.85vw, 0.8125rem);
   font-weight: 700;
   letter-spacing: 0.05em;
   color: #171c16;
@@ -227,9 +227,9 @@
 .home-awards-metrics {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(16px, 2.2vw, 28px);
+  gap: clamp(1rem, 2.2vw, 1.75rem);
   width: 100%;
-  max-width: 1600px;
+  max-width: 100rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -240,9 +240,9 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  padding: clamp(28px, 3.2vw, 46px);
+  padding: clamp(1.75rem, 3.2vw, 2.875rem);
   border: 1px solid var(--mec-border);
-  border-radius: 16px;
+  border-radius: 1rem;
   background: linear-gradient(180deg, rgb(255 255 255 / 3%) 0%, transparent 100%);
   text-align: left;
   transition: border-color 220ms ease, background-color 220ms ease, transform 220ms ease;
@@ -251,12 +251,12 @@
 .home-awards-metric-card:hover {
   border-color: rgb(198 255 53 / 48%);
   background: rgb(198 255 53 / 4.5%);
-  transform: translateY(-3px);
+  transform: translateY(-0.1875rem);
 }
 
 .home-awards-metric-value {
-  margin: 0 0 14px;
-  font-size: clamp(42px, 4.2vw, 68px);
+  margin: 0 0 0.875rem;
+  font-size: clamp(2.625rem, 4.2vw, 4.25rem);
   font-weight: 600;
   line-height: 1.02;
   letter-spacing: -0.035em;
@@ -267,7 +267,7 @@
 .home-awards-metric-desc {
   margin: 0;
   max-width: 34ch;
-  font-size: clamp(15px, 1.15vw, 18px);
+  font-size: clamp(0.9375rem, 1.15vw, 1.125rem);
   line-height: 1.55;
   color: var(--mec-secondary-text);
 }
@@ -275,7 +275,7 @@
 @media (width < 820px) {
   .home-awards-metrics {
     grid-template-columns: minmax(0, 1fr);
-    max-width: 480px;
+    max-width: 30rem;
   }
 }
 
@@ -288,13 +288,13 @@
 .mec-landing main > .home-awards--editorial {
   --awards-ink: var(--mec-button-text);
   --awards-rule: rgb(16 18 13 / 18%);
-  padding-block: clamp(48px, 6vw, 104px);
+  padding-block: clamp(3rem, 6vw, 6.5rem);
   background: #fff;
   color: var(--awards-ink);
 }
 
 .awards-editorial {
-  max-width: 1600px;
+  max-width: 100rem;
   margin-inline: auto;
   text-align: left;
 }
@@ -302,10 +302,10 @@
 .awards-editorial header > p {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin: 0 0 14px;
+  gap: 0.625rem;
+  margin: 0 0 0.875rem;
   color: var(--awards-ink);
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 550;
   letter-spacing: .15em;
   text-transform: uppercase;
@@ -313,7 +313,7 @@
 
 .awards-editorial header > p::before {
   content: '';
-  width: 4px;
+  width: 0.25rem;
   height: 1.45em;
   background: var(--mec-accent);
 }
@@ -321,7 +321,7 @@
 .mec-landing .awards-editorial h2 {
   margin: 0;
   color: inherit;
-  font-size: clamp(38px, 5.3vw, 86px);
+  font-size: clamp(2.375rem, 5.3vw, 5.375rem);
   font-weight: 750;
   line-height: 1.02;
   letter-spacing: -.035em;
@@ -335,34 +335,34 @@
 .awards-editorial__summary {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  max-width: 660px;
-  margin: clamp(24px, 3.5vw, 52px) 0;
+  max-width: 41.25rem;
+  margin: clamp(1.5rem, 3.5vw, 3.25rem) 0;
 }
 
 .awards-editorial__summary > div {
   display: flex;
   flex-direction: column-reverse;
-  gap: 6px;
-  padding-inline-end: 12px;
+  gap: 0.375rem;
+  padding-inline-end: 0.75rem;
 }
 
 .awards-editorial__summary > div + div {
   border-inline-start: 1px solid var(--awards-rule);
-  padding-inline-start: clamp(10px, 2vw, 28px);
+  padding-inline-start: clamp(0.625rem, 2vw, 1.75rem);
 }
 
 .awards-editorial__summary dd {
   margin: 0;
-  font-size: clamp(32px, 4vw, 58px);
+  font-size: clamp(2rem, 4vw, 3.625rem);
   font-weight: 750;
   line-height: 1;
 }
 
 .awards-logo-carousel {
   display: grid;
-  gap: 12px;
+  gap: 0.75rem;
   overflow: hidden;
-  padding-block: 16px;
+  padding-block: 1rem;
   border-block: 1px solid var(--awards-rule);
 }
 
@@ -376,12 +376,12 @@
   display: flex;
   align-items: center;
   justify-content: space-around;
-  gap: 6px;
+  gap: 0.375rem;
 }
 
 .awards-logo-carousel__group img {
-  width: min(16%, 100px);
-  height: clamp(29px, 4vw, 62px);
+  width: min(16%, 6.25rem);
+  height: clamp(1.8125rem, 4vw, 3.875rem);
   object-fit: contain;
 }
 
@@ -404,9 +404,9 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: var(--awards-column-gap);
-  row-gap: 48px;
-  --awards-column-gap: clamp(40px, calc(20vw - 114px), 280px);
-  margin: clamp(32px, 4vw, 60px) 0 0;
+  row-gap: 3rem;
+  --awards-column-gap: clamp(2.5rem, calc(20vw - 7.125rem), 17.5rem);
+  margin: clamp(2rem, 4vw, 3.75rem) 0 0;
   padding: 0;
   list-style: none;
   text-align: left;
@@ -415,7 +415,7 @@
 .awards-editorial__list li {
   display: flex;
   align-items: flex-start;
-  gap: clamp(14px, 2vw, 24px);
+  gap: clamp(0.875rem, 2vw, 1.5rem);
 }
 
 .awards-editorial__mark {
@@ -423,7 +423,7 @@
   align-self: center;
   display: grid;
   place-items: center;
-  width: clamp(90px, 9vw, 104px);
+  width: clamp(5.625rem, 9vw, 6.5rem);
   aspect-ratio: 1;
 }
 
@@ -436,15 +436,15 @@
 .awards-editorial__copy { flex: 1; min-width: 0; }
 
 .awards-editorial__list .awards-editorial__description {
-  margin-top: 5px;
+  margin-top: 0.3125rem;
   color: #565954;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 @media (min-width: 768px) {
   /* Match the outer rules to the visible edge of the artwork on the left. */
   .awards-editorial__list li:nth-child(even) .awards-editorial__copy {
-    padding-inline-end: 8px;
+    padding-inline-end: 0.5rem;
   }
 
   .awards-editorial__list li:last-child {
@@ -455,9 +455,9 @@
 }
 
 .mec-landing .awards-editorial__list h3 {
-  margin: 0 0 5px;
+  margin: 0 0 0.3125rem;
   color: inherit;
-  font-size: clamp(19px, 1.8vw, 27px);
+  font-size: clamp(1.1875rem, 1.8vw, 1.6875rem);
   font-weight: 680;
   line-height: 1.15;
 }
@@ -465,11 +465,11 @@
 .awards-editorial__list p { margin: 0; color: #4a4d48; }
 
 .awards-editorial__list .awards-editorial__label {
-  margin-bottom: 12px;
-  padding-bottom: 8px;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
   border-bottom: 1px solid var(--awards-rule);
   color: var(--awards-ink);
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 700;
 }
 

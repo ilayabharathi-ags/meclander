@@ -3,7 +3,7 @@
   flex-direction: column;
   justify-content: center;
   min-height: 0;
-  padding-block: 64px clamp(110px, 11vw, 168px) !important;
+  padding-block: 4rem clamp(6.875rem, 11vw, 10.5rem) !important;
   background-color: #000;
   color: var(--mec-text);
 }
@@ -13,7 +13,6 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  width: calc(100% - 2 * (var(--mec-page-gutter) + var(--mec-header-start-inset)));
 }
 
 .program-year-overview--embedded {
@@ -30,8 +29,8 @@
 
 .program-year-overview__header {
   width: 100%;
-  max-width: 960px;
-  margin: 0 auto clamp(40px, 4.5vw, 64px);
+  max-width: 60rem;
+  margin: 0 auto clamp(2.5rem, 4.5vw, 4rem);
   text-align: center;
 }
 
@@ -39,7 +38,7 @@
   width: 100%;
   max-width: none;
   margin: 0 auto;
-  font-size: clamp(36px, 5.6vw, 72px);
+  font-size: clamp(2.25rem, 5.6vw, 4.5rem);
   font-weight: 750;
   line-height: 1.04;
   letter-spacing: -0.045em;
@@ -53,9 +52,9 @@
 }
 
 .program-year-overview__divider {
-  width: min(100%, 420px);
+  width: min(100%, 26.25rem);
   height: 1px;
-  margin: 24px auto;
+  margin: 1.5rem auto;
   background: var(--mec-border);
 }
 
@@ -78,13 +77,13 @@
 
 .program-year-overview__index {
   display: grid;
-  gap: 10px;
-  margin-bottom: 16px;
+  gap: 0.625rem;
+  margin-bottom: 1rem;
 }
 
 .program-year-overview__number {
   color: var(--mec-text);
-  font-size: clamp(80px, 7.2vw, 100px);
+  font-size: clamp(5rem, 7.2vw, 6.25rem);
   font-weight: 650;
   font-variant-numeric: tabular-nums;
   line-height: 0.84;
@@ -94,7 +93,7 @@
 .program-year-overview__label {
   margin: 0;
   color: var(--mec-secondary-text);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 650;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -106,12 +105,12 @@
 }
 
 .program-year-overview__body {
-  padding-top: 22px;
+  padding-top: 1.375rem;
 }
 
 .program-year-overview__body h3 {
-  margin: 0 0 12px;
-  font-size: clamp(20px, 1.6vw, 25px);
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.25rem, 1.6vw, 1.5625rem);
   font-weight: 700;
   line-height: 1.18;
   letter-spacing: -0.03em;
@@ -121,13 +120,13 @@
   max-width: 38ch;
   margin: 0;
   color: var(--mec-secondary-text);
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.6;
 }
 
 @media (width >= 1024px) {
   .program-year-overview__list {
-    --year-step: clamp(28px, 3.2vw, 48px);
+    --year-step: clamp(1.75rem, 3.2vw, 3rem);
     grid-template-columns: repeat(4, minmax(0, 1fr));
     align-items: start;
   }
@@ -137,15 +136,15 @@
   .program-year-overview__year:nth-child(3) { margin-top: var(--year-step); }
 
   .program-year-overview__body {
-    padding-inline-end: clamp(24px, 3vw, 46px);
+    padding-inline-end: clamp(1.5rem, 3vw, 2.875rem);
   }
 
   .program-year-overview__year + .program-year-overview__year .program-year-overview__rule {
-    margin-inline-start: -12px;
+    margin-inline-start: -0.75rem;
   }
 
   .program-year-overview__year:not(:last-of-type) .program-year-overview__rule {
-    margin-inline-end: 12px;
+    margin-inline-end: 0.75rem;
   }
 
   .program-year-overview__year:not(:last-of-type) .program-year-overview__rule::after {
@@ -160,10 +159,10 @@
   .program-year-overview__year:first-of-type .program-year-overview__rule::before {
     content: '';
     position: absolute;
-    top: -4px;
+    top: -0.25rem;
     left: 0;
-    width: 7px;
-    height: 7px;
+    width: 0.4375rem;
+    height: 0.4375rem;
     border-radius: 50%;
     background: var(--mec-accent);
   }
@@ -171,8 +170,8 @@
 
 @media (width < 1024px) {
   .program-year-overview__list {
-    gap: 44px;
-    padding-inline-start: 24px;
+    gap: 2.75rem;
+    padding-inline-start: 1.5rem;
     border-inline-start: 1px solid var(--year-line);
   }
 
@@ -181,17 +180,17 @@
     position: absolute;
     top: -1px;
     right: 100%;
-    width: 24px;
+    width: 1.5rem;
     border-top: 1px solid var(--year-line);
   }
 
   .program-year-overview__rule::after {
     content: '';
     position: absolute;
-    top: -3px;
-    left: -27px;
-    width: 5px;
-    height: 5px;
+    top: -0.1875rem;
+    left: -1.6875rem;
+    width: 0.3125rem;
+    height: 0.3125rem;
     background: var(--year-line);
   }
 
@@ -210,15 +209,15 @@
     .program-year-overview__body p
   ) {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(1.25rem);
   }
 
   .program-year-overview[data-anim-ready] .program-year-overview__heading em {
-    transform: translateY(12px) scale(0.97);
+    transform: translateY(0.75rem) scale(0.97);
   }
 
   .program-year-overview[data-anim-ready] .program-year-overview__number {
-    transform: translateY(28px) scale(0.94);
+    transform: translateY(1.75rem) scale(0.94);
   }
 
   .program-year-overview[data-anim-ready] .program-year-overview__divider {
@@ -303,7 +302,7 @@
     }
 
     .program-year-overview__year:hover .program-year-overview__body {
-      transform: translateY(-4px);
+      transform: translateY(-0.25rem);
     }
 
     .program-year-overview__year:hover .program-year-overview__number,
@@ -320,7 +319,7 @@
 @keyframes program-year-rise {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(1.25rem);
   }
 
   to {
@@ -331,7 +330,7 @@
 
 @keyframes program-year-accent-rise {
   from {
-    transform: translateY(12px) scale(0.97);
+    transform: translateY(0.75rem) scale(0.97);
   }
 
   to {
@@ -343,7 +342,7 @@
   from {
     opacity: 0;
     letter-spacing: 0.24em;
-    transform: translateY(10px);
+    transform: translateY(0.625rem);
   }
 
   to {
@@ -361,7 +360,7 @@
 @keyframes program-year-number-rise {
   from {
     opacity: 0;
-    transform: translateY(28px) scale(0.94);
+    transform: translateY(1.75rem) scale(0.94);
   }
 
   to {
@@ -408,8 +407,8 @@
       z-index: 1;
       inset: 0 auto auto 0;
       display: block;
-      width: 7px;
-      height: 7px;
+      width: 0.4375rem;
+      height: 0.4375rem;
       border-radius: 50%;
       background: var(--mec-accent);
       offset-path: var(--year-dot-path);
@@ -465,7 +464,7 @@
   }
 
   70% {
-    box-shadow: 0 0 0 10px transparent;
+    box-shadow: 0 0 0 0.625rem transparent;
   }
 
   100% {

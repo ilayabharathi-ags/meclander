@@ -120,7 +120,7 @@ function ImmersionTrackSection({
                 <span>{section.titleLead}</span>
               </span>
               {section.titleEmphasis ? (
-                <em className="block font-serif italic font-normal text-white mt-1">
+                <em className="block italic font-normal text-white mt-1">
                   {section.titleEmphasis}
                 </em>
               ) : null}

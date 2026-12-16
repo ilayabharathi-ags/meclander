@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef } from 'react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
-import { sitePath } from '@/lib/site-path';
+import { routePath } from '@/lib/site-path';
 
 export interface AnimatedSectionProps {
   headingLead?: string;
@@ -37,15 +37,15 @@ export default function AnimatedSection({
       style={{ backgroundColor: '#0a0a0a' }}
       aria-label={`${headingLead} ${headingHighlight}`}
       className={cn(
-        'mec-curriculum-cta relative bg-[#0a0a0a] text-white font-sans overflow-hidden flex items-center justify-center min-h-[100svh] py-20 px-5',
+        'mec-curriculum-cta relative bg-[#0a0a0a] text-white overflow-hidden flex items-center justify-center min-h-[100svh] py-20',
         className,
       )}
     >
       <div className="absolute inset-0 z-10 pointer-events-none text-white/[0.22]" aria-hidden="true">
         {/* Corner Animations */}
-        <div className="hidden sm:block absolute top-1/2 left-0 right-0 -translate-y-1/2 h-[80px]">
+        <div className="hidden sm:block absolute top-1/2 left-0 right-0 -translate-y-1/2 h-[5rem]">
           {/* Left corner */}
-          <div className="absolute w-[200px] h-[80px] left-[-120px]">
+          <div className="absolute w-[12.5rem] h-[5rem] left-[-7.5rem]">
             <svg
               className="absolute inset-0 w-full h-full"
               viewBox="0 0 177 59"
@@ -71,7 +71,7 @@ export default function AnimatedSection({
           </div>
 
           {/* Right corner */}
-          <div className="absolute w-[200px] h-[80px] right-[-120px]">
+          <div className="absolute w-[12.5rem] h-[5rem] right-[-7.5rem]">
             <svg
               className="absolute inset-0 w-full h-full"
               viewBox="0 0 176 59"
@@ -99,7 +99,7 @@ export default function AnimatedSection({
 
         {/* Background Stripe Lines with dual staggered light waves */}
         {/* Line 1 (10%) */}
-        <div className="absolute w-full h-[77px] top-[10%]">
+        <div className="absolute w-full h-[4.8125rem] top-[10%]">
           <div className="absolute w-full h-full z-20">
             <svg width="100%" viewBox="0 0 1336 77" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
@@ -148,7 +148,7 @@ export default function AnimatedSection({
         </div>
 
         {/* Line 2 (21%) */}
-        <div className="absolute w-full h-[98px] top-[21%]">
+        <div className="absolute w-full h-[6.125rem] top-[21%]">
           <div className="absolute w-full h-full z-20">
             <svg width="100%" viewBox="0 0 1336 98" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
@@ -197,7 +197,7 @@ export default function AnimatedSection({
         </div>
 
         {/* Line 3 (68%) */}
-        <div className="absolute w-full h-[98px] top-[68%]">
+        <div className="absolute w-full h-[6.125rem] top-[68%]">
           <div className="absolute w-full h-full z-20">
             <svg width="100%" viewBox="0 0 1336 98" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
@@ -246,7 +246,7 @@ export default function AnimatedSection({
         </div>
 
         {/* Line 4 (81%) */}
-        <div className="absolute w-full h-[77px] top-[81%]">
+        <div className="absolute w-full h-[4.8125rem] top-[81%]">
           <div className="absolute w-full h-full z-20">
             <svg width="100%" viewBox="0 0 1336 77" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
@@ -295,7 +295,7 @@ export default function AnimatedSection({
         </div>
       </div>
 
-      <div className="relative z-20 max-w-screen-xl w-full text-center">
+      <div className="relative z-20 mec-container text-center">
         <h2
           style={{
             fontSize: 'clamp(2.85rem, 6.2vw, 6.25rem)',
@@ -312,7 +312,7 @@ export default function AnimatedSection({
         </h2>
 
         <Link
-          href={sitePath(ctaHref)}
+          href={routePath(ctaHref)}
           style={{
             color: '#0a0a0a',
             fontSize: 'clamp(1.0625rem, 1.3vw, 1.25rem)',

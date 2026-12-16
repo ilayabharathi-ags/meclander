@@ -69,7 +69,7 @@ export function Testimonial() {
   const current = testimonials[activeIndex]
 
   return (
-    <div className="flex items-center justify-center min-h-[580px] py-16 md:py-24 bg-background overflow-hidden">
+    <div className="flex items-center justify-center min-h-[36.25rem] py-16 md:py-24 bg-background overflow-hidden">
       <div ref={containerRef} className="relative w-full max-w-5xl" onMouseMove={handleMouseMove} onMouseLeave={() => { mouseX.set(0); mouseY.set(0); }}>
         {/* Oversized index number - positioned to bleed off left edge */}
         <motion.div
@@ -136,7 +136,7 @@ export function Testimonial() {
             </AnimatePresence>
 
             {/* Quote with character reveal */}
-            <div className="relative mb-12 min-h-[180px] md:min-h-[140px]">
+            <div className="relative mb-12 min-h-[11.25rem] md:min-h-[8.75rem]">
               <AnimatePresence mode="wait">
                 <motion.blockquote
                   key={activeIndex}

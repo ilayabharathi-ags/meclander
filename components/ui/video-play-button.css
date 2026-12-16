@@ -31,5 +31,130 @@
 .mec-video-play-disc > .lucide-play { transform: translateX(1px); }
 button:hover > .mec-video-play-disc,
 button:hover > span > .mec-video-play-disc { transform: scale(1.08); }
-button:focus-visible .mec-video-play-disc { outline: 2px solid var(--mec-accent); outline-offset: 4px; }
+button:focus-visible .mec-video-play-disc { outline: 2px solid var(--mec-accent); outline-offset: 0.25rem; }
 @media (prefers-reduced-motion: reduce) { .mec-video-play-disc { transition: none; } }
+
+.mec-landing .mec-video-fs-btn,
+.mec-video-fs-btn {
+  position: absolute;
+  left: 50%;
+  right: auto;
+  bottom: 0.875rem;
+  transform: translateX(-50%);
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 2rem;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999em;
+  background-color: #111411;
+  color: #ffffff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0;
+  white-space: nowrap;
+  box-shadow: 0 0.25rem 0.875rem rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.mec-landing .mec-video-fs-btn:hover,
+.mec-video-fs-btn:hover {
+  background-color: #1c221c;
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.mec-landing .mec-video-fs-btn:focus-visible,
+.mec-video-fs-btn:focus-visible {
+  outline: 2px solid var(--mec-accent);
+  outline-offset: 0.1875rem;
+}
+
+.mec-landing .mec-video-fs-btn--compact,
+.mec-video-fs-btn--compact {
+  width: 2.125rem;
+  min-width: 2.125rem;
+  height: 2.125rem;
+  min-height: 2.125rem;
+  padding: 0;
+}
+
+.mec-landing .mec-video-back-btn,
+.mec-video-back-btn {
+  left: 50%;
+  right: auto;
+  bottom: max(1.375rem, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  min-height: 2.375rem;
+  padding: 0.5rem 0.875rem;
+  font-size: 0.875rem;
+}
+
+:is(.mec-video-frame, [data-mec-video-surface="true"]):fullscreen,
+:is(.mec-video-frame, [data-mec-video-surface="true"]):-webkit-full-screen {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  inline-size: 100vw !important;
+  block-size: 100dvh !important;
+  max-width: none !important;
+  max-inline-size: none !important;
+  max-height: none !important;
+  max-block-size: none !important;
+  aspect-ratio: auto !important;
+  border-radius: 0 !important;
+  border: 0 !important;
+  outline: none !important;
+  margin: 0 !important;
+  transform: none !important;
+  background: #000 !important;
+  overflow: hidden !important;
+}
+
+:is(.mec-video-frame, [data-mec-video-surface="true"])::backdrop {
+  background: #000;
+}
+
+:is(.mec-video-frame, [data-mec-video-surface="true"]):fullscreen video,
+:is(.mec-video-frame, [data-mec-video-surface="true"]):-webkit-full-screen video {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  z-index: 0 !important;
+}
+
+.mec-video-fallback-fs {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  width: 100vw;
+  height: 100dvh;
+  background: #000;
+  overflow: hidden;
+}
+
+.mec-video-fallback-fs-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mec-landing .mec-video-fs-btn,
+  .mec-video-fs-btn {
+    transition: none;
+  }
+}

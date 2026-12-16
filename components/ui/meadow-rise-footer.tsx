@@ -141,6 +141,8 @@ export interface MeadowRiseFooterProps {
   serifFamily?: string
   /** Extra root class names. */
   className?: string
+  /** Shared layout class for the foreground wrappers. */
+  contentClassName?: string
 }
 
 /** Any subset of a palette, merged over the preset. */
@@ -852,12 +854,13 @@ export default function MeadowRiseFooter({
   interactive = true,
   scrollParallax = true,
   botanicals = true,
-  height = "1040px",
-  heroHeight = "clamp(440px, 58svh, 640px)",
-  maxWidth = "1240px",
+  height = "65rem",
+  heroHeight = "clamp(27.5rem, 58svh, 40rem)",
+  maxWidth = "77.5rem",
   fontFamily = SANS_STACK,
   serifFamily = SERIF_STACK,
   className = "",
+  contentClassName,
 }: MeadowRiseFooterProps) {
   const rootRef = React.useRef(null as HTMLElement | null)
   const heroRef = React.useRef(null as HTMLDivElement | null)
@@ -1378,7 +1381,7 @@ export default function MeadowRiseFooter({
         <canvas ref={canvasRef} aria-hidden="true" />
       </div>
 
-      <div ref={heroRef} className="mrf-hero">
+      <div ref={heroRef} className={contentClassName ? `mrf-hero ${contentClassName}` : "mrf-hero"}>
         <h2 className="mrf-h">
           {lines.map((words, li) => (
             <span className="mrf-line" key={li}>
@@ -1430,7 +1433,7 @@ export default function MeadowRiseFooter({
           </svg>
         ) : null}
 
-        <div className="mrf-wrap">
+        <div className={contentClassName ? `mrf-wrap ${contentClassName}` : "mrf-wrap"}>
           <div className="mrf-grid">
             <div className="mrf-brand">
               <a className="mrf-logo mrf-r" href={brandHref} style={{ "--d": 1250 } as React.CSSProperties}>

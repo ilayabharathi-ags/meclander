@@ -1,5 +1,6 @@
 "use client";
-import { VideoPlayGlyph } from '@/components/ui/video-play-button';
+import { VideoPlayButton, VideoPlayGlyph } from '@/components/ui/video-play-button';
+import { VideoFullscreenControl } from '@/components/ui/video-fullscreen-control';
 
 // Keep the supplied CDN images directly rendered without an image optimization service.
 /* eslint-disable @next/next/no-img-element */
@@ -20,6 +21,83 @@ export interface CarouselItem {
   captionsUrl?: string;
   ctaText?: string;
   ctaUrl?: string;
+}
+
+function CoverFlowSlidePlayer({
+  src,
+  captionsUrl,
+  title,
+  onClose,
+}: {
+  src: string;
+  captionsUrl?: string;
+  title: string;
+  onClose: () => void;
+}) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(true);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    void video.play().catch(() => setPlaying(false));
+  }, [src]);
+
+  const togglePlay = async () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (!video.paused) {
+      video.pause();
+      return;
+    }
+    try {
+      await video.play();
+    } catch {
+      setPlaying(false);
+    }
+  };
+
+  return (
+    <div ref={containerRef} data-mec-video-surface="true" className="absolute inset-0 z-40 bg-black">
+      <video
+        ref={videoRef}
+        src={src}
+        autoPlay
+        playsInline
+        preload="auto"
+        aria-label={title}
+        className="h-full w-full object-contain"
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onEnded={onClose}
+      >
+        <track kind="captions" src={captionsUrl} srcLang="en" label="English" default />
+      </video>
+      <VideoPlayButton playing={playing} label={title} onClick={() => void togglePlay()} />
+      {!isFullscreen && (
+        <button
+          type="button"
+          aria-label="Close video"
+          onClick={(event) => {
+            event.stopPropagation();
+            onClose();
+          }}
+          className="absolute right-3 top-3 z-30 rounded-full bg-black/70 p-2 text-white"
+        >
+          <X className="size-5" aria-hidden="true" />
+        </button>
+      )}
+      <VideoFullscreenControl
+        containerRef={containerRef}
+        videoRef={videoRef}
+        playing={playing}
+        label={title}
+        onFullscreenChange={setIsFullscreen}
+      />
+    </div>
+  );
 }
 
 export interface CoverFlowCarouselProps {
@@ -80,7 +158,7 @@ export function CoverFlowCarousel({
   items = defaultDishes,
   sectionLabel = "Start Up stories",
   autoplay = true,
-  autoplayDelay = 5000,
+  autoplayDelay = 2200,
   className = "",
   onCtaClick,
 }: CoverFlowCarouselProps) {
@@ -110,9 +188,9 @@ export function CoverFlowCarousel({
 
   useEffect(() => {
     if (!autoplay || playingIndex !== null || isHovered || isFocused || reduceMotion || total <= 1) return;
-    const interval = setInterval(nextSlide, autoplayDelay);
-    return () => clearInterval(interval);
-  }, [autoplay, autoplayDelay, isHovered, isFocused, reduceMotion, nextSlide, total, playingIndex]);
+    const timer = setTimeout(nextSlide, autoplayDelay);
+    return () => clearTimeout(timer);
+  }, [autoplay, autoplayDelay, isHovered, isFocused, reduceMotion, nextSlide, total, playingIndex, slideIndex]);
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowLeft") { e.preventDefault(); prevSlide(); }
@@ -137,7 +215,7 @@ export function CoverFlowCarousel({
     // Touch swipes and hover/focus only supplement the accessible navigation buttons.
     // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
     <section
-      className={`relative w-full min-h-[760px] flex items-center justify-center overflow-hidden py-12 ${className}`}
+      className={`relative w-full min-h-[47.5rem] flex items-center justify-center overflow-hidden py-12 ${className}`}
       style={{
         backgroundColor: "var(--mec-background)",
         color: "var(--mec-text)",
@@ -145,27 +223,35 @@ export function CoverFlowCarousel({
       }}
       aria-label={sectionLabel || "Featured carousel"}
       aria-roledescription="carousel"
-      onFocusCapture={() => setIsFocused(true)}
+      onFocusCapture={(e) => {
+        if (e.target instanceof HTMLElement && e.target.matches(":focus-visible")) {
+          setIsFocused(true);
+        }
+      }}
       onBlurCapture={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setIsFocused(false);
       }}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      onPointerEnter={(e) => {
+        if (e.pointerType === "mouse") setIsHovered(true);
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType === "mouse") setIsHovered(false);
+      }}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      <div className="relative w-full mx-auto px-[var(--mec-page-gutter)] z-10 flex flex-col items-center">
+      <div className="relative mec-container z-10 flex flex-col items-center">
         <header className="mx-auto mb-16 max-w-3xl text-center text-foreground">
           {sectionLabel && <p className="mb-4 uppercase text-primary">{sectionLabel}</p>}
           <h2 className="">We don&apos;t<br /><span className="home-heading-highlight">just talk.</span></h2>
           <p className="home-intro-description mx-auto mt-6 max-w-2xl text-muted-foreground">MEC shifts engineering education away from passive theory and toward projects, industry context and demonstrable outcomes.</p>
         </header>
 
-        <div className="relative w-full" style={{ containerType: "inline-size" }}>
+        <div className="relative w-full overflow-x-clip" style={{ containerType: "inline-size" }}>
         {/* 3D Coverflow Stage */}
         <div
           className="relative w-full flex justify-center items-center mb-8 select-none"
-          style={{ perspective: "1400px", height: "calc(min(100cqw, var(--video-frame-width)) / (var(--video-frame-ratio)) + 20px)" }}
+          style={{ perspective: "87.5rem", height: "calc(min(100cqw, var(--video-frame-width)) / (var(--video-frame-ratio)) + 1.25rem)" }}
         >
           {items.map((item, idx) => {
             const startup = sampleStartups[idx % sampleStartups.length];
@@ -223,17 +309,17 @@ export function CoverFlowCarousel({
                 style={{
                   position: "absolute",
                   alignSelf: "center",
-                  borderRadius: "18px",
+                  borderRadius: "1.125rem",
                   overflow: "hidden",
                   backgroundColor: "#171311",
                   transform,
                   opacity,
                   zIndex,
                   transformOrigin: "center center",
-                  transition: reduceMotion ? "none" : "all 800ms cubic-bezier(0.25, 1, 0.5, 1)",
+                  transition: reduceMotion ? "none" : "all 480ms cubic-bezier(0.22, 1, 0.36, 1)",
                   boxShadow: isCenter
                     ? "none"
-                    : "0 15px 35px rgba(0,0,0,0.5)",
+                    : "0 0.9375rem 2.1875rem rgba(0,0,0,0.5)",
                   cursor: isCenter ? "default" : "pointer",
                 }}
               >
@@ -255,7 +341,7 @@ export function CoverFlowCarousel({
                   }}
                 />
 
-                {isCenter && (
+                {isCenter && playingIndex !== idx && (
                   <button
                     type="button"
                     aria-label={`Play ${item.titleLine1}`}
@@ -268,14 +354,12 @@ export function CoverFlowCarousel({
                   </button>
                 )}
                 {isCenter && playingIndex === idx && item.videoUrl && (
-                  <div className="absolute inset-0 z-40 bg-black">
-                    <video src={item.videoUrl} controls autoPlay playsInline preload="none" className="h-full w-full object-contain" onEnded={() => setPlayingIndex(null)}>
-                      <track kind="captions" src={item.captionsUrl} srcLang="en" label="English" default />
-                    </video>
-                    <button type="button" aria-label="Close video" onClick={() => setPlayingIndex(null)} className="absolute right-3 top-3 rounded-full bg-black/70 p-2 text-white">
-                      <X className="size-5" aria-hidden="true" />
-                    </button>
-                  </div>
+                  <CoverFlowSlidePlayer
+                    src={item.videoUrl}
+                    captionsUrl={item.captionsUrl}
+                    title={item.titleLine1}
+                    onClose={() => setPlayingIndex(null)}
+                  />
                 )}
 
                 {/* Startup details stay hidden during video playback. */}
@@ -301,11 +385,11 @@ export function CoverFlowCarousel({
           aria-label="Previous slide"
           style={{
             position: "absolute",
-            left: "0px",
+            left: "0",
             top: "50%",
             transform: "translateY(-50%)",
-            width: "46px",
-            height: "46px",
+            width: "2.875rem",
+            height: "2.875rem",
             borderRadius: "50%",
             backgroundColor: "rgba(0,0,0,0.55)",
             border: "1px solid rgba(255,255,255,0.2)",
@@ -313,9 +397,9 @@ export function CoverFlowCarousel({
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            backdropFilter: "blur(8px)",
+            backdropFilter: "blur(0.5rem)",
             cursor: "pointer",
-            boxShadow: "0 8px 24px rgba(0,0,0,0.4)",
+            boxShadow: "0 0.5rem 1.5rem rgba(0,0,0,0.4)",
             zIndex: 40,
             transition: "all 200ms ease",
           }}
@@ -330,11 +414,11 @@ export function CoverFlowCarousel({
           aria-label="Next slide"
           style={{
             position: "absolute",
-            right: "0px",
+            right: "0",
             top: "50%",
             transform: "translateY(-50%)",
-            width: "46px",
-            height: "46px",
+            width: "2.875rem",
+            height: "2.875rem",
             borderRadius: "50%",
             backgroundColor: "rgba(0,0,0,0.55)",
             border: "1px solid rgba(255,255,255,0.2)",
@@ -342,9 +426,9 @@ export function CoverFlowCarousel({
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            backdropFilter: "blur(8px)",
+            backdropFilter: "blur(0.5rem)",
             cursor: "pointer",
-            boxShadow: "0 8px 24px rgba(0,0,0,0.4)",
+            boxShadow: "0 0.5rem 1.5rem rgba(0,0,0,0.4)",
             zIndex: 40,
             transition: "all 200ms ease",
           }}

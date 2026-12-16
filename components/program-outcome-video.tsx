@@ -4,10 +4,23 @@ import {
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
+  Maximize2,
 } from 'lucide-react';
 import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  motion,
+  useMotionValueEvent,
+  useScroll,
+  useTransform,
+  type MotionValue,
+} from 'motion/react';
 import { VideoPlayGlyph } from '@/components/ui/video-play-button';
+import {
+  FallbackVideoFullscreenPortal,
+  VideoBackButton,
+  useVideoFullscreen,
+} from '@/components/ui/video-fullscreen-control';
 import { campusVideos } from '@/lib/campus-videos';
 import { outcomeCompanyLogos } from '@/lib/company-logos';
 import {
@@ -57,6 +70,69 @@ const OUTCOME_VIDEOS: OutcomeVideoItem[] = [
     posterUrl: campusVideos[2].poster,
   },
 ];
+
+const PHONE_DECK_INPUT = [0, 0.14, 0.44, 0.56, 0.86, 1];
+const PHONE_DECK_KEYFRAMES: {
+  y: string[];
+  scale: number[];
+  opacity: number[];
+  zIndex: number;
+}[] = [
+  {
+    y: ['0px', '0px', '-11px', '-11px', '-14px', '-14px'],
+    scale: [1, 1, 0.94, 0.94, 0.88, 0.88],
+    opacity: [1, 1, 0.48, 0.48, 0, 0],
+    zIndex: 1,
+  },
+  {
+    y: ['104%', '104%', '0%', '0%', '-11px', '-11px'],
+    scale: [0.96, 0.96, 1, 1, 0.94, 0.94],
+    opacity: [1, 1, 1, 1, 0.48, 0.48],
+    zIndex: 2,
+  },
+  {
+    y: ['104%', '104%', '104%', '104%', '0%', '0%'],
+    scale: [0.96, 0.96, 0.96, 0.96, 1, 1],
+    opacity: [1, 1, 1, 1, 1, 1],
+    zIndex: 3,
+  },
+];
+const PHONE_SCROLL_STOPS = [0.06, 0.5, 0.94];
+
+function PhoneOutcomeDeckCard({
+  index,
+  isActive,
+  scrollProgress,
+  children,
+}: {
+  index: number;
+  isActive: boolean;
+  scrollProgress: MotionValue<number>;
+  children: React.ReactNode;
+}) {
+  const frames = PHONE_DECK_KEYFRAMES[index] ?? PHONE_DECK_KEYFRAMES[2];
+  const y = useTransform(scrollProgress, PHONE_DECK_INPUT, frames.y);
+  const scale = useTransform(scrollProgress, PHONE_DECK_INPUT, frames.scale);
+  const opacity = useTransform(scrollProgress, PHONE_DECK_INPUT, frames.opacity);
+
+  return (
+    <motion.div
+      className="outcome-video__deck-slot"
+      data-active={isActive ? 'true' : undefined}
+      style={{
+        y,
+        scale,
+        opacity,
+        zIndex: frames.zIndex,
+        transformOrigin: 'top center',
+      }}
+      inert={!isActive || undefined}
+      aria-hidden={!isActive || undefined}
+    >
+      {children}
+    </motion.div>
+  );
+}
 
 function OutcomeMetricNumber({ metric }: { metric: OutcomeStatMetric }) {
   const numberRef = useRef<HTMLSpanElement | null>(null);
@@ -134,17 +210,61 @@ export default function ProgramOutcomeVideo({
   config?: OutcomeSectionConfig;
 }) {
   const trackRef = useRef<HTMLDivElement | null>(null);
+  const phoneTrackRef = useRef<HTMLDivElement | null>(null);
   const cardRef = useRef<HTMLElement | null>(null);
+  const slideRefs = useRef<(HTMLDivElement | null)[]>([]);
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
+  const activeSlideRef = useRef<HTMLDivElement | null>(null);
+  const activeVideoRef = useRef<HTMLVideoElement | null>(null);
   const scrollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const activeIndexRef = useRef(0);
   const isVisibleRef = useRef(false);
+  const isFullscreenRef = useRef(false);
   const manualPauseUntilRef = useRef(0);
 
+  const [phoneScroll, setPhoneScroll] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [playingIndex, setPlayingIndex] = useState<number | null>(null);
   const [startedSlides, setStartedSlides] = useState<Record<number, boolean>>({});
   const [failedIndex, setFailedIndex] = useState<number | null>(null);
+
+  useEffect(() => {
+    const phoneMedia = window.matchMedia('(max-width: 767px)');
+    const motionMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setPhoneScroll(phoneMedia.matches && !motionMedia.matches);
+    update();
+    phoneMedia.addEventListener('change', update);
+    motionMedia.addEventListener('change', update);
+    return () => {
+      phoneMedia.removeEventListener('change', update);
+      motionMedia.removeEventListener('change', update);
+    };
+  }, []);
+
+  const { scrollYProgress } = useScroll({
+    target: phoneTrackRef,
+    offset: ['start start', 'end end'],
+  });
+
+  const {
+    isFullscreen,
+    nativeFullscreen,
+    enterFullscreen,
+    exitFullscreen,
+    fallbackSnapshot,
+    closeFallback,
+  } = useVideoFullscreen({
+    containerRef: activeSlideRef,
+    videoRef: activeVideoRef,
+    onFullscreenChange: (fs) => {
+      isFullscreenRef.current = fs;
+    },
+  });
+
+  useEffect(() => {
+    activeSlideRef.current = slideRefs.current[activeIndex] ?? null;
+    activeVideoRef.current = videoRefs.current[activeIndex] ?? null;
+  }, [activeIndex]);
 
   const activeItem = OUTCOME_VIDEOS[activeIndex];
   const statsById = new Map(config.stats.map((metric) => [metric.id, metric]));
@@ -162,17 +282,32 @@ export default function ProgramOutcomeVideo({
 
   const scrollToSlide = useCallback(
     (index: number, behavior?: ScrollBehavior) => {
-      const track = trackRef.current;
-      if (!track) return;
       const clamped =
         ((index % OUTCOME_VIDEOS.length) + OUTCOME_VIDEOS.length) %
         OUTCOME_VIDEOS.length;
-      const slideWidth = track.clientWidth;
-      if (!slideWidth) return;
-
       const reduced = window.matchMedia(
         '(prefers-reduced-motion: reduce)',
       ).matches;
+
+      if (phoneScroll) {
+        const phoneTrack = phoneTrackRef.current;
+        if (!phoneTrack) return;
+        const top = phoneTrack.getBoundingClientRect().top + window.scrollY;
+        const range = Math.max(phoneTrack.offsetHeight - window.innerHeight, 0);
+        pauseAllVideos(clamped);
+        setPlayingIndex((current) => (current === clamped ? current : null));
+        window.scrollTo({
+          top: top + range * (PHONE_SCROLL_STOPS[clamped] ?? 0),
+          behavior: behavior ?? (reduced ? 'instant' : 'smooth'),
+        });
+        return;
+      }
+
+      const track = trackRef.current;
+      if (!track) return;
+      const slideWidth = track.clientWidth;
+      if (!slideWidth) return;
+
       pauseAllVideos();
       setPlayingIndex(null);
       activeIndexRef.current = clamped;
@@ -183,15 +318,27 @@ export default function ProgramOutcomeVideo({
         behavior: behavior ?? (reduced ? 'instant' : 'smooth'),
       });
     },
-    [pauseAllVideos],
+    [pauseAllVideos, phoneScroll],
   );
 
+  useMotionValueEvent(scrollYProgress, 'change', (value) => {
+    if (!phoneScroll) return;
+    const next = value < 0.29 ? 0 : value < 0.71 ? 1 : 2;
+    if (next !== activeIndexRef.current) {
+      pauseAllVideos(next);
+      setPlayingIndex((current) => (current !== null && current !== next ? null : current));
+      activeIndexRef.current = next;
+      setActiveIndex(next);
+    }
+  });
+
   useEffect(() => {
-    const card = cardRef.current;
+    const observedTarget = phoneTrackRef.current;
     const track = trackRef.current;
-    if (!card || !track) return;
 
     const syncScrollOnResize = () => {
+      if (phoneScroll || !track) return;
+      if (document.fullscreenElement || isFullscreenRef.current) return;
       const slideWidth = track.clientWidth;
       if (!slideWidth) return;
       track.scrollTo({
@@ -201,35 +348,36 @@ export default function ProgramOutcomeVideo({
     };
 
     const resizeObserver =
-      typeof ResizeObserver === 'undefined'
-        ? null
-        : new ResizeObserver(syncScrollOnResize);
-    resizeObserver?.observe(track);
+      !phoneScroll && track && typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(syncScrollOnResize)
+        : null;
+    if (track) resizeObserver?.observe(track);
 
     const visibilityObserver =
-      typeof IntersectionObserver === 'undefined'
-        ? null
-        : new IntersectionObserver(
+      observedTarget && typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(
             (entries) => {
               const entry = entries[0];
               if (!entry) return;
               isVisibleRef.current = entry.isIntersecting;
-              if (!entry.isIntersecting) {
+              if (!entry.isIntersecting && !document.fullscreenElement && !isFullscreenRef.current) {
                 pauseAllVideos();
               }
             },
-            { threshold: 0.4 },
-          );
-    visibilityObserver?.observe(card);
+            { threshold: phoneScroll ? 0.1 : 0.35 },
+          )
+        : null;
+    if (observedTarget) visibilityObserver?.observe(observedTarget);
 
     return () => {
       resizeObserver?.disconnect();
       visibilityObserver?.disconnect();
       if (scrollTimerRef.current) clearTimeout(scrollTimerRef.current);
     };
-  }, [pauseAllVideos]);
+  }, [pauseAllVideos, phoneScroll]);
 
   useEffect(() => {
+    if (phoneScroll) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const pointerCanHover = window.matchMedia('(hover: hover)');
     const interval = window.setInterval(() => {
@@ -238,6 +386,8 @@ export default function ProgramOutcomeVideo({
         !card ||
         reduced.matches ||
         !isVisibleRef.current ||
+        document.fullscreenElement ||
+        isFullscreenRef.current ||
         (pointerCanHover.matches && card.matches(':hover')) ||
         card.matches(':focus-within') ||
         playingIndex !== null ||
@@ -249,7 +399,7 @@ export default function ProgramOutcomeVideo({
     }, 4200);
 
     return () => window.clearInterval(interval);
-  }, [playingIndex, scrollToSlide]);
+  }, [phoneScroll, playingIndex, scrollToSlide]);
 
   function handleTrackScroll() {
     const track = trackRef.current;
@@ -301,7 +451,7 @@ export default function ProgramOutcomeVideo({
     event: React.KeyboardEvent<HTMLButtonElement>,
     index: number,
   ) {
-    if (event.key === 'Escape' && playingIndex === index) {
+    if (event.key === 'Escape' && playingIndex === index && !document.fullscreenElement && !isFullscreenRef.current) {
       event.preventDefault();
       videoRefs.current[index]?.pause();
     } else if (event.key === 'ArrowRight') {
@@ -320,10 +470,146 @@ export default function ProgramOutcomeVideo({
     scrollToSlide(activeIndex + delta);
   }
 
+  function renderSlideContent(item: OutcomeVideoItem, index: number, stackedDeck: boolean) {
+    const isPlaying = playingIndex === index;
+    const isCurrent = activeIndex === index;
+
+    return (
+      <div
+        key={item.id}
+        ref={(node) => {
+          slideRefs.current[index] = node;
+          if (isCurrent) activeSlideRef.current = node;
+        }}
+        data-mec-video-surface="true"
+        className="outcome-video__slide"
+        data-active={isCurrent ? 'true' : undefined}
+        data-playing={isPlaying ? 'true' : undefined}
+      >
+        {!startedSlides[index] ? (
+          <Image
+            src={item.posterUrl}
+            alt=""
+            aria-hidden="true"
+            fill
+            unoptimized
+            loading={stackedDeck || index === 0 ? 'eager' : 'lazy'}
+            sizes="(max-width: 960px) 100vw, 480px"
+            className="outcome-video__video"
+          />
+        ) : null}
+        <video
+          ref={(node) => {
+            videoRefs.current[index] = node;
+            if (isCurrent) activeVideoRef.current = node;
+          }}
+          src={item.videoUrl}
+          playsInline
+          preload="none"
+          className="outcome-video__video"
+          aria-label={item.cardTitle}
+          onPlay={() => {
+            setStartedSlides((current) =>
+              current[index] ? current : { ...current, [index]: true },
+            );
+            setPlayingIndex(index);
+          }}
+          onPause={() =>
+            setPlayingIndex((current) =>
+              current === index ? null : current,
+            )
+          }
+          onEnded={() =>
+            setPlayingIndex((current) =>
+              current === index ? null : current,
+            )
+          }
+          onError={() => {
+            setPlayingIndex((current) =>
+              current === index ? null : current,
+            );
+            setFailedIndex(index);
+          }}
+        >
+          <track kind="captions" />
+        </video>
+
+        <button
+          type="button"
+          className="outcome-video__control"
+          tabIndex={isCurrent ? 0 : -1}
+          aria-label={`${isPlaying ? 'Pause' : 'Play'} ${item.cardTitle} story`}
+          aria-pressed={isPlaying}
+          onClick={() => void togglePlayback(index)}
+          onKeyDown={(event) => handleVideoKeyDown(event, index)}
+        >
+          {!isPlaying && <VideoPlayGlyph />}
+        </button>
+
+        {stackedDeck ? (
+          <>
+            <div
+              className="outcome-video__media-footer outcome-video__media-footer--deck"
+              hidden={isPlaying}
+            >
+              <div className="outcome-video__media-meta">
+                <div className="outcome-video__media-status">
+                  <span className="outcome-video__media-counter">
+                    {item.number} / 0{OUTCOME_VIDEOS.length}
+                  </span>
+                  <div className="outcome-video__dots" aria-hidden="true">
+                    {OUTCOME_VIDEOS.map((dotItem, dotIndex) => (
+                      <span
+                        key={dotItem.id}
+                        className={
+                          dotIndex === index
+                            ? 'outcome-video__dot outcome-video__dot--active'
+                            : 'outcome-video__dot'
+                        }
+                      />
+                    ))}
+                  </div>
+                </div>
+                <h3 className="outcome-video__card-title">{item.cardTitle}</h3>
+              </div>
+            </div>
+            {isPlaying && !isFullscreen ? (
+              <div className="outcome-video__deck-fs">
+                <button
+                  type="button"
+                  className="outcome-video__pager-btn"
+                  aria-label={`Full screen ${item.cardTitle}`}
+                  title="Full screen"
+                  onClick={() => void enterFullscreen()}
+                >
+                  <Maximize2
+                    className="outcome-video__pager-icon"
+                    aria-hidden="true"
+                  />
+                </button>
+              </div>
+            ) : null}
+          </>
+        ) : null}
+
+        {nativeFullscreen && isCurrent ? (
+          <VideoBackButton label={item.cardTitle} onBack={exitFullscreen} />
+        ) : null}
+
+        {failedIndex === index ? (
+          <output className="outcome-video__error">
+            Video could not play. Please try again.
+          </output>
+        ) : null}
+      </div>
+    );
+  }
+
   return (
     <section
       id="outcomes"
-      className="outcome-video"
+      className="outcome-video mec-wide-layout"
+      data-phone-scroll={phoneScroll ? 'true' : undefined}
       aria-labelledby="outcome-video-title"
     >
       <div className="outcome-video__inner">
@@ -361,7 +647,7 @@ export default function ProgramOutcomeVideo({
                       {metric.label}
                       {metric.description && (
                         <span className="outcome-video__stat-description">
-                          {metric.description[0]}
+                          {metric.description[0]}{' '}
                           <br />
                           {metric.description[1]}
                         </span>
@@ -388,18 +674,55 @@ export default function ProgramOutcomeVideo({
             </div>
           </div>
 
-          <ul className="outcome-video__logos" aria-label="Industry logos">
-            {outcomeCompanyLogos.map(([name, file]) => (
-              <li key={file}>
-                <img src={sitePath(`/company-logos/${file}`)} alt={name} loading="lazy" />
-              </li>
-            ))}
-          </ul>
+          <div className="outcome-video__logos-marquee" aria-label="Industry logos">
+            <div className="outcome-video__logos-track">
+              {[false, true].map((isClone) => (
+                <ul
+                  key={isClone ? 'clone' : 'primary'}
+                  className={
+                    isClone
+                      ? 'outcome-video__logos outcome-video__logos--clone'
+                      : 'outcome-video__logos'
+                  }
+                  aria-hidden={isClone || undefined}
+                >
+                  {outcomeCompanyLogos.map(([name, file]) => (
+                    <li key={file}>
+                      <img
+                        src={sitePath(`/company-logos/${file}`)}
+                        alt={isClone ? '' : name}
+                        loading="eager"
+                      />
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          </div>
 
           <aside
+            ref={phoneTrackRef}
             className="outcome-video__media-col"
             aria-label="Student outcome video showcase"
           >
+            {phoneScroll ? (
+              <div className="outcome-video__phone-sticky">
+                <div className="outcome-video__phone-deck">
+                  {OUTCOME_VIDEOS.map((item, index) => (
+                    <PhoneOutcomeDeckCard
+                      key={item.id}
+                      index={index}
+                      isActive={activeIndex === index}
+                      scrollProgress={scrollYProgress}
+                    >
+                      <article className="outcome-video__media-card outcome-video__media-card--deck">
+                        {renderSlideContent(item, index, true)}
+                      </article>
+                    </PhoneOutcomeDeckCard>
+                  ))}
+                </div>
+              </div>
+            ) : (
             <article ref={cardRef} className="outcome-video__media-card">
               <div
                 ref={trackRef}
@@ -408,83 +731,9 @@ export default function ProgramOutcomeVideo({
                 aria-label="Student outcome videos"
                 onScroll={handleTrackScroll}
               >
-                {OUTCOME_VIDEOS.map((item, index) => {
-                  const isPlaying = playingIndex === index;
-                  const isCurrent = activeIndex === index;
-                  return (
-                    <div
-                      key={item.id}
-                      className="outcome-video__slide"
-                      data-active={isCurrent ? 'true' : undefined}
-                      data-playing={isPlaying ? 'true' : undefined}
-                    >
-                      {!startedSlides[index] ? (
-                        <Image
-                          src={item.posterUrl}
-                          alt=""
-                          aria-hidden="true"
-                          fill
-                          unoptimized
-                          loading="lazy"
-                          sizes="(max-width: 960px) 100vw, 480px"
-                          className="outcome-video__video"
-                        />
-                      ) : null}
-                      <video
-                        ref={(node) => {
-                          videoRefs.current[index] = node;
-                        }}
-                        src={item.videoUrl}
-                        playsInline
-                        preload="none"
-                        className="outcome-video__video"
-                        aria-label={item.cardTitle}
-                        onPlay={() => {
-                          setStartedSlides((current) =>
-                            current[index] ? current : { ...current, [index]: true },
-                          );
-                          setPlayingIndex(index);
-                        }}
-                        onPause={() =>
-                          setPlayingIndex((current) =>
-                            current === index ? null : current,
-                          )
-                        }
-                        onEnded={() =>
-                          setPlayingIndex((current) =>
-                            current === index ? null : current,
-                          )
-                        }
-                        onError={() => {
-                          setPlayingIndex((current) =>
-                            current === index ? null : current,
-                          );
-                          setFailedIndex(index);
-                        }}
-                      >
-                        <track kind="captions" />
-                      </video>
-
-                      <button
-                        type="button"
-                        className="outcome-video__control"
-                        tabIndex={isCurrent ? 0 : -1}
-                        aria-label={`${isPlaying ? 'Pause' : 'Play'} ${item.cardTitle} story`}
-                        aria-pressed={isPlaying}
-                        onClick={() => void togglePlayback(index)}
-                        onKeyDown={(event) => handleVideoKeyDown(event, index)}
-                      >
-                        <VideoPlayGlyph playing={isPlaying} />
-                      </button>
-
-                      {failedIndex === index ? (
-                        <output className="outcome-video__error">
-                          Video could not play. Please try again.
-                        </output>
-                      ) : null}
-                    </div>
-                  );
-                })}
+                {OUTCOME_VIDEOS.map((item, index) =>
+                  renderSlideContent(item, index, false),
+                )}
               </div>
 
               <div className="outcome-video__media-footer">
@@ -519,6 +768,20 @@ export default function ProgramOutcomeVideo({
                 </div>
 
                 <div className="outcome-video__pager">
+                  {playingIndex === activeIndex && !isFullscreen ? (
+                    <button
+                      type="button"
+                      className="outcome-video__pager-btn"
+                      aria-label={`Full screen ${activeItem.cardTitle}`}
+                      title="Full screen"
+                      onClick={() => void enterFullscreen()}
+                    >
+                      <Maximize2
+                        className="outcome-video__pager-icon"
+                        aria-hidden="true"
+                      />
+                    </button>
+                  ) : null}
                   <button
                     type="button"
                     className="outcome-video__pager-btn"
@@ -544,9 +807,17 @@ export default function ProgramOutcomeVideo({
                 </div>
               </div>
             </article>
+            )}
           </aside>
         </div>
       </div>
+      {fallbackSnapshot ? (
+        <FallbackVideoFullscreenPortal
+          snapshot={fallbackSnapshot}
+          label={activeItem.cardTitle}
+          onClose={closeFallback}
+        />
+      ) : null}
     </section>
   );
 }

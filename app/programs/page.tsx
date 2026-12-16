@@ -7,7 +7,7 @@ export const metadata = { title: 'Programs | Madras Engineering College' };
 
 export default function ProgramsPage() {
   return <PageShell>
-    <section className="page-wrap split">
+    <section className="page-wrap split mec-wide-layout">
       <div>
         <p className="eyebrow">Find your direction</p>
         <h1>Big ideas.<br /><span className="muted">Real skills.</span></h1>

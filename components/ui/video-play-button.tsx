@@ -14,5 +14,5 @@ export function VideoPlayGlyph({ playing = false }: { playing?: boolean }) {
 }
 
 export function VideoPlayButton({ playing = false, label = 'video', className, ...props }: Props) {
-  return <button type="button" className={cn('mec-video-play-button', className)} aria-label={`${playing ? 'Pause' : 'Play'} ${label}`} {...props}><VideoPlayGlyph playing={playing} /></button>;
+  return <button type="button" className={cn('mec-video-play-button', className)} aria-label={`${playing ? 'Pause' : 'Play'} ${label}`} {...props}>{!playing && <VideoPlayGlyph />}</button>;
 }

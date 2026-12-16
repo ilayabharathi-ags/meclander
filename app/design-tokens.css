@@ -1,47 +1,48 @@
 :root {
   --mec-campus-gradient: linear-gradient(118deg, #ff7b9c 0%, #ffa94d 16%, #ffe066 32%, #8ce99a 48%, #5ce1e6 64%, #74c0fc 80%, #b197fc 91%, #f783ac 100%);
-  --space-xs: 4px;
-  --space-sm: 8px;
-  --space-compact: 12px;
-  --space-standard: 16px;
-  --space-medium: 24px;
-  --space-large: 32px;
-  --space-xl: 48px;
-  --space-component: 64px;
-  --space-section: 96px;
-  --space-major: 120px;
-  --content-width: 1440px;
-  --mec-page-gutter: 64px;
-  --mec-header-start-inset: 0px;
-  --section-padding: 104px;
-  --card-padding: 32px;
-  --grid-gap: 24px;
-  --video-frame-width: min(414px, calc(100vw - 2 * var(--mec-page-gutter)));
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-compact: 0.75rem;
+  --space-standard: 1rem;
+  --space-medium: 1.5rem;
+  --space-large: 2rem;
+  --space-xl: 3rem;
+  --space-component: 4rem;
+  --space-section: 6rem;
+  --space-major: 7.5rem;
+  --content-width: 90rem;
+  --mec-wide-gutter: max(1.25rem, 2.75vw, (100vw - 231.25rem) / 2);
+  --mec-min-gutter: var(--mec-wide-gutter);
+  --mec-page-gutter: max(var(--mec-min-gutter), (100vw - var(--content-width)) / 2);
+  --mec-container-width: calc(100% - 2 * var(--mec-page-gutter));
+  --section-padding: clamp(3.25rem, 7vw, 6.5rem);
+  --section-edge-space: clamp(5.5svh, 5vw, 10svh);
+  --card-padding: 2rem;
+  --grid-gap: 1.5rem;
+  --video-frame-width: min(25.875rem, calc(100vw - 2 * var(--mec-min-gutter)));
   --video-frame-ratio: 414 / 864.5;
-}
-@media (min-width: 761px) {
-  :root { --mec-header-start-inset: clamp(12px, 1.5vw, 28px); }
-}
-@media (width < 1440px) {
-  :root { --mec-page-gutter: 40px; }
 }
 @media (width < 1024px) {
   :root {
-    --mec-page-gutter: 24px;
-    --section-padding: 70px;
-    --card-padding: 24px;
+    --card-padding: 1.5rem;
   }
 }
 @media (width < 600px) {
   :root {
-    --mec-page-gutter: 20px;
-    --section-padding: 52px;
-    --card-padding: 20px;
-    --grid-gap: 16px;
+    --card-padding: 1.25rem;
+    --grid-gap: 1rem;
   }
 }
+/* Opt in to the wider inset on the header, page heroes and selected sections. */
+.mec-wide-layout {
+  --mec-page-gutter: var(--mec-wide-gutter);
+  --mec-container-width: calc(100% - 2 * var(--mec-page-gutter));
+}
+
+/* Apply to a viewport-wide section’s foreground wrapper. Full-width surfaces
+   with foreground children can use --mec-page-gutter as their inline padding. */
 .mec-container {
-  width: min(var(--content-width), calc(100% - 2 * var(--mec-page-gutter)));
+  inline-size: var(--mec-container-width);
   margin-inline: auto;
 }
 .mec-section { padding-block: var(--section-padding); }
@@ -54,12 +55,56 @@
   align-self: start;
 }
 
-/* Page sections share responsive vertical rhythm across homepage and interior routes. */
-.mec-landing main section:not(section section, .tlc, .first-hero, .student-startups) {
-  padding-block: var(--section-padding) !important;
-  margin-block: 0 !important;
-}
+/* Split the gap across adjacent sections so their backgrounds meet at the seam.
+   The layer lets the shared edges take precedence over component padding utilities. */
+@layer mec-section-spacing {
+  .mec-landing :where(
+    main > section:not(.campus-visit),
+    main > :is(.ab-profile, .cl-page, #campus-culturals, .program-detail-page) > section,
+    .study-page ~ section
+  ) {
+    margin-block: 0 !important;
+    padding-block: var(--section-edge-space) !important;
+  }
 
-.mec-landing main section#placement-program {
-  padding-top: calc((var(--section-padding) + var(--space-xl)) * 1.2) !important;
+  /* Preserve the space reserved above hero content for the site header. */
+  .mec-landing :where(.first-hero, .study-hero, .cse-program-hero, .page-wrap.split, #purpose, .mec-parallax) {
+    padding-block-start: revert-layer !important;
+  }
+
+  .mec-landing :where(#purpose, .mec-parallax) {
+    padding-block-end: revert-layer !important;
+  }
+
+  .mec-landing :where(.ab-editorial-purpose) {
+    padding-block-end: var(--section-edge-space) !important;
+  }
+
+  /* Full-bleed media, maps, and filled sections extend to their edges, so place
+     the trailing seam spacing outside their frames. */
+  .mec-landing :where(.mec-parallax, .campus-visit, .home-internships-admissions) {
+    margin-block-end: var(--section-edge-space) !important;
+  }
+
+  /* Keep the time spent inside the pinned campus story separate from its edges. */
+  .mec-landing :where(.campus-scrolling-story) {
+    box-sizing: content-box !important;
+  }
+
+  .mec-landing :where(.mec-immersion-art) {
+    padding-block: 0 !important;
+  }
+
+  .mec-landing :where(.mec-immersion-art .flow-art-container, .mec-meadow-footer .mrf-hero) {
+    padding-block-start: var(--section-edge-space) !important;
+  }
+
+  .mec-landing :where(.mec-immersion-art .flow-art-container) {
+    padding-block-end: var(--section-edge-space) !important;
+  }
+
+  .mec-landing :where(.mec-career-outcomes[data-phone-scroll="true"]) {
+    padding-block-end: 0 !important;
+  }
+
 }

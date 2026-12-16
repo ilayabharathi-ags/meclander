@@ -8,7 +8,7 @@ const campusFilm = campusVideos[0];
 
 export function ParallaxComponent() {
   return (
-    <section id="campus-in-action" className="mec-parallax" aria-labelledby="campus-parallax-title">
+    <section id="campus-in-action" className="mec-parallax mec-wide-layout" aria-labelledby="campus-parallax-title">
       <video
         className="mec-campus-hero-video"
         src={campusFilm.video}

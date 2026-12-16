@@ -46,6 +46,7 @@ export function TidelineCta({ eyebrow, headline, sub, action, href = "#", taken,
     };
 
     measure();
+    void document.fonts?.ready.then(measure);
     const observer = new ResizeObserver(measure);
     observer.observe(section);
     observer.observe(section.firstElementChild!);

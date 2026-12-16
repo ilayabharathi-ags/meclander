@@ -2,13 +2,13 @@
 .mec-landing:has(.cse-program-hero) .mec-header{color:#fff}
 .mec-landing:has(.cse-program-hero) .mec-call-link,.mec-landing:has(.cse-program-hero) .mec-menu-button,.mec-landing:has(.cse-program-hero) .mec-nav-trigger{color:#fff}
 .cse-program-hero{position:relative;isolation:isolate;display:flex;min-height:100svh;flex-direction:column;justify-content:flex-end;align-items:center;overflow:hidden;padding-inline:var(--mec-page-gutter);color:#fff;background:#000}
-.mec-landing main .program-detail-page > .cse-program-hero{padding-block:clamp(110px,14vh,150px) 48px!important}
+.mec-landing main .program-detail-page > .cse-program-hero{padding-block:clamp(6.875rem,14svh,9.375rem) 3rem!important}
 .cse-program-hero-media,.cse-program-hero-shade{position:absolute;inset:0;z-index:-2;overflow:hidden}
 .cse-program-hero-media img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:center 44%}
 .cse-program-hero-shade{z-index:-1;background:radial-gradient(ellipse 74% 58% at 50% 64%,rgba(0,0,0,.56) 0%,rgba(0,0,0,.2) 74%,transparent 100%),linear-gradient(180deg,rgba(0,0,0,.44) 0%,rgba(0,0,0,.22) 34%,rgba(0,0,0,.56) 66%,#000 100%)}
-.cse-program-hero-content{width:min(100%,1180px);margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center}
-.cse-program-hero-kicker{margin:0 0 18px;color:rgba(255,255,255,.84);text-transform:uppercase}
+.cse-program-hero-content{width:100%;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center}
+.cse-program-hero-kicker{margin:0 0 1.125rem;color:rgba(255,255,255,.84);text-transform:uppercase}
 .cse-program-hero-content h1{width:100%;max-width:none;margin:0 auto;text-align:center;color:white}
-.cse-program-hero-content h1 em{display:inline-block;max-width:100%;margin-top:2px}
-.cse-program-hero-description{max-width:650px;margin:22px auto 0;color:rgba(255,255,255,.86)}
-@media(max-width:760px){.cse-program-hero{min-height:100svh;padding-inline:24px}.cse-program-hero-media img{object-position:58% center}}
+.cse-program-hero-content h1 em{display:inline-block;max-width:100%;margin-top:0.125rem}
+.cse-program-hero-description{max-width:40.625rem;margin:1.375rem auto 0;color:rgba(255,255,255,.86)}
+@media(max-width:760px){.cse-program-hero-media img{object-position:58% center}}

@@ -1,12 +1,106 @@
 "use client";
 
 import { VideoPlayButton } from '@/components/ui/video-play-button';
+import { VideoFullscreenControl } from '@/components/ui/video-fullscreen-control';
 
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 type VideoItem = { id: string; title: string; video: string; poster: string };
+
+function OutcomeCarouselSlide({
+  item,
+  index,
+  isActive,
+  isPlaying,
+  hasStarted,
+  onRegisterVideo,
+  onStarted,
+  onPlaying,
+  onPaused,
+  onToggle,
+  onSelect,
+}: {
+  item: VideoItem;
+  index: number;
+  isActive: boolean;
+  isPlaying: boolean;
+  hasStarted: boolean;
+  onRegisterVideo: (node: HTMLVideoElement | null) => void;
+  onStarted: () => void;
+  onPlaying: () => void;
+  onPaused: () => void;
+  onToggle: () => void;
+  onSelect: () => void;
+}) {
+  const frameRef = useRef<HTMLDivElement>(null);
+  const localVideoRef = useRef<HTMLVideoElement | null>(null);
+
+  return (
+    <div
+      ref={frameRef}
+      data-mec-video-surface="true"
+      className="mec-video-frame relative snap-center snap-always overflow-hidden rounded-3xl bg-black"
+    >
+      {!hasStarted && (
+        <Image
+          src={item.poster}
+          alt=""
+          aria-hidden="true"
+          fill
+          unoptimized
+          loading="lazy"
+          sizes="(max-width: 767px) 92vw, 414px"
+          className="object-contain"
+        />
+      )}
+      <video
+        ref={(node) => {
+          localVideoRef.current = node;
+          onRegisterVideo(node);
+        }}
+        src={item.video}
+        muted
+        playsInline
+        preload="none"
+        tabIndex={isActive ? 0 : -1}
+        aria-label={item.title}
+        onPlay={(event) => {
+          onStarted();
+          onPlaying();
+          if (!isActive && !event.currentTarget.paused) event.currentTarget.pause();
+        }}
+        onPause={onPaused}
+        onEnded={onPaused}
+        className="absolute inset-0 size-full object-contain"
+      />
+      {isActive && (
+        <VideoPlayButton
+          playing={isPlaying}
+          label={item.title}
+          onClick={onToggle}
+        />
+      )}
+      {isActive && (
+        <VideoFullscreenControl
+          containerRef={frameRef}
+          videoRef={localVideoRef}
+          playing={isPlaying}
+          label={item.title}
+        />
+      )}
+      {!isActive && (
+        <button
+          type="button"
+          onClick={onSelect}
+          className="absolute inset-0 rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-[-0.25rem] focus-visible:outline-white"
+          aria-label={`Watch ${item.title}`}
+        />
+      )}
+    </div>
+  );
+}
 
 export default function OutcomeVideoCarousel({ videos }: { videos: VideoItem[] }) {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -85,55 +179,40 @@ export default function OutcomeVideoCarousel({ videos }: { videos: VideoItem[] }
       <div
         ref={trackRef}
         onScroll={onScroll}
-        className="relative flex w-full snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-[max(0px,calc((100%_-_var(--video-frame-width))/2))] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="relative flex w-full snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-[max(0rem,calc((100%_-_var(--video-frame-width))/2))] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {videos.map((item, index) => (
-          <div key={item.id} className="mec-video-frame relative snap-center snap-always overflow-hidden rounded-3xl bg-black">
-            {!startedIndices[index] && (
-              <Image
-                src={item.poster}
-                alt=""
-                aria-hidden="true"
-                fill
-                unoptimized
-                loading="lazy"
-                sizes="(max-width: 767px) 92vw, 414px"
-                className="object-contain"
-              />
-            )}
-            <video
-              ref={(node) => { videoRefs.current[index] = node; }}
-              src={item.video}
-              muted
-              playsInline
-              controls={active === index}
-              preload="none"
-              tabIndex={active === index ? 0 : -1}
-              aria-label={item.title}
-              onPlay={(event) => {
-                if (selected.current !== index || moving.current || !visible.current) event.currentTarget.pause();
-                else {
-                  setStartedIndices((current) => current[index] ? current : { ...current, [index]: true });
-                  setPlayingIndex(index);
-                }
-              }}
-              onPause={() => setPlayingIndex(current => current === index ? null : current)}
-              onEnded={() => setPlayingIndex(current => current === index ? null : current)}
-              className="absolute inset-0 size-full object-contain"
-            />
-            {active === index && playingIndex !== index && (
-              <VideoPlayButton
-                label={item.title}
-                onClick={() => {
-                  selected.current = index;
-                  moving.current = false;
-                  visible.current = true;
-                  void videoRefs.current[index]?.play().catch(() => {});
-                }}
-              />
-            )}
-            {active !== index && <button type="button" onClick={() => goTo(index)} className="absolute inset-0 rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white" aria-label={`Watch ${item.title}`} />}
-          </div>
+          <OutcomeCarouselSlide
+            key={item.id}
+            item={item}
+            index={index}
+            isActive={active === index}
+            isPlaying={playingIndex === index}
+            hasStarted={Boolean(startedIndices[index])}
+            onRegisterVideo={(node) => { videoRefs.current[index] = node; }}
+            onStarted={() => setStartedIndices((current) => current[index] ? current : { ...current, [index]: true })}
+            onPlaying={() => {
+              if (selected.current !== index || moving.current || !visible.current) {
+                videoRefs.current[index]?.pause();
+              } else {
+                setPlayingIndex(index);
+              }
+            }}
+            onPaused={() => setPlayingIndex((current) => current === index ? null : current)}
+            onToggle={() => {
+              const video = videoRefs.current[index];
+              if (!video) return;
+              if (!video.paused) {
+                video.pause();
+              } else {
+                selected.current = index;
+                moving.current = false;
+                visible.current = true;
+                void video.play().catch(() => {});
+              }
+            }}
+            onSelect={() => goTo(index)}
+          />
         ))}
       </div>
       <div className="mt-6 flex items-center justify-between gap-3">

@@ -5,7 +5,7 @@ import './computer-science-hero.css';
 
 export default function ProgramHero({ program }: { program: Program }) {
   return (
-    <section className="cse-program-hero" aria-labelledby="program-hero-title">
+    <section className="cse-program-hero mec-wide-layout" aria-labelledby="program-hero-title">
       <div className="cse-program-hero-media" aria-hidden="true">
         <Image src={sitePath("/hero-poster.webp")} alt="" fill priority sizes="100vw" />
       </div>
