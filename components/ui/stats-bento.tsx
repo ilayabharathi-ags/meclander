@@ -61,7 +61,7 @@ function StatsVideoCard({
           fill
           unoptimized
           loading={homeTheme ? "eager" : "lazy"}
-          sizes={homeTheme ? "(width < 768px) clamp(208px, 66vw, 272px), 414px" : "(width < 768px) clamp(176px, 58vw, 224px), 414px"}
+          sizes={homeTheme ? "(width < 768px) clamp(14rem, 72vw, 18.5rem), 414px" : "(width < 768px) clamp(176px, 58vw, 224px), 414px"}
           className="object-cover"
         />
       )}

@@ -1,7 +1,7 @@
 section[data-home-theme]{color:#172014}
 @media (width < 768px) {
   section[data-home-theme] {
-    --video-frame-width: clamp(13rem, 66vw, 17rem);
+    --video-frame-width: clamp(14rem, 72vw, 18.5rem);
     --video-frame-ratio: 9 / 16;
   }
 
