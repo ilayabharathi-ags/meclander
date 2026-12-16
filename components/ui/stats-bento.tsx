@@ -61,7 +61,7 @@ function StatsVideoCard({
           fill
           unoptimized
           loading={homeTheme ? "eager" : "lazy"}
-          sizes={homeTheme ? "(width < 768px) clamp(208px, 66vw, 272px), 414px" : "(max-width: 767px) 92vw, 414px"}
+          sizes={homeTheme ? "(width < 768px) clamp(208px, 66vw, 272px), 414px" : "(width < 768px) clamp(176px, 58vw, 224px), 414px"}
           className="object-cover"
         />
       )}
@@ -313,7 +313,7 @@ export const StatsBento = ({ label = "Internship Outcome", threeColumns = false,
       ? "mec-wide-layout bg-card px-[var(--mec-page-gutter)] pb-24 text-foreground"
       : threeColumns
       ? "grid min-h-screen w-full items-center overflow-hidden bg-card px-[var(--mec-page-gutter)] py-24 text-foreground"
-      : "flex flex-col justify-center bg-card px-[var(--mec-page-gutter)] py-14 text-foreground lg:min-h-screen lg:py-24"}>
+      : "stats-bento-campus flex flex-col justify-center bg-card px-[var(--mec-page-gutter)] py-14 text-foreground lg:min-h-screen lg:py-24"}>
       <div className="min-w-0 w-full">
       {homeTheme ? (
         <header className="mx-auto mb-7 max-w-4xl text-center md:mb-12">

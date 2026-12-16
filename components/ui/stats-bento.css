@@ -4,6 +4,11 @@ section[data-home-theme]{color:#172014}
     --video-frame-width: clamp(13rem, 66vw, 17rem);
     --video-frame-ratio: 9 / 16;
   }
+
+  .stats-bento-campus {
+    --video-frame-width: clamp(11rem, 58vw, 14rem);
+    --video-frame-ratio: 9 / 16;
+  }
 }
 section[data-home-theme] > div { display: flow-root; }
 section[data-home-theme] h2{color:#172014}
