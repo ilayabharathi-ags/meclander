@@ -144,11 +144,16 @@ body::-webkit-scrollbar {
     column-gap: clamp(0.375rem, .65vw, 0.75rem);
   }
   .mec-landing .mec-header .mec-menu-button {
-    display: grid;
-    place-items: center;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
     width: 2.75rem;
     height: 2.75rem;
     padding: 0;
+  }
+  .mec-landing .mec-header .mec-menu-button svg {
+    /* Account for the inset of the strokes within the icon. */
+    margin-inline-end: -0.125rem;
   }
 }
 .mec-landing header.mec-header[data-menu-open="true"] {
