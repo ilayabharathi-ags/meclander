@@ -318,6 +318,9 @@
   color: var(--mrf-muted);
 }
 .mec-footer-meta a {
+  font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+  font-weight: 650;
+  white-space: nowrap;
   color: var(--mrf-text);
   text-decoration: none;
 }

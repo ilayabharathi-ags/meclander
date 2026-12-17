@@ -598,19 +598,26 @@
 
 .campus-visit-iframe {
   position: absolute;
-  left: var(--pin-x);
-  top: var(--pin-y);
-  width: max(230vw, 175rem);
-  height: max(150%, 60rem);
+  inset: 0;
+  width: 100%;
+  height: 100%;
   border: 0;
-  transform: translate(-50%, -50%) scale(1);
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-  filter: grayscale(1) invert(0.9) contrast(1.12) brightness(1.08);
   pointer-events: auto;
   user-select: none;
 }
 
-@media (hover: hover) {
+@media (width > 900px) {
+  .campus-visit-iframe {
+    inset: var(--pin-y) auto auto var(--pin-x);
+    width: max(230vw, 175rem);
+    height: max(150%, 60rem);
+    transform: translate(-50%, -50%) scale(1);
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    filter: grayscale(1) invert(0.9) contrast(1.12) brightness(1.08);
+  }
+}
+
+@media (width > 900px) and (hover: hover) {
   .campus-visit[data-panned="false"]:is(:hover, [data-hovered="true"]) .campus-visit-iframe {
     transform: translate(-50%, -50%) scale(1.08);
   }
@@ -738,19 +745,19 @@
     --pin-y: 78%;
     align-items: flex-start;
     height: auto;
-    min-height: max(40rem, 75svh);
-    padding-block: 6.25rem 16.25rem !important;
+    min-height: max(640px, 75svh);
+    padding-block: 100px 260px !important;
   }
 
   .campus-visit-region {
-    margin-top: 1.375rem;
-    font-size: clamp(1.75rem, 8.5vw, 3rem);
+    margin-top: 22px;
+    font-size: clamp(28px, 8.5vw, 48px);
     letter-spacing: 0.2em;
   }
 
   .campus-visit-scrim {
     background:
-      linear-gradient(180deg, rgb(0 0 0 / 78%) 0%, rgb(0 0 0 / 92%) 18%, rgb(0 0 0 / 84%) 46%, rgb(0 0 0 / 16%) 66%, transparent 78%, rgb(0 0 0 / 48%) 92%, #000 100%);
+      linear-gradient(180deg, rgb(12 13 11 / 78%) 0%, rgb(12 13 11 / 92%) 18%, rgb(12 13 11 / 84%) 46%, rgb(12 13 11 / 16%) 66%, transparent 78%, rgb(12 13 11 / 48%) 92%, #0c0d0b 100%);
   }
 
   .campus-visit-attribution {
@@ -758,13 +765,35 @@
     transform: translateX(50%);
     white-space: nowrap;
   }
+
+  .campus-visit-native-map {
+    position: absolute;
+    inset: 0;
+    filter: grayscale(1) invert(0.9) contrast(1.12) brightness(1.08);
+  }
+
+  .campus-visit-iframe {
+    position: absolute;
+    left: var(--pin-x);
+    top: var(--pin-y);
+    width: max(230vw, 2800px);
+    height: max(150%, 960px);
+    border: 0;
+    transform: translate(-50%, -50%) scale(1);
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    filter: grayscale(1) invert(0.9) contrast(1.12) brightness(1.08);
+    pointer-events: auto;
+    user-select: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .campus-visit-iframe {
     transition: none;
   }
+}
 
+@media (width > 900px) and (prefers-reduced-motion: reduce) {
   .campus-visit[data-panned="false"]:is(:hover, [data-hovered="true"]) .campus-visit-iframe {
     transform: translate(-50%, -50%) scale(1);
   }

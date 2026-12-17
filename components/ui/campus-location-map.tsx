@@ -1,7 +1,9 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, LocateFixed, Minus, Plus } from 'lucide-react';
+
+import MobileCampusMap from './mobile-campus-map';
 
 const DEFAULT_ZOOM_INDEX = 4;
 const ZOOM_DISTANCES = [486.085, 972.171, 1944.3423084367525, 3888.685, 7777.369, 15554.738];
@@ -15,7 +17,21 @@ const DIRECTIONS_URL =
 /**
  * Full-width interactive dark-themed Google Maps campus hero with hover and button zoom controls.
  */
-export default function CampusLocationMap() {
+export default function CampusLocationMap({ mapsApiKey }: { mapsApiKey?: string }) {
+  const [mobile, setMobile] = useState(false);
+  const [nativeMap, setNativeMap] = useState<'loading' | 'ready' | 'failed'>('loading');
+  const mapReady = useCallback(() => setNativeMap('ready'), []);
+  const mapFailed = useCallback(() => setNativeMap('failed'), []);
+  const useNativeMap = mobile && Boolean(mapsApiKey) && nativeMap !== 'failed';
+
+  useEffect(() => {
+    const query = window.matchMedia('(max-width: 900px)');
+    const sync = () => setMobile(query.matches);
+    sync();
+    query.addEventListener('change', sync);
+    return () => query.removeEventListener('change', sync);
+  }, []);
+
   const [zoomIndex, setZoomIndex] = useState(DEFAULT_ZOOM_INDEX);
   const [mapVersion, setMapVersion] = useState(0);
   const [hasPanned, setHasPanned] = useState(false);
@@ -71,21 +87,6 @@ export default function CampusLocationMap() {
       data-hovered={isHovered ? 'true' : 'false'}
       aria-labelledby="campus-location-heading"
     >
-      <div className="campus-visit-map-layer">
-        <iframe
-          ref={iframeRef}
-          key={`${zoomIndex}-${mapVersion}`}
-          src={embedUrl}
-          title="Madras Engineering College location map"
-          loading="eager"
-          referrerPolicy="strict-origin-when-cross-origin"
-          allowFullScreen
-          className="campus-visit-iframe"
-        />
-      </div>
-
-      <div className="campus-visit-scrim" aria-hidden="true" />
-
       <div className="campus-visit-inner">
         <div className="campus-visit-copy">
           <p className="home-section-label">VISIT MEC</p>
@@ -106,6 +107,24 @@ export default function CampusLocationMap() {
           </span>
         </div>
       </div>
+
+      <div className="campus-visit-map-layer">
+        {useNativeMap && mapsApiKey && (
+          <MobileCampusMap apiKey={mapsApiKey} onReady={mapReady} onFailure={mapFailed} />
+        )}
+        {(!useNativeMap || nativeMap !== 'ready') && <iframe
+          ref={iframeRef}
+          key={mapVersion}
+          src={embedUrl}
+          title="Madras Engineering College location map"
+          loading="eager"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allowFullScreen
+          className="campus-visit-iframe"
+        />}
+      </div>
+
+      <div className="campus-visit-scrim" aria-hidden="true" />
 
       <div className="campus-visit-controls" aria-label="Map zoom controls">
         <button

@@ -1,4 +1,5 @@
 "use client";
+import { playSiteVideo } from '@/components/ui/site-video-player';
 import { VideoPlayButton } from '@/components/ui/video-play-button';
 import { VideoFullscreenControl } from '@/components/ui/video-fullscreen-control';
 
@@ -28,7 +29,7 @@ export default function VideoPlayer({ src, poster, captionsSrc, title = "Feature
     const video = videoRef.current;
     if (!video) return;
     if (!video.paused) { video.pause(); return; }
-    try { setError(""); await video.play(); }
+    try { setError(""); playSiteVideo(video); }
     catch { setError("The video couldn’t play. Please try again."); }
   };
 

@@ -1,4 +1,5 @@
 'use client';
+import { playSiteVideo } from '@/components/ui/site-video-player';
 import { VideoPlayGlyph } from '@/components/ui/video-play-button';
 import { VideoFullscreenControl } from '@/components/ui/video-fullscreen-control';
 
@@ -86,7 +87,7 @@ function CareerFilm({ selected, choosePath, detailId, panel = false }: { selecte
         <button type="button" aria-label={playing ? 'Pause career video' : 'Play career video'}
           disabled={failed} onClick={() => {
             if (playing) { setPaused(true); videoRef.current?.pause(); }
-            else { setPaused(false); void videoRef.current?.play().catch(() => setPlaying(false)); }
+            else { setPaused(false); if (videoRef.current) playSiteVideo(videoRef.current); }
           }}>{!playing && <VideoPlayGlyph />}</button>
       </div>
       {!panel && <div className="mec-career-film-chapters" role="group" aria-label="Choose a video chapter">

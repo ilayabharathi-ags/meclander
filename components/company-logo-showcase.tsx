@@ -20,7 +20,7 @@ const skills = [
   ["JavaScript", SiJavascript, "#ba8900"],
   ["React.js", SiReact, "#087ea4"],
   ["Node.js", SiNodedotjs, "#43853d"],
-  ["Express.js", SiExpress, "#f5f5f2"],
+  ["Express.js", SiExpress, "var(--mec-text)"],
   ["REST API", TbApi, "#137843"],
   ["JWT", SiJsonwebtokens, "#b02ba4"],
   ["MongoDB", SiMongodb, "#008c45"],
@@ -133,7 +133,7 @@ export default function CompanyLogoShowcase({
             <li
               className="company-showcase-logo"
               key={name}
-              data-extra-item={index >= 8 ? 'true' : undefined}
+              data-extra-item={index >= (id === 'build-with-ai-title' ? 15 : 8) ? 'true' : undefined}
             >
               <img src={sitePath(`/company-logos/${file}`)} alt={name} loading="lazy" style={{ width: logoSizes[file].width }} />
             </li>

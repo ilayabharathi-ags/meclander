@@ -1,11 +1,12 @@
 .mec-landing main .program-detail-page > section.outcome-video#outcomes {
   --ov-nav-offset: 6rem;
   --ov-block-padding: var(--section-edge-space);
-  --ov-bg: #000000;
-  --ov-ink: #f5f5f2;
-  --ov-muted: #b0b5aa;
-  --ov-border-neutral: #262a2e;
-  --ov-accent: var(--mec-accent, #c6ff35);
+  --ov-bg: #fff;
+  --ov-ink: var(--mec-light-ink);
+  --ov-muted: var(--mec-light-muted);
+  --ov-border-neutral: var(--mec-light-border);
+  --ov-accent: var(--mec-light-accent);
+  --ov-media-accent: var(--mec-accent);
   --play-size: 3.25rem;
   --play-icon-size: 1.25rem;
   --media-control-background: #ffffff;
@@ -376,7 +377,7 @@
 
 .mec-landing .outcome-video .outcome-video__dot--active {
   width: 1.5rem;
-  background-color: var(--ov-accent);
+  background-color: var(--ov-media-accent);
 }
 
 .mec-landing .outcome-video .outcome-video__dot:hover {
@@ -384,11 +385,11 @@
 }
 
 .mec-landing .outcome-video .outcome-video__dot--active:hover {
-  background-color: var(--ov-accent);
+  background-color: var(--ov-media-accent);
 }
 
 .mec-landing .outcome-video .outcome-video__dot:focus-visible {
-  outline: 2px solid var(--ov-accent);
+  outline: 2px solid var(--ov-media-accent);
   outline-offset: 0.1875rem;
 }
 
@@ -565,13 +566,13 @@
     grid-column: auto;
     gap: 0.5rem;
     padding: 1rem 0.9375rem;
-    border: 1px solid rgba(255, 255, 255, 0.11);
+    border: 1px solid var(--ov-border-neutral);
     border-radius: 1rem;
-    background-color: #090b08;
+    background-color: #f7f9f4;
   }
 
   .outcome-video__stat[data-stat='internships'] {
-    border-color: rgba(198, 255, 53, 0.3);
+    border-color: var(--ov-border-neutral);
   }
 
   .mec-landing .outcome-video dd.outcome-video__stat-number {

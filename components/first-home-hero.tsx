@@ -1,15 +1,5 @@
-import Image from 'next/image';
-import { sitePath } from '@/lib/site-path';
 import './first-home-hero.css';
 import HeroBackgroundVideo from './hero-background-video';
-
-const companies = [
-  ['Google', 'google.svg'],
-  ['Microsoft', 'microsoft-on-white.svg'],
-  ['Amazon', 'amazon-on-white.svg'],
-  ['Meta', 'meta.svg'],
-  ['Adobe', 'adobe.webp'],
-];
 
 export default function FirstHomeHero() {
   return (
@@ -22,16 +12,8 @@ export default function FirstHomeHero() {
           </h1>
           <p className="first-hero-degree">B.Tech in Computer Science &amp; AI</p>
           <p className="first-hero-description">
-            Build the skills to create the next generation of software and AI.<br />
-            Learn from engineers who’ve worked at
+            Build the skills to create the next generation of software and AI.
           </p>
-          <ul className="hero-company-row" aria-label="Companies">
-            {companies.map(([name, file]) => (
-              <li key={name}>
-                <Image src={sitePath('/company-logos/' + file)} alt={name} width={84} height={25} unoptimized />
-              </li>
-            ))}
-          </ul>
         </div>
         <HeroBackgroundVideo />
       </div>

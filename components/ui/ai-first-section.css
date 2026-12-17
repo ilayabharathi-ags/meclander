@@ -40,7 +40,7 @@
 }
 .ai-home-features {
   display: grid;
-  grid-template-columns: minmax(10.625rem, 20fr) minmax(0, 60fr) minmax(10.625rem, 20fr);
+  grid-template-columns: minmax(10.625rem, 20fr) minmax(0, 68fr) minmax(10.625rem, 20fr);
   grid-template-rows: repeat(2, 1fr);
   column-gap: clamp(var(--space-standard), 2vw, var(--space-large));
   row-gap: var(--space-medium);
@@ -92,7 +92,7 @@
   position: relative;
   grid-area: 1 / 2 / 3;
   place-self: center;
-  width: min(100%, 46.25rem);
+  width: min(100%, 52rem);
   aspect-ratio: 1;
   container-type: inline-size;
   pointer-events: none;
@@ -175,7 +175,7 @@
   }
   .ai-home-orbit {
     grid-area: 1 / 1 / 2 / -1;
-    width: min(100%, 18.75rem);
+    width: min(calc(100% + 1rem), 29rem);
     aspect-ratio: 1;
     margin-inline: auto;
   }
@@ -191,7 +191,7 @@
     --orbit-radius: calc(23cqw + var(--ring-index) * 18.5cqw);
   }
   .ai-home-orbit-logo {
-    width: 13cqw;
+    width: 14cqw;
     border: 0;
     box-shadow: 0 0.1875rem 0.625rem rgba(23, 32, 20, 0.14);
   }

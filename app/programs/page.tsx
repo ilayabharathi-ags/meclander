@@ -17,7 +17,7 @@ export default function ProgramsPage() {
       <img className="photo" src={sitePath("/hero-poster.webp")} alt="MEC student community" />
     </section>
 
-    <section id="degrees" className="page-wrap scroll-mt-24">
+    <section id="degrees" className="mec-light-section page-wrap scroll-mt-24">
       <p className="eyebrow">Our program stack / 06 pathways</p>
       <h2>Choose what you want to build.</h2>
       <div className="cards">

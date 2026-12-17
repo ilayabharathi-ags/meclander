@@ -1,4 +1,5 @@
 "use client";
+import { playSiteVideo } from '@/components/ui/site-video-player';
 import { VideoPlayGlyph } from '@/components/ui/video-play-button';
 import { VideoFullscreenControl } from '@/components/ui/video-fullscreen-control';
 
@@ -228,7 +229,7 @@ export default function CareerIntroVideo({
     if (!video.paused) video.pause();
     else {
       refs.current.forEach((other) => { if (other !== video) other?.pause(); });
-      try { await video.play(); setFailed(null); }
+      try { playSiteVideo(video); setFailed(null); }
       catch { setFailed(index); }
     }
   }

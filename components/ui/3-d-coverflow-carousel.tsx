@@ -1,13 +1,13 @@
 "use client";
-import { VideoPlayButton, VideoPlayGlyph } from '@/components/ui/video-play-button';
-import { VideoFullscreenControl } from '@/components/ui/video-fullscreen-control';
+import { playSiteVideo } from '@/components/ui/site-video-player';
+import { VideoPlayGlyph } from '@/components/ui/video-play-button';
 
 // Keep the supplied CDN images directly rendered without an image optimization service.
 /* eslint-disable @next/next/no-img-element */
 
 import { sampleStartups } from "@/lib/sample-startups";
 
-import { X, ChevronLeft as ChevronLeftIcon, ChevronRight as ChevronRightIcon } from "lucide-react";
+import { ChevronLeft as ChevronLeftIcon, ChevronRight as ChevronRightIcon } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
 import React, { useState, useEffect, useCallback, useRef } from "react";
 
@@ -21,83 +21,6 @@ export interface CarouselItem {
   captionsUrl?: string;
   ctaText?: string;
   ctaUrl?: string;
-}
-
-function CoverFlowSlidePlayer({
-  src,
-  captionsUrl,
-  title,
-  onClose,
-}: {
-  src: string;
-  captionsUrl?: string;
-  title: string;
-  onClose: () => void;
-}) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(true);
-  const [isFullscreen, setIsFullscreen] = useState(false);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    void video.play().catch(() => setPlaying(false));
-  }, [src]);
-
-  const togglePlay = async () => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (!video.paused) {
-      video.pause();
-      return;
-    }
-    try {
-      await video.play();
-    } catch {
-      setPlaying(false);
-    }
-  };
-
-  return (
-    <div ref={containerRef} data-mec-video-surface="true" className="absolute inset-0 z-40 bg-black">
-      <video
-        ref={videoRef}
-        src={src}
-        autoPlay
-        playsInline
-        preload="auto"
-        aria-label={title}
-        className="h-full w-full object-contain"
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-        onEnded={onClose}
-      >
-        <track kind="captions" src={captionsUrl} srcLang="en" label="English" default />
-      </video>
-      <VideoPlayButton playing={playing} label={title} onClick={() => void togglePlay()} />
-      {!isFullscreen && (
-        <button
-          type="button"
-          aria-label="Close video"
-          onClick={(event) => {
-            event.stopPropagation();
-            onClose();
-          }}
-          className="absolute right-3 top-3 z-30 rounded-full bg-black/70 p-2 text-white"
-        >
-          <X className="size-5" aria-hidden="true" />
-        </button>
-      )}
-      <VideoFullscreenControl
-        containerRef={containerRef}
-        videoRef={videoRef}
-        playing={playing}
-        label={title}
-        onFullscreenChange={setIsFullscreen}
-      />
-    </div>
-  );
 }
 
 export interface CoverFlowCarouselProps {
@@ -165,32 +88,28 @@ export function CoverFlowCarousel({
   const [slideIndex, setCurrentIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
-  const [playingIndex, setPlayingIndex] = useState<number | null>(null);
   const reduceMotion = useReducedMotion();
   const touchStartX = useRef(0);
   const total = items.length;
   const currentIndex = total > 0 ? slideIndex % total : 0;
 
   const nextSlide = useCallback(() => {
-    setPlayingIndex(null);
     if (total > 1) setCurrentIndex((prev) => (prev + 1) % total);
   }, [total]);
 
   const prevSlide = useCallback(() => {
-    setPlayingIndex(null);
     if (total > 1) setCurrentIndex((prev) => (prev - 1 + total) % total);
   }, [total]);
 
   const goToSlide = (idx: number) => {
-    setPlayingIndex(null);
     if (total > 0) setCurrentIndex(idx % total);
   };
 
   useEffect(() => {
-    if (!autoplay || playingIndex !== null || isHovered || isFocused || reduceMotion || total <= 1) return;
+    if (!autoplay || isHovered || isFocused || reduceMotion || total <= 1) return;
     const timer = setTimeout(nextSlide, autoplayDelay);
     return () => clearTimeout(timer);
-  }, [autoplay, autoplayDelay, isHovered, isFocused, reduceMotion, nextSlide, total, playingIndex, slideIndex]);
+  }, [autoplay, autoplayDelay, isHovered, isFocused, reduceMotion, nextSlide, total, slideIndex]);
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowLeft") { e.preventDefault(); prevSlide(); }
@@ -215,7 +134,7 @@ export function CoverFlowCarousel({
     // Touch swipes and hover/focus only supplement the accessible navigation buttons.
     // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
     <section
-      className={`relative w-full min-h-[47.5rem] flex items-center justify-center overflow-hidden py-12 ${className}`}
+      className={`mec-video-coverflow relative w-full min-h-[47.5rem] flex items-center justify-center overflow-hidden py-12 ${className}`}
       style={{
         backgroundColor: "var(--mec-background)",
         color: "var(--mec-text)",
@@ -309,7 +228,6 @@ export function CoverFlowCarousel({
                 style={{
                   position: "absolute",
                   alignSelf: "center",
-                  borderRadius: "1.125rem",
                   overflow: "hidden",
                   backgroundColor: "#171311",
                   transform,
@@ -341,29 +259,19 @@ export function CoverFlowCarousel({
                   }}
                 />
 
-                {isCenter && playingIndex !== idx && (
+                {isCenter && (
                   <button
                     type="button"
                     aria-label={`Play ${item.titleLine1}`}
                     title={item.videoUrl ? "Play video" : "Video not added yet"}
                     disabled={!item.videoUrl}
-                    onClick={() => onCtaClick ? onCtaClick(item) : setPlayingIndex(idx)}
+                    onClick={() => onCtaClick ? onCtaClick(item) : item.videoUrl && playSiteVideo(item.videoUrl, item.titleLine1, item.captionsUrl)}
                     className="absolute inset-0 z-30 grid place-items-center disabled:cursor-default"
                   >
                     <VideoPlayGlyph />
                   </button>
                 )}
-                {isCenter && playingIndex === idx && item.videoUrl && (
-                  <CoverFlowSlidePlayer
-                    src={item.videoUrl}
-                    captionsUrl={item.captionsUrl}
-                    title={item.titleLine1}
-                    onClose={() => setPlayingIndex(null)}
-                  />
-                )}
-
-                {/* Startup details stay hidden during video playback. */}
-                <div hidden={playingIndex === idx} className="startup-video-caption hidden min-[761px]:block pointer-events-none absolute inset-x-4 bottom-4 z-20 p-5 text-left text-white">
+                <div className="startup-video-caption hidden min-[761px]:block pointer-events-none absolute inset-x-4 bottom-4 z-20 p-5 text-left text-white">
                   <div className="flex items-center gap-3">
                     <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-xl text-neutral-950" style={{ backgroundColor: startup.color }}>
                       {startup.mark}

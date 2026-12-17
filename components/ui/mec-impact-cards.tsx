@@ -1,7 +1,6 @@
 'use client';
 
 import Image from 'next/image';
-import { ArrowUpRight } from 'lucide-react';
 import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import { sitePath } from '@/lib/site-path';
 import './mec-impact-cards.css';
@@ -31,8 +30,6 @@ type ImpactCardData = {
   avatars?: ProofAvatar[];
   avatarCaption?: string;
   logos?: ProofLogo[];
-  linkLabel: string;
-  href: string;
 };
 
 const cards: ImpactCardData[] = [
@@ -67,8 +64,6 @@ const cards: ImpactCardData[] = [
       { src: sitePath('/images/student-founders/portrait-3.jpg'), alt: 'Student systems engineer portrait' },
     ],
     avatarCaption: 'Mentored builder cohorts',
-    linkLabel: 'Explore B.E. CSE',
-    href: '/programs/be-computer-science-engineering',
   },
   {
     id: 'industry-internships',
@@ -100,8 +95,6 @@ const cards: ImpactCardData[] = [
       { src: sitePath('/company-logos/amazon-on-white.svg'), alt: 'Amazon' },
       { src: sitePath('/company-logos/google.svg'), alt: 'Google' },
     ],
-    linkLabel: 'Explore placements',
-    href: '/placements',
   },
   {
     id: 'ai-research',
@@ -135,8 +128,6 @@ const cards: ImpactCardData[] = [
       { src: sitePath('/images/student-founders/portrait-6.jpg'), alt: 'ML sprint lead portrait' },
     ],
     avatarCaption: 'Research & model reviews',
-    linkLabel: 'Explore AI & Data Science',
-    href: '/programs/btech-artificial-intelligence-data-science-aids',
   },
   {
     id: 'founder-ventures',
@@ -169,8 +160,6 @@ const cards: ImpactCardData[] = [
       { src: sitePath('/images/student-founders/portrait-9.jpg'), alt: 'Product strategist portrait' },
     ],
     avatarCaption: 'Campus demo-day founders',
-    linkLabel: 'Explore B.E. CSBS',
-    href: '/programs/be-computer-science-business-systems-csbs',
   },
 ];
 
@@ -211,26 +200,19 @@ function ImpactChart({ stat }: { stat: StatSpec }) {
 }
 
 export default function MecImpactCards() {
-  const headerRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const track = trackRef.current;
-    const header = headerRef.current;
-    if (!track || !header) return;
+    if (!track) return;
 
     const cards = Array.from(track.querySelectorAll('article'));
     const stacking = window.matchMedia('(prefers-reduced-motion: no-preference)');
     let frame = 0;
-    let headingPinnedBottom = 0;
 
     const updateOverlap = () => {
       frame = 0;
       const bounds = stacking.matches ? cards.map((card) => card.getBoundingClientRect()) : [];
-      const last = bounds.at(-1);
-      const headingLift = last ? Math.min(0, last.top - headingPinnedBottom) : 0;
-      header.style.setProperty('--impact-heading-lift', `${headingLift}px`);
-
       cards.forEach((card, index) => {
         const current = bounds[index];
         const next = bounds[index + 1];
@@ -250,13 +232,8 @@ export default function MecImpactCards() {
     const resizeObserver = new ResizeObserver(() => {
       const cardHeight = Math.max(...cards.map((card) => card.offsetHeight));
       track.style.setProperty('--impact-card-height', `${cardHeight}px`);
-      const headingHeight = header.offsetHeight;
-      track.style.setProperty('--impact-heading-height', `${headingHeight}px`);
-      const inset = parseFloat(getComputedStyle(header).getPropertyValue('--impact-heading-top'));
-      headingPinnedBottom = inset + headingHeight;
       scheduleUpdate();
     });
-    resizeObserver.observe(header);
     cards.forEach((card) => resizeObserver.observe(card));
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
     stacking.addEventListener('change', scheduleUpdate);
@@ -273,7 +250,7 @@ export default function MecImpactCards() {
   return (
     <section id="mec-impact-showcase" className="mec-impact-section scroll-mt-24" aria-labelledby="mec-impact-heading">
       <div className="mec-container">
-        <header ref={headerRef} className="mec-impact-header">
+        <header className="mec-impact-header">
           <div>
             <p className="mec-impact-eyebrow">Student Outcomes &amp; Ventures</p>
             <h2 id="mec-impact-heading">From First Commit<br />to <em>Real-World Impact.</em></h2>
@@ -338,9 +315,6 @@ export default function MecImpactCards() {
                       ))}
                     </div>
                   )}
-                  <a className="mec-impact-link" href={sitePath(story.href)}>
-                    {story.linkLabel} <ArrowUpRight aria-hidden="true" />
-                  </a>
                 </div>
               </div>
             </article>

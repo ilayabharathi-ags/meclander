@@ -1,4 +1,5 @@
 "use client";
+import { playSiteVideo } from '@/components/ui/site-video-player';
 import { VideoPlayGlyph } from '@/components/ui/video-play-button';
 import { VideoFullscreenControl } from '@/components/ui/video-fullscreen-control';
 
@@ -29,7 +30,6 @@ function StatsVideoCard({
   onPlayStart,
   onPauseOrEnd,
   onToggle,
-  onFullscreenStateChange,
 }: {
   item: CampusVideoItem;
   index: number;
@@ -42,7 +42,6 @@ function StatsVideoCard({
   onPlayStart: (key: string) => void;
   onPauseOrEnd: (key: string) => void;
   onToggle: (key: string) => void;
-  onFullscreenStateChange: (key: string, fullscreen: boolean) => void;
 }) {
   const cardRef = useRef<HTMLElement>(null);
   const localVideoRef = useRef<HTMLVideoElement | null>(null);
@@ -61,11 +60,11 @@ function StatsVideoCard({
           fill
           unoptimized
           loading={homeTheme ? "eager" : "lazy"}
-          sizes={homeTheme ? "(width < 768px) clamp(14rem, 72vw, 18.5rem), 414px" : "(width < 768px) clamp(176px, 58vw, 224px), 414px"}
+          sizes={homeTheme ? "(width < 768px) clamp(14rem, 76vw, 20rem), 414px" : "(width < 768px) clamp(176px, 58vw, 224px), 414px"}
           className="object-cover"
         />
       )}
-      <video
+      {!homeTheme && <video
         ref={(node) => {
           localVideoRef.current = node;
           onRegisterVideo(videoKey, node);
@@ -81,7 +80,7 @@ function StatsVideoCard({
         onPause={() => onPauseOrEnd(videoKey)}
       >
         <track kind="captions" />
-      </video>
+      </video>}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/10" />
       <button
         type="button"
@@ -108,13 +107,12 @@ function StatsVideoCard({
           {item.title}
         </h3>
       )}
-      <VideoFullscreenControl
+      {!homeTheme && <VideoFullscreenControl
         containerRef={cardRef}
         videoRef={localVideoRef}
         playing={isPlaying}
         label={item.title}
-        onFullscreenChange={(fullscreen) => onFullscreenStateChange(videoKey, fullscreen)}
-      />
+      />}
     </article>
   );
 }
@@ -124,10 +122,8 @@ export const StatsBento = ({ label = "Internship Outcome", threeColumns = false,
   const [playingId, setPlayingId] = useState<string | null>(null);
   const [startedIds, setStartedIds] = useState<Record<string, boolean>>({});
   const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
-  const fullscreenIdsRef = useRef<Record<string, boolean>>({});
 
   const carouselRef = useRef<HTMLDivElement>(null);
-  const glideStepRef = useRef<((direction: -1 | 1) => void) | null>(null);
   const displayedVideos = homeTheme ? [...campusVideos, ...campusVideos, ...campusVideos] : campusVideos;
 
   useEffect(() => {
@@ -154,17 +150,6 @@ export const StatsBento = ({ label = "Internship Outcome", threeColumns = false,
       const shift = track.scrollLeft < cycleWidth * .5 ? 1 : track.scrollLeft > cycleWidth * 1.5 ? -1 : 0;
       if (!shift) return;
       track.scrollLeft += shift * cycleWidth;
-      // Keep the visible copy playing when the track moves to an equivalent cycle.
-      Object.entries(videoRefs.current).filter(([, video]) => video && !video.paused).forEach(([key, video]) => {
-        if (!video || video.paused) return;
-        const destination = videoRefs.current[String(Number(key) + shift * campusVideos.length)];
-        if (!destination) return;
-        destination.currentTime = video.currentTime;
-        destination.muted = video.muted;
-        destination.volume = video.volume;
-        video.pause();
-        void destination.play().catch(() => setPlayingId(null));
-      });
     };
     measure();
     const observer = new ResizeObserver(measure);
@@ -177,40 +162,15 @@ export const StatsBento = ({ label = "Internship Outcome", threeColumns = false,
     let lastTime = 0;
     let distance = 0;
     let resumeAfter = 0;
-    let glideRemaining = 0;
-    let glideElapsed = 0;
-    let glideTotal = 0;
-    let glidePrevEased = 0;
-    let glideFrac = 0;
-    const GLIDE_DURATION_MS = 340;
-
     const delayResume = () => { resumeAfter = performance.now() + 2000; };
     const advance = (time: number) => {
       const elapsed = lastTime ? Math.min(time - lastTime, 50) : 0;
       lastTime = time;
-      if (glideRemaining !== 0) {
-        glideElapsed = Math.min(GLIDE_DURATION_MS, glideElapsed + elapsed);
-        const progress = GLIDE_DURATION_MS > 0 ? glideElapsed / GLIDE_DURATION_MS : 1;
-        const nextEased = 1 - (1 - progress) ** 3;
-        const rawDelta = glideTotal * (nextEased - glidePrevEased) + glideFrac;
-        const pixels = rawDelta >= 0 ? Math.floor(rawDelta) : Math.ceil(rawDelta);
-        glideFrac = rawDelta - pixels;
-        if (pixels !== 0) track.scrollLeft += pixels;
-        glideRemaining -= pixels;
-        glidePrevEased = nextEased;
-        if (progress >= 1) {
-          glideRemaining = 0;
-          glideTotal = 0;
-          glidePrevEased = 0;
-          glideFrac = 0;
-        }
-      } else if (time >= resumeAfter && !document.hidden &&
-          !document.fullscreenElement &&
-          !Object.values(fullscreenIdsRef.current).some(Boolean) &&
+      if (time >= resumeAfter && !document.hidden &&
+          !document.getElementById("mec-site-video-player")?.hasAttribute("open") &&
           !track.querySelector(":focus-visible") &&
-          !track.querySelector("video[data-playing]") &&
           !(pointerCanHover.matches && track.matches(":hover"))) {
-        distance += elapsed * 0.18;
+        distance += elapsed * 0.14;
         const pixels = Math.floor(distance);
         if (pixels > 0) track.scrollLeft += pixels;
         distance -= pixels;
@@ -223,29 +183,6 @@ export const StatsBento = ({ label = "Internship Outcome", threeColumns = false,
       lastTime = 0;
       if (visible && !motion.matches) frame = requestAnimationFrame(advance);
     };
-    glideStepRef.current = (direction: -1 | 1) => {
-      const cards = track.querySelectorAll<HTMLElement>("article");
-      const step = cards.length >= 2
-        ? cards[1].offsetLeft - cards[0].offsetLeft
-        : Math.max(240, track.clientWidth * 0.85);
-      delayResume();
-      distance = 0;
-      if (motion.matches) {
-        track.scrollLeft += direction * step;
-        return;
-      }
-      const leftover = glideTotal * (1 - glidePrevEased);
-      glideTotal = leftover + direction * step;
-      glideRemaining = glideTotal;
-      glideElapsed = 0;
-      glidePrevEased = 0;
-      glideFrac = 0;
-      visible = true;
-      if (!frame) {
-        lastTime = 0;
-        frame = requestAnimationFrame(advance);
-      }
-    };
     const visibility = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       syncMotion();
@@ -257,7 +194,6 @@ export const StatsBento = ({ label = "Internship Outcome", threeColumns = false,
     track.addEventListener("wheel", delayResume, { passive: true });
 
     return () => {
-      glideStepRef.current = null;
       observer.disconnect();
       visibility.disconnect();
       cancelAnimationFrame(frame);
@@ -270,10 +206,6 @@ export const StatsBento = ({ label = "Internship Outcome", threeColumns = false,
   }, [homeTheme]);
 
   const stepCarousel = (direction: -1 | 1) => {
-    if (glideStepRef.current) {
-      glideStepRef.current(direction);
-      return;
-    }
     const track = carouselRef.current;
     if (!track) return;
     const cards = track.querySelectorAll<HTMLElement>("article");
@@ -287,26 +219,6 @@ export const StatsBento = ({ label = "Internship Outcome", threeColumns = false,
     });
   };
 
-  const toggleVideo = async (id: string) => {
-    const selectedVideo = videoRefs.current[id];
-    if (!selectedVideo) return;
-
-    Object.entries(videoRefs.current).forEach(([videoId, video]) => {
-      if (videoId !== id) video?.pause();
-    });
-
-    if (selectedVideo.paused) {
-      try {
-        await selectedVideo.play();
-        setPlayingId(id);
-      } catch {
-        setPlayingId(null);
-      }
-    } else {
-      selectedVideo.pause();
-      setPlayingId(null);
-    }
-  };
 
   return (
     <section aria-labelledby={homeTheme ? headingId : undefined} data-home-theme={homeTheme || undefined} className={homeTheme
@@ -338,7 +250,7 @@ export const StatsBento = ({ label = "Internship Outcome", threeColumns = false,
       {threeColumns ? (
         <OutcomeVideoCarousel videos={campusVideos} />
       ) : (
-      <div className={homeTheme ? "w-full" : "grid w-full grid-cols-1 gap-6 md:gap-8 lg:grid-cols-[25rem_minmax(0,1fr)]"}>
+      <div className={homeTheme ? "w-full" : "grid w-full grid-cols-1 gap-6 md:gap-8 lg:grid-cols-[25rem_minmax(0,1fr)] lg:gap-y-0"}>
         {!homeTheme && <div className={threeColumns ? "stats-bento-grid grid min-w-0 w-full grid-cols-2 gap-3 sm:grid-cols-6 sm:gap-4" : "stats-bento-grid grid w-full grid-cols-2 gap-3 sm:grid-cols-6 sm:gap-4 lg:w-[25rem]"}>
         <div className="stats-bento-card stats-bento-card--hero relative col-span-2 flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-card sm:col-span-6 sm:rounded-3xl">
           <div className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(45deg,#808080_0_1px,transparent_1px_0.625rem)] opacity-25 mask-[radial-gradient(ellipse_80%_50%_at_100%_0%,#000_70%,transparent_110%)]" />
@@ -380,10 +292,10 @@ export const StatsBento = ({ label = "Internship Outcome", threeColumns = false,
         </div>}
 
         <div
-          className="min-w-0 w-full"
+          className={homeTheme ? "min-w-0 w-full" : "min-w-0 w-full lg:contents"}
           aria-label="Life at MEC videos"
         >
-          <div ref={carouselRef} className={`flex h-full items-stretch gap-4 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${homeTheme ? "stats-infinite-track" : "snap-x snap-mandatory"}`}>
+          <div ref={carouselRef} className={`flex items-stretch gap-4 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${homeTheme ? "h-full stats-infinite-track" : "snap-x snap-mandatory lg:col-start-2"}`}>
             {displayedVideos.map((item, displayIndex) => {
               const index = displayIndex % campusVideos.length;
               const videoKey = String(displayIndex);
@@ -404,16 +316,12 @@ export const StatsBento = ({ label = "Internship Outcome", threeColumns = false,
                     setPlayingId(key);
                   }}
                   onPauseOrEnd={(key) => setPlayingId((current) => current === key ? null : current)}
-                  onToggle={(key) => void toggleVideo(key)}
-                  onFullscreenStateChange={(key, fullscreen) => {
-                    if (fullscreen) fullscreenIdsRef.current[key] = true;
-                    else delete fullscreenIdsRef.current[key];
-                  }}
+                  onToggle={() => playSiteVideo(item.video, item.title)}
                 />
               );
             })}
           </div>
-          <div className="stats-video-nav" role="group" aria-label="Scroll campus videos">
+          {!homeTheme && <div className="stats-video-nav lg:col-start-2 lg:row-start-2" role="group" aria-label="Scroll campus videos">
             <button
               type="button"
               className="stats-video-nav-btn"
@@ -430,7 +338,7 @@ export const StatsBento = ({ label = "Internship Outcome", threeColumns = false,
             >
               <ChevronRight className="stats-video-nav-icon" aria-hidden="true" />
             </button>
-          </div>
+          </div>}
         </div>
       </div>
       )}

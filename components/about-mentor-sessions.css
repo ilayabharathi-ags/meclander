@@ -7,4 +7,36 @@
 #mentor-sessions .mentor-session-card { border-color:#e4e8df; border-radius:1rem; }
 #mentor-sessions .mentor-session-card p { color:#71786b; }
 .mentor-session-category { display:inline-block; max-width:100%; padding:0.4375rem 0.625rem; border:1px solid #dce8c4; border-radius:0.3125rem; background:#eef6de; color:#344329; text-transform:uppercase; }
-@media(max-width:600px) { #mentor-sessions .mentor-session-card > div:first-child { width:78%; padding:1.5rem; } }
+@media (max-width: 600px) {
+  #mentor-sessions .mentor-session-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  #mentor-sessions .mentor-session-card > div:first-child {
+    width: 100%;
+    height: auto;
+    padding: 1.5rem;
+  }
+
+  #mentor-sessions .mentor-session-card > div:first-child > div {
+    padding-top: 1rem;
+  }
+
+  #mentor-sessions .mentor-session-media {
+    position: relative;
+    inset: auto;
+    z-index: auto;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+  }
+
+  #mentor-sessions .mentor-session-photo {
+    mask-image: none;
+  }
+}
+
+.mentor-session-photo {
+  mask-image: linear-gradient(to right, transparent, #000 36%);
+}

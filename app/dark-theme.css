@@ -14,6 +14,23 @@
 }
 
 body { background: var(--mec-background); color: var(--mec-text); }
+
+.mec-landing .mec-light-section {
+  color-scheme: light;
+  --mec-background: #fff;
+  --mec-card: #fff;
+  --mec-elevated: #f7f9f4;
+  --mec-text: var(--mec-light-ink);
+  --mec-secondary-text: var(--mec-light-muted);
+  --mec-muted-text: var(--mec-light-muted);
+  --mec-accent: var(--mec-light-accent);
+  --mec-border: var(--mec-light-border);
+  --mec-card-line: var(--mec-light-border);
+  --mec-control-line: var(--mec-light-border);
+  background: var(--mec-background);
+  color: var(--mec-text);
+}
+
 .mec-landing :focus-visible { outline: 2px solid var(--mec-accent); outline-offset: 0.1875rem; }
 .mec-landing :is(input, textarea, select)::placeholder { color: var(--mec-muted-text); }
 .mec-landing :is(input, textarea, select)[aria-invalid="true"] { border-color: #ff938b; }
@@ -471,7 +488,7 @@ body::-webkit-scrollbar {
 .mec-landing main {
   background-color: var(--mec-background);
 }
-.mec-landing main > section:not(.first-hero, .hero-quote-section, .mec-stacking-journey, .mec-impact-section, .tlc, .mec-lab-production, .home-awards--editorial, .ai-home-redesign),
+.mec-landing main > section:not(.mec-light-section, .first-hero, .hero-quote-section, .mec-stacking-journey, .mec-impact-section, .tlc, .mec-lab-production, .home-awards--editorial, .ai-home-redesign),
 .mec-landing main .program-detail-page > section:not(.cse-program-hero, .mec-immersion-art) {
   background-color: var(--mec-background);
 }
@@ -515,7 +532,7 @@ body::-webkit-scrollbar {
 
 /* Content surfaces share the page background. Media and interactive controls retain their own styling. */
 .mec-landing main :is(
-  section:not(.hero-quote-section, .mec-stacking-journey, .mec-impact-section, .career-next-step-section, .home-faq-section, .contact-channels, .mec-lab-production, .home-awards--editorial), [data-slot="card"], .tile, .step, .apply-card, .enquiry-panel,
+  section:not(.mec-light-section, .hero-quote-section, .mec-stacking-journey, .mec-impact-section, .career-next-step-section, .home-faq-section, .contact-channels, .mec-lab-production, .home-awards--editorial), [data-slot="card"], .tile, .step, .apply-card, .enquiry-panel,
   .lime-panel, .page-cta, .cl-club-tile, .cl-festival-card,
   .cl-testimonial-quote, .cl-testimonial-video, .cl-visit-main,
   .mec-admissions-cta-panel, .mec-funding-panel, .mec-ai-story-panel,

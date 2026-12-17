@@ -1,3 +1,4 @@
+import SiteVideoPlayer from '@/components/ui/site-video-player';
 import { sitePath } from '@/lib/site-path';
 import type { Metadata } from 'next';
 import './globals.css';
@@ -43,6 +44,8 @@ export default function RootLayout({
           <Header1 />
           {children}
           <Footer4 />
+          <SiteVideoPlayer />
+          <div className="mec-mobile-tnea">TNEA Code 1203</div>
           <a
             className="mec-whatsapp"
             href="https://wa.me/917002080020"

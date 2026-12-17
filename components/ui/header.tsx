@@ -60,8 +60,17 @@ export function Header1() {
       menuButton.current?.focus();
     };
 
+    const desktop = window.matchMedia('(min-width: 1360px)');
+    const closeOnDesktop = () => {
+      if (desktop.matches) setOpen(false);
+    };
+
+    desktop.addEventListener('change', closeOnDesktop);
     window.addEventListener('keydown', closeOnEscape);
-    return () => window.removeEventListener('keydown', closeOnEscape);
+    return () => {
+      desktop.removeEventListener('change', closeOnDesktop);
+      window.removeEventListener('keydown', closeOnEscape);
+    };
   }, [isOpen]);
 
   useEffect(() => {
@@ -106,7 +115,7 @@ export function Header1() {
                 const isItemActive =
                   pathname === item.href ||
                   pathname === resolvedHref ||
-                  (item.href === '/programs' && pathname?.startsWith('/programs'));
+                  (item.href === '/programs' && (pathname?.startsWith('/programs/') || pathname?.startsWith(resolvedHref + '/')));
                 return (
                   <NavigationMenuItem key={item.title}>
                     {item.items.length === 0 ? (

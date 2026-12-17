@@ -1,4 +1,5 @@
 'use client';
+import { playSiteVideo } from '@/components/ui/site-video-player';
 import { VideoPlayGlyph } from '@/components/ui/video-play-button';
 import React, { useState, useRef, useEffect, useId } from 'react';
 import { Eye, EyeOff, Mail, Lock, Globe as Chrome, MessageCircle as Twitter, Gamepad2 } from 'lucide-react';
@@ -106,7 +107,7 @@ const VideoBackground: React.FC<VideoBackgroundProps> = ({ videoUrl }) => {
                 <source src={videoUrl} type="video/mp4" />
                 Your browser does not support the video tag.
             </video>
-            <button type="button" aria-label={playing ? "Pause video" : "Play video"} className="absolute inset-0 z-30 grid place-items-center" onClick={() => { const video = videoRef.current; if (!video) return; if (playing) { video.pause(); setPlaying(false); } else { void video.play().then(() => setPlaying(true)).catch(() => setPlaying(false)); } }}>{!playing && <VideoPlayGlyph />}</button>
+            <button type="button" aria-label={playing ? "Pause video" : "Play video"} className="absolute inset-0 z-30 grid place-items-center" onClick={() => { const video = videoRef.current; if (!video) return; if (playing) { video.pause(); setPlaying(false); } else { playSiteVideo(video); } }}>{!playing && <VideoPlayGlyph />}</button>
         </div>
     );
 };

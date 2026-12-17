@@ -1,0 +1,28 @@
+.mec-site-video-player {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+}
+
+.mec-site-video-player::backdrop { background: #000; }
+.mec-site-video-player video { width: 100%; height: 100%; object-fit: contain; }
+.mec-site-video-player button {
+  position: absolute;
+  top: max(1rem, env(safe-area-inset-top));
+  left: max(1rem, env(safe-area-inset-left));
+  padding: .625rem 1rem;
+  border: 1px solid #ffffff80;
+  border-radius: 999px;
+  background: #000c;
+}
+
+html:has(.mec-site-video-player[open]) { overflow: hidden; }

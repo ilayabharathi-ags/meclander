@@ -69,7 +69,7 @@ export default function ContactPage() {
   return (
     <PageShell className="mec-contact-page">
       <h1 className="sr-only">Contact Madras Engineering College</h1>
-      <CampusLocationMap />
+      <CampusLocationMap mapsApiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY} />
 
       <section className="contact-channels" id="get-in-touch" aria-label="Direct contact options">
         <div className="contact-channels-grid">

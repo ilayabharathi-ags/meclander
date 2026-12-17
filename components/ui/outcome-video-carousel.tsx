@@ -1,5 +1,6 @@
 "use client";
 
+import { playSiteVideo } from '@/components/ui/site-video-player';
 import { VideoPlayButton } from '@/components/ui/video-play-button';
 import { VideoFullscreenControl } from '@/components/ui/video-fullscreen-control';
 
@@ -116,12 +117,6 @@ export default function OutcomeVideoCarousel({ videos }: { videos: VideoItem[] }
   const pauseAll = useCallback(() => {
     videoRefs.current.forEach((video) => video?.pause());
   }, []);
-  const playCenter = useCallback(() => {
-    if (visible.current && !moving.current) {
-      const video = videoRefs.current[selected.current];
-      if (video) void video.play().catch(() => { /* Native controls remain available if autoplay is blocked. */ });
-    }
-  }, []);
   const goTo = (index: number) => {
     const track = trackRef.current;
     const slide = track?.children[index] as HTMLElement | undefined;
@@ -141,8 +136,7 @@ export default function OutcomeVideoCarousel({ videos }: { videos: VideoItem[] }
     track.scrollLeft = slide.offsetLeft - (track.clientWidth - slide.clientWidth) / 2;
     const observer = new IntersectionObserver(([entry]) => {
       visible.current = entry.isIntersecting;
-      if (visible.current) playCenter();
-      else pauseAll();
+      if (!visible.current) pauseAll();
     }, { threshold: 0.5 });
     observer.observe(track);
     return () => {
@@ -150,7 +144,7 @@ export default function OutcomeVideoCarousel({ videos }: { videos: VideoItem[] }
       if (timer.current) clearTimeout(timer.current);
       pauseAll();
     };
-  }, [pauseAll, playCenter]);
+  }, [pauseAll]);
 
   const onScroll = () => {
     moving.current = true;
@@ -170,7 +164,6 @@ export default function OutcomeVideoCarousel({ videos }: { videos: VideoItem[] }
       selected.current = nearest;
       setActive(nearest);
       moving.current = false;
-      playCenter();
     }, 160);
   };
 
@@ -208,7 +201,7 @@ export default function OutcomeVideoCarousel({ videos }: { videos: VideoItem[] }
                 selected.current = index;
                 moving.current = false;
                 visible.current = true;
-                void video.play().catch(() => {});
+                playSiteVideo(video);
               }
             }}
             onSelect={() => goTo(index)}

@@ -102,7 +102,7 @@ export default function AboutProfile() {
 
       <AwardsSection variant="home" id="achievements-accreditations" />
 
-      <section id="teams" aria-labelledby="teams-title">
+      <section className="mec-light-section" id="teams" aria-labelledby="teams-title">
         <div className="ab-profile-wrap mec-container">
           <header className="ab-team-heading">
             <h2 id="teams-title"><span className="ab-heading-accent">Teams</span></h2>

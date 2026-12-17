@@ -38,7 +38,7 @@ const foodSlides = foodPhotos.map(photo => ({
 const reviewSlides = [
   {
     title: 'Campus dining',
-    desc: 'Between classes, stop by the canteen or café for a meal and a catch-up with friends.',
+    desc: 'Between classes, stop by the canteen or café to eat and catch up with friends.',
     label: 'Canteen overview',
   },
   ...campusStudentQuotes.map(entry => ({
@@ -57,7 +57,7 @@ export function CampusDiningSections() {
         <ZoomSlider sliderData={foodSlides} scaleOnHover textOnHover size={1} easeScrollPercentage={100} />
       </div>
     </section>
-    <section className="cl-section cl-plate-reviews mec-wide-layout" aria-labelledby="cl-plates-title">
+    <section className="cl-section cl-plate-reviews mec-wide-layout mec-light-section" aria-labelledby="cl-plates-title">
       <div className="cl-heading-row">
         <h2 id="cl-plates-title">Campus life.<br /><em>In their words.</em></h2>
         <p className="cl-heading-note">Voices &amp; moments from MEC</p>

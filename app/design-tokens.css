@@ -1,4 +1,8 @@
 :root {
+  --mec-light-ink: #172014;
+  --mec-light-muted: #464d40;
+  --mec-light-accent: #405807;
+  --mec-light-border: #dce1d7;
   --mec-campus-gradient: linear-gradient(118deg, #ff7b9c 0%, #ffa94d 16%, #ffe066 32%, #8ce99a 48%, #5ce1e6 64%, #74c0fc 80%, #b197fc 91%, #f783ac 100%);
   --space-xs: 0.25rem;
   --space-sm: 0.5rem;
@@ -18,6 +22,7 @@
   --section-padding: clamp(3.25rem, 7vw, 6.5rem);
   --section-edge-space: clamp(5.5svh, 5vw, 10svh);
   --card-padding: 2rem;
+  --mec-corner-radius: 0.75rem;
   --grid-gap: 1.5rem;
   --video-frame-width: min(25.875rem, calc(100vw - 2 * var(--mec-min-gutter)));
   --video-frame-ratio: 414 / 864.5;
@@ -86,6 +91,16 @@
     margin-block-end: var(--section-edge-space) !important;
   }
 
+  .mec-landing :where(.home-internships-admissions:has(+ #placement-program)) {
+    margin-block-end: 0 !important;
+  }
+
+  @media (width >= 1280px) {
+    .mec-landing :where(.mec-home-page > #placement-program) {
+      padding-block: clamp(1.25rem, 3svh, 3rem) !important;
+    }
+  }
+
   /* Keep the time spent inside the pinned campus story separate from its edges. */
   .mec-landing :where(.campus-scrolling-story) {
     box-sizing: content-box !important;
@@ -107,4 +122,39 @@
     padding-block-end: 0 !important;
   }
 
+}
+
+/* Shared corners for rectangular surfaces and controls. */
+.mec-landing :is(
+  [data-slot="card"],
+  [class$="-card"],
+  [class*="-card "],
+  .mec-video-frame,
+  [data-mec-video-surface],
+  .mec-admissions-cta-panel,
+  .mec-impact-stories > article,
+  .cl-media-dialog,
+  #student-testimonials [data-story-card],
+  #about-testimonials [data-story-card]
+):not(section),
+.mec-landing :is(
+  [data-slot="button"]:not([data-size^="icon"]),
+  .mec-hero-apply,
+  .mec-apply-link,
+  .mec-contact-link,
+  .mec-mobile-apply-cta,
+  .mec-admissions-cta-outline,
+  .tlc-action,
+  .mec-site-video-player button,
+  .enquiry-submit,
+  input:not([type="radio"], [type="checkbox"], [type="range"]),
+  select,
+  textarea
+) {
+  border-radius: var(--mec-corner-radius);
+}
+
+/* Full-width page sections meet edge to edge. */
+.mec-landing main section:not([data-slot="card"]) {
+  border-radius: 0;
 }

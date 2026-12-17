@@ -18,7 +18,7 @@ export default function HeroBackgroundVideo() {
         {enabled && (
           <video
             className="first-hero-video"
-            src={sitePath('/hero-background.webm')}
+            src={sitePath('/mec-animated-steps.mp4')}
             autoPlay
             muted
             loop

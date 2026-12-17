@@ -1,4 +1,5 @@
 "use client";
+import { playSiteVideo } from '@/components/ui/site-video-player';
 import { VideoPlayButton, VideoPlayGlyph } from '@/components/ui/video-play-button';
 import { VideoFullscreenControl } from '@/components/ui/video-fullscreen-control';
 
@@ -91,7 +92,7 @@ export default function StartupSection() {
                 const video = player.current;
                 if (!video) return;
                 if (!video.paused) video.pause();
-                else void video.play().catch(() => {});
+                else playSiteVideo(video);
               }}
             />
             <VideoFullscreenControl

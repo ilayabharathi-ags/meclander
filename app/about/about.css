@@ -237,6 +237,8 @@
 .ab-profile a:hover { text-decoration: underline; text-underline-offset: .25em; }
 .ab-profile a:focus-visible { outline: 2px solid currentColor; outline-offset: 0.25rem; }
 
+.ab-profile #teams { --profile-muted: var(--mec-light-muted); }
+
 .ab-team-heading {
   margin-bottom: 3.75rem;
   text-align: center;
@@ -253,7 +255,7 @@
   margin: 0;
   padding: 1.25rem 0 0;
   list-style: none;
-  background: #000;
+  background: transparent;
 }
 
 .ab-team-person {

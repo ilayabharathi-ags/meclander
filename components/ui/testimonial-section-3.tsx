@@ -66,12 +66,15 @@ export default function Testimonial3({
 
   const [failedImages, setFailedImages] = useState<string[]>([]);
   const [currentIndex, setCurrentIndex] = useState(1);
+  const [direction, setDirection] = useState<"next" | "previous">();
 
   const handleNext = () => {
+    setDirection("next");
     setCurrentIndex((prev) => (prev + 1) % testimonials.length);
   };
 
   const handlePrev = () => {
+    setDirection("previous");
     setCurrentIndex(
       (prev) => (prev - 1 + testimonials.length) % testimonials.length,
     );
@@ -116,7 +119,7 @@ export default function Testimonial3({
       </header>
 
       <div className={cn("relative w-full flex items-stretch justify-center", isSample ? "px-4 md:px-8 max-w-[112.5rem]" : "px-[var(--mec-page-gutter)] max-w-[calc(100rem+2*var(--mec-page-gutter))]")}>
-        <div className={cn("flex flex-row items-stretch justify-center w-full", !isSample && "md:gap-3")}>
+        <div className={cn("flex flex-row items-stretch justify-center w-full", !isSample && "relative md:gap-3")}>
           {visibleItems.map((item, index) => {
             const isCenter = item.offset === 0;
 
@@ -132,14 +135,18 @@ export default function Testimonial3({
                 <motion.div
                   layout={!reducedMotion}
                   aria-hidden={!isCenter}
+                  data-story-card=""
+                  data-story-peek={!isSample && !isCenter ? (item.offset < 0 ? "previous" : "next") : undefined}
+                  data-story-enter={!isSample && isCenter ? direction : undefined}
                   initial={reducedMotion ? false : { opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.9 }}
                   transition={{ duration: reducedMotion ? 0 : 0.5, type: "spring" }}
                   style={{ willChange: "transform, opacity" }}
                   className={cn(
-                    "relative flex flex-col justify-between border p-6 2xl:p-8 min-h-[22.5rem] w-full md:w-0 md:flex-1 min-w-0 shrink-0 rounded-none overflow-hidden",
+                    "relative flex flex-col justify-between border p-6 2xl:p-8 min-h-[22.5rem] w-full md:w-0 md:flex-1 min-w-0 shrink-0 overflow-hidden",
                     !isSample && "md:min-h-[23.75rem] lg:p-9 xl:min-h-[25rem]",
+                    !isSample && isCenter && "max-md:w-[calc(100%-2rem)]",
                     isCenter
                       ? cn("bg-(--color-primary) border-(--color-primary) z-20", "text-primary-foreground")
                       : cn("hidden bg-card dark:bg-neutral-950 border-border dark:border-neutral-800 text-muted-foreground dark:text-neutral-300 z-0", Math.abs(item.offset) === 2 ? "xl:flex" : "md:flex"),
@@ -224,7 +231,7 @@ export default function Testimonial3({
         {currentIndex + 1} of {testimonials.length}. {testimonials[currentIndex].quote} — {testimonials[currentIndex].name}, {testimonials[currentIndex].role}
       </p>
       {/* Navigation Actions */}
-      <div className="flex items-center gap-6 mt-12 bg-transparent">
+      <div className="mt-6 flex items-center gap-3 bg-transparent">
         <button
           type="button"
           onKeyDown={handleKeyDown}

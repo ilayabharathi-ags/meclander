@@ -24,9 +24,8 @@ export default function AboutMentorSessions() {
               <p className="mt-5 text-muted-foreground">{session.description}</p>
               <div className={`mt-auto ${index === 0 ? "pt-24" : "pt-7"}`}><span className="mentor-session-category">{session.category}</span></div>
             </div>
-            <div className={`absolute inset-y-0 right-0 -z-10 ${index === 0 ? "top-[30%] w-[70%]" : "w-[45%]"}`}>
-              <Image unoptimized src={`https://cdn.21st.dev/assets/mirror/${session.image}`} alt="" fill sizes="(min-width: 1280px) 20vw, (min-width: 768px) 35vw, 50vw" className="object-cover object-top" />
-              <div className="absolute inset-0 bg-gradient-to-r from-card via-card/35 to-transparent" />
+            <div className={`mentor-session-media absolute inset-y-0 right-0 -z-10 ${index === 0 ? "top-[30%] w-[70%]" : "w-[45%]"}`}>
+              <Image unoptimized src={`https://cdn.21st.dev/assets/mirror/${session.image}`} alt="" fill sizes="(min-width: 1280px) 20vw, (min-width: 768px) 35vw, 50vw" className="mentor-session-photo object-cover object-top" />
             </div>
           </article>
         ))}

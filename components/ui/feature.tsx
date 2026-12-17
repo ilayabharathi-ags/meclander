@@ -1,11 +1,11 @@
 "use client";
+import { playSiteVideo } from '@/components/ui/site-video-player';
 import { VideoPlayGlyph } from '@/components/ui/video-play-button';
 import { VideoFullscreenControl } from '@/components/ui/video-fullscreen-control';
 
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { Check } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { campusVideos } from "@/lib/campus-videos";
 import { placementOffers } from "@/lib/placement-offers";
 import { placementLogos } from "@/lib/placement-logos";
@@ -25,22 +25,19 @@ function Feature({ showAverageOffer = true, logoPanel, className = "" }: { showA
     if (!video) return;
     if (!video.paused) video.pause();
     else {
-      try { await video.play(); } catch { setIsPlaying(false); }
+      try { playSiteVideo(video); } catch { setIsPlaying(false); }
     }
   };
   return (
     <section id="placement-program" className={`w-full scroll-mt-24 bg-card px-[var(--mec-page-gutter)] mec-section text-foreground ${className}`} aria-labelledby="platform-feature-heading">
-      <div className={`grid grid-cols-1 items-start gap-8 xl:grid-cols-[minmax(0,1fr)_var(--video-frame-width)_minmax(0,1fr)] ${showAverageOffer || logoPanel ? "" : "xl:items-end"}`}>
+      <h2 id="platform-feature-heading" className="mb-8 text-center md:mb-10">
+        Placement <span className="home-heading-highlight">Program</span>
+      </h2>
+      <div className={`grid grid-cols-1 items-start gap-8 gap-y-12 md:gap-y-8 xl:grid-cols-[minmax(0,1fr)_var(--video-frame-width)_minmax(0,1fr)] ${showAverageOffer || logoPanel ? "" : "xl:items-end"}`}>
         <div className="flex flex-col gap-5">
-          <div className="flex flex-col gap-4">
-            <div><Badge variant="outline" className="h-auto px-3 py-1">Admissions 2026</Badge></div>
-            <div className="flex flex-col gap-4">
-              <h2 id="platform-feature-heading" className="max-w-lg text-left">Placement<br /><span className="home-heading-highlight">Program</span></h2>
-              <p className="max-w-md text-left text-muted-foreground">
-                MEC shifts engineering education away from passive theory and toward projects, industry context and demonstrable outcomes.
-              </p>
-            </div>
-          </div>
+          <p className="max-w-md text-left text-muted-foreground">
+            MEC shifts engineering education away from passive theory and toward projects, industry context and demonstrable outcomes.
+          </p>
           <ul className="grid grid-cols-1 items-start gap-6">
             {benefits.map((benefit) => (
               <li key={benefit.title} className="flex flex-row items-start gap-6">

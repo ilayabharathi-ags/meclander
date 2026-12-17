@@ -656,10 +656,10 @@ export default function CurriculumCards({
       const zoneProgress = MORPH_END + ((index + 0.5) / items.length) * (1 - MORPH_END);
       window.scrollTo({
         top: Math.round(absTop + maxTravel * Math.min(0.98, zoneProgress)),
-        behavior: 'smooth',
+        behavior: reducedMotion ? 'instant' : 'smooth',
       });
     },
-    [compact, items.length],
+    [compact, items.length, reducedMotion],
   );
 
   const activeItem = items[activeYear] ?? items[0];

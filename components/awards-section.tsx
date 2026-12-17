@@ -46,7 +46,7 @@ const shieldAwards: ShieldAward[] = [
     title: 'Sustainable Campus',
     ribbon: 'TIMES ICONS',
     year: '2026',
-    logo: '/awards/times-education-emblem.png',
+    logo: '/awards/times-icons.png',
     ribbonBg: '#234a34',
     ribbonInk: '#ffffff',
   },
@@ -94,7 +94,7 @@ const awardMetrics = [
   },
 ];
 
-const timesEmblem = sitePath('/awards/times-education-emblem.png');
+const timesEmblem = sitePath('/awards/times-icons.png');
 
 export default function AwardsSection({
   variant = 'default',
@@ -108,7 +108,7 @@ export default function AwardsSection({
   if (variant === 'editorial') {
     const recognitions = [
       { ...emergingAward, label: emergingAward.year, logo: '/awards/emerging-engineering.png', description: 'Recognition as an emerging engineering college.' },
-      { ...featuredAward, label: featuredAward.year, logo: '/awards/times-education-emblem.png', description: 'Recognition for campus infrastructure and sustainability.' },
+      { ...featuredAward, label: featuredAward.year, logo: '/awards/times-icons.png', description: 'Recognition for campus infrastructure and sustainability.' },
       { ...excellenceAward, label: excellenceAward.year, logo: '/awards/imarticus-learning-logo.jpg', description: 'Recognition for excellence from Imarticus Learning.' },
       { id: 4, title: 'Anna University', issuer: 'Affiliated Institution', label: 'Affiliation', logo: '/awards/anna-university.png', description: 'Academic affiliation with Anna University in Chennai.' },
       { id: 5, title: 'AICTE', issuer: 'Approved Institution', label: 'Approval', logo: '/awards/aicte.png', description: 'Approval from the All India Council for Technical Education.' },

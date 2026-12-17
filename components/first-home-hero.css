@@ -99,23 +99,6 @@
   background: #f1f6e8;
 }
 
-.hero-company-row {
-  display: grid;
-  grid-template-columns: 1fr 1.36fr 1fr .51fr 1fr;
-  align-items: center;
-  gap: clamp(0.75rem, 1.25vw, 1.3125rem);
-  width: min(100%, 26.5625rem);
-  list-style: none;
-  margin: clamp(0.75rem, 1.4vw, 1.4375rem) 0 0;
-  padding: 0;
-}
-
-.hero-company-row img {
-  width: 100%;
-  height: clamp(1.0625rem, 1.5vw, 1.4375rem);
-  object-fit: contain;
-}
-
 .first-hero-video-frame {
   position: absolute;
   inset: 0;
@@ -236,7 +219,7 @@
 .first-hero-video {
   object-position: center;
   height: calc(100% + clamp(15rem, 24svh, 25rem));
-  transform: none;
+  transform: translateY(-1rem);
 }
 
 @media (max-width: 760px) {
@@ -271,12 +254,13 @@
     position: relative;
     inset: auto;
     height: max(30rem, 65svh);
-    margin-top: -5rem;
+    margin-top: -6rem;
     margin-inline: calc(-1 * var(--mec-page-gutter));
   }
   .first-hero-video {
     height: 100%;
     object-fit: cover;
     object-position: 72% center;
+    transform: none;
   }
 }

@@ -65,8 +65,8 @@ export default function Home() {
       <CareerNextStepCta
         headingId="experience-next-step"
         className="mec-experience-transition"
-        programsHref="#program-stack-title"
-        admissionsHref={sitePath("/contact-us?interest=Admissions")}
+        programsHref={sitePath("/programs#degrees")}
+        admissionsHref={sitePath("/contact-us?interest=Admissions#get-in-touch")}
       />
       <EngineeringExperienceMotion>
         <div className="mec-engineering-experience__intro">
@@ -142,8 +142,8 @@ export default function Home() {
       <CareerPathCards outcomeLayout />
       <CoverFlowCarousel className="mec-wide-layout" />
       <CareerNextStepCta
-        programsHref="#program-stack-title"
-        admissionsHref={sitePath("/contact-us?interest=Admissions")}
+        programsHref={sitePath("/programs#degrees")}
+        admissionsHref={sitePath("/contact-us?interest=Admissions#get-in-touch")}
       />
       <FAQSection />
     </main>

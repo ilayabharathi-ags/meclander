@@ -89,7 +89,7 @@ export default function StudyAbroad() {
    <LogoCloud />
   </section>
 
-  <section className="study-wrap study-section" id="destinations"><div className="study-section-heading"><div><span className="study-eyebrow">A WORLD TO EXPLORE</span><h2>Where will<br /><em>you go next?</em></h2></div><p>Different places. Different perspectives.<br />Start exploring a destination, then find the academic fit that matters to you.</p></div>
+  <section className="study-wrap study-section mec-light-section" id="destinations"><div className="study-section-heading"><div><span className="study-eyebrow">A WORLD TO EXPLORE</span><h2>Where will<br /><em>you go next?</em></h2></div><p>Different places. Different perspectives.<br />Start exploring a destination, then find the academic fit that matters to you.</p></div>
    <div className="study-gallery-toolbar">
     <fieldset className="study-gallery-filters" aria-label="Filter destinations by region">{regions.map(item => <button type="button" key={item} aria-pressed={region === item} onClick={() => selectRegion(item)}>{item === 'All' ? 'All destinations' : item}</button>)}</fieldset>
     <span className="study-gallery-count">{filteredDestinations.length} {filteredDestinations.length === 1 ? 'destination' : 'destinations'}</span>

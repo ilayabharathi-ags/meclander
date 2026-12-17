@@ -19,7 +19,7 @@ export default function CareerPathCards({ outcomeLayout = false }: { outcomeLayo
 
   useEffect(() => {
     if (!outcomeLayout) return;
-    const phoneMedia = window.matchMedia('(max-width: 767px)');
+    const phoneMedia = window.matchMedia('(max-width: 767px) and (min-height: 680px)');
     const motionMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
     const update = () => setPhoneScroll(phoneMedia.matches && !motionMedia.matches);
     update();

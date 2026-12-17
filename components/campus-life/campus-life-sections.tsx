@@ -1,4 +1,5 @@
 'use client';
+import { playSiteVideo } from '@/components/ui/site-video-player';
 import { campusStudentQuotes } from './campus-student-quotes';
 import { VideoPlayGlyph } from '@/components/ui/video-play-button';
 
@@ -15,11 +16,9 @@ function Photo({ item, className = '', sizes = '(max-width: 750px) 92vw, 45vw' }
 }
 function MediaModal({ item, close }: { item: CampusMedia | null; close: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [error, setError] = useState(false);
   useEffect(() => {
     const element = dialog.current;
     if (!item || !element) return;
-    setError(false);
     window.dispatchEvent(new Event('mec:media-open'));
     element.showModal();
     const previous = document.body.style.overflow;
@@ -28,8 +27,7 @@ function MediaModal({ item, close }: { item: CampusMedia | null; close: () => vo
   }, [item]);
   return <dialog ref={dialog} className="cl-media-dialog" onCancel={close} onClose={close} aria-labelledby="cl-media-title">
     {item && <><div className="cl-media-dialog-top"><h2 id="cl-media-title">{item.title}</h2><button type="button" onClick={close} aria-label="Close media"><X aria-hidden="true" /></button></div>
-      {item.video ? <video key={item.id} src={item.video} poster={item.image} controls autoPlay muted playsInline onError={() => setError(true)} aria-label={item.title} /> : <div className="cl-modal-image"><Image src={item.image} alt={item.title} fill unoptimized sizes="90vw" style={{ objectFit: 'contain' }} /></div>}
-      {error && <p role="alert" className="cl-media-error">This video couldn’t load. Please close it and try again.</p>}
+      <div className="cl-modal-image"><Image src={item.image} alt={item.title} fill unoptimized sizes="90vw" style={{ objectFit: 'contain' }} /></div>
     </>}
   </dialog>;
 }
@@ -38,7 +36,11 @@ export default function CampusLifeSections() {
   const [selected, setSelected] = useState<CampusMedia | null>(null);
   const testimonialRail = useRef<HTMLDivElement>(null);
   const byId = (id: string) => media.find(item => item.id === id)!;
-  const open = (id: string) => setSelected(byId(id));
+  const open = (id: string) => {
+    const item = byId(id);
+    if (item.video) playSiteVideo(item.video, item.title);
+    else setSelected(item);
+  };
 
   return <div className="cl-page">
 

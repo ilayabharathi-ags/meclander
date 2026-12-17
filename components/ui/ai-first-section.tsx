@@ -73,7 +73,7 @@ export default function AiFirstSection({ theme = "default" }: { theme?: "default
                   className="ai-home-orbit-ring"
                   style={{
                     "--ring-index": ringIndex,
-                    "--orbit-duration": `${24 + ringIndex * 9}s`,
+                    "--orbit-duration": `${30 + ringIndex * 11}s`,
                   } as CSSProperties}
                 >
                   {ring.map((tool, index) => (

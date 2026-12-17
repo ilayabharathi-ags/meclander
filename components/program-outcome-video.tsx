@@ -1,5 +1,6 @@
 'use client';
 
+import { playSiteVideo } from '@/components/ui/site-video-player';
 import {
   ArrowUpRight,
   ChevronLeft,
@@ -440,7 +441,7 @@ export default function ProgramOutcomeVideo({
 
     try {
       setFailedIndex((current) => (current === index ? null : current));
-      await video.play();
+      playSiteVideo(video);
     } catch {
       setPlayingIndex(null);
       setFailedIndex(index);
