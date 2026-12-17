@@ -757,7 +757,7 @@
 
   .campus-visit-scrim {
     background:
-      linear-gradient(180deg, rgb(12 13 11 / 78%) 0%, rgb(12 13 11 / 92%) 18%, rgb(12 13 11 / 84%) 46%, rgb(12 13 11 / 16%) 66%, transparent 78%, rgb(12 13 11 / 48%) 92%, #0c0d0b 100%);
+      linear-gradient(180deg, rgb(12 13 11 / 78%) 0%, rgb(12 13 11 / 92%) 18%, rgb(12 13 11 / 84%) 46%, rgb(12 13 11 / 16%) 66%, transparent 78%, rgb(0 0 0 / 55%) 90%, #000 99%);
   }
 
   .campus-visit-attribution {
