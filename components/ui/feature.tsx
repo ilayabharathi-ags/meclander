@@ -30,9 +30,15 @@ function Feature({ showAverageOffer = true, logoPanel, className = "" }: { showA
   };
   return (
     <section id="placement-program" className={`w-full scroll-mt-24 bg-card px-[var(--mec-page-gutter)] mec-section text-foreground ${className}`} aria-labelledby="platform-feature-heading">
-      <h2 id="platform-feature-heading" className="mb-8 text-center md:mb-10">
-        Placement <span className="home-heading-highlight">Program</span>
-      </h2>
+      <header className="placement-program-header mx-auto mb-8 max-w-4xl text-center md:mb-10">
+        <p className="home-section-label">Placements</p>
+        <h2 id="platform-feature-heading">
+          Placement <span className="home-heading-highlight">Program</span>
+        </h2>
+        <p className="home-section-description">
+          Build industry-ready skills through real projects, mentorship, and hands-on engineering work.
+        </p>
+      </header>
       <div className={`grid grid-cols-1 items-start gap-8 gap-y-12 md:gap-y-8 xl:grid-cols-[minmax(0,1fr)_var(--video-frame-width)_minmax(0,1fr)] ${showAverageOffer || logoPanel ? "" : "xl:items-end"}`}>
         <div className="flex flex-col gap-5">
           <p className="max-w-md text-left text-muted-foreground">

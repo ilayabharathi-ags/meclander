@@ -46,7 +46,9 @@ const navigationItems = [
 
 export function Header1() {
   const [isOpen, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [desktopMenuValue, setDesktopMenuValue] = useState<string | null>(null);
+  const [onLight, setOnLight] = useState<boolean | null>(null);
+  const headerRef = useRef<HTMLElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
   const contactHref = sitePath('/contact-us');
@@ -77,30 +79,91 @@ export function Header1() {
   useEffect(() => {
     let frame = 0;
 
-    const syncScroll = () => {
+    const luminanceOf = (bg: string) => {
+      const match = bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+      if (!match) return null;
+      const alpha = match[4] === undefined ? 1 : Number(match[4]);
+      if (alpha < 0.5) return null;
+      return (0.2126 * Number(match[1]) + 0.7152 * Number(match[2]) + 0.0722 * Number(match[3])) / 255;
+    };
+
+    const sampleSurface = () => {
+      const header = headerRef.current;
+      if (!header) return null;
+
+      // The header sits at the top of the document, so sample the hero directly behind it.
+      let sibling: Element | null = header.nextElementSibling;
+      while (sibling && sibling.tagName === 'SCRIPT') sibling = sibling.nextElementSibling;
+      if (sibling?.querySelector(':scope > .first-hero')) return true;
+
+      const rect = header.getBoundingClientRect();
+      if (
+        typeof document.elementsFromPoint === 'function' &&
+        rect.top >= -4 &&
+        rect.bottom > 0 &&
+        rect.top < window.innerHeight
+      ) {
+        const y = Math.max(0, Math.min(window.innerHeight - 1, rect.top + Math.min(36, rect.height / 2)));
+        const stack = document.elementsFromPoint(48, y);
+        for (const node of stack) {
+          if (node instanceof Element && node.closest('.mec-header')) continue;
+          const lum = luminanceOf(getComputedStyle(node).backgroundColor);
+          if (lum !== null) return lum > 0.55;
+        }
+      }
+
+      const topChild = sibling?.querySelector(':scope > section:first-of-type, :scope > div:not(script)') ?? null;
+      for (const node of [topChild, sibling, document.body, document.documentElement]) {
+        if (!(node instanceof Element)) continue;
+        const lum = luminanceOf(getComputedStyle(node).backgroundColor);
+        if (lum !== null) return lum > 0.55;
+      }
+      return null;
+    };
+
+    const syncSurface = () => {
       frame = 0;
-      setScrolled(window.scrollY > 72);
+      setOnLight(sampleSurface());
     };
 
-    const onScroll = () => {
+    const scheduleSync = () => {
       if (frame) return;
-      frame = requestAnimationFrame(syncScroll);
+      frame = requestAnimationFrame(syncSurface);
     };
 
-    frame = requestAnimationFrame(syncScroll);
-    window.addEventListener('scroll', onScroll, { passive: true });
+    frame = requestAnimationFrame(syncSurface);
+    window.addEventListener('resize', scheduleSync, { passive: true });
     return () => {
-      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', scheduleSync);
       if (frame) cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [pathname]);
+
+  useEffect(() => {
+    setDesktopMenuValue(null);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (desktopMenuValue === null) return;
+    const startY = window.scrollY;
+    const closeOnScroll = () => {
+      if (Math.abs(window.scrollY - startY) > 8) {
+        setDesktopMenuValue(null);
+      }
+    };
+    window.addEventListener('scroll', closeOnScroll, { passive: true });
+    return () => window.removeEventListener('scroll', closeOnScroll);
+  }, [desktopMenuValue]);
+
+  const isDropdownOpen = desktopMenuValue !== null;
 
   return (
     <header
+      ref={headerRef}
       className="mec-header mec-wide-layout"
-      data-visible={!scrolled || isOpen}
-      data-scrolled={scrolled}
+      data-on-light={onLight === null ? undefined : String(onLight)}
       data-menu-open={isOpen ? 'true' : undefined}
+      data-dropdown-open={isDropdownOpen ? 'true' : undefined}
     >
       <div className="mec-header-inner mec-container">
         <Link className="mec-header-brand" href={routePath("/home")} prefetch={false} aria-label="Madras Engineering College home">
@@ -109,7 +172,12 @@ export function Header1() {
         </Link>
 
         <div className="mec-desktop-nav hidden items-center min-[1360px]:flex">
-          <NavigationMenu align="start">
+          <NavigationMenu
+            align="start"
+            positionMethod="absolute"
+            value={desktopMenuValue}
+            onValueChange={(nextValue) => setDesktopMenuValue(nextValue == null ? null : String(nextValue))}
+          >
             <NavigationMenuList className="justify-end gap-1">
               {navigationItems.map((item) => {
                 const resolvedHref = sitePath(item.href);
@@ -118,7 +186,7 @@ export function Header1() {
                   pathname === resolvedHref ||
                   (item.href === '/programs' && (pathname?.startsWith('/programs/') || pathname?.startsWith(resolvedHref + '/')));
                 return (
-                  <NavigationMenuItem key={item.title}>
+                  <NavigationMenuItem key={item.title} value={item.title}>
                     {item.items.length === 0 ? (
                       <NavigationMenuLink
                         render={<Link href={routePath(item.href)} prefetch={false} />}

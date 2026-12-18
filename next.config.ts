@@ -1,8 +1,15 @@
+import { networkInterfaces } from 'node:os';
 import type { NextConfig } from 'next';
 
 const basePath = process.env.MEC_TARGET === 'linode' ? '/dummy/dummy-home' : '';
 
+const localNetworkAddresses = Object.values(networkInterfaces())
+  .flatMap(interfaces => interfaces ?? [])
+  .filter(address => address.family === 'IPv4' && !address.internal)
+  .map(address => address.address);
+
 const nextConfig: NextConfig = {
+  allowedDevOrigins: localNetworkAddresses,
   basePath,
   output: 'standalone',
   env: { NEXT_PUBLIC_MEC_BASE_PATH: basePath },

@@ -281,7 +281,7 @@ export function AiBootcamps(_props: { contactHref?: string; audience?: "admissio
     <section className="mec-bootcamps" aria-labelledby="bootcamps-heading">
       <header className="mec-bootcamps-intro">
         <span className="mec-bootcamps-badge">Bootcamps / {String(bootcamps.length).padStart(2, "0")} workshops</span>
-        <h2 id="bootcamps-heading">Build what&apos;s next <em className="home-heading-highlight">with AI.</em></h2>
+        <h2 id="bootcamps-heading">Build what&apos;s next<br /><em className="home-heading-highlight">with AI.</em></h2>
         <p>MEC shifts engineering education away from passive theory and toward projects, industry context and demonstrable outcomes.</p>
         <button className="mec-bootcamps-toggle" type="button" aria-expanded={showAll} aria-controls={collectionId} onClick={() => setShowAll(!showAll)}>
           {showAll ? "Show fewer workshops" : "Explore all workshops"} <ArrowUpRight aria-hidden="true" />

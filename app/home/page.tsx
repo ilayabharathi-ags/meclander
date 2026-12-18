@@ -24,7 +24,6 @@ import { sitePath } from "@/lib/site-path";
 import { AiBootcamps } from "@/components/ui/ai-bootcamps";
 import BlocksSection from '@/components/ui/blocks-section';
 import CareerNextStepCta from '@/components/ui/career-next-step-cta';
-import HeroQuoteTestimonial from '@/components/ui/hero-quote-testimonial';
 import EngineeringExperienceMotion from './engineering-experience-motion';
 import './design-consistency.css';
 
@@ -65,8 +64,9 @@ export default function Home() {
   return (
     <main className="mec-home-page bg-background">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collegeStructuredData).replace(/</g, '\\u003c') }} />
-      <FirstHomeHero />
-      <HeroQuoteTestimonial />
+      <FirstHomeHero>
+        <CoverFlowCarousel showHeader={false} embedded autoplay />
+      </FirstHomeHero>
       <CareerNextStepCta
         headingId="experience-next-step"
         className="mec-experience-transition"
@@ -154,7 +154,6 @@ export default function Home() {
       <AdmissionsCta />
       <AiBootcamps />
       <CareerPathCards outcomeLayout />
-      <CoverFlowCarousel className="mec-wide-layout" />
       <CareerNextStepCta
         programsHref={sitePath("/programs#degrees")}
         admissionsHref={sitePath("/contact-us?interest=Admissions#get-in-touch")}

@@ -8,7 +8,6 @@ import { VideoPlayGlyph } from '@/components/ui/video-play-button';
 
 import { sampleStartups } from "@/lib/sample-startups";
 
-import { ChevronLeft as ChevronLeftIcon, ChevronRight as ChevronRightIcon } from "lucide-react";
 import { useInView, useReducedMotion } from "framer-motion";
 import React, { useState, useEffect, useCallback, useRef } from "react";
 
@@ -27,6 +26,8 @@ export interface CarouselItem {
 export interface CoverFlowCarouselProps {
   items?: CarouselItem[];
   sectionLabel?: string;
+  showHeader?: boolean;
+  embedded?: boolean;
   autoplay?: boolean;
   autoplayDelay?: number;
   className?: string;
@@ -81,6 +82,8 @@ export const defaultDishes: CarouselItem[] = [
 export function CoverFlowCarousel({
   items = defaultDishes,
   sectionLabel = "Start Up stories",
+  showHeader = true,
+  embedded = false,
   autoplay = true,
   autoplayDelay = 2200,
   className = "",
@@ -89,8 +92,12 @@ export function CoverFlowCarousel({
   const [slideIndex, setCurrentIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
   const reduceMotion = useReducedMotion();
-  const touchStartX = useRef(0);
+  const dragStartX = useRef(0);
+  const dragStartY = useRef(0);
+  const dragActive = useRef(false);
+  const didDrag = useRef(false);
   const sectionRef = useRef<HTMLElement>(null);
   const inView = useInView(sectionRef);
   const total = items.length;
@@ -109,37 +116,62 @@ export function CoverFlowCarousel({
   };
 
   useEffect(() => {
-    if (!inView || !autoplay || isHovered || isFocused || reduceMotion || total <= 1) return;
+    if (!inView || !autoplay || isHovered || isFocused || isDragging || reduceMotion || total <= 1) return;
     const timer = setTimeout(nextSlide, autoplayDelay);
     return () => clearTimeout(timer);
-  }, [inView, autoplay, autoplayDelay, isHovered, isFocused, reduceMotion, nextSlide, total, slideIndex]);
+  }, [inView, autoplay, autoplayDelay, isHovered, isFocused, isDragging, reduceMotion, nextSlide, total, slideIndex]);
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowLeft") { e.preventDefault(); prevSlide(); }
     if (e.key === "ArrowRight") { e.preventDefault(); nextSlide(); }
   };
 
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX;
+  const handlePointerDown = (e: React.PointerEvent) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    dragStartX.current = e.clientX;
+    dragStartY.current = e.clientY;
+    dragActive.current = true;
+    didDrag.current = false;
   };
 
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    const diff = e.changedTouches[0].clientX - touchStartX.current;
-    if (Math.abs(diff) > 45) {
-      if (diff < 0) nextSlide();
+  const handlePointerMove = (e: React.PointerEvent) => {
+    if (!dragActive.current) return;
+    const dx = e.clientX - dragStartX.current;
+    const dy = e.clientY - dragStartY.current;
+    if (!didDrag.current && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) {
+      didDrag.current = true;
+      setIsDragging(true);
+    }
+    if (didDrag.current && Math.abs(dx) > 55) {
+      if (dx < 0) nextSlide();
       else prevSlide();
+      dragStartX.current = e.clientX;
+    }
+  };
+
+  const handlePointerUp = () => {
+    dragActive.current = false;
+    setIsDragging(false);
+    if (didDrag.current) {
+      requestAnimationFrame(() => {
+        didDrag.current = false;
+      });
     }
   };
 
   if (!items || items.length === 0) return null;
 
+  const Container = embedded ? "div" : "section";
+
   return (
     // Touch swipes and hover/focus only supplement the accessible navigation buttons.
     // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
-    <section
-      ref={sectionRef}
-      className={`mec-video-coverflow relative w-full min-h-[47.5rem] flex items-center justify-center overflow-hidden py-12 ${className}`}
-      style={{
+    <Container
+      ref={sectionRef as React.RefObject<HTMLDivElement & HTMLElement>}
+      className={embedded
+        ? `mec-video-coverflow mec-video-coverflow--embedded relative w-full flex items-center justify-center overflow-hidden ${className}`
+        : `mec-video-coverflow relative w-full min-h-[47.5rem] flex items-center justify-center overflow-hidden py-12 ${className}`}
+      style={embedded ? { fontFamily: "inherit" } : {
         backgroundColor: "var(--mec-background)",
         color: "var(--mec-text)",
         fontFamily: "inherit",
@@ -159,22 +191,35 @@ export function CoverFlowCarousel({
       }}
       onPointerLeave={(e) => {
         if (e.pointerType === "mouse") setIsHovered(false);
+        handlePointerUp();
       }}
-      onTouchStart={handleTouchStart}
-      onTouchEnd={handleTouchEnd}
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={handlePointerUp}
+      onPointerCancel={handlePointerUp}
+      onKeyDown={handleKeyDown}
     >
       <div className="relative mec-container z-10 flex flex-col items-center">
-        <header className="mx-auto mb-16 max-w-3xl text-center text-foreground">
-          {sectionLabel && <p className="mb-4 uppercase text-primary">{sectionLabel}</p>}
-          <h2 className="">We don&apos;t<br /><span className="home-heading-highlight">just talk.</span></h2>
-          <p className="home-intro-description mx-auto mt-6 max-w-2xl text-muted-foreground">MEC shifts engineering education away from passive theory and toward projects, industry context and demonstrable outcomes.</p>
-        </header>
+        {showHeader && (
+          <header className="mx-auto mb-16 max-w-3xl text-center text-foreground">
+            {sectionLabel && <p className="home-section-label">{sectionLabel}</p>}
+            <h2 className="">We don&apos;t<br /><span className="home-heading-highlight">just talk.</span></h2>
+            <p className="home-intro-description mx-auto mt-6 max-w-2xl text-muted-foreground">MEC shifts engineering education away from passive theory and toward projects, industry context and demonstrable outcomes.</p>
+          </header>
+        )}
 
         <div className="relative w-full overflow-x-clip" style={{ containerType: "inline-size" }}>
         {/* 3D Coverflow Stage */}
         <div
-          className="relative w-full flex justify-center items-center mb-8 select-none"
-          style={{ perspective: "87.5rem", height: "calc(min(100cqw, var(--video-frame-width)) / (var(--video-frame-ratio)) + 1.25rem)" }}
+          className={embedded
+            ? "relative w-full flex justify-center items-center select-none"
+            : "relative w-full flex justify-center items-center mb-8 select-none"}
+          style={{
+            perspective: "87.5rem",
+            height: "calc(min(100cqw, var(--video-frame-width)) / (var(--video-frame-ratio)) + 1.25rem)",
+            touchAction: "pan-y",
+            cursor: isDragging ? "grabbing" : "grab",
+          }}
         >
           {items.map((item, idx) => {
             const startup = sampleStartups[idx % sampleStartups.length];
@@ -193,32 +238,32 @@ export function CoverFlowCarousel({
               zIndex = 30;
 
             } else if (offset === 1) {
-              transform = "translateX(16cqw) scale(0.84) rotateY(-24deg)";
+              transform = "translateX(15.5cqw) scale(0.84) rotateY(-24deg)";
               opacity = 1;
               zIndex = 20;
 
             } else if (offset === 2) {
-              transform = "translateX(30cqw) scale(0.68) rotateY(-38deg)";
+              transform = "translateX(28.5cqw) scale(0.68) rotateY(-38deg)";
               opacity = 1;
               zIndex = 10;
 
             } else if (offset === 3 && total >= 7) {
-              transform = "translateX(42cqw) scale(0.52) rotateY(-45deg)";
+              transform = "translateX(38.5cqw) scale(0.52) rotateY(-45deg)";
               opacity = 1;
               zIndex = 5;
 
             } else if (offset === total - 3 && total >= 7) {
-              transform = "translateX(-42cqw) scale(0.52) rotateY(45deg)";
+              transform = "translateX(-38.5cqw) scale(0.52) rotateY(45deg)";
               opacity = 1;
               zIndex = 5;
 
             } else if (offset === total - 1) {
-              transform = "translateX(-16cqw) scale(0.84) rotateY(24deg)";
+              transform = "translateX(-15.5cqw) scale(0.84) rotateY(24deg)";
               opacity = 1;
               zIndex = 20;
 
             } else if (offset === total - 2) {
-              transform = "translateX(-30cqw) scale(0.68) rotateY(38deg)";
+              transform = "translateX(-28.5cqw) scale(0.68) rotateY(38deg)";
               opacity = 1;
               zIndex = 10;
 
@@ -239,19 +284,26 @@ export function CoverFlowCarousel({
                   zIndex,
                   transformOrigin: "center center",
                   transition: reduceMotion ? "none" : "all 480ms cubic-bezier(0.22, 1, 0.36, 1)",
-                  boxShadow: isCenter
-                    ? "none"
-                    : "0 0.9375rem 2.1875rem rgba(0,0,0,0.5)",
-                  cursor: isCenter ? "default" : "pointer",
+                  boxShadow: "none",
+                  cursor: isDragging ? "grabbing" : isCenter ? "default" : "pointer",
                 }}
               >
                 {!isCenter && opacity > 0 && (
-                  <button type="button" tabIndex={-1} aria-label={`Show ${item.titleLine1}`} className="absolute inset-0 z-30 cursor-pointer" onClick={() => goToSlide(idx)} />
+                  <button
+                    type="button"
+                    tabIndex={-1}
+                    aria-label={`Show ${item.titleLine1}`}
+                    className="absolute inset-0 z-30 cursor-pointer"
+                    onClick={() => {
+                      if (!didDrag.current) goToSlide(idx);
+                    }}
+                  />
                 )}
                 {/* Photo */}
                 <img
                   src={item.img}
                   alt={item.titleLine1}
+                  draggable={false}
                   loading="lazy"
                   decoding="async"
                   style={{
@@ -269,7 +321,11 @@ export function CoverFlowCarousel({
                     aria-label={`Play ${item.titleLine1}`}
                     title={item.videoUrl ? "Play video" : "Video not added yet"}
                     disabled={!item.videoUrl}
-                    onClick={() => onCtaClick ? onCtaClick(item) : item.videoUrl && playSiteVideo(item.videoUrl, item.titleLine1, item.captionsUrl)}
+                    onClick={() => {
+                      if (didDrag.current) return;
+                      if (onCtaClick) onCtaClick(item);
+                      else if (item.videoUrl) playSiteVideo(item.videoUrl, item.titleLine1, item.captionsUrl);
+                    }}
                     className="absolute inset-0 z-30 grid place-items-center disabled:cursor-default"
                   >
                     <VideoPlayGlyph />
@@ -288,69 +344,9 @@ export function CoverFlowCarousel({
             );
           })}
         </div>
-
-        {/* Navigation Arrows */}
-        <button
-          onKeyDown={handleKeyDown}
-          onClick={prevSlide}
-          type="button"
-          aria-label="Previous slide"
-          style={{
-            position: "absolute",
-            left: "0",
-            top: "50%",
-            transform: "translateY(-50%)",
-            width: "2.875rem",
-            height: "2.875rem",
-            borderRadius: "50%",
-            backgroundColor: "rgba(0,0,0,0.55)",
-            border: "1px solid rgba(255,255,255,0.2)",
-            color: "#ffffff",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            backdropFilter: "blur(0.5rem)",
-            cursor: "pointer",
-            boxShadow: "0 0.5rem 1.5rem rgba(0,0,0,0.4)",
-            zIndex: 40,
-            transition: "all 200ms ease",
-          }}
-        >
-          <ChevronLeftIcon />
-        </button>
-
-        <button
-          onKeyDown={handleKeyDown}
-          onClick={nextSlide}
-          type="button"
-          aria-label="Next slide"
-          style={{
-            position: "absolute",
-            right: "0",
-            top: "50%",
-            transform: "translateY(-50%)",
-            width: "2.875rem",
-            height: "2.875rem",
-            borderRadius: "50%",
-            backgroundColor: "rgba(0,0,0,0.55)",
-            border: "1px solid rgba(255,255,255,0.2)",
-            color: "#ffffff",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            backdropFilter: "blur(0.5rem)",
-            cursor: "pointer",
-            boxShadow: "0 0.5rem 1.5rem rgba(0,0,0,0.4)",
-            zIndex: 40,
-            transition: "all 200ms ease",
-          }}
-        >
-          <ChevronRightIcon />
-        </button>
-
         </div>
       </div>
-    </section>
+    </Container>
   );
 }
 

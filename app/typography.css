@@ -28,8 +28,8 @@
   --control-radius: 999em;
   --field-radius: 0.5rem;
   --control-height: 2.75rem;
-  --play-size: 4rem;
-  --play-icon-size: 1.625rem;
+  --play-size: 5.25rem;
+  --play-icon-size: 2.125rem;
   --media-control-background: #fff;
   --media-control-foreground: #111;
 }
@@ -48,8 +48,8 @@
     --type-body: 0.9375rem;
     --type-button: 0.875rem;
     --type-eyebrow: 0.6875rem;
-    --play-size: 3rem;
-    --play-icon-size: 1.25rem;
+    --play-size: 4.25rem;
+    --play-icon-size: 1.75rem;
   }
 }
 html { font-family: var(--font-primary); font-synthesis: style; }

@@ -13,6 +13,11 @@ body:has(.mec-home-page) {
   --home-ink: var(--mec-text);
   --home-muted: var(--mec-secondary-text);
   --home-highlight: var(--lime);
+  --home-section-pad-y: clamp(4.5rem, 10.5svh, 8.5rem);
+  --section-edge-space: var(--home-section-pad-y);
+  --home-eyebrow-gap: 0.875rem;
+  --home-desc-gap: 1.125rem;
+  --home-header-gap: clamp(2.5rem, 5svh, 4rem);
 }
 
 /* Full-width section titles share one scale; split layouts retain their smaller scale. */
@@ -25,11 +30,6 @@ body:has(.mec-home-page) {
   text-wrap: balance;
 }
 
-.mec-home-page section[data-home-theme] .stats-home-heading {
-  font-size: calc(var(--type-section) * 1.28);
-  line-height: 1.04;
-}
-
 /* Eyebrow / title / description rhythm. */
 .mec-home-page :is(.home-section-label, .mec-bootcamps-badge,
   .mec-funding-eyebrow, .mec-career-eyebrow, .mec-admissions-cta-label) {
@@ -40,7 +40,6 @@ body:has(.mec-home-page) {
   color: var(--home-muted);
   margin-top: 1.5rem;
 }
-.mec-home-page .ai-home-redesign header .home-section-label { margin: 0 0 1.25rem; }
 .mec-home-page .mec-admissions-cta .home-section-description { color: #435332; }
 .mec-home-page .tlc h2 { font-size: calc(var(--type-section) * 1.6); }
 .home-internships-admissions {
@@ -114,7 +113,8 @@ body:has(.mec-home-page) {
 }
 
 .mec-home-page > .company-showcase:has(#build-with-ai-title) {
-  min-height: 100svh;
+  min-height: auto;
+  justify-content: flex-start;
   width: 100%;
   padding-inline: var(--mec-page-gutter);
 }
@@ -158,7 +158,8 @@ body:has(.mec-home-page) {
 
 @media (width >= 1280px) {
   .mec-home-page > section.mec-bootcamps {
-    grid-template-columns: minmax(20rem, 1fr) minmax(0, 3.1fr);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--home-header-gap);
   }
   .mec-home-page .mec-bootcamps-collection .mec-expanding-cards {
     height: clamp(30rem, 61svh, 43.75rem);
@@ -181,7 +182,7 @@ body:has(.mec-home-page) {
 
 /* Give both logo grids the same breathing room below their introductions. */
 .mec-home-page .company-showcase > .home-section-description {
-  margin-bottom: var(--space-xl);
+  margin-bottom: var(--home-header-gap);
 }
 
 
@@ -190,11 +191,11 @@ body:has(.mec-home-page) {
   --home-dark: var(--mec-background);
 }
 
-.mec-home-page > .career-next-step-section {
-  background: linear-gradient(to bottom, var(--home-dark) 0 52%, #fff 52% 100%);
+.mec-landing main.mec-home-page > .career-next-step-section {
+  background: #fff !important;
 }
 
-.mec-home-page > .first-hero ~ section:not(.career-next-step-section, .hero-quote-section, .mec-stacking-journey, .mec-impact-section, .home-awards--editorial, .ai-home-redesign, .admissions-cta, #placement-program, #mentor-sessions, .mec-admissions-cta, .mec-career-outcomes):has(~ .career-next-step-section) {
+.mec-home-page > .first-hero ~ section:not(.career-next-step-section, .hero-quote-section, .mec-stacking-journey, .mec-impact-section, .home-awards--editorial, .ai-home-redesign, .admissions-cta, #placement-program, #mentor-sessions, .mec-admissions-cta, .mec-career-outcomes, .mec-video-coverflow):has(~ .career-next-step-section) {
   --muted-foreground: var(--home-muted);
   --primary: var(--lime);
   background: var(--home-dark) !important;
@@ -216,7 +217,7 @@ body:has(.mec-home-page) {
     .company-showcase h3 :is(em, span), .mec-difference-heading h2 em, .program-stack-header h2 em,
     .mentor-home-highlight,
     .mec-career-opening-copy h2 span) {
-    color: var(--lime);
+    color: inherit;
   }
 
   & :is(.home-heading-highlight, .stats-home-highlight, .awards-heading em,
@@ -253,38 +254,119 @@ body:has(.mec-home-page) {
 
 @media (width >= 1280px) {
   .mec-home-page > #placement-program {
-    --video-frame-width: min(25.875rem, 34svh);
+    --video-frame-width: min(26rem, 39svh);
     display: flex;
-    min-height: 100svh;
+    min-height: auto;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
   }
 
-  .mec-home-page #placement-program > h2 {
-    margin-block-end: clamp(1rem, 3svh, 2.5rem);
+  .mec-home-page #placement-program > .grid {
+    align-items: stretch;
+    column-gap: clamp(2rem, 3vw, 3.5rem);
+  }
+
+  .mec-home-page #placement-program > .grid > div:first-child {
+    height: 100%;
+    justify-content: space-between;
+    gap: clamp(1.25rem, 2.2svh, 1.75rem);
+  }
+
+  .mec-home-page #placement-program > .grid > div:first-child > ul {
+    margin-block: auto;
+  }
+
+  .mec-home-page #placement-program .placement-skills-shell,
+  .mec-home-page #placement-program .placement-skills {
+    height: 100%;
+  }
+
+  .mec-home-page #placement-program .placement-skills {
+    align-content: space-between;
+  }
+
+  .mec-home-page #placement-program .placement-skill:nth-child(-n+4) {
+    justify-content: flex-start;
+    padding-block-start: 0;
+  }
+
+  .mec-home-page #placement-program .placement-skill:nth-last-child(-n+4) {
+    justify-content: flex-end;
+    padding-block-end: 0;
+  }
+
+  .mec-home-page #placement-program > .grid > div:first-child > p {
+    max-width: none;
+    font-size: clamp(1.0625rem, 1.2vw, 1.25rem);
+    line-height: 1.55;
+  }
+
+  .mec-home-page #placement-program > .grid > div:first-child > ul {
+    gap: clamp(1rem, 1.9svh, 1.5rem);
+  }
+
+  .mec-home-page #placement-program > .grid > div:first-child > ul li {
+    gap: 1rem;
+  }
+
+  .mec-home-page #placement-program > .grid > div:first-child > ul svg.lucide {
+    width: 1.375rem;
+    height: 1.375rem;
+    margin-top: 0.2rem;
+  }
+
+  .mec-home-page #placement-program > .grid > div:first-child > ul li > div > p:first-child {
+    font-size: clamp(1.0625rem, 1.2vw, 1.25rem);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .mec-home-page #placement-program > .grid > div:first-child > ul li > div > p:last-child {
+    font-size: clamp(0.9375rem, 1.05vw, 1.0625rem);
+    line-height: 1.5;
+  }
+
+  .mec-home-page #placement-program dl {
+    gap: clamp(0.625rem, 1vw, 0.875rem);
+  }
+
+  .mec-home-page #placement-program dl > div {
+    padding: clamp(1rem, 1.8svh, 1.375rem) clamp(1rem, 1.3vw, 1.375rem);
+  }
+
+  .mec-home-page #placement-program dl dd {
+    font-size: clamp(1.875rem, 2.5vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .mec-home-page #placement-program dl dt {
+    font-size: clamp(0.9375rem, 1.02vw, 1.0625rem);
   }
 
   .mec-home-page #placement-program .placement-skills {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(0.5rem, 1svh, 0.875rem) clamp(0.375rem, 0.7vw, 0.625rem);
   }
 
   .mec-home-page #placement-program .placement-skill {
     min-height: 0;
-    gap: 0.25rem;
-    padding-block: 0.375rem;
-    font-size: 0.8125rem;
-    line-height: 1.3;
+    gap: 0.4375rem;
+    padding: clamp(0.4375rem, 0.9svh, 0.75rem) 0.25rem;
+    font-size: clamp(0.84375rem, 0.92vw, 0.96875rem);
+    font-weight: 500;
+    line-height: 1.25;
   }
 
   .mec-home-page #placement-program .placement-skill > svg {
-    width: 1.5rem;
-    height: 1.5rem;
+    width: clamp(2.125rem, 2.5vw, 2.75rem);
+    height: clamp(2.125rem, 2.5vw, 2.75rem);
   }
 }
 
 @media (width >= 1280px) and (height < 800px) {
   .mec-home-page #placement-program > .grid > div:first-child {
-    gap: 0.875rem;
+    gap: 1rem;
   }
 
   .mec-home-page #placement-program > .grid > div:first-child > ul {
@@ -292,11 +374,16 @@ body:has(.mec-home-page) {
   }
 
   .mec-home-page #placement-program dl > div {
-    padding-block: 0.75rem;
+    padding-block: 0.875rem;
   }
 
   .mec-home-page #placement-program .placement-skill {
-    padding-block: 0.25rem;
+    padding-block: 0.375rem;
+  }
+
+  .mec-home-page #placement-program .placement-skill > svg {
+    width: 2rem;
+    height: 2rem;
   }
 }
 
@@ -307,7 +394,7 @@ body:has(.mec-home-page) {
 
 .mec-home-page .mec-career-outcomes .mec-career-eyebrow::after,
 .mec-home-page .mec-career-outcomes .mec-career-eyebrow::before {
-  background-color: var(--mec-light-accent);
+  content: none;
 }
 
 .mec-home-page #mentor-sessions .mentor-session-card {
@@ -397,7 +484,7 @@ body:has(.mec-home-page) {
 }
 
 .mec-landing main.mec-home-page > .career-next-step-section.mec-experience-transition {
-  background: linear-gradient(to bottom, var(--mec-background) 0 50%, #fff 50% 100%) !important;
+  background: #fff !important;
 }
 
 .mec-engineering-experience__stripe {
@@ -609,7 +696,7 @@ body:has(.mec-home-page) {
 
 @media (max-width: 599px) {
   .mec-landing main.mec-home-page > .career-next-step-section.mec-experience-transition {
-    background: linear-gradient(to bottom, var(--mec-background) 0 50%, #f7f7f2 50% 100%) !important;
+    background: linear-gradient(to bottom, #fff 0 50%, #f7f7f2 50% 100%) !important;
   }
 
   .mec-landing main.mec-home-page > section.mec-engineering-experience {
@@ -729,8 +816,274 @@ body:has(.mec-home-page) {
   }
 }
 
+@layer mec-section-spacing {
+  .mec-landing .mec-home-page > :is(
+    section.program-stack,
+    section#placement-program,
+    section.company-showcase,
+    section.ai-home-redesign,
+    section#theory-to-execution,
+    section#mentor-sessions,
+    section[data-home-theme],
+    section#student-testimonials,
+    section#career-paths,
+    section.mec-video-coverflow,
+    section#faq,
+    section#mec-impact-showcase,
+    section#internships,
+    section.mec-bootcamps,
+    section.mec-engineering-experience
+  ),
+  .mec-landing .mec-home-page .home-internships-admissions > section#internships {
+    padding-block: var(--home-section-pad-y) !important;
+  }
+
+  @media (width < 768px) {
+    .mec-landing .mec-home-page > section#career-paths[data-phone-scroll="true"] {
+      padding-block: 0 !important;
+    }
+  }
+}
+
+.mec-landing .mec-home-page > section.program-stack,
+.mec-landing .mec-home-page .mec-video-coverflow {
+  min-height: auto;
+  justify-content: flex-start;
+}
+
+.mec-landing .mec-home-page .mec-video-coverflow {
+  --mec-background: #fff;
+  --mec-card: #fff;
+  --mec-text: #000;
+  --mec-secondary-text: #000;
+  --home-ink: #000;
+  --home-muted: #000;
+  color-scheme: light;
+  background: #fff !important;
+  color: #000 !important;
+}
+
+.mec-landing .mec-home-page > section#mec-impact-showcase::after {
+  content: none;
+}
+
+/* Match every homepage section heading to the centered monochrome AI-First header UI. */
+.mec-landing .mec-home-page > section.mec-bootcamps {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--home-header-gap);
+}
+
+.mec-landing .mec-home-page .mec-bootcamps-intro {
+  max-width: 48rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.mec-landing .mec-home-page .mec-bootcamps-toggle {
+  margin-inline: auto;
+  background: #fff;
+  color: #000;
+}
+
+.mec-landing .mec-home-page #mec-impact-showcase .mec-impact-header {
+  display: block;
+  max-width: 48rem;
+  margin: 0 auto var(--home-header-gap);
+  padding-block-end: 0;
+  text-align: center;
+}
+
+.mec-landing .mec-home-page :is(
+  #curriculum .program-stack-header,
+  #placement-program .placement-program-header,
+  .ai-home-redesign > .ai-home-container > header,
+  #theory-to-execution .mec-difference-heading,
+  #mentor-sessions > header,
+  section[data-home-theme] > div > header,
+  #student-testimonials > header,
+  .mec-video-coverflow header,
+  #faq header
+) {
+  margin-inline: auto;
+  margin-block: 0 var(--home-header-gap);
+  text-align: center;
+}
+
+.mec-landing .mec-home-page #career-paths .mec-career-opening-copy {
+  text-align: center;
+}
+
+@media (width >= 768px) {
+  .mec-landing .mec-home-page #career-paths .mec-career-opening {
+    gap: var(--home-header-gap);
+  }
+}
+
+.mec-landing .mec-home-page .ai-home-redesign .ai-home-features {
+  margin-block-start: 0;
+}
+
+/* 1. Eyebrow */
+.mec-landing .mec-home-page :is(
+  #curriculum .program-stack-header .home-section-label,
+  #mec-impact-showcase .mec-impact-eyebrow,
+  #internships .mec-lb-kicker,
+  #placement-program .placement-program-header .home-section-label,
+  .company-showcase:has(#build-with-ai-title) > .home-section-label,
+  .ai-home-redesign header .home-section-label,
+  #theory-to-execution .mec-difference-heading .home-section-label,
+  #mentor-sessions > header .home-section-label,
+  section[data-home-theme] > div > header .home-section-label,
+  #student-testimonials > header .home-section-label,
+  .mec-bootcamps-intro .mec-bootcamps-badge,
+  #career-paths .mec-career-eyebrow,
+  .mec-video-coverflow header .home-section-label,
+  #faq header .home-section-label
+) {
+  display: block;
+  margin: 0 0 var(--home-eyebrow-gap);
+  font-size: var(--type-eyebrow);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.mec-landing .mec-home-page #career-paths .mec-career-eyebrow {
+  gap: 0;
+}
+
+/* 2. Heading (uniform font, size, weight, line-height, tracking, no lime highlights) */
+.mec-landing .mec-home-page :is(
+  .career-next-step-section h2,
+  #mec-impact-showcase h2,
+  #internships h2,
+  .admissions-cta h2,
+  .mec-admissions-cta h2,
+  .mec-bootcamps h2,
+  #curriculum .program-stack-header h2,
+  #placement-program .placement-program-header h2,
+  #build-with-ai-title,
+  .ai-home-redesign header h2,
+  #theory-to-execution .mec-difference-heading h2,
+  #mentor-sessions > header h2,
+  section[data-home-theme] > div > header h2,
+  #student-testimonials > header h2,
+  #career-paths .mec-career-opening-copy h2,
+  .mec-video-coverflow header h2,
+  #faq header h2
+) {
+  font-family: var(--font-heading);
+  font-weight: var(--weight-display);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.mec-landing .mec-home-page :is(
+  #mec-impact-showcase h2,
+  #internships h2,
+  .mec-bootcamps h2,
+  #curriculum .program-stack-header h2,
+  #placement-program .placement-program-header h2,
+  #build-with-ai-title,
+  .ai-home-redesign header h2,
+  #theory-to-execution .mec-difference-heading h2,
+  #mentor-sessions > header h2,
+  section[data-home-theme] > div > header h2,
+  #student-testimonials > header h2,
+  #career-paths .mec-career-opening-copy h2,
+  .mec-video-coverflow header h2,
+  #faq header h2
+) {
+  margin-block: 0;
+  font-size: var(--type-section);
+}
+
+.mec-landing .mec-home-page h2 :is(em, span),
+.mec-landing .mec-home-page #build-with-ai-title :is(em, span) {
+  color: inherit;
+}
+
+.mec-landing .mec-home-page h2 :is(em, span)::after,
+.mec-landing .mec-home-page #build-with-ai-title :is(em, span)::after {
+  content: none;
+}
+
+/* 3. Description */
+.mec-landing .mec-home-page :is(
+  #curriculum .program-stack-header .home-section-description,
+  #mec-impact-showcase .mec-impact-sub,
+  #internships .mec-lb-heading + p,
+  #placement-program .placement-program-header .home-section-description,
+  .company-showcase:has(#build-with-ai-title) > .home-section-description,
+  .ai-home-redesign header .ai-home-intro,
+  #theory-to-execution .mec-difference-intro,
+  #mentor-sessions > header > p:last-child,
+  section[data-home-theme] > div > header > p:last-child,
+  #student-testimonials > header .home-section-description,
+  .mec-bootcamps-intro > p,
+  #career-paths .mec-career-opening-description,
+  .mec-video-coverflow header .home-intro-description,
+  #faq header .home-intro-description
+) {
+  display: block;
+  max-width: 38rem;
+  margin: var(--home-desc-gap) auto 0;
+  font-size: var(--type-description);
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: normal;
+  text-wrap: balance;
+}
+
+.mec-landing .mec-home-page .mec-bootcamps-intro > p {
+  margin-block-end: 1.5rem;
+}
+
+.mec-landing .mec-home-page .company-showcase:has(#build-with-ai-title) > .home-section-description {
+  margin-block-end: var(--home-header-gap);
+}
+
+/* Monochrome ink matching the AI-First Approach reference header. */
+.mec-landing .mec-home-page :is(
+  #mec-impact-showcase .mec-impact-header,
+  #internships .mec-lb-intro,
+  #placement-program .placement-program-header,
+  .ai-home-redesign > .ai-home-container > header,
+  #mentor-sessions > header,
+  #career-paths .mec-career-opening-copy,
+  .mec-video-coverflow header,
+  #faq header
+) :is(p, h2, em, span) {
+  color: #000;
+}
+
+.mec-landing .mec-home-page :is(
+  #curriculum .program-stack-header,
+  .company-showcase:has(#build-with-ai-title),
+  #theory-to-execution .mec-difference-heading,
+  section[data-home-theme] > div > header,
+  #student-testimonials > header,
+  .mec-bootcamps-intro
+) :is(.home-section-label, .mec-bootcamps-badge, h2, #build-with-ai-title, .home-section-description, .home-intro-description, .mec-difference-intro, p) {
+  color: #fff;
+}
+
 @media (width < 768px) {
-  .mec-home-page .mec-video-coverflow {
+  .mec-landing .mec-home-page #career-paths[data-phone-scroll="true"] .mec-career-eyebrow {
+    margin-bottom: 0.375rem;
+  }
+
+  .mec-landing .mec-home-page #career-paths[data-phone-scroll="true"] .mec-career-opening-description {
+    margin-top: 0.5rem;
+    font-size: clamp(0.875rem, 3.8vw, 1rem);
+    line-height: 1.38;
+  }
+}
+
+@media (width < 768px) {
+  .mec-home-page .mec-video-coverflow:not(.mec-video-coverflow--embedded) {
     --video-frame-width: clamp(12rem, 70vw, 18rem);
     min-height: auto;
   }

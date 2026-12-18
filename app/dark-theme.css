@@ -52,37 +52,10 @@ body::-webkit-scrollbar {
 }
 .mec-landing .mec-header {
   --mec-header-pill-gap: clamp(0.5rem, .7vw, 0.625rem);
-  position: fixed;
+  position: absolute;
   inset: 0 0 auto;
   z-index: 45;
   background: transparent;
-  transition:
-    transform .34s cubic-bezier(.22, 1, .36, 1),
-    opacity .24s ease;
-  will-change: transform;
-}
-.mec-landing header.mec-header[data-scrolled="true"] {
-  background: transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  border-bottom: 0;
-  box-shadow: none;
-}
-.mec-landing header.mec-header[data-scrolled="true"][data-visible="false"]:not(:focus-within) {
-  transform: translate3d(0, -105%, 0);
-  opacity: 0;
-  pointer-events: none;
-}
-.mec-landing header.mec-header[data-visible="true"],
-.mec-landing header.mec-header:focus-within {
-  transform: translate3d(0, 0, 0);
-  opacity: 1;
-  pointer-events: auto;
-}
-@media (prefers-reduced-motion: reduce) {
-  .mec-landing .mec-header {
-    transition: none;
-  }
 }
 .mec-landing .mec-header .mec-header-inner {
   column-gap: var(--mec-header-pill-gap);

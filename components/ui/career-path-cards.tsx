@@ -50,7 +50,7 @@ export default function CareerPathCards({ outcomeLayout = false }: { outcomeLayo
               <>
                 <p className="mec-career-eyebrow">The outcome</p>
                 <h2 id="career-title">
-                  Real Outcomes. Real <span className="home-heading-highlight">Possibilities.</span>
+                  Real Outcomes.<br />Real <span className="home-heading-highlight">Possibilities.</span>
                 </h2>
                 <p className="mec-career-opening-description">
                   See how our students turn learning into startups, careers and global opportunities.

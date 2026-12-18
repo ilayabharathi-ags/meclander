@@ -6,11 +6,12 @@ import { ChevronDownIcon } from 'lucide-react';
 
 function NavigationMenu({
   align = 'start',
+  positionMethod,
   className,
   children,
   ...props
 }: NavigationMenuPrimitive.Root.Props &
-  Pick<NavigationMenuPrimitive.Positioner.Props, 'align'>) {
+  Pick<NavigationMenuPrimitive.Positioner.Props, 'align' | 'positionMethod'>) {
   return (
     <NavigationMenuPrimitive.Root
       data-slot="navigation-menu"
@@ -21,7 +22,7 @@ function NavigationMenu({
       {...props}
     >
       {children}
-      <NavigationMenuPositioner align={align} />
+      <NavigationMenuPositioner align={align} positionMethod={positionMethod} />
     </NavigationMenuPrimitive.Root>
   );
 }
@@ -101,6 +102,7 @@ function NavigationMenuPositioner({
   sideOffset = 8,
   align = 'start',
   alignOffset = 0,
+  positionMethod,
   ...props
 }: NavigationMenuPrimitive.Positioner.Props) {
   return (
@@ -110,6 +112,7 @@ function NavigationMenuPositioner({
         sideOffset={sideOffset}
         align={align}
         alignOffset={alignOffset}
+        positionMethod={positionMethod}
         className={cn(
           'ease-[cubic-bezier(0.22,1,0.36,1)] data-[side=bottom]:before:top-[-0.625rem] data-[side=bottom]:before:right-0 data-[side=bottom]:before:left-0 isolate z-50 h-(--positioner-height) w-(--positioner-width) max-w-(--available-width) transition-[top,left,right,bottom] duration-[0.35s] data-instant:transition-none',
           className,

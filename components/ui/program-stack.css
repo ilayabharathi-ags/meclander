@@ -1,5 +1,12 @@
+@layer mec-section-spacing {
+  .mec-landing .mec-home-page > section.program-stack {
+    padding-block: clamp(2.5rem, 5svh, 4rem) !important;
+  }
+}
 .program-stack { padding:6.25rem var(--mec-page-gutter); background:var(--mec-background); color:var(--mec-text); }
-.program-stack-header { text-align:center; margin-bottom:3.75rem; }
+.mec-landing .mec-home-page > section.program-stack { min-height:100svh; display:flex; flex-direction:column; justify-content:center; }
+.program-stack-inner { width:100%; max-width:min(100%, 72rem); margin-inline:auto; }
+.program-stack-header { text-align:center; margin-bottom:clamp(1.75rem,3.5svh,3rem); }
 .program-stack-header .home-section-label { font-size:calc(var(--type-eyebrow) * 1.1); }
 .program-stack-header .home-section-description { font-size:calc(var(--type-description) * 1.1); }
 .program-stack-header h2 { margin:0; font-size:calc(var(--type-section) * 1.1); text-wrap:balance; }
@@ -8,7 +15,7 @@
 
 .program-table-wrap { width:100%; }
 .program-table { width:100%; border-collapse:collapse; text-align:left; table-layout:fixed; }
-.program-table th,.program-table td { padding:1.75rem 0; vertical-align:middle; }
+.program-table th,.program-table td { padding:clamp(0.875rem,2.1svh,1.5rem) 0; vertical-align:middle; }
 .program-table th,.program-table a { font-size:calc(var(--type-body) * 1.1); }
 .program-table-course { display:flex; align-items:baseline; gap:1.75rem; padding-right:1.5rem; }
 .program-table-number { flex:0 0 1.5rem; color:var(--mec-secondary-text); font-variant-numeric:tabular-nums; }
