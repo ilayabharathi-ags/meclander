@@ -154,7 +154,7 @@
 .mec-home-page .first-hero .first-hero-actions a.first-hero-secondary {
   background: #fff;
   border: 1px solid #dce1d5;
-  color: #303b27;
+  color: #000;
 }
 
 .mec-home-page .first-hero .first-hero-actions a.first-hero-secondary:hover {
@@ -184,9 +184,9 @@
 }
 
 /* Keep the homepage header legible against whichever surface sits behind it. */
-.mec-landing .mec-header:has(+ .mec-home-page .first-hero) :is(.mec-header-brand, .mec-menu-button),
-.mec-landing header.mec-header[data-on-light="true"] :is(.mec-header-brand, .mec-menu-button) {
-  color: var(--mec-button-text);
+.mec-landing .mec-header:has(+ .mec-home-page .first-hero) :is(.mec-header-brand, .mec-menu-button, .mec-nav-link, .mec-nav-trigger, .mec-contact-link),
+.mec-landing header.mec-header[data-on-light="true"] :is(.mec-header-brand, .mec-menu-button, .mec-nav-link, .mec-nav-trigger, .mec-contact-link) {
+  color: var(--mec-button-text) !important;
 }
 
 .mec-landing .mec-header:has(+ .mec-home-page .first-hero) .mec-logo-mark,
@@ -194,8 +194,8 @@
   filter: brightness(0);
 }
 
-.mec-landing header.mec-header[data-on-light="false"]:not(:has(+ .mec-home-page .first-hero)) :is(.mec-header-brand, .mec-menu-button) {
-  color: var(--mec-text);
+.mec-landing header.mec-header[data-on-light="false"]:not(:has(+ .mec-home-page .first-hero)) :is(.mec-header-brand, .mec-menu-button, .mec-nav-link, .mec-nav-trigger, .mec-contact-link) {
+  color: var(--mec-text) !important;
 }
 
 .mec-landing header.mec-header[data-on-light="false"]:not(:has(+ .mec-home-page .first-hero)) .mec-logo-mark {

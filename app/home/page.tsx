@@ -67,12 +67,7 @@ export default function Home() {
       <FirstHomeHero>
         <CoverFlowCarousel showHeader={false} embedded autoplay />
       </FirstHomeHero>
-      <CareerNextStepCta
-        headingId="experience-next-step"
-        className="mec-experience-transition"
-        programsHref={sitePath("/programs#degrees")}
-        admissionsHref={sitePath("/contact-us?interest=Admissions#get-in-touch")}
-      />
+      <BlocksSection className="mec-experience-transition" actionHref="/contact-us?interest=Admissions" />
       <EngineeringExperienceMotion>
         <div className="mec-engineering-experience__intro">
           <p className="mec-engineering-experience__eyebrow">Experience beyond the classroom</p>
@@ -146,7 +141,12 @@ export default function Home() {
       />
       <CompanyLogoShowcase className="mec-wide-layout" id="build-with-ai-title" heading="Build what’s next" highlight="with AI." />
       <AiFirstSection theme="home" />
-      <BlocksSection />
+      <CareerNextStepCta
+        headingId="experience-next-step"
+        className="mec-ai-to-comparison-transition"
+        programsHref={sitePath("/programs#degrees")}
+        admissionsHref={sitePath("/contact-us?interest=Admissions#get-in-touch")}
+      />
       <AboutLearningComparison />
       <AboutMentorSessions />
       <StatsBento label={<>Life at<br /><span className="stats-home-highlight">MEC</span></>} startupProfiles homeTheme />

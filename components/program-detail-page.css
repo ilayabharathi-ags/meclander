@@ -1,7 +1,7 @@
 .program-detail-page {
   --curriculum-accent: var(--mec-accent);
   --mec-border: color-mix(in srgb, var(--mec-accent) 21%, #131313);
-  --career-next-step-bg: color-mix(in srgb, var(--mec-accent) 72%, white);
+  --career-next-step-bg: var(--lime);
   background: var(--mec-background);
 }
 

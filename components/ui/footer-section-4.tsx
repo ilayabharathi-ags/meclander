@@ -49,12 +49,12 @@ const footerPalette: MeadowPaletteOverrides = {
     ["#344A37", "#223426"],
   ],
   ground: "#172419",
-  ink: "#171C16",
-  sub: "#435140",
+  ink: "#000000",
+  sub: "#000000",
   pill: "#C6FF35",
-  pillInk: "#171C16",
+  pillInk: "#000000",
   text: "#FFFFFF",
-  muted: "#BEC8BA",
+  muted: "#FFFFFF",
   line: "#435140",
 };
 

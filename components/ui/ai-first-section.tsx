@@ -59,7 +59,7 @@ export default function AiFirstSection({ theme = "default" }: { theme?: "default
         <div className="mec-container ai-home-container">
           <header>
             <p className="home-section-label">AI-powered learning</p>
-            <h2 id="mec-ai-first-title">AI-First Approach. <span>Product-First Execution.</span></h2>
+            <h2 id="mec-ai-first-title">AI-First Approach.<br /><span>Product-First Execution.</span></h2>
             <p className="ai-home-intro">
               <span>Learn AI. Build with purpose.</span>{" "}
               <span>Turn your ideas into working products.</span>

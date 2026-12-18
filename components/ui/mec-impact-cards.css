@@ -1,7 +1,7 @@
 .mec-impact-section {
   --mec-impact-surface: #fff;
   --mec-impact-muted: var(--mec-light-muted);
-  --mec-impact-panel-accent: var(--mec-light-accent);
+  --mec-impact-panel-accent: #000;
   --impact-heading-top: 5.375rem;
   --impact-heading-gap: clamp(2.25rem, 5vw, 5rem);
   overflow: clip;

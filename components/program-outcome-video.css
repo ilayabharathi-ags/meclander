@@ -104,7 +104,7 @@
 }
 
 .outcome-video__stat[data-stat='internships'] {
-  color: var(--ov-accent);
+  color: #000;
 }
 
 .mec-landing .outcome-video dd.outcome-video__stat-number {

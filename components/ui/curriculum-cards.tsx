@@ -696,7 +696,7 @@ export default function CurriculumCards({
             ref={copyMeasureRef}
             aria-hidden={!canInteract ? undefined : true}
             style={{ top: copyTop, maxWidth: copyMaxW, opacity: copyOpacity, y: copyY }}
-            className="pointer-events-none absolute left-1/2 z-20 w-full -translate-x-1/2 px-4 text-center text-base leading-relaxed text-[#A1A1AA] sm:text-lg lg:text-xl"
+            className="pointer-events-none absolute left-1/2 z-20 w-full -translate-x-1/2 px-4 text-center text-base leading-relaxed text-white sm:text-lg lg:text-xl"
           >
             Build, test, and ship real-world software systems every semester. Progress from core
             programming foundations to production-grade cloud architecture.
@@ -714,7 +714,7 @@ export default function CurriculumCards({
                       scale: eyebrowScale,
                       transformOrigin: 'center center',
                     }}
-                    className="flex w-fit max-w-full items-center gap-2 text-[0.625rem] leading-snug font-semibold tracking-[0.18em] text-[#888888] uppercase sm:tracking-[0.2em] lg:whitespace-nowrap lg:text-xs"
+                    className="flex w-fit max-w-full items-center gap-2 text-[0.625rem] leading-snug font-semibold tracking-[0.18em] text-white uppercase sm:tracking-[0.2em] lg:whitespace-nowrap lg:text-xs"
                   >
                     <span
                       className="inline-block h-1.5 w-1.5 shrink-0 bg-[var(--curriculum-accent,#C8FF00)]"
@@ -740,7 +740,7 @@ export default function CurriculumCards({
               </div>
               <motion.div
                 style={compact ? undefined : { opacity: rightCaptionOpacity, y: rightCaptionY }}
-                className="hidden max-w-md text-right text-sm text-zinc-400 lg:block xl:text-base"
+                className="hidden max-w-md text-right text-sm text-white lg:block xl:text-base"
               >
                 Build, test, and ship real-world software systems every semester.
               </motion.div>

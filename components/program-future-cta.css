@@ -195,7 +195,7 @@
   font-weight: 800;
   line-height: 1.03;
   letter-spacing: -0.035em;
-  color: #111;
+  color: #000;
 }
 
 .program-future-cta__icons-hero .floating-icons-hero__subtitle {
@@ -204,7 +204,7 @@
   font-size: clamp(1.0625rem, 1.45vw, 1.375rem);
   font-weight: 500;
   line-height: 1.5;
-  color: #202020;
+  color: #000;
 }
 
 .program-future-cta__icons-hero .floating-icons-hero__cta {
@@ -284,13 +284,13 @@
 
 .program-future-cta__secondary {
   background-color: #ffffff;
-  color: #171717;
+  color: #000;
   border: 1.5px solid #171717;
   box-shadow: 0 0.75rem 1.75rem rgba(0, 0, 0, 0.35);
 }
 
 .program-future-cta[data-seen="true"] .program-future-cta__secondary {
-  color: #171717;
+  color: #000;
   border-color: #171717;
 }
 

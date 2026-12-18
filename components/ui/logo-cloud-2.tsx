@@ -10,7 +10,7 @@ export function LogoCloud({ className, ...props }: React.ComponentProps<"div">) 
       {logos.map((logo) => (
         <div key={logo.src} className="flex h-28 min-w-0 flex-col items-center justify-center gap-3 bg-white px-5 md:h-32 md:px-7">
           <img src={logo.src} alt={logo.name} loading="lazy" className="max-h-12 w-auto max-w-[8.75rem] object-contain" />
-          <span className="uppercase text-neutral-500">{logo.country}</span>
+          <span className="uppercase text-black">{logo.country}</span>
         </div>
       ))}
     </div>

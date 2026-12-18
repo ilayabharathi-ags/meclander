@@ -51,19 +51,19 @@
 /* Editorial Theme Palettes (Open Cardless Layout) */
 .mec-immersion-section--white .flow-art-container {
   --immersion-bg: #faf9f6;
-  color: #111111;
+  color: #000;
   --immersion-rule: #dcdcd5;
-  --immersion-muted: #52524e;
-  --immersion-kicker: #52524e;
+  --immersion-muted: #000;
+  --immersion-kicker: #000;
   --immersion-highlight-line: rgba(196, 255, 50, 0.56);
-  --immersion-eyebrow: #4c7000;
+  --immersion-eyebrow: #000;
 }
 
 .mec-immersion-section--dark .flow-art-container {
   --immersion-bg: #0d0e0c;
-  color: #f5f5f2;
+  color: #fff;
   --immersion-rule: rgba(255, 255, 255, 0.16);
-  --immersion-muted: #aeb5a7;
+  --immersion-muted: #fff;
   --immersion-kicker: #c4ff32;
   --immersion-highlight-line: rgba(196, 255, 50, 0.42);
   --immersion-eyebrow: #c4ff32;
@@ -71,9 +71,9 @@
 
 .mec-immersion-section--black .flow-art-container {
   --immersion-bg: #000000;
-  color: #f5f5f2;
+  color: #fff;
   --immersion-rule: rgba(255, 255, 255, 0.18);
-  --immersion-muted: #aeb5a7;
+  --immersion-muted: #fff;
   --immersion-kicker: #c4ff32;
   --immersion-highlight-line: rgba(196, 255, 50, 0.42);
   --immersion-eyebrow: #c4ff32;

@@ -28,6 +28,7 @@
   --control-radius: 999em;
   --field-radius: 0.5rem;
   --control-height: 2.75rem;
+  --section-header-gap: clamp(4rem, 9svh, 6.5rem);
   --play-size: 5.25rem;
   --play-icon-size: 2.125rem;
   --media-control-background: #fff;
@@ -71,7 +72,7 @@ small, figcaption, caption, .type-caption, [class$='-caption'] { font-size: var(
 button, [role='button'], .button, [data-slot='button'], [class$='-button'], a[class$='-cta'], [class$='-apply'], .mec-hero-apply { font-size: var(--type-button); font-weight: 600; line-height: 1.4; letter-spacing: normal; }
 nav, nav a, nav button, .mec-nav-link, .mec-nav-trigger, .mec-mobile-menu a { font-size: var(--type-nav); font-weight: 500; line-height: 1.4; letter-spacing: normal; }
 input, textarea, select, option, label { font-size: var(--type-body); line-height: var(--leading-copy); }
-input::placeholder, textarea::placeholder { font: inherit; color: var(--mec-secondary-text); opacity: 1; }
+input::placeholder, textarea::placeholder { font: inherit; color: var(--mec-secondary-text); opacity: 0.6; }
 strong, b { font-weight: 700; }
 .type-stat, dd, [class$='-stat-value'] { font-size: var(--type-subheading); font-weight: var(--weight-heading); line-height: var(--leading-heading); letter-spacing: -.025em; font-variant-numeric: lining-nums tabular-nums; }
 [data-slot='accordion-header'], [data-slot='accordion-trigger'], h3:has(> button) { font-size: var(--type-body); line-height: var(--leading-copy); font-weight: 600; letter-spacing: normal; }
@@ -130,12 +131,12 @@ code, pre, kbd, samp { font-family: var(--font-primary); }
   transform: none; border: 0; background: transparent;
 }
 /* Local foreground tokens describe the authored light/lime surfaces. */
-.first-hero { --mec-text: var(--mec-button-text); --mec-secondary-text: #485346; }
+.first-hero { --mec-text: #000; --mec-secondary-text: #000; }
 .mec-landing .study-closing, .mec-landing .cl-visit {
   --mec-text: var(--mec-button-text);
-  --mec-secondary-text: #435140;
+  --mec-secondary-text: #000;
   --cl-ink: var(--mec-button-text);
-  --cl-muted: #435140;
+  --cl-muted: #000;
   color: var(--mec-text);
 }
 .mec-landing .mec-funding-cta { color: var(--mec-text); }
@@ -217,8 +218,150 @@ code, pre, kbd, samp { font-family: var(--font-primary); }
   .home-faq-light header,
   .mec-admissions-cta .mec-admissions-cta-copy,
   .ab-team-heading,
-  .cl-heading-row,
+  .cl-plate-reviews .cl-heading-row,
   .outcome-video__header
 ) :is(.home-section-label, .mec-admissions-cta-label, h2, .home-intro-description, .home-section-description, .cl-heading-note, .outcome-video__lead, p) {
   color: #000 !important;
+}
+
+.mec-landing #canteen-dining .cl-heading-row :is(h2, .cl-heading-note) {
+  color: #fff !important;
+}
+
+/* Keep the gap after section header blocks identical across all pages. */
+.mec-landing main :is(
+  .program-stack-header,
+  .mec-impact-header,
+  .placement-program-header,
+  .ai-home-redesign > .ai-home-container > header,
+  #theory-to-execution .mec-difference-heading,
+  #mentor-sessions > header,
+  section[data-home-theme] > div > header,
+  #student-testimonials > header,
+  .mec-video-coverflow header,
+  .home-faq-section header,
+  .ab-team-heading,
+  .ab-benefits > header,
+  .cl-heading-row,
+  .stats-bento-campus > div > div:first-child,
+  .study-universities > header,
+  .study-section-heading,
+  .study-profile-heading,
+  [class*="stats-band-module"] > header
+) {
+  margin-bottom: var(--section-header-gap) !important;
+}
+
+.mec-landing main :is(
+  .program-stack-header,
+  .mec-impact-header,
+  .placement-program-header,
+  .ai-home-redesign > .ai-home-container > header,
+  #theory-to-execution .mec-difference-heading,
+  #mentor-sessions > header,
+  section[data-home-theme] > div > header,
+  #student-testimonials > header,
+  .mec-video-coverflow header,
+  .home-faq-section header,
+  .ab-team-heading,
+  .ab-benefits > header,
+  .cl-heading-row,
+  .stats-bento-campus > div > div:first-child,
+  .study-universities > header,
+  .study-section-heading,
+  .study-profile-heading,
+  [class*="stats-band-module"] > header
+) > p:last-child {
+  margin-bottom: 0 !important;
+}
+
+.mec-landing main .study-profile-heading p {
+  margin-bottom: 0 !important;
+}
+
+/* Match heading accents across all pages:
+   #c6ff35 highlighter behind black text on white surfaces, #c6ff35 text on dark surfaces. */
+.mec-landing main :is(
+  .home-faq-light,
+  .ab-team-heading,
+  .cl-plate-reviews,
+  #destinations,
+  .outcome-video__header,
+  .mec-flow-section.mec-light-section,
+  .mec-flow-section[data-theme="light"],
+  .mec-immersion-section--white
+) h2 :is(em, span):not(.mec-imm-heading-line, .first-hero *, .mec-engineering-experience *, .tlc *) {
+  position: relative;
+  z-index: 0;
+  display: inline-block;
+  color: #000 !important;
+}
+
+.mec-landing main :is(
+  .home-faq-light,
+  .ab-team-heading,
+  .cl-plate-reviews,
+  #destinations,
+  .outcome-video__header,
+  .mec-flow-section.mec-light-section,
+  .mec-flow-section[data-theme="light"],
+  .mec-immersion-section--white
+) h2 :is(em, span):not(.mec-imm-heading-line, .first-hero *, .mec-engineering-experience *, .tlc *)::after {
+  content: '' !important;
+  position: absolute;
+  z-index: -1;
+  bottom: 0.055em;
+  left: -0.04em;
+  right: -0.04em;
+  height: 0.34em;
+  background: var(--lime);
+  border-radius: 0.125rem;
+  transform: none;
+}
+
+.mec-landing main :is(
+  #student-achievement,
+  #achievements-accreditations,
+  #job-openings,
+  #perks-and-benefits,
+  .campus-orbit-section,
+  .campus-scrolling-story,
+  #canteen-dining,
+  .campus-visit,
+  #planning,
+  #build-your-profile,
+  #education-loan,
+  .study-faq,
+  .four-year-curriculum,
+  .mec-curriculum-cta,
+  .mec-ascii-tunnel,
+  .mec-flow-section:not(.mec-light-section, [data-theme="light"], .mec-immersion-section--white)
+) h2 :is(em, span):not(.mec-imm-heading-line, .first-hero *, .mec-engineering-experience *, .tlc *) {
+  color: var(--lime) !important;
+}
+
+.mec-landing main :is(
+  #student-achievement,
+  #achievements-accreditations,
+  #job-openings,
+  #perks-and-benefits,
+  .campus-orbit-section,
+  .campus-scrolling-story,
+  #canteen-dining,
+  .campus-visit,
+  #planning,
+  #build-your-profile,
+  #education-loan,
+  .study-faq,
+  .four-year-curriculum,
+  .mec-curriculum-cta,
+  .mec-ascii-tunnel,
+  .mec-flow-section:not(.mec-light-section, [data-theme="light"], .mec-immersion-section--white)
+) h2 :is(em, span):not(.mec-imm-heading-line, .first-hero *, .mec-engineering-experience *, .tlc *)::after {
+  content: none !important;
+}
+
+/* Enforce Inter across utility classes. */
+.mec-landing .font-mono {
+  font-family: var(--font-primary) !important;
 }

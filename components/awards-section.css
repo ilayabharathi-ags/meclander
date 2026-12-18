@@ -199,7 +199,7 @@
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.015em;
-  color: #171c16;
+  color: #000;
   text-wrap: balance;
 }
 
@@ -221,7 +221,7 @@
   font-size: clamp(0.6875rem, 0.85vw, 0.8125rem);
   font-weight: 700;
   letter-spacing: 0.05em;
-  color: #171c16;
+  color: #000;
 }
 
 .home-awards-metrics {

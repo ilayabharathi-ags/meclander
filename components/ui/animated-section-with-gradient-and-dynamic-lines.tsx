@@ -314,10 +314,10 @@ export default function AnimatedSection({
         <Link
           href={routePath(ctaHref)}
           style={{
-            color: '#0a0a0a',
+            color: '#000',
             fontSize: 'clamp(1.0625rem, 1.3vw, 1.25rem)',
           }}
-          className="inline-flex items-center justify-center py-4.5 px-10 bg-white text-[#0a0a0a] rounded-lg font-bold tracking-tight transition-[transform,box-shadow,background-color] duration-200 ease-in-out hover:-translate-y-0.5 hover:bg-[var(--mec-accent)] hover:shadow-lg focus-visible:outline-2 focus-visible:outline-[var(--mec-accent)] focus-visible:outline-offset-4"
+          className="inline-flex items-center justify-center py-4.5 px-10 bg-white text-black rounded-lg font-bold tracking-tight transition-[transform,box-shadow,background-color] duration-200 ease-in-out hover:-translate-y-0.5 hover:bg-[var(--mec-accent)] hover:shadow-lg focus-visible:outline-2 focus-visible:outline-[var(--mec-accent)] focus-visible:outline-offset-4"
         >
           {ctaLabel}
         </Link>

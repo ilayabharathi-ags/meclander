@@ -19,7 +19,7 @@ export default function CareerNextStepCta({
       aria-labelledby={headingId}
       className={`career-next-step-section bg-[linear-gradient(to_bottom,var(--mec-background)_0_52%,#fff_52%_100%)] px-[var(--mec-page-gutter)] py-[var(--section-padding)] ${className}`}
     >
-      <div className="relative isolate mx-auto flex min-h-64 max-w-[100rem] items-end overflow-hidden rounded-3xl bg-[var(--career-next-step-bg,#d8ff80)] px-7 py-9 text-[#171c16] sm:px-12 md:min-h-80 md:py-12">
+      <div className="relative isolate mx-auto flex min-h-64 max-w-[100rem] items-end overflow-hidden rounded-3xl bg-[var(--career-next-step-bg,var(--lime))] px-7 py-9 text-black sm:px-12 md:min-h-80 md:py-12">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 right-0 -z-10 hidden w-1/2 overflow-hidden text-[#172419]/20 md:block"
@@ -30,7 +30,7 @@ export default function CareerNextStepCta({
           <div className="absolute right-[12%] top-[32%] size-20 rotate-45 rounded-2xl border border-current lg:size-28" />
         </div>
         <div className="relative max-w-xl md:w-3/5">
-          <h2 id={headingId} className="text-balance text-[#171c16]">
+          <h2 id={headingId} className="text-balance text-black">
             Ready to build what comes next?
           </h2>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -41,7 +41,7 @@ export default function CareerNextStepCta({
               Explore programs
             </a>
             <a
-              className="inline-flex min-h-11 items-center text-[#171c16] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4"
+              className="inline-flex min-h-11 items-center text-black underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4"
               href={admissionsHref}
             >
               Talk to admissions

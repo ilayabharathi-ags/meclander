@@ -131,7 +131,7 @@ function ImmersionTrackSection({
                 fontSize: 'clamp(1rem, min(1.16vw, 2svh), 1.25rem)',
                 lineHeight: 1.5,
               }}
-              className="mt-5 lg:mt-6 max-w-[460px] text-[#a3a3a3] text-pretty"
+              className="mt-5 lg:mt-6 max-w-[460px] text-white text-pretty"
             >
               {section.description}
             </p>
@@ -281,7 +281,7 @@ export function ParallaxScrollFeatureSection({
     >
       <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16 pt-20 sm:pt-24 pb-10 sm:pb-12">
         <div className="flex items-center gap-4 mb-6">
-          <span className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#a3a3a3] whitespace-nowrap">
+          <span className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.18em] text-white whitespace-nowrap">
             <span className="size-[7px] rounded-full bg-[#d9ff00]" aria-hidden="true" />
             <span>{eyebrow}</span>
           </span>

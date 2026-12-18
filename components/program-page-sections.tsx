@@ -50,14 +50,14 @@ export default function ProgramPageSections({ program }: { program: Program }) {
           fontSize: 'clamp(1rem, 1.35vw, 1.25rem)',
           lineHeight: 1.55,
         }}
-        className="m-0 max-w-xl text-[#a3a3a3]"
+        className="m-0 max-w-xl text-white"
       >
         From semester-one prototypes to shipped systems, step inside a campus engineered for rapid iteration.
       </p>
       <Link
         href={contactHref}
         style={{
-          color: '#0a0a0a',
+          color: '#000',
           fontSize: 'clamp(1rem, 1.25vw, 1.1875rem)',
         }}
         className="mt-2 inline-flex items-center justify-center rounded-lg bg-[var(--mec-accent)] px-10 py-4 font-bold tracking-tight transition-[transform,background-color] duration-150 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-2 focus-visible:outline-[var(--mec-accent)] focus-visible:outline-offset-4"
