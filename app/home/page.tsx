@@ -9,7 +9,6 @@ import StatsBento from '@/components/ui/stats-bento';
 import { CoverFlowCarousel } from '@/components/ui/3-d-coverflow-carousel';
 import AboutLearningComparison from "@/components/about-learning-comparison";
 import AboutMentorSessions from "@/components/about-mentor-sessions";
-import AdmissionsCta from '@/components/admissions-cta';
 import CompanyLogoShowcase, { TechnicalSkillsGrid } from '@/components/company-logo-showcase';
 import { Feature } from "@/components/ui/feature";
 import CareerPathCards from "@/components/ui/career-path-cards";
@@ -21,7 +20,6 @@ import LabToProduction from '@/components/ui/lab-to-production';
 import AiFirstSection from '@/components/ui/ai-first-section';
 import { TidelineCta } from "@/components/ui/tideline-cta";
 import { sitePath } from "@/lib/site-path";
-import { AiBootcamps } from "@/components/ui/ai-bootcamps";
 import BlocksSection from '@/components/ui/blocks-section';
 import CareerNextStepCta from '@/components/ui/career-next-step-cta';
 import EngineeringExperienceMotion from './engineering-experience-motion';
@@ -151,8 +149,6 @@ export default function Home() {
       <AboutMentorSessions />
       <StatsBento label={<>Life at<br /><span className="stats-home-highlight">MEC</span></>} startupProfiles homeTheme />
       <Testimonial />
-      <AdmissionsCta />
-      <AiBootcamps />
       <CareerPathCards outcomeLayout />
       <CareerNextStepCta
         programsHref={sitePath("/programs#degrees")}
