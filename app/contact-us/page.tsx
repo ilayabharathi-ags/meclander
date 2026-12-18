@@ -1,9 +1,14 @@
+import { pageMetadata } from '@/lib/seo';
 import PageShell from '@/components/page-shell';
 import CampusLocationMap from '@/components/ui/campus-location-map';
 import FAQSection from '@/components/ui/faq1';
 import { ArrowUpRight, MapPin, Phone } from 'lucide-react';
 
-export const metadata = { title: 'Contact Us | Madras Engineering College' };
+export const metadata = pageMetadata({
+  path: '/contact-us',
+  title: 'Admissions & Contact | Madras Engineering College, Chennai',
+  description: 'Contact the Madras Engineering College admissions team, get directions to the Vellarai campus, and ask about undergraduate engineering admissions and TNEA code 1203.',
+});
 
 function WhatsAppIcon({ className }: { className?: string }) {
   return (

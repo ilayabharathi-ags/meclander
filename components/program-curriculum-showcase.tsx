@@ -144,7 +144,6 @@ export default function ProgramCurriculumShowcase({
                         fill
                         sizes="(max-width: 899px) 100vw, 440px"
                         style={{ objectPosition: meta.position }}
-                        unoptimized
                       />
                       <div className="curriculum-showcase__media-caption" aria-hidden="true">
                         <strong>{program.degree} · Year 0{index + 1}</strong>
@@ -168,7 +167,6 @@ export default function ProgramCurriculumShowcase({
                         fill
                         sizes="150px"
                         style={{ objectPosition: meta.position }}
-                        unoptimized
                       />
                       <span className="curriculum-showcase__slice-num" aria-hidden="true">
                         0{index + 1}

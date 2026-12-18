@@ -2,6 +2,7 @@
 
 import { useRef, useState, type KeyboardEvent } from "react";
 import Image from "next/image";
+import { sitePath } from '@/lib/site-path';
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import "./hero-quote-testimonial.css";
 
@@ -20,7 +21,7 @@ const SAMPLE_QUOTES: QuoteEntry[] = [
     role: "Designer at Figma",
     name: "Sarah Chen",
     avatar:
-      "https://cdn.21st.dev/assets/mirror/da/da434276d51c85ff15ac27eabca303c18b8044390be5aad668d18d5fb43cc373.png",
+      sitePath('/images/testimonials/quote-sarah.webp'),
   },
   {
     id: "marcus-webb",
@@ -28,7 +29,7 @@ const SAMPLE_QUOTES: QuoteEntry[] = [
     role: "Creative Lead at Vercel",
     name: "Marcus Webb",
     avatar:
-      "https://cdn.21st.dev/assets/mirror/db/dbe8ba771425288545e355ee4da179d1c7564860aa6f61e02c3c617695487c11.png",
+      sitePath('/images/testimonials/quote-marcus.webp'),
   },
   {
     id: "elena-frost",
@@ -36,7 +37,7 @@ const SAMPLE_QUOTES: QuoteEntry[] = [
     role: "Head of Product at Stripe",
     name: "Elena Frost",
     avatar:
-      "https://cdn.21st.dev/assets/mirror/93/93c76c47af7fc3821e1f5d22b087263d5db480b664f5b24a27cbf6ddc0c2c11d.jpg",
+      sitePath('/images/testimonials/quote-elena.webp'),
   },
 ];
 
@@ -137,7 +138,7 @@ export default function HeroQuoteTestimonial() {
                   {!hasFailed && (
                     <Image
                       unoptimized
-                      loading="eager"
+                      loading="lazy"
                       src={item.avatar}
                       alt=""
                       width={34}

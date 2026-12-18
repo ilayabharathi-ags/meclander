@@ -54,7 +54,7 @@ const ORBIT_BADGES: OrbitBadge[] = [
     description:
       'Share ideas, ship campus tools and contribute alongside fellow software builders every week.',
     topics: ['Collaborate', 'Contribute', 'Create'],
-    image: 'https://www.madrascollege.ac.in/bucket/boot-camp.jpeg',
+    image: sitePath('/images/campus-media/boot-camp.webp'),
     imageClassName: 'object-[center_68%]',
     ring: 'outer',
     angleDeg: -25,
@@ -66,7 +66,7 @@ const ORBIT_BADGES: OrbitBadge[] = [
     description:
       'From Pongal mornings to annual fests, campus celebrations bring every year and department out.',
     topics: ['Pongal', 'Stage Nights', 'Culture'],
-    image: 'https://www.madrascollege.ac.in/bucket/pongal.jpeg',
+    image: sitePath('/images/campus-media/pongal.webp'),
     imageClassName: 'object-[center_62%]',
     ring: 'outer',
     angleDeg: 35,
@@ -78,7 +78,7 @@ const ORBIT_BADGES: OrbitBadge[] = [
     description:
       'Find co-founders, test product hypotheses and turn weekend prototypes into working ventures.',
     topics: ['Ideas', 'Mentorship', 'Ventures'],
-    image: 'https://www.madrascollege.ac.in/bucket/our-student.jpeg',
+    image: sitePath('/images/campus-media/our-student.webp'),
     imageClassName: 'object-[center_68%]',
     ring: 'outer',
     angleDeg: 95,
@@ -90,7 +90,7 @@ const ORBIT_BADGES: OrbitBadge[] = [
     description:
       'Student-led product demos, campus app launches and real software shipped by MEC batches.',
     topics: ['Mobile Apps', 'Demos', 'Shipping'],
-    image: 'https://www.madrascollege.ac.in/bucket/arun.avif',
+    image: sitePath('/images/campus-media/arun.webp'),
     imageClassName: 'object-[center_78%]',
     ring: 'outer',
     angleDeg: 155,
@@ -126,7 +126,7 @@ const ORBIT_BADGES: OrbitBadge[] = [
     description:
       'Practice algorithms, debug tricky edge cases and prepare in squads for national hackathons.',
     topics: ['Logic', 'Algorithms', 'Hackathons'],
-    image: 'https://www.madrascollege.ac.in/bucket/chess.jpeg',
+    image: sitePath('/images/campus-media/chess.webp'),
     imageClassName: 'object-[center_68%]',
     ring: 'mid',
     angleDeg: -45,
@@ -150,7 +150,7 @@ const ORBIT_BADGES: OrbitBadge[] = [
     description:
       'Catching up after lectures, peer conversations and the friendships formed on campus walks.',
     topics: ['Friends', 'Conversations', 'Campus'],
-    image: 'https://www.madrascollege.ac.in/bucket/student-life-one.png',
+    image: sitePath('/images/campus-media/student-life-one.webp'),
     ring: 'mid',
     angleDeg: 135,
   },
@@ -161,7 +161,7 @@ const ORBIT_BADGES: OrbitBadge[] = [
     description:
       'Evening football matches, athletics and friendly rivalries that get everyone away from screens.',
     topics: ['Football', 'Teamwork', 'Tournaments'],
-    image: 'https://www.madrascollege.ac.in/bucket/football.jpeg',
+    image: sitePath('/images/campus-media/football.webp'),
     ring: 'mid',
     angleDeg: 225,
   },
@@ -174,7 +174,7 @@ const ORBIT_BADGES: OrbitBadge[] = [
     description:
       'Live sets by Mad Rascals, music jams, dance and spotlight nights celebrating creative talent.',
     topics: ['Music', 'Dance', 'Mad Rascals'],
-    image: 'https://www.madrascollege.ac.in/bucket/madrascals.jpeg',
+    image: sitePath('/images/campus-media/madrascals.webp'),
     ring: 'inner',
     angleDeg: -42,
   },
@@ -185,7 +185,7 @@ const ORBIT_BADGES: OrbitBadge[] = [
     description:
       'Tactical tournaments, weekend gaming brackets and loud campus rivalries built on teamwork.',
     topics: ['Gaming', 'Strategy', 'Squads'],
-    image: 'https://www.madrascollege.ac.in/bucket/roadies.jpeg',
+    image: sitePath('/images/campus-media/roadies.webp'),
     ring: 'inner',
     angleDeg: 48,
   },
@@ -196,7 +196,7 @@ const ORBIT_BADGES: OrbitBadge[] = [
     description:
       'Air-conditioned residential spaces, multi-cuisine dining and 24/7 campus support.',
     topics: ['Hostel', 'Wellbeing', 'Community'],
-    image: 'https://www.madrascollege.ac.in/bucket/campus-thumbnail.avif',
+    image: sitePath('/images/campus-media/campus-thumbnail.webp'),
     ring: 'inner',
     angleDeg: 138,
   },
@@ -207,7 +207,7 @@ const ORBIT_BADGES: OrbitBadge[] = [
     description:
       'Unscripted campus snapshots, late-afternoon brainstorms and shared milestones across batches.',
     topics: ['Stories', 'Memories', 'Batches'],
-    image: 'https://www.madrascollege.ac.in/bucket/slice-of-life.png',
+    image: sitePath('/images/campus-media/slice-of-life.webp'),
     ring: 'inner',
     angleDeg: 228,
   },
@@ -381,8 +381,7 @@ export default function IntegrationsSection() {
                                     src={club.image}
                                     alt={club.label}
                                     fill
-                                    unoptimized
-                                    loading="eager"
+                                    loading="lazy"
                                     sizes="(min-width: 1280px) 104px, (min-width: 1024px) 92px, (min-width: 640px) 72px, 40px"
                                     className={cn(
                                       'object-cover transition-transform duration-500 ease-out',

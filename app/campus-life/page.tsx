@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/lib/seo';
 import StatsBento from '@/components/ui/stats-bento';
 import { CampusDiningSections } from '@/components/campus-life/campus-dining-sections';
 import { ParallaxComponent } from '@/components/ui/parallax-scrolling';
@@ -8,7 +9,11 @@ import CareerNextStepCta from '@/components/ui/career-next-step-cta';
 import FAQSection from '@/components/ui/faq1';
 import { sitePath } from '@/lib/site-path';
 
-export const metadata = { title: "Campus Life | Madras Engineering College" };
+export const metadata = pageMetadata({
+  path: '/campus-life',
+  title: 'Campus Life at Madras Engineering College, Chennai',
+  description: 'Explore student life at Madras Engineering College in Chennai, including technical clubs, cultural events, sports, dining and campus activities.',
+});
 
 export default function Page() {
   return (

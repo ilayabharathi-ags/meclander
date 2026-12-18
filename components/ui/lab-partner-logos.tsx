@@ -41,7 +41,7 @@ export default function LabPartnerLogos() {
                     alt={isClone ? '' : partner.name}
                     width={partner.width}
                     height={partner.height}
-                    loading="eager"
+                    loading="lazy"
                     unoptimized
                   />
                 )}

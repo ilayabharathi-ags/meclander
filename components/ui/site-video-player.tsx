@@ -44,7 +44,7 @@ export default function SiteVideoPlayer() {
         setFailed(false);
       }}
     >
-      <video playsInline onError={() => setFailed(true)}>
+      <video preload="none" playsInline onError={() => setFailed(true)}>
         <track kind="captions" srcLang="en" label="English" default />
       </video>
       {failed && <p className="absolute inset-x-0 top-1/2 text-center" role="alert">This video couldn’t play.</p>}

@@ -1,8 +1,6 @@
 'use client';
 
 import { Children, useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { cn } from '@/lib/utils';
 
 export interface FlowSectionProps {
@@ -45,92 +43,113 @@ export default function FlowArt({
   const count = Children.count(children);
 
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-    const media = gsap.matchMedia();
+    const container = containerRef.current;
+    if (!container) return;
+    let cancelled = false;
+    let dispose: (() => void) | undefined;
+    const initialize = async () => {
+      const [{ gsap }, { ScrollTrigger }] = await Promise.all([
+        import('gsap'), import('gsap/ScrollTrigger'),
+      ]);
+      if (cancelled) return;
+      gsap.registerPlugin(ScrollTrigger);
+      const media = gsap.matchMedia();
 
-    media.add(
-      '(min-height: 480px) and (prefers-reduced-motion: no-preference)',
-      () => {
-        const sections = Array.from(
-          containerRef.current?.querySelectorAll<HTMLElement>('[data-flow-section]') ?? [],
-        );
+      media.add(
+        '(min-height: 480px) and (prefers-reduced-motion: no-preference)',
+        () => {
+          const sections = Array.from(
+            containerRef.current?.querySelectorAll<HTMLElement>('[data-flow-section]') ?? [],
+          );
 
-        const isStickyStack = sections.some(
-          (section) => getComputedStyle(section).position === 'sticky',
-        );
-        if (!isStickyStack) return;
+          const isStickyStack = sections.some(
+            (section) => getComputedStyle(section).position === 'sticky',
+          );
+          if (!isStickyStack) return;
 
-        const compact = window.matchMedia('(width < 1024px)');
-        const measurePanels = () => {
-          for (const section of sections) {
-            section.style.setProperty('--flow-panel-height', `${section.offsetHeight}px`);
+          const compact = window.matchMedia('(width < 1024px)');
+          const measurePanels = () => {
+            for (const section of sections) {
+              section.style.setProperty('--flow-panel-height', `${section.offsetHeight}px`);
+            }
+          };
+          const panelObserver = fitTallPanels ? new ResizeObserver(measurePanels) : undefined;
+          if (panelObserver) {
+            measurePanels();
+            sections.forEach((section) => panelObserver.observe(section));
           }
-        };
-        const panelObserver = fitTallPanels ? new ResizeObserver(measurePanels) : undefined;
-        if (panelObserver) {
-          measurePanels();
-          sections.forEach((section) => panelObserver.observe(section));
-        }
 
-        sections.forEach((section, index) => {
-          gsap.set(section, { zIndex: index + 1 });
+          sections.forEach((section, index) => {
+            gsap.set(section, { zIndex: index + 1 });
 
-          if (index >= sections.length - 1) return;
+            if (index >= sections.length - 1) return;
 
-          const dim = section.querySelector<HTMLElement>('[data-flow-dim]');
-          const nextSection = sections[index + 1];
+            const dim = section.querySelector<HTMLElement>('[data-flow-dim]');
+            const nextSection = sections[index + 1];
 
-          if (dim && nextSection) {
-            gsap.fromTo(
-              dim,
-              { opacity: 0 },
-              {
-                opacity: 0.45,
-                ease: 'none',
-                scrollTrigger: {
-                  trigger: nextSection,
-                  start: 'top bottom',
-                  end: () => fitTallPanels && compact.matches
-                    ? `top ${parseFloat(getComputedStyle(section).top) || 0}px`
-                    : 'top top',
-                  scrub: true,
-                  invalidateOnRefresh: true,
+            if (dim && nextSection) {
+              gsap.fromTo(
+                dim,
+                { opacity: 0 },
+                {
+                  opacity: 0.45,
+                  ease: 'none',
+                  scrollTrigger: {
+                    trigger: nextSection,
+                    start: 'top bottom',
+                    end: () => fitTallPanels && compact.matches
+                      ? `top ${parseFloat(getComputedStyle(section).top) || 0}px`
+                      : 'top top',
+                    scrub: true,
+                    invalidateOnRefresh: true,
+                  },
                 },
-              },
-            );
-          }
-        });
-
-        let docRefreshFrame = 0;
-        const scheduleRefresh = () => {
-          if (docRefreshFrame) return;
-          docRefreshFrame = window.requestAnimationFrame(() => {
-            docRefreshFrame = 0;
-            ScrollTrigger.refresh();
+              );
+            }
           });
-        };
 
-        const docObserver =
-          typeof ResizeObserver !== 'undefined'
-            ? new ResizeObserver(scheduleRefresh)
-            : null;
-        docObserver?.observe(document.body);
-        document.fonts?.ready.then(scheduleRefresh).catch(() => {});
+          let docRefreshFrame = 0;
+          const scheduleRefresh = () => {
+            if (docRefreshFrame) return;
+            docRefreshFrame = window.requestAnimationFrame(() => {
+              docRefreshFrame = 0;
+              ScrollTrigger.refresh();
+            });
+          };
 
-        ScrollTrigger.refresh();
-        return () => {
-          if (docRefreshFrame) window.cancelAnimationFrame(docRefreshFrame);
-          docObserver?.disconnect();
-          panelObserver?.disconnect();
-          if (fitTallPanels) {
-            sections.forEach((section) => section.style.removeProperty('--flow-panel-height'));
-          }
-        };
-      },
-      containerRef,
-    );
+          const docObserver =
+            typeof ResizeObserver !== 'undefined'
+              ? new ResizeObserver(scheduleRefresh)
+              : null;
+          docObserver?.observe(document.body);
+          document.fonts?.ready.then(scheduleRefresh).catch(() => {});
 
-    return () => media.revert();
+          ScrollTrigger.refresh();
+          return () => {
+            if (docRefreshFrame) window.cancelAnimationFrame(docRefreshFrame);
+            docObserver?.disconnect();
+            panelObserver?.disconnect();
+            if (fitTallPanels) {
+              sections.forEach((section) => section.style.removeProperty('--flow-panel-height'));
+            }
+          };
+        },
+        containerRef,
+      );
+
+      dispose = () => media.revert();
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      void initialize().catch(() => {});
+    }, { rootMargin: '1200px 0px' });
+    observer.observe(container);
+    return () => {
+      cancelled = true;
+      observer.disconnect();
+      dispose?.();
+    };
   }, [count, fitTallPanels]);
 
   return (

@@ -91,7 +91,6 @@ export default function CseHandsOnLearning({
                     fill
                     sizes="(max-width: 959px) 260px, 380px"
                     style={{ objectFit: 'contain', objectPosition: 'bottom center' }}
-                    unoptimized
                   />
                 </div>
               </div>

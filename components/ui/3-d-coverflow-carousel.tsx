@@ -1,4 +1,5 @@
 "use client";
+import { sitePath } from '@/lib/site-path';
 import { playSiteVideo } from '@/components/ui/site-video-player';
 import { VideoPlayGlyph } from '@/components/ui/video-play-button';
 
@@ -8,7 +9,7 @@ import { VideoPlayGlyph } from '@/components/ui/video-play-button';
 import { sampleStartups } from "@/lib/sample-startups";
 
 import { ChevronLeft as ChevronLeftIcon, ChevronRight as ChevronRightIcon } from "lucide-react";
-import { useReducedMotion } from "framer-motion";
+import { useInView, useReducedMotion } from "framer-motion";
 import React, { useState, useEffect, useCallback, useRef } from "react";
 
 export interface CarouselItem {
@@ -35,43 +36,43 @@ export interface CoverFlowCarouselProps {
 export const defaultDishes: CarouselItem[] = [
   {
     "titleLine1": "Pongal",
-    "img": "https://www.madrascollege.ac.in/bucket/pongal.jpeg",
+    "img": sitePath('/images/campus-media/pongal.webp'),
     "videoUrl": "https://www.madrascollege.ac.in/bucket/popup-videos/pongal.mp4",
     "ctaText": "Watch video"
   },
   {
     "titleLine1": "Madrascals",
-    "img": "https://www.madrascollege.ac.in/bucket/madrascals.jpeg",
+    "img": sitePath('/images/campus-media/madrascals.webp'),
     "videoUrl": "https://www.madrascollege.ac.in/bucket/popup-videos/madrascals.mp4",
     "ctaText": "Watch video"
   },
   {
     "titleLine1": "Football",
-    "img": "https://www.madrascollege.ac.in/bucket/football.jpeg",
+    "img": sitePath('/images/campus-media/football.webp'),
     "videoUrl": "https://www.madrascollege.ac.in/bucket/popup-videos/football.mp4",
     "ctaText": "Watch video"
   },
   {
     "titleLine1": "Student Life",
-    "img": "https://www.madrascollege.ac.in/bucket/student-life-one.png",
+    "img": sitePath('/images/campus-media/student-life-one.webp'),
     "videoUrl": "https://www.madrascollege.ac.in/bucket/popup-videos/student-life.mp4",
     "ctaText": "Watch video"
   },
   {
     "titleLine1": "Campus Tour",
-    "img": "https://www.madrascollege.ac.in/bucket/campus-thumbnail.avif",
+    "img": sitePath('/images/campus-media/campus-thumbnail.webp'),
     "videoUrl": "https://www.madrascollege.ac.in/bucket/popup-videos/campus-tour.mp4",
     "ctaText": "Watch video"
   },
   {
     "titleLine1": "Roadies",
-    "img": "https://www.madrascollege.ac.in/bucket/roadies.jpeg",
+    "img": sitePath('/images/campus-media/roadies.webp'),
     "videoUrl": "https://www.madrascollege.ac.in/bucket/popup-videos/roadies.mp4",
     "ctaText": "Watch video"
   },
   {
     "titleLine1": "CampusOne App Launch",
-    "img": "https://www.madrascollege.ac.in/bucket/arun.avif",
+    "img": sitePath('/images/campus-media/arun.webp'),
     "videoUrl": "https://www.madrascollege.ac.in/bucket/popup-videos/campusone-app-launch.mp4",
     "ctaText": "Watch video"
   }
@@ -90,6 +91,8 @@ export function CoverFlowCarousel({
   const [isFocused, setIsFocused] = useState(false);
   const reduceMotion = useReducedMotion();
   const touchStartX = useRef(0);
+  const sectionRef = useRef<HTMLElement>(null);
+  const inView = useInView(sectionRef);
   const total = items.length;
   const currentIndex = total > 0 ? slideIndex % total : 0;
 
@@ -106,10 +109,10 @@ export function CoverFlowCarousel({
   };
 
   useEffect(() => {
-    if (!autoplay || isHovered || isFocused || reduceMotion || total <= 1) return;
+    if (!inView || !autoplay || isHovered || isFocused || reduceMotion || total <= 1) return;
     const timer = setTimeout(nextSlide, autoplayDelay);
     return () => clearTimeout(timer);
-  }, [autoplay, autoplayDelay, isHovered, isFocused, reduceMotion, nextSlide, total, slideIndex]);
+  }, [inView, autoplay, autoplayDelay, isHovered, isFocused, reduceMotion, nextSlide, total, slideIndex]);
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowLeft") { e.preventDefault(); prevSlide(); }
@@ -134,6 +137,7 @@ export function CoverFlowCarousel({
     // Touch swipes and hover/focus only supplement the accessible navigation buttons.
     // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
     <section
+      ref={sectionRef}
       className={`mec-video-coverflow relative w-full min-h-[47.5rem] flex items-center justify-center overflow-hidden py-12 ${className}`}
       style={{
         backgroundColor: "var(--mec-background)",

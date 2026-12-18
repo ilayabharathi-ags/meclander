@@ -139,7 +139,7 @@ function TestimonialCard({
       />
       <Image
         unoptimized
-        loading="eager"
+        loading="lazy"
         src={testimonial.imgSrc}
         alt={authorName}
         width={48}
@@ -337,7 +337,7 @@ export function StaggerTestimonials({
       ref={platesRoot}
       className="stagger-plates"
       style={{
-        '--plate-art': `url("${sitePath('/images/campus-review-plate.png')}")`,
+        '--plate-art': `url("${sitePath('/images/campus-review-plate.webp')}")`,
       } as CSSProperties}
     >
       <div ref={stage} className="stagger-plates-stage" data-entering={entering || undefined}>

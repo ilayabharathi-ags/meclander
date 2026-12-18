@@ -178,7 +178,6 @@ export default function AboutInfrastructure() {
                     className={`absolute inset-0 ${isSelected ? "z-10" : "pointer-events-none z-0"}`}
                   >
                     <Image
-                      unoptimized
                       src={sitePath(facility.image)}
                       alt={isSelected ? facility.alt : ""}
                       fill

@@ -31,7 +31,7 @@ export default function AboutVisionMission() {
             <p className="ab-purpose-statement">{statement}</p>
             <p>{detail}</p>
             <div className="ab-purpose-photo">
-              <Image src={sitePath(image)} alt={alt} fill unoptimized sizes="(max-width: 767px) 100vw, 50vw" />
+              <Image src={sitePath(image)} alt={alt} fill sizes="(max-width: 767px) 100vw, 50vw" />
             </div>
           </article>
         ))}

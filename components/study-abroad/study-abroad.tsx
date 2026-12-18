@@ -1,4 +1,5 @@
 'use client';
+import { sitePath } from '@/lib/site-path';
 
 import { useEffect, useState } from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
@@ -82,7 +83,7 @@ export default function StudyAbroad() {
     <div className="study-hero-foot"><span>MS / MSc</span><span>MBA</span><span>Research</span></div>
     <div className="study-actions"><Link className="study-button" href={enquiry}>Plan my next step <ArrowUpRight data-icon-size="default" /></Link><a className="study-text-link" href="#destinations">Explore destinations <ArrowRight data-icon-size="default"/></a></div>
    </div>
-   <div className="study-hero-visual"><Image src={photo(destinations[0].image,1400)} alt="London skyline beside the River Thames" fill unoptimized priority sizes="(max-width: 800px) 100vw, 50vw" /><span className="study-photo-tag"><Globe2 data-icon-size="small"/> THINK BEYOND BORDERS</span><div className="study-boarding"><div><span>YOUR NEXT CHAPTER</span><Plane data-icon-size="feature"/></div><strong>MAA <span>············→</span> WORLD</strong><div className="study-boarding-bottom"><span>From curiosity to possibility</span><ArrowUpRight data-icon-size="default"/></div></div><span className="study-visual-caption">A new place. A wider perspective.</span></div>
+   <div className="study-hero-visual"><Image src={sitePath("/images/study-abroad/london-hero.webp")} alt="London skyline beside the River Thames" fill preload fetchPriority="high" sizes="(max-width: 800px) 100vw, 50vw" /><span className="study-photo-tag"><Globe2 data-icon-size="small"/> THINK BEYOND BORDERS</span><div className="study-boarding"><div><span>YOUR NEXT CHAPTER</span><Plane data-icon-size="feature"/></div><strong>MAA <span>············→</span> WORLD</strong><div className="study-boarding-bottom"><span>From curiosity to possibility</span><ArrowUpRight data-icon-size="default"/></div></div><span className="study-visual-caption">A new place. A wider perspective.</span></div>
   </section>
   <section className="study-universities study-wrap" aria-labelledby="study-universities-heading">
    <header><p className="study-universities-label">Study Abroad</p><h2 id="study-universities-heading">We don&apos;t just talk.</h2><p>MEC shifts engineering education away from passive theory and toward projects, industry context and demonstrable outcomes.</p></header>

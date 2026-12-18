@@ -1,3 +1,4 @@
+import { sitePath } from '@/lib/site-path';
 import { Anthropic, ClaudeAI, Figma, Github, GoogleCloud, GoogleGemini, Meta, Notion, OpenAI } from "@/components/ui/brand-logos";
 import { Bot, FlaskConical, Laptop, Layers } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
@@ -13,7 +14,7 @@ const homeFeatures: { index: number; Icon: typeof Laptop; tools: ToolLogo[] }[] 
   { index: 0, Icon: Laptop, tools: [
     { name: "OpenAI", Logo: OpenAI },
     { name: "Claude", Logo: ClaudeAI },
-    { name: "GitHub Copilot", src: "https://www.madrascollege.ac.in/bucket/copilot.png" },
+    { name: "GitHub Copilot", src: sitePath('/images/campus-media/copilot.webp') },
     { name: "Gemini", Logo: GoogleGemini },
     { name: "Hugging Face", Logo: SiHuggingface, color: "#805600" },
   ] },
@@ -82,7 +83,7 @@ export default function AiFirstSection({ theme = "default" }: { theme?: "default
                     } as CSSProperties}>
                       <span className="ai-home-orbit-logo" role="img" aria-label={tool.name} title={tool.name}>
                         {"src" in tool ? (
-                          <img src={tool.src} alt="" width={48} height={48} loading="eager" />
+                          <img src={tool.src} alt="" width={48} height={48} loading="lazy" />
                         ) : (
                           <tool.Logo aria-hidden color={tool.color} />
                         )}

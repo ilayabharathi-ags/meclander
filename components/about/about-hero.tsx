@@ -9,7 +9,6 @@ export default function AboutHero() {
         alt="Group photo of the MEC community in the build studio"
         fill
         priority
-        unoptimized
         sizes="100vw"
         className="ab-hero-image"
       />

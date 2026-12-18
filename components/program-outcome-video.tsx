@@ -493,8 +493,7 @@ export default function ProgramOutcomeVideo({
             alt=""
             aria-hidden="true"
             fill
-            unoptimized
-            loading={stackedDeck || index === 0 ? 'eager' : 'lazy'}
+            loading="lazy"
             sizes="(max-width: 960px) 100vw, 480px"
             className="outcome-video__video"
           />
@@ -692,7 +691,7 @@ export default function ProgramOutcomeVideo({
                       <img
                         src={sitePath(`/company-logos/${file}`)}
                         alt={isClone ? '' : name}
-                        loading="eager"
+                        loading="lazy"
                       />
                     </li>
                   ))}

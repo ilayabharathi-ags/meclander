@@ -1,7 +1,8 @@
 'use client';
 
 import Image from 'next/image';
-import { sitePath } from '@/lib/site-path';
+import Link from 'next/link';
+import { routePath, sitePath } from '@/lib/site-path';
 import { Button } from '@/components/ui/button';
 import {
   NavigationMenu,
@@ -102,10 +103,10 @@ export function Header1() {
       data-menu-open={isOpen ? 'true' : undefined}
     >
       <div className="mec-header-inner mec-container">
-        <a className="mec-header-brand" href={sitePath("/home")} aria-label="Madras Engineering College home">
+        <Link className="mec-header-brand" href={routePath("/home")} prefetch={false} aria-label="Madras Engineering College home">
           <Image className="mec-logo-mark" src={sitePath("/mec-shield.png")} alt="" aria-hidden="true" width={73} height={100} unoptimized />
           <span className="mec-wordmark"><strong>Madras</strong><span>Engineering College</span></span>
-        </a>
+        </Link>
 
         <div className="mec-desktop-nav hidden items-center min-[1360px]:flex">
           <NavigationMenu align="start">
@@ -120,7 +121,7 @@ export function Header1() {
                   <NavigationMenuItem key={item.title}>
                     {item.items.length === 0 ? (
                       <NavigationMenuLink
-                        href={resolvedHref}
+                        render={<Link href={routePath(item.href)} prefetch={false} />}
                         aria-current={isItemActive ? 'page' : undefined}
                         className="mec-nav-link"
                       >
@@ -141,13 +142,13 @@ export function Header1() {
                                 <p className="uppercase">{item.title}</p>
                                 <p className="mt-3">{item.description}</p>
                               </div>
-                              <a className="flex items-center gap-2 uppercase" href={sitePath("/contact-us?interest=Admissions")}>
+                              <Link className="flex items-center gap-2 uppercase" href="/contact-us?interest=Admissions" prefetch={false}>
                                 Start your application <ArrowRight className="size-4" />
-                              </a>
+                              </Link>
                             </div>
                             <div className="flex flex-col justify-center p-4">
                               {item.items?.map((subItem) => (
-                                <NavigationMenuLink href={sitePath(subItem.href)} key={subItem.title} className="group flex justify-between rounded-none border-b border-border px-3 py-4">
+                                <NavigationMenuLink render={<Link href={routePath(subItem.href)} prefetch={false} />} key={subItem.title} className="group flex justify-between rounded-none border-b border-border px-3 py-4">
                                   <span>{subItem.title}</span><MoveRight className="size-4 transition-transform group-hover:translate-x-1" />
                                 </NavigationMenuLink>
                               ))}
@@ -164,13 +165,14 @@ export function Header1() {
         </div>
 
         <div className="mec-header-actions">
-          <a
+          <Link
             className="mec-apply-link mec-contact-link"
-            href={contactHref}
+            href="/contact-us"
+            prefetch={false}
             aria-current={isContactPage ? 'page' : undefined}
           >
             Contact Us
-          </a>
+          </Link>
           <span className="mec-apply-link">TNEA Code 1203</span>
           <Button
             ref={menuButton}
@@ -219,23 +221,25 @@ export function Header1() {
             const href = sitePath(subItem.href);
             const isActive = pathname === subItem.href || pathname === href;
             return (
-              <a
+              <Link
                 key={subItem.title}
-                href={href}
+                href={routePath(subItem.href)}
+                prefetch={false}
                 aria-current={isActive ? 'page' : undefined}
                 onClick={() => setOpen(false)}
               >
                 {subItem.mobileLabel}
-              </a>
+              </Link>
             );
           })}
-          <a
+          <Link
             className="mec-mobile-apply-cta"
-            href={sitePath('/contact-us?interest=Admissions')}
+            href="/contact-us?interest=Admissions"
+            prefetch={false}
             onClick={() => setOpen(false)}
           >
             Apply Now
-          </a>
+          </Link>
         </div>
         <div className="mec-mobile-secondary">
           {navigationItems
@@ -244,25 +248,27 @@ export function Header1() {
               const href = sitePath(item.href);
               const isActive = pathname === item.href || pathname === href;
               return (
-                <a
+                <Link
                   key={item.title}
-                  href={href}
+                  href={routePath(item.href)}
+                  prefetch={false}
                   aria-current={isActive ? 'page' : undefined}
                   onClick={() => setOpen(false)}
                 >
                   <span>{item.title}</span>
                   <ArrowRight className="mec-mobile-secondary-arrow" aria-hidden="true" />
-                </a>
+                </Link>
               );
             })}
-          <a
-            href={contactHref}
+          <Link
+            href="/contact-us"
+            prefetch={false}
             aria-current={isContactPage ? 'page' : undefined}
             onClick={() => setOpen(false)}
           >
             <span>Contact Us</span>
             <ArrowRight className="mec-mobile-secondary-arrow" aria-hidden="true" />
-          </a>
+          </Link>
         </div>
       </nav>
     </header>

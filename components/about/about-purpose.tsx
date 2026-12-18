@@ -9,7 +9,7 @@ export default function AboutPurpose() {
           <h1 id="purpose-title">Dare<br />Mighty<br />Things</h1>
           <p>At Madras Engineering College, students turn classroom concepts into working projects through labs, studio work, and feedback from practitioners.</p>
         </header>
-        <Image className="ab-editorial-students" src={sitePath("/images/about-indian-college-students.webp")} alt="Two Indian college students jumping in the air" width={1137} height={1383} loading="eager" fetchPriority="high" unoptimized />
+        <Image className="ab-editorial-students" src={sitePath("/images/about-indian-college-students.webp")} alt="Two Indian college students jumping in the air" width={1137} height={1383} sizes="(max-width: 767px) 100vw, 40vw" loading="eager" fetchPriority="high" />
         <div className="ab-editorial-experience">
           <h2>What defines the MEC experience?</h2>
           <p>Students build a grounding in engineering, then apply it in teams. They test prototypes, explain their decisions, and use feedback to improve their work.</p>

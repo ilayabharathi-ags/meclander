@@ -76,7 +76,6 @@ function Feature({ showAverageOffer = true, logoPanel, className = "" }: { showA
               alt=""
               aria-hidden="true"
               fill
-              unoptimized
               loading="lazy"
               sizes="(max-width: 767px) 92vw, 414px"
               className="object-cover"

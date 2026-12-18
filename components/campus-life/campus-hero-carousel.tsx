@@ -1,4 +1,5 @@
 'use client';
+import { sitePath } from '@/lib/site-path';
 
 import { HeroCarousel, type HeroCarouselItem } from '@/components/ui/hero-carousel';
 import './campus-hero-carousel.css';
@@ -7,43 +8,43 @@ const CAMPUS_LOOKS: HeroCarouselItem[] = [
   {
     id: 'pongal',
     title: 'Pongal\nMornings',
-    image: 'https://www.madrascollege.ac.in/bucket/pongal.jpeg',
+    image: sitePath('/images/campus-media/pongal.webp'),
     accent: '#e07a14',
   },
   {
     id: 'madrascals',
     title: 'The Mad\nRascals',
-    image: 'https://www.madrascollege.ac.in/bucket/madrascals.jpeg',
+    image: sitePath('/images/campus-media/madrascals.webp'),
     accent: '#e11d74',
   },
   {
     id: 'football',
     title: 'Staff vs\nStudents',
-    image: 'https://www.madrascollege.ac.in/bucket/football.jpeg',
+    image: sitePath('/images/campus-media/football.webp'),
     accent: '#15803d',
   },
   {
     id: 'student-life',
     title: 'Student\nLife',
-    image: 'https://www.madrascollege.ac.in/bucket/student-life-one.png',
+    image: sitePath('/images/campus-media/student-life-one.webp'),
     accent: '#4f7a0b',
   },
   {
     id: 'genz-campus',
     title: 'Gen-Z\nCampus',
-    image: 'https://www.madrascollege.ac.in/bucket/campus-thumbnail.avif',
+    image: sitePath('/images/campus-media/campus-thumbnail.webp'),
     accent: '#0284c7',
   },
   {
     id: 'rookies',
     title: 'Rookies &\nRhythm',
-    image: 'https://www.madrascollege.ac.in/bucket/roadies.jpeg',
+    image: sitePath('/images/campus-media/roadies.webp'),
     accent: '#7c3aed',
   },
   {
     id: 'campus-launches',
     title: 'Campus\nLaunches',
-    image: 'https://www.madrascollege.ac.in/bucket/arun.avif',
+    image: sitePath('/images/campus-media/arun.webp'),
     accent: '#4f46e5',
   },
 ];

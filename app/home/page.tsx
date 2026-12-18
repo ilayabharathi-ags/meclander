@@ -1,3 +1,4 @@
+import { collegeStructuredData, homeMetadata } from '@/lib/seo';
 import Link from 'next/link';
 import { Plus } from 'lucide-react';
 import FirstHomeHero from '@/components/first-home-hero';
@@ -57,9 +58,12 @@ const engineeringYears = [
   },
 ];
 
+export const metadata = homeMetadata;
+
 export default function Home() {
   return (
     <main className="mec-home-page bg-background">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collegeStructuredData).replace(/</g, '\\u003c') }} />
       <FirstHomeHero />
       <HeroQuoteTestimonial />
       <CareerNextStepCta

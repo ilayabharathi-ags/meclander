@@ -7,7 +7,7 @@ export default function ProgramHero({ program }: { program: Program }) {
   return (
     <section className="cse-program-hero mec-wide-layout" aria-labelledby="program-hero-title">
       <div className="cse-program-hero-media" aria-hidden="true">
-        <Image src={sitePath("/hero-poster.webp")} alt="" fill priority sizes="100vw" />
+        <Image src={sitePath("/hero-poster.webp")} alt="" fill preload fetchPriority="high" sizes="100vw" />
       </div>
       <div className="cse-program-hero-shade" aria-hidden="true" />
 

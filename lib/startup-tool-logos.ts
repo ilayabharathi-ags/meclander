@@ -1,3 +1,4 @@
+import { sitePath } from '@/lib/site-path';
 export const startupToolLogos = [
   {
     "src": "https://www.madrascollege.ac.in/bucket/Anthropic-2.png",
@@ -20,7 +21,7 @@ export const startupToolLogos = [
     "name": "Coinbase"
   },
   {
-    "src": "https://www.madrascollege.ac.in/bucket/copilot.png",
+    "src": sitePath('/images/campus-media/copilot.webp'),
     "name": "GitHub Copilot"
   },
   {

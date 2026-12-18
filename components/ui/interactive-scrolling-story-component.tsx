@@ -89,7 +89,7 @@ const campusStorySlides = [
     highlight: "around doing.",
     description:
       "Daily life at MEC brings together studio builds, late-night prototypes and honest conversations across cohorts.",
-    image: "https://www.madrascollege.ac.in/bucket/student-life-one.png",
+    image: sitePath('/images/campus-media/student-life-one.webp'),
     alt: "Students collaborating on campus at Madras Engineering College",
     imageClassName: "object-[center_top] md:object-[center_18%]",
   },
@@ -99,7 +99,7 @@ const campusStorySlides = [
     highlight: "spark ideas.",
     description:
       "Join Open Source, Competitive Coding and Entrepreneurship circles to test concepts and ship projects side by side.",
-    image: "https://www.madrascollege.ac.in/bucket/boot-camp.jpeg",
+    image: sitePath('/images/campus-media/boot-camp.webp'),
     alt: "Students working together during a campus builder bootcamp session",
     imageClassName: "object-[center_top] md:object-[center_24%]",
   },
@@ -109,7 +109,7 @@ const campusStorySlides = [
     highlight: "music and art.",
     description:
       "From Pongal mornings to The Mad Rascals stage nights, shared cultural moments shape friendships beyond classrooms.",
-    image: "https://www.madrascollege.ac.in/bucket/madrascals.jpeg",
+    image: sitePath('/images/campus-media/madrascals.webp'),
     alt: "Students celebrating cultural festivities at Madras Engineering College",
     imageClassName: "object-[center_35%] md:object-[center_45%]",
   },
@@ -119,7 +119,7 @@ const campusStorySlides = [
     highlight: "play outdoors.",
     description:
       "Staff vs students football, friendly chess matches and evening games keep campus energy active every week.",
-    image: "https://www.madrascollege.ac.in/bucket/football.jpeg",
+    image: sitePath('/images/campus-media/football.webp'),
     alt: "Football match on the Madras Engineering College grounds",
     imageClassName: "object-[center_top] md:object-[center_20%]",
   },
@@ -236,8 +236,7 @@ export function CampusStoryShowcase() {
                       src={slide.image}
                       alt={slide.alt}
                       fill
-                      unoptimized
-                      loading="eager"
+                      loading="lazy"
                       sizes="(max-width: 767px) 75vw, 40vw"
                       className={`object-cover ${slide.imageClassName}`}
                     />

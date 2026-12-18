@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/lib/seo';
 import AboutPurpose from "@/components/about/about-purpose";
 import AboutProfile from "@/components/about/about-profile";
 import { ColorfulCampusBridge } from "@/components/campus-life/colorful-campus-bridge";
@@ -6,11 +7,11 @@ import FAQSection from "@/components/ui/faq1";
 import { sitePath } from "@/lib/site-path";
 import "./about.css";
 
-export const metadata = {
-  title: "About Us | Madras Engineering College",
-  description:
-    "Madras Engineering College (TNEA Code 1203) in Chennai brings engineering fundamentals together with hands-on projects, industry mentorship and entrepreneurship.",
-};
+export const metadata = pageMetadata({
+  path: '/about',
+  title: 'About Madras Engineering College | Chennai',
+  description: 'Get to know Madras Engineering College in Chennai, its approach to engineering education, projects, industry mentorship and entrepreneurship.',
+});
 
 export default function AboutPage() {
   return (

@@ -1,9 +1,15 @@
+import { pageMetadata } from '@/lib/seo';
+import Image from 'next/image';
 import { sitePath } from '@/lib/site-path';
 import PageShell from '@/components/page-shell';
 import CareerNextStepCta from '@/components/ui/career-next-step-cta';
 import { programs } from '@/lib/programs';
 
-export const metadata = { title: 'Programs | Madras Engineering College' };
+export const metadata = pageMetadata({
+  path: '/programs',
+  title: 'Engineering Programs in Chennai | Madras Engineering College',
+  description: 'Compare six B.E. and B.Tech engineering programs at MEC Chennai, including CSE, IT, artificial intelligence, data science, machine learning, cyber security and business systems.',
+});
 
 export default function ProgramsPage() {
   return <PageShell>
@@ -14,7 +20,7 @@ export default function ProgramsPage() {
         <p className="lead">Explore six engineering pathways built around the technologies, questions and possibilities that interest you.</p>
         <a className="mec-hero-apply" href="#degrees">Explore programs →</a>
       </div>
-      <img className="photo" src={sitePath("/hero-poster.webp")} alt="MEC student community" />
+      <Image className="photo" src={sitePath("/hero-poster.webp")} alt="MEC student community" width={2898} height={1918} sizes="(max-width: 800px) 100vw, 50vw" preload fetchPriority="high" />
     </section>
 
     <section id="degrees" className="mec-light-section page-wrap scroll-mt-24">
