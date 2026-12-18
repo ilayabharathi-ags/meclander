@@ -22,7 +22,7 @@ if [[ "$mode" == --prebuilt ]]; then
     # The Linux GitHub runner has already built and smoke-tested this release.
     tar -xz -C "$release"
     test -f "$release/dist/standalone/server.js"
-    test "$(cat "$release/dist/standalone/public/deploy-revision.txt")" = "$commit"
+    test "$(cat "$release/dist/standalone/dist/client/deploy-revision.txt")" = "$commit"
 else
     git -C "$repo" archive "$commit" | tar -x -C "$release"
     (
@@ -46,7 +46,9 @@ if sudo -n /usr/bin/systemctl restart meclander.service; then
         status=$(curl -sS --max-time 2 -o /dev/null -w '%{http_code}' \
             http://127.0.0.1:3100/dummy/dummy-home) || status=000
         if [[ "$status" == 200 ]]; then
-            exit 0
+            if [[ "$mode" != --prebuilt ]] || [[ "$(curl -fsS --max-time 2 http://127.0.0.1:3100/dummy/dummy-home/deploy-revision.txt || true)" == "$commit" ]]; then
+                exit 0
+            fi
         fi
         sleep 1
     done
