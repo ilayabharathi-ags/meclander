@@ -5,7 +5,8 @@ on:
     branches: [main]
   workflow_dispatch:
 
-permissions: {}
+permissions:
+  contents: read
 
 concurrency:
   group: meclander-linode
@@ -16,13 +17,45 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: linode-preview
-    env:
-      LINODE_HOST: ${{ vars.LINODE_HOST }}
-      LINODE_SSH_KEY: ${{ secrets.LINODE_SSH_KEY }}
-      MEC_DUMMY_HOME_SSH_KEY_B64: ${{ secrets.MEC_DUMMY_HOME_SSH_KEY_B64 }}
-      LINODE_KNOWN_HOSTS: ${{ secrets.LINODE_KNOWN_HOSTS }}
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx --no-install tsc --noEmit --incremental false
+      - name: Build standalone release
+        run: MEC_TARGET=linode npm run build
+      - name: Smoke-test release
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f dist/standalone/server.js
+          printf '%s\n' "$GITHUB_SHA" > dist/standalone/public/deploy-revision.txt
+          HOST=127.0.0.1 PORT=3100 node dist/standalone/server.js &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          url=http://127.0.0.1:3100/dummy/dummy-home
+          curl --fail --silent --show-error --location --max-time 10 \
+            --retry 10 --retry-connrefused "$url" -o landing.html
+          grep -Fq '/dummy/dummy-home/fonts/inter-variable.ttf' landing.html
+          curl --fail --silent --show-error "$url/fonts/inter-variable.ttf" -o /dev/null
+          test "$(curl --fail --silent --show-error "$url/deploy-revision.txt")" = "$GITHUB_SHA"
+          for page in about campus-life contact-us programs study-abroad placements; do
+            curl --fail --silent --show-error --location --max-time 20 "$url/$page" -o /dev/null
+          done
+          for page in app/programs/*/page.tsx; do
+            route=${page#app/}
+            curl --fail --silent --show-error --location --max-time 20 "$url/${route%/page.tsx}" -o /dev/null
+          done
+          tar -czf "$RUNNER_TEMP/meclander-release.tar.gz" dist/standalone
       - name: Deploy commit
+        env:
+          LINODE_HOST: ${{ vars.LINODE_HOST }}
+          LINODE_SSH_KEY: ${{ secrets.LINODE_SSH_KEY }}
+          MEC_DUMMY_HOME_SSH_KEY_B64: ${{ secrets.MEC_DUMMY_HOME_SSH_KEY_B64 }}
+          LINODE_KNOWN_HOSTS: ${{ secrets.LINODE_KNOWN_HOSTS }}
         shell: bash
         run: |
           set -euo pipefail
@@ -47,12 +80,13 @@ jobs:
             exit 1
           fi
           printf '%s\n' "$LINODE_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+          printf -v remote_command 'bash -c %q -- %q --prebuilt' "$(cat deploy/linode/deploy-meclander)" "$GITHUB_SHA"
           ssh -i "$ssh_dir/key" \
             -o "UserKnownHostsFile=$ssh_dir/known_hosts" \
             -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
             -o BatchMode=yes -o ConnectTimeout=15 \
             "mecdeploy@$LINODE_HOST" \
-            "/usr/local/bin/deploy-meclander $GITHUB_SHA"
+            "$remote_command" < "$RUNNER_TEMP/meclander-release.tar.gz"
 
       - name: Verify public deployment
         run: |
@@ -61,3 +95,6 @@ jobs:
           grep -Fq '/dummy/dummy-home/fonts/inter-variable.ttf' landing.html
           curl --fail --silent --show-error --location --max-time 30 --retry 3 \
             https://madrascollege.ac.in/dummy/dummy-home/fonts/inter-variable.ttf -o /dev/null
+          revision=$(curl --fail --silent --show-error --location --max-time 30 --retry 3 \
+            "https://madrascollege.ac.in/dummy/dummy-home/deploy-revision.txt?sha=$GITHUB_SHA")
+          test "$revision" = "$GITHUB_SHA"

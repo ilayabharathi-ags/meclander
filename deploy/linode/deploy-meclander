@@ -5,6 +5,8 @@ base=/srv/meclander
 repo="$base/repo"
 commit="${1:?Expected a commit SHA}"
 [[ "$commit" =~ ^[0-9a-f]{40}$ ]] || exit 2
+mode="${2:-build}"
+[[ "$mode" == build || "$mode" == --prebuilt ]] || exit 2
 
 exec 9>"$base/deploy.lock"
 flock 9
@@ -16,14 +18,20 @@ if [[ "$commit" != "$(git -C "$repo" rev-parse origin/main)" ]]; then
 fi
 
 release=$(mktemp -d "$base/releases/${commit:0:12}.XXXXXX")
-git -C "$repo" archive "$commit" | tar -x -C "$release"
-
-(
-    cd "$release"
-    npm ci --include=dev
-    MEC_TARGET=linode npm run build
-    test -f dist/standalone/server.js
-)
+if [[ "$mode" == --prebuilt ]]; then
+    # The Linux GitHub runner has already built and smoke-tested this release.
+    tar -xz -C "$release"
+    test -f "$release/dist/standalone/server.js"
+    test "$(cat "$release/dist/standalone/public/deploy-revision.txt")" = "$commit"
+else
+    git -C "$repo" archive "$commit" | tar -x -C "$release"
+    (
+        cd "$release"
+        npm ci --include=dev
+        MEC_TARGET=linode npm run build
+        test -f dist/standalone/server.js
+    )
+fi
 
 previous=$(readlink "$base/current" || true)
 
