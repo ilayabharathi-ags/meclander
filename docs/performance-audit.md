@@ -36,3 +36,7 @@ Median mobile largest contentful paint (LCP) across all 15 routes improved from 
 ## Search visibility
 
 The official college domain root is already indexed and the Next.js preview remains at `/dummy/dummy-home`. Its canonical sitemap is `/dummy/dummy-home/sitemap.xml`. Submit the preview sitemap through Google Search Console if the preview should be discoverable. Google's ranking and crawling depend on relevance, content and other signals in addition to page speed. The domain root and its existing public pages are outside this preview release.
+
+## Live preview follow-up
+
+The first deployed release was verified on Linode with the 12-page sitemap, all page routes, and the optimized asset headers. The previous live version did not reach first paint during a 9.5-second mobile-throttled sample; the new release reached first paint in 3.9 seconds under the same lab conditions. A follow-up refinement lazy-loads the distant sticky homepage background artwork and uses a narrower font subset (approximately 79 KiB) with complete coverage of the rendered text. In representative local retesting the homepage recorded 1.78 seconds mobile LCP and about 724 KiB of completed transfer in the initial observation window.

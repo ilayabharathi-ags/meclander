@@ -56,13 +56,14 @@ body:has(.mec-home-page) {
   pointer-events: none;
 }
 
-.home-internships-admissions-media::before {
+.home-internships-admissions-media > img {
   position: sticky;
   inset-block-start: 0;
   display: block;
   block-size: 100svh;
-  background: var(--mec-hero-poster) center / cover no-repeat;
-  content: "";
+  inline-size: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 .home-internships-admissions::before {

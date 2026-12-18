@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { collegeStructuredData, homeMetadata } from '@/lib/seo';
 import Link from 'next/link';
 import { Plus } from 'lucide-react';
@@ -118,7 +119,16 @@ export default function Home() {
       <ProgramStack />
       <MecImpactCards />
       <div className="home-internships-admissions">
-        <div className="home-internships-admissions-media" aria-hidden="true" />
+        <div className="home-internships-admissions-media" aria-hidden="true">
+          <Image
+            src={sitePath('/images/campus-media/hero-poster-video.webp')}
+            alt=""
+            width={1440}
+            height={953}
+            sizes="100vw"
+            loading="lazy"
+          />
+        </div>
         <LabToProduction />
         <TidelineCta
           className="mec-wide-layout"
