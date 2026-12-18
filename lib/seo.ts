@@ -55,7 +55,7 @@ export const collegeStructuredData = {
   name: collegeName,
   alternateName: 'MEC',
   url: `${siteOrigin}/`,
-  logo: canonicalUrl('/mec-shield.png'),
+  logo: canonicalUrl('/icon.png'),
   image: canonicalUrl('/og.png'),
   description: 'An engineering college in the Chennai metropolitan area with six undergraduate engineering pathways and practical AI and product-focused learning.',
   telephone: '+91 70020 80020',
