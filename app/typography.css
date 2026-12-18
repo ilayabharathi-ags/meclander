@@ -66,7 +66,7 @@ h6, .type-h6 { font-size: var(--type-h6); font-weight: var(--weight-heading); li
 p, .type-description { font-size: var(--type-description); font-weight: 400; line-height: var(--leading-copy); letter-spacing: normal; overflow-wrap: anywhere; }
 :is(.type-body, .type-secondary, p.text-muted-foreground:not(.home-intro-description, .home-section-description, .type-description)) { font-size: var(--type-body); }
 :is(.type-description, .home-section-description, .home-intro-description, .first-hero-description, .awards-carousel-description, [class$='-section-description']) { font-size: var(--type-description); font-weight: 400; line-height: var(--leading-copy); letter-spacing: normal; }
-:is(.type-eyebrow, [class*='eyebrow'], [class$='-kicker'], .home-section-label, .home-section-kicker, .mec-bootcamps-badge) { font-size: var(--type-eyebrow); font-weight: 600; line-height: 1.4; letter-spacing: .12em; text-transform: uppercase; }
+:is(.type-eyebrow, [class*='eyebrow'], [class$='-kicker'], .home-section-label, .home-section-kicker, .mec-bootcamps-badge, .mec-admissions-cta-label) { font-size: var(--type-eyebrow); font-weight: 600; line-height: 1.4; letter-spacing: .14em; text-transform: uppercase; }
 small, figcaption, caption, .type-caption, [class$='-caption'] { font-size: var(--type-caption); font-weight: 400; line-height: var(--leading-copy); letter-spacing: normal; }
 button, [role='button'], .button, [data-slot='button'], [class$='-button'], a[class$='-cta'], [class$='-apply'], .mec-hero-apply { font-size: var(--type-button); font-weight: 600; line-height: 1.4; letter-spacing: normal; }
 nav, nav a, nav button, .mec-nav-link, .mec-nav-trigger, .mec-mobile-menu a { font-size: var(--type-nav); font-weight: 500; line-height: 1.4; letter-spacing: normal; }
@@ -159,4 +159,66 @@ code, pre, kbd, samp { font-family: var(--font-primary); }
   font-size: var(--type-button);
   font-weight: 600;
   line-height: 1.4;
+}
+
+/* Match all section headings, eyebrows, and descriptions to the Our Programs spec,
+   except the homepage hero, 18-month experience intro, .tlc night CTA, and footer hero. */
+.mec-landing main h2:not(.first-hero h2, .mec-engineering-experience h2, .tlc h2, .mrf-hero h2),
+.mec-landing main .company-showcase > h3 {
+  font-family: var(--font-heading) !important;
+  font-size: var(--type-section) !important;
+  font-weight: var(--weight-display) !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.04em !important;
+  text-wrap: balance;
+}
+
+.mec-landing main :is(
+  .type-eyebrow,
+  [class*='eyebrow'],
+  [class$='-kicker'],
+  .home-section-label,
+  .home-section-kicker,
+  .mec-bootcamps-badge,
+  .mec-admissions-cta-label,
+  .mec-imm-editorial-header > p:first-child,
+  .study-universities-label
+):not(.first-hero *, .mec-engineering-experience *, .tlc *, .program-kpi__eyebrow) {
+  font-family: var(--font-primary) !important;
+  font-size: var(--type-eyebrow) !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  margin-top: 0 !important;
+  margin-bottom: 0.875rem !important;
+}
+
+.mec-landing main :is(
+  .home-section-description,
+  .home-intro-description,
+  .mec-difference-intro,
+  .ai-home-intro,
+  .mec-impact-sub,
+  .mec-career-opening-description
+):not(.first-hero *, .mec-engineering-experience *, .tlc *),
+.mec-landing main h2:not(.first-hero h2, .mec-engineering-experience h2, .tlc h2, .mrf-hero h2) + p {
+  font-family: var(--font-primary) !important;
+  font-size: var(--type-description) !important;
+  font-weight: 400 !important;
+  line-height: 1.6 !important;
+  letter-spacing: normal !important;
+  margin-top: 1.125rem !important;
+  text-wrap: balance;
+}
+
+/* Use pure black text on white/light section headers instead of muted grey. */
+.mec-landing :is(
+  .home-faq-light header,
+  .mec-admissions-cta .mec-admissions-cta-copy,
+  .ab-team-heading,
+  .cl-heading-row,
+  .outcome-video__header
+) :is(.home-section-label, .mec-admissions-cta-label, h2, .home-intro-description, .home-section-description, .cl-heading-note, .outcome-video__lead, p) {
+  color: #000 !important;
 }

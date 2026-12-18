@@ -91,8 +91,12 @@
     margin-block-end: var(--section-edge-space) !important;
   }
 
-  .mec-landing :where(.home-internships-admissions:has(+ #placement-program)) {
+  .mec-landing :where(.home-internships-admissions:has(+ #placement-program), .campus-visit:has(+ .contact-channels)) {
     margin-block-end: 0 !important;
+  }
+
+  .mec-landing :where(.contact-channels) {
+    padding-block-start: clamp(1rem, 2svh, 1.5rem) !important;
   }
 
   @media (width >= 1280px) {
