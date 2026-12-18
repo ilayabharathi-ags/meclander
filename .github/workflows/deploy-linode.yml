@@ -26,13 +26,15 @@ jobs:
       - run: npm ci
       - run: npx --no-install tsc --noEmit --incremental false
       - name: Build standalone release
-        run: MEC_TARGET=linode npm run build
+        run: |
+          printf '%s\n' "$GITHUB_SHA" > public/deploy-revision.txt
+          MEC_TARGET=linode npm run build
       - name: Smoke-test release
         shell: bash
         run: |
           set -euo pipefail
           test -f dist/standalone/server.js
-          printf '%s\n' "$GITHUB_SHA" > dist/standalone/dist/client/deploy-revision.txt
+          test -f dist/standalone/dist/client/deploy-revision.txt
           HOST=127.0.0.1 PORT=3100 node dist/standalone/server.js &
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
@@ -41,12 +43,15 @@ jobs:
             --retry 10 --retry-connrefused "$url" -o landing.html
           grep -Fq '/dummy/dummy-home/fonts/inter-variable.ttf' landing.html
           curl --fail --silent --show-error "$url/fonts/inter-variable.ttf" -o /dev/null
+          echo "Checking release revision"
           test "$(curl --fail --silent --show-error "$url/deploy-revision.txt")" = "$GITHUB_SHA"
           for page in about campus-life contact-us programs study-abroad placements; do
+            echo "Checking $page"
             curl --fail --silent --show-error --location --max-time 20 "$url/$page" -o /dev/null
           done
           for page in app/programs/*/page.tsx; do
             route=${page#app/}
+            echo "Checking ${route%/page.tsx}"
             curl --fail --silent --show-error --location --max-time 20 "$url/${route%/page.tsx}" -o /dev/null
           done
           tar -czf "$RUNNER_TEMP/meclander-release.tar.gz" dist/standalone
