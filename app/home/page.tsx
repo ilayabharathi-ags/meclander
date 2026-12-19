@@ -123,10 +123,11 @@ export default function Home() {
           <Image
             src={sitePath('/images/campus-media/hero-poster-video.webp')}
             alt=""
-            width={1440}
-            height={953}
+            width={1200}
+            height={794}
             sizes="100vw"
             loading="lazy"
+            unoptimized
           />
         </div>
         <LabToProduction />

@@ -3,16 +3,16 @@ const bucket = 'https://www.madrascollege.ac.in/bucket/';
 export type CampusMedia = { id: string; title: string; category: 'Campus' | 'Celebrations' | 'Sports' | 'Students'; image: string; video?: string };
 export const media: CampusMedia[] = [
   { id: 'tour', title: 'Take a walk around MEC', category: 'Campus', image: sitePath('/hero-poster.webp'), video: bucket + 'popup-videos/campus-tour.mp4' },
-  { id: 'pongal', title: 'Pongal, together', category: 'Celebrations', image: bucket + 'pongal.jpeg', video: bucket + 'popup-videos/pongal.mp4' },
-  { id: 'madrascals', title: 'The Mad Rascals energy', category: 'Celebrations', image: bucket + 'madrascals.jpeg', video: bucket + 'popup-videos/madrascals.mp4' },
-  { id: 'football', title: 'Staff vs students', category: 'Sports', image: bucket + 'football.jpeg', video: bucket + 'popup-videos/football.mp4' },
-  { id: 'chess', title: 'Your next move', category: 'Sports', image: bucket + 'chess.jpeg', video: bucket + 'check-mate.mp4' },
-  { id: 'student-life', title: 'A day in the life', category: 'Students', image: bucket + 'student-life-one.png', video: bucket + 'popup-videos/student-life.mp4' },
-  { id: 'students', title: 'Meet the students', category: 'Students', image: bucket + 'our-student.jpeg', video: bucket + 'our-student.mp4' },
-  { id: 'slice', title: 'The little moments', category: 'Students', image: bucket + 'slice-of-life.png', video: bucket + 'slice.mp4' },
-  { id: 'bootcamp', title: 'Learning by doing', category: 'Campus', image: bucket + 'boot-camp.jpeg', video: bucket + 'bootcamp.mp4' },
+  { id: 'pongal', title: 'Pongal, together', category: 'Celebrations', image: sitePath('/images/campus-media/pongal.webp'), video: bucket + 'popup-videos/pongal.mp4' },
+  { id: 'madrascals', title: 'The Mad Rascals energy', category: 'Celebrations', image: sitePath('/images/campus-media/madrascals.webp'), video: bucket + 'popup-videos/madrascals.mp4' },
+  { id: 'football', title: 'Staff vs students', category: 'Sports', image: sitePath('/images/campus-media/football.webp'), video: bucket + 'popup-videos/football.mp4' },
+  { id: 'chess', title: 'Your next move', category: 'Sports', image: sitePath('/images/campus-media/chess.webp'), video: bucket + 'check-mate.mp4' },
+  { id: 'student-life', title: 'A day in the life', category: 'Students', image: sitePath('/images/campus-media/student-life-one.webp'), video: bucket + 'popup-videos/student-life.mp4' },
+  { id: 'students', title: 'Meet the students', category: 'Students', image: sitePath('/images/campus-media/our-student.webp'), video: bucket + 'our-student.mp4' },
+  { id: 'slice', title: 'The little moments', category: 'Students', image: sitePath('/images/campus-media/slice-of-life.webp'), video: bucket + 'slice.mp4' },
+  { id: 'bootcamp', title: 'Learning by doing', category: 'Campus', image: sitePath('/images/campus-media/boot-camp.webp'), video: bucket + 'bootcamp.mp4' },
   { id: 'community', title: 'Good company at MEC', category: 'Campus', image: sitePath('/hero-poster.webp') },
-  { id: 'roadies', title: 'MEC Roadies', category: 'Celebrations', image: bucket + 'roadies.jpeg', video: bucket + 'popup-videos/roadies.mp4' },
+  { id: 'roadies', title: 'MEC Roadies', category: 'Celebrations', image: sitePath('/images/campus-media/roadies.webp'), video: bucket + 'popup-videos/roadies.mp4' },
 ];
 export const clubs = [
   { name: 'Open Source', note: 'Build in the open.', detail: 'Share ideas, explore projects and learn with people who enjoy building things together.', topics: 'Collaborate / Contribute / Create' },

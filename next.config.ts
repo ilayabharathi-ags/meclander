@@ -16,7 +16,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   experimental: {
     optimizePackageImports: ['lucide-react', 'framer-motion', 'motion', 'recharts'],
-    inlineCss: true,
+    inlineCss: false,
   },
   async headers() {
     return [

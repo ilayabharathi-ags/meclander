@@ -1,12 +1,13 @@
 import Image from "next/image";
+import { sitePath } from "@/lib/site-path";
 import "./about-mentor-sessions.css";
 
 const sessions = [
-  { title: "Building an idea from zero to one", description: "Explore a problem, validate an idea and turn your first prototype into something people can use.", category: "Entrepreneurship & innovation", highlight: "zero to one", image: "f4/f43137dada970ee6a29a0497d1f699d54b92e5381350eaa66dc827e3ffb11645.jpg" },
-  { title: "Building with AI", description: "Move from prompts to practical tools. Explore how AI can support the products you create.", category: "AI & emerging technology", highlight: "AI", image: "d5/d549c11c16ad2335895c39339d1a4307b648b24a6baae68662246cf9bd37ac13.jpg" },
-  { title: "Thinking like a product builder", description: "Connect user needs, design decisions and engineering to shape a useful product.", category: "Product & design", highlight: "product builder", image: "e0/e058437411e954b747056a494f26349751828f12c2137a883e5aebbd1fcf5eef.jpg" },
-  { title: "From code to a working product", description: "Break down real engineering challenges, test your decisions and learn through iteration.", category: "Engineering & execution", highlight: "working product", image: "45/45ba21cbafae178989cd3652799f42123a80e0ac44065ac00cbb265ea948bc41.jpg" },
-  { title: "Making your work stand out", description: "Tell the story behind your projects and build a portfolio that shows how you think.", category: "Portfolio & career readiness", highlight: "stand out", image: "3b/3b6a929c98b85177bcc2eb4606a71b7487011128756dbf0adda24e803ca70ed7.jpg" },
+  { title: "Building an idea from zero to one", description: "Explore a problem, validate an idea and turn your first prototype into something people can use.", category: "Entrepreneurship & innovation", highlight: "zero to one", image: "mentor-1.webp" },
+  { title: "Building with AI", description: "Move from prompts to practical tools. Explore how AI can support the products you create.", category: "AI & emerging technology", highlight: "AI", image: "mentor-2.webp" },
+  { title: "Thinking like a product builder", description: "Connect user needs, design decisions and engineering to shape a useful product.", category: "Product & design", highlight: "product builder", image: "mentor-3.webp" },
+  { title: "From code to a working product", description: "Break down real engineering challenges, test your decisions and learn through iteration.", category: "Engineering & execution", highlight: "working product", image: "mentor-4.webp" },
+  { title: "Making your work stand out", description: "Tell the story behind your projects and build a portfolio that shows how you think.", category: "Portfolio & career readiness", highlight: "stand out", image: "mentor-5.webp" },
 ];
 
 export default function AboutMentorSessions() {
@@ -25,7 +26,7 @@ export default function AboutMentorSessions() {
               <div className={`mt-auto ${index === 0 ? "pt-24" : "pt-7"}`}><span className="mentor-session-category">{session.category}</span></div>
             </div>
             <div className={`mentor-session-media absolute inset-y-0 right-0 -z-10 ${index === 0 ? "top-[30%] w-[70%]" : "w-[45%]"}`}>
-              <Image unoptimized src={`https://cdn.21st.dev/assets/mirror/${session.image}`} alt="" fill sizes="(min-width: 1280px) 20vw, (min-width: 768px) 35vw, 50vw" className="mentor-session-photo object-cover object-top" />
+              <Image unoptimized src={sitePath(`/images/mentor-sessions/${session.image}`)} alt="" fill sizes="(min-width: 1280px) 20vw, (min-width: 768px) 35vw, 50vw" className="mentor-session-photo object-cover object-top" />
             </div>
           </article>
         ))}

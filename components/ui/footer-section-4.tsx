@@ -79,7 +79,7 @@ export default function Footer4() {
             </li>
             <li>
               <span>Approved by</span>
-              <Image unoptimized src={sitePath("/awards/aicte.png")} alt="AICTE" width={90} height={90} />
+              <Image unoptimized src={sitePath("/awards/aicte.webp")} alt="AICTE" width={90} height={90} />
             </li>
           </ul>
           <div className="mec-footer-meta">
