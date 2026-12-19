@@ -223,7 +223,7 @@ export const StatsBento = ({ label = "Internship Outcome", threeColumns = false,
 
   return (
     <section aria-labelledby={homeTheme ? headingId : undefined} data-home-theme={homeTheme || undefined} className={homeTheme
-      ? "mec-wide-layout bg-card px-[var(--mec-page-gutter)] pb-24 text-foreground"
+      ? "mec-light-section mec-wide-layout bg-white px-[var(--mec-page-gutter)] pb-24 text-foreground"
       : threeColumns
       ? "grid min-h-screen w-full items-center overflow-hidden bg-card px-[var(--mec-page-gutter)] py-24 text-foreground"
       : "stats-bento-campus flex flex-col justify-center bg-card px-[var(--mec-page-gutter)] py-14 text-foreground lg:min-h-screen lg:py-24"}>

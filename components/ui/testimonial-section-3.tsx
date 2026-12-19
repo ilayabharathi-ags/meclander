@@ -103,8 +103,8 @@ export default function Testimonial3({
     <section
       id={isSample ? "about-testimonials" : "student-testimonials"}
       aria-labelledby={isSample ? "testimonial-heading" : "student-testimonials-heading"}
-      className={cn("w-full bg-card flex flex-col items-center justify-center overflow-hidden", isSample ? "py-20" : "py-20 lg:py-28")}
-      style={{ "--color-primary": "var(--mec-accent)" } as React.CSSProperties}
+      className={cn("w-full bg-card flex flex-col items-center justify-center overflow-hidden", !isSample && "mec-light-section", isSample ? "py-20" : "py-20 lg:py-28")}
+      style={{ "--color-primary": isSample ? "var(--mec-accent)" : "var(--lime)" } as React.CSSProperties}
     >
       <header className="mb-12 px-[var(--mec-page-gutter)] text-center md:mb-16">
         <p className="home-section-label">
@@ -114,7 +114,7 @@ export default function Testimonial3({
           {isSample ? (
             <>Trusted By The<br />Best People</>
           ) : (
-            <>What our<br /><span className="text-[var(--lime)]">students say</span></>
+            <>What our<br /><span className="student-stories-highlight">students say</span></>
           )}
         </h2>
         {!isSample && (
