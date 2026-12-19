@@ -6,7 +6,7 @@ export default function StudentBuiltStrip() {
   return (
     <section className="px-2 pt-8 text-[var(--mrf-text)] md:pt-10" aria-label="Built by MEC students">
       <div className="mx-auto flex max-w-5xl flex-col items-center justify-center gap-4 lg:flex-row lg:gap-6">
-        <div className="flex justify-center pl-3" aria-label="First-year students">
+        <div className="flex justify-center pl-3">
           {Array.from({ length: 10 }, (_, index) => (
             <span
               key={index}

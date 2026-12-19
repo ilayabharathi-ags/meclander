@@ -294,9 +294,8 @@ export const StatsBento = ({ label = "Internship Outcome", threeColumns = false,
 
         <div
           className={homeTheme ? "min-w-0 w-full" : "min-w-0 w-full lg:contents"}
-          aria-label="Life at MEC videos"
         >
-          <div ref={carouselRef} className={`flex items-stretch gap-4 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${homeTheme ? "h-full stats-infinite-track" : "snap-x snap-mandatory lg:col-start-2"}`}>
+          <div ref={carouselRef} role="region" aria-label="Life at MEC videos" className={`flex items-stretch gap-4 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${homeTheme ? "h-full stats-infinite-track" : "snap-x snap-mandatory lg:col-start-2"}`}>
             {displayedVideos.map((item, displayIndex) => {
               const index = displayIndex % campusVideos.length;
               const videoKey = String(displayIndex);

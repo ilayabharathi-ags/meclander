@@ -306,7 +306,7 @@ export default function CareerIntroVideo({
 
   if (outcomeLayout && phoneScroll && scrollTrackRef) {
     return (
-      <div id="career-options" className="mec-career-outcome-phone-stage scroll-mt-24" aria-label="Career path videos">
+      <div id="career-options" role="region" className="mec-career-outcome-phone-stage scroll-mt-24" aria-label="Career path videos">
         <div className="mec-career-outcome-deck">
           {paths.map((path, index) => (
             <PhoneDeckCardWrapper
@@ -324,7 +324,7 @@ export default function CareerIntroVideo({
   }
 
   return (
-    <div id="career-options" className="min-w-0 w-full scroll-mt-24" aria-label="Career path videos">
+    <div id="career-options" role="region" className="min-w-0 w-full scroll-mt-24" aria-label="Career path videos">
       <div ref={track} className={`flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${outcomeLayout ? "mec-career-outcome-track" : "-mr-[var(--mec-page-gutter)] w-[calc(100%+var(--mec-page-gutter))] pr-[var(--mec-page-gutter)]"}`}>
         {paths.map((path, index) => renderCard(path, index))}
       </div>

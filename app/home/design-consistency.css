@@ -673,7 +673,7 @@ body:has(.mec-home-page) {
 
 .mec-engineering-experience__placement-number {
   position: relative;
-  color: rgb(23 32 20 / 18%);
+  color: rgb(23 32 20 / 52%);
   font-size: clamp(2.75rem, 7vw, 10.5rem);
   font-weight: 400;
   line-height: .8;

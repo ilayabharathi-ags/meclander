@@ -2,6 +2,7 @@ type CareerNextStepCtaProps = {
   programsHref?: string;
   admissionsHref?: string;
   headingId?: string;
+  landmarkLabel?: string;
   className?: string;
 };
 
@@ -12,11 +13,13 @@ export default function CareerNextStepCta({
   programsHref = '#program-stack-title',
   admissionsHref = '/contact-us?interest=Admissions',
   headingId = 'career-next-step',
+  landmarkLabel,
   className = '',
 }: CareerNextStepCtaProps) {
   return (
     <section
-      aria-labelledby={headingId}
+      aria-label={landmarkLabel}
+      aria-labelledby={landmarkLabel ? undefined : headingId}
       className={`career-next-step-section bg-[linear-gradient(to_bottom,var(--mec-background)_0_52%,#fff_52%_100%)] px-[var(--mec-page-gutter)] py-[var(--section-padding)] ${className}`}
     >
       <div className="relative isolate mx-auto flex min-h-64 max-w-[100rem] items-end overflow-hidden rounded-3xl bg-[var(--career-next-step-bg,var(--lime))] px-7 py-9 text-black sm:px-12 md:min-h-80 md:py-12">

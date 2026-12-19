@@ -200,6 +200,7 @@ export function CoverFlowCarousel({
         color: "var(--mec-text)",
         fontFamily: "inherit",
       }}
+      role={embedded ? "region" : undefined}
       aria-label={sectionLabel || "Featured carousel"}
       aria-roledescription="carousel"
       onFocusCapture={(e) => {
@@ -369,7 +370,7 @@ export function CoverFlowCarousel({
                     <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-xl text-neutral-950" style={{ backgroundColor: startup.color }}>
                       {startup.mark}
                     </span>
-                    <h3 className="type-h4">{startup.name}</h3>
+                    <div className="type-h4">{startup.name}</div>
                   </div>
                   <p className="mt-2 line-clamp-2 text-white/75">{startup.description}</p>
                 </div>

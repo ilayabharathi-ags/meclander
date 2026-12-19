@@ -149,6 +149,7 @@ export default function Home() {
       <AiFirstSection theme="home" />
       <CareerNextStepCta
         headingId="experience-next-step"
+        landmarkLabel="Next step after AI curriculum"
         className="mec-ai-to-comparison-transition"
         programsHref={sitePath("/programs#degrees")}
         admissionsHref={sitePath("/contact-us?interest=Admissions#get-in-touch")}
