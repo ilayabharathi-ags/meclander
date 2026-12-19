@@ -330,11 +330,7 @@ export function CoverFlowCarousel({
                   srcSet={item.imgSrcSet}
                   width={414}
                   height={736}
-                  sizes={
-                    idx === 0
-                      ? "(max-width: 600px) 273px, 414px"
-                      : "(max-width: 600px) 140px, 320px"
-                  }
+                  sizes="(max-width: 600px) 273px, 414px"
                   alt={item.titleLine1}
                   draggable={false}
                   loading="eager"

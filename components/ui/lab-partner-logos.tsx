@@ -44,7 +44,7 @@ export default function LabPartnerLogos() {
                     name={isClone ? '' : partner.name}
                     width={partner.width}
                     height={partner.height}
-                    style={{ width: `min(100%, ${partner.width}px)` }}
+                    style={{ width: undefined, '--logo-w': `${partner.width}px` } as CSSProperties}
                   />
                 )}
               </li>

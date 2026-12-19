@@ -82,7 +82,7 @@ function Feature({ showAverageOffer = true, logoPanel, className = "" }: { showA
             <img
               src={campusVideos[0].poster}
               srcSet={`${sitePath('/images/campus-media/student-life-one-380.webp')} 380w, ${sitePath('/images/campus-media/student-life-one-420.webp')} 420w, ${campusVideos[0].poster} 608w`}
-              sizes="(max-width: 767px) 224px, 320px"
+              sizes="(max-width: 767px) 360px, 414px"
               alt=""
               aria-hidden="true"
               width={414}
