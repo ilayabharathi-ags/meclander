@@ -10,7 +10,7 @@ import StatsBento from '@/components/ui/stats-bento';
 import { CoverFlowCarousel } from '@/components/ui/3-d-coverflow-carousel';
 import AcceleratedByTamilpreneur from "@/components/accelerated-by-tamilpreneur";
 import OurStartupVideo from "@/components/our-startup-video";
-import CareerPathCards from "@/components/ui/career-path-cards";
+import RealOutcomesEditorial from "@/components/ui/real-outcomes-editorial";
 import FAQSection from '@/components/ui/faq1';
 import Testimonial from '@/components/ui/testimonial';
 import ProgramStack from '@/components/ui/program-stack';
@@ -148,7 +148,7 @@ export default function Home() {
       </div>
       <OurStartupVideo />
       <AcceleratedByTamilpreneur theme="light" id="tamilpreneur-ecosystem" />
-      <CareerPathCards outcomeLayout />
+      <RealOutcomesEditorial />
       <StatsBento label={<>Life at<br /><span className="stats-home-highlight">MEC</span></>} startupProfiles homeTheme />
       <Testimonial />
       <FAQSection />
