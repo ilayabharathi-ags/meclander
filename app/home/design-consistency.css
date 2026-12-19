@@ -195,7 +195,7 @@ body:has(.mec-home-page) {
   background: #fff !important;
 }
 
-.mec-home-page > .first-hero ~ section:not(.career-next-step-section, .hero-quote-section, .mec-stacking-journey, .mec-impact-section, .home-awards--editorial, .ai-home-redesign, .admissions-cta, #placement-program, #mentor-sessions, .mec-admissions-cta, .mec-career-outcomes, .mec-video-coverflow):has(~ .career-next-step-section) {
+.mec-home-page > .first-hero ~ section:not(.career-next-step-section, .hero-quote-section, .mec-stacking-journey, .mec-impact-section, .home-awards--editorial, .ai-home-redesign, .admissions-cta, #placement-program, .startup-tools, #mentor-sessions, .our-startup-video-section, .tamilpreneur-section, .mec-admissions-cta, .mec-career-outcomes, .mec-video-coverflow):is(:has(~ .career-next-step-section), .mec-engineering-experience, #curriculum, #student-testimonials, [data-home-theme]) {
   --muted-foreground: var(--home-muted);
   --primary: var(--lime);
   background: var(--home-dark) !important;
@@ -492,7 +492,7 @@ body:has(.mec-home-page) {
 }
 
 .mec-landing main.mec-home-page > .career-next-step-section.mec-ai-to-comparison-transition {
-  background: linear-gradient(to bottom, #fff 50%, var(--mec-background) 50%) !important;
+  background: var(--mec-background) !important;
 }
 
 .mec-engineering-experience__stripe {
@@ -1113,8 +1113,7 @@ body:has(.mec-home-page) {
   #mentor-sessions > header,
   .mec-admissions-cta .mec-admissions-cta-copy,
   #career-paths .mec-career-opening-copy,
-  .mec-video-coverflow header,
-  #faq header
+  .mec-video-coverflow header
 ) h2 :is(em, span)::after {
   content: '';
   position: absolute;

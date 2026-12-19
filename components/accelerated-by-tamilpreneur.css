@@ -1,0 +1,173 @@
+.mec-landing main > section.tamilpreneur-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #fff !important;
+  color: #111 !important;
+  padding-inline: var(--mec-page-gutter);
+  padding-block: clamp(3rem, 5svh, 5rem) !important;
+  min-height: 100svh !important;
+}
+
+.mec-landing main > section.tamilpreneur-section.tamilpreneur-section--dark {
+  background: #000 !important;
+  color: #fff !important;
+}
+
+.tamilpreneur-section .tamilpreneur-inner {
+  width: min(100%, 82rem);
+  margin-inline: auto;
+}
+
+.tamilpreneur-section .tamilpreneur-header {
+  text-align: center;
+  margin-bottom: clamp(3rem, 5.5vw, 4.75rem);
+}
+
+.mec-landing main > section.tamilpreneur-section .tamilpreneur-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  margin: 0 0 1.4rem !important;
+  color: #111 !important;
+  font-size: 1.0625rem !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.01em !important;
+  text-transform: none !important;
+}
+
+.mec-landing main > section.tamilpreneur-section.tamilpreneur-section--dark .tamilpreneur-badge {
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+.tamilpreneur-section .tamilpreneur-dot {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 9999px;
+  background: #111;
+  flex-shrink: 0;
+}
+
+.tamilpreneur-section.tamilpreneur-section--dark .tamilpreneur-dot {
+  background: #fff;
+}
+
+.mec-landing main > section.tamilpreneur-section h2.tamilpreneur-heading {
+  margin: 0 auto !important;
+  color: #000 !important;
+  font-size: clamp(2.25rem, 4.2vw, 3.65rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.12 !important;
+  letter-spacing: -0.03em !important;
+  text-wrap: balance;
+}
+
+.mec-landing main > section.tamilpreneur-section.tamilpreneur-section--dark h2.tamilpreneur-heading {
+  color: #fff !important;
+}
+
+.mec-landing main > section.tamilpreneur-section h2.tamilpreneur-heading + p.tamilpreneur-description {
+  max-width: 54rem;
+  margin: 1.5rem auto 0 !important;
+  color: #222 !important;
+  font-size: clamp(1.0625rem, 1.35vw, 1.3125rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.55 !important;
+  letter-spacing: -0.005em !important;
+  text-wrap: balance;
+}
+
+.mec-landing main > section.tamilpreneur-section.tamilpreneur-section--dark h2.tamilpreneur-heading + p.tamilpreneur-description {
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+.tamilpreneur-section .tamilpreneur-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  column-gap: clamp(1.5rem, 3vw, 3.25rem);
+  row-gap: clamp(2.25rem, 3.8vw, 3.5rem);
+  align-items: center;
+  justify-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tamilpreneur-section .tamilpreneur-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 4.25rem;
+}
+
+.tamilpreneur-section .tamilpreneur-cell img {
+  display: block;
+  width: min(100%, calc(var(--logo-w, 100px) * 1.38));
+  height: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.tamilpreneur-section.tamilpreneur-section--dark .tamilpreneur-cell img {
+  mix-blend-mode: normal;
+}
+
+.tamilpreneur-section .tamilpreneur-more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.25;
+  color: #111;
+}
+
+.tamilpreneur-section.tamilpreneur-section--dark .tamilpreneur-more {
+  color: #fff;
+}
+
+.tamilpreneur-section .tamilpreneur-more strong {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: inherit;
+}
+
+.tamilpreneur-section .tamilpreneur-more span {
+  font-size: 1.125rem;
+  font-weight: 400;
+  color: inherit;
+  margin-top: 0.125rem;
+}
+
+.tamilpreneur-section.tamilpreneur-section--dark .tamilpreneur-more span {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+@media (max-width: 1023px) {
+  .tamilpreneur-section .tamilpreneur-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 2rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .tamilpreneur-section .tamilpreneur-break {
+    display: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .tamilpreneur-section .tamilpreneur-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.25rem;
+    row-gap: 1.75rem;
+  }
+
+  .mec-landing main > section.tamilpreneur-section h2.tamilpreneur-heading + p.tamilpreneur-description {
+    text-wrap: pretty;
+  }
+}

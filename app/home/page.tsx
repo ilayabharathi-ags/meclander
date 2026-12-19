@@ -2,17 +2,14 @@ import Image from 'next/image';
 import { preload } from 'react-dom';
 import { collegeStructuredData, homeMetadata, websiteStructuredData, webPageJsonLd } from '@/lib/seo';
 import { JsonLd } from '@/components/seo/json-ld';
-import Link from 'next/link';
 import { Plus } from 'lucide-react';
 import FirstHomeHero from '@/components/first-home-hero';
 import './hero.css';
 import './section-headings.css';
 import StatsBento from '@/components/ui/stats-bento';
 import { CoverFlowCarousel } from '@/components/ui/3-d-coverflow-carousel';
-import AboutLearningComparison from "@/components/about-learning-comparison";
-import AboutMentorSessions from "@/components/about-mentor-sessions";
-import CompanyLogoShowcase, { TechnicalSkillsGrid } from '@/components/company-logo-showcase';
-import { Feature } from "@/components/ui/feature";
+import AcceleratedByTamilpreneur from "@/components/accelerated-by-tamilpreneur";
+import OurStartupVideo from "@/components/our-startup-video";
 import CareerPathCards from "@/components/ui/career-path-cards";
 import FAQSection from '@/components/ui/faq1';
 import Testimonial from '@/components/ui/testimonial';
@@ -23,7 +20,6 @@ import AiFirstSection from '@/components/ui/ai-first-section';
 import { TidelineCta } from "@/components/ui/tideline-cta";
 import { sitePath } from "@/lib/site-path";
 import BlocksSection from '@/components/ui/blocks-section';
-import CareerNextStepCta from '@/components/ui/career-next-step-cta';
 import EngineeringExperienceMotion from './engineering-experience-motion';
 import './design-consistency.css';
 
@@ -126,6 +122,7 @@ export default function Home() {
         </ol>
       </EngineeringExperienceMotion>
       <ProgramStack />
+      <AiFirstSection theme="home" />
       <MecImpactCards />
       <div className="home-internships-admissions">
         <div className="home-internships-admissions-media" aria-hidden="true">
@@ -149,29 +146,11 @@ export default function Home() {
           href={sitePath("/contact-us?interest=Admissions")}
         />
       </div>
-      <Feature
-        className="mec-wide-layout"
-        showAverageOffer={false}
-        logoPanel={<TechnicalSkillsGrid />}
-      />
-      <CompanyLogoShowcase className="mec-wide-layout" id="build-with-ai-title" heading="Build what’s next" highlight="with AI." />
-      <AiFirstSection theme="home" />
-      <CareerNextStepCta
-        headingId="experience-next-step"
-        landmarkLabel="Next step after AI curriculum"
-        className="mec-ai-to-comparison-transition"
-        programsHref={sitePath("/programs#degrees")}
-        admissionsHref={sitePath("/contact-us?interest=Admissions#get-in-touch")}
-      />
-      <AboutLearningComparison />
-      <AboutMentorSessions />
+      <OurStartupVideo />
+      <AcceleratedByTamilpreneur theme="light" id="tamilpreneur-ecosystem" />
+      <CareerPathCards outcomeLayout />
       <StatsBento label={<>Life at<br /><span className="stats-home-highlight">MEC</span></>} startupProfiles homeTheme />
       <Testimonial />
-      <CareerPathCards outcomeLayout />
-      <CareerNextStepCta
-        programsHref={sitePath("/programs#degrees")}
-        admissionsHref={sitePath("/contact-us?interest=Admissions#get-in-touch")}
-      />
       <FAQSection />
     </main>
   );

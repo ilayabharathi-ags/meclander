@@ -1,21 +1,166 @@
-.startup-tools{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:80px;padding:var(--section-padding) var(--mec-page-gutter);background:var(--mec-background);color:var(--mec-text)}
-.startup-tools-copy{max-width:640px}
-.startup-tools-label{text-transform:uppercase;margin:0 0 22px}
-.mec-interior .startup-tools h2{margin:0 0 24px;font-size:clamp(2.125rem,5vw,6rem);line-height:1;letter-spacing:-.025em}
-.startup-tools-copy>p:not(.startup-tools-label){color:var(--mec-secondary-text);margin:0 0 30px}
-.startup-tools-actions{display:flex;flex-wrap:wrap;gap:14px}
-.startup-tools-actions a{display:inline-flex;align-items:center;justify-content:center;gap:16px;border:1px solid #d9dcd3;border-radius:10px;padding:16px 22px;text-decoration:none;color:var(--mec-text);transition:background .2s}
-.startup-tools-actions a:first-child{background:#1c2117;color:white;border-color:#1c2117}
-.startup-tools-actions a:hover{background:var(--mec-card)}.startup-tools-actions a:first-child:hover{background:#354528}
-.startup-tools-actions a:focus-visible{outline:2px solid #6b842a;outline-offset:4px}
-.startup-tools-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px}
-.startup-tools-grid li{aspect-ratio:1;display:flex;align-items:center;justify-content:center;position:relative;border:1px solid #e4e6e0;border-radius:12px;background:var(--mec-card)}
-.startup-tools-grid img{object-fit:contain;width:55%;height:55%;max-width:48px;max-height:48px}
-@media(max-width:1000px){.startup-tools{gap:36px}.startup-tools-grid{gap:14px}}
-@media(max-width:700px){.startup-tools{grid-template-columns:1fr;gap:40px;padding-top:var(--section-padding);padding-bottom:var(--section-padding)}.startup-tools-copy{max-width:none}.startup-tools-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.startup-tools-actions a{padding:14px 18px}.startup-tools-grid li{border-radius:8px}}
-@media(max-width:380px){.startup-tools-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+.mec-landing main > section#supercharge-learning.startup-tools {
+  background: #fff !important;
+  color: #000 !important;
+  padding-inline: var(--mec-page-gutter);
+  padding-block: clamp(4.5rem, 7vw, 7rem) !important;
+  min-height: auto;
+}
+
+#supercharge-learning .startup-tools-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 6.5rem);
+  width: min(100%, 74rem);
+  margin-inline: auto;
+}
+
+#supercharge-learning .startup-tools-copy {
+  max-width: 26rem;
+}
+
+.mec-landing main > section#supercharge-learning .startup-tools-label {
+  margin: 0 0 1rem !important;
+  color: #111 !important;
+  font-size: 0.9375rem !important;
+  font-weight: 400 !important;
+  line-height: 1.3 !important;
+  letter-spacing: 0.015em !important;
+  text-transform: uppercase !important;
+}
+
+.mec-landing main > section#supercharge-learning h2#startup-tools-heading {
+  margin: 0 !important;
+  color: #000 !important;
+  font-size: clamp(2.125rem, 3.3vw, 3rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.06 !important;
+  letter-spacing: -0.03em !important;
+}
+
+.mec-landing main > section#supercharge-learning h2#startup-tools-heading span {
+  color: inherit !important;
+}
+
+.mec-landing main > section#supercharge-learning h2#startup-tools-heading span::after {
+  content: none !important;
+}
+
+.mec-landing main > section#supercharge-learning h2#startup-tools-heading + p.startup-tools-description {
+  margin: 1.25rem 0 1.75rem !important;
+  color: #262626 !important;
+  font-size: 0.96875rem !important;
+  font-weight: 400 !important;
+  line-height: 1.6 !important;
+  letter-spacing: -0.005em !important;
+  text-wrap: pretty;
+}
+
+#supercharge-learning .startup-tools-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+#supercharge-learning .startup-tools-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  padding: 0 1.35rem;
+  border: 1px solid #d4d4d8;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: #111;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+#supercharge-learning .startup-tools-actions a:first-child {
+  background: #000;
+  border-color: #000;
+  color: #fff;
+}
+
+#supercharge-learning .startup-tools-actions a:first-child:hover {
+  background: #1f2124;
+  border-color: #1f2124;
+}
+
+#supercharge-learning .startup-tools-actions a:last-child:hover {
+  background: #f6f6f7;
+  border-color: #bdbdc4;
+}
+
+#supercharge-learning .startup-tools-actions a svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  stroke-width: 1.8;
+}
+
+#supercharge-learning .startup-tools-actions a:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 3px;
+}
+
+#supercharge-learning .startup-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.3vw, 1.125rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#supercharge-learning .startup-tools-grid li {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border: 0;
+  border-radius: 0;
+  background:
+    linear-gradient(#e5e7eb, #e5e7eb) top center / 58% 1px no-repeat,
+    linear-gradient(#e5e7eb, #e5e7eb) bottom center / 58% 1px no-repeat,
+    linear-gradient(#e5e7eb, #e5e7eb) left center / 1px 58% no-repeat,
+    linear-gradient(#e5e7eb, #e5e7eb) right center / 1px 58% no-repeat;
+}
+
+#supercharge-learning .startup-tools-grid img {
+  display: block;
+  object-fit: contain;
+  width: 48%;
+  height: 48%;
+  max-width: 34px;
+  max-height: 34px;
+  filter: none;
+}
+
+@media (max-width: 1023px) {
+  #supercharge-learning .startup-tools-inner {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  #supercharge-learning .startup-tools-copy {
+    max-width: 34rem;
+  }
+}
+
+@media (max-width: 520px) {
+  #supercharge-learning .startup-tools-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+}
 
 .startup-tools--icons-only {
+  display: grid;
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   background: transparent;

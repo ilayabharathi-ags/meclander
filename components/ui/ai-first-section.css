@@ -92,7 +92,7 @@
   position: relative;
   grid-area: 1 / 2 / 3;
   place-self: center;
-  width: min(100%, 52rem);
+  width: min(100%, 34rem, 58svh);
   aspect-ratio: 1;
   container-type: inline-size;
   pointer-events: none;
@@ -129,7 +129,7 @@
 }
 .ai-home-orbit-logo {
   display: grid;
-  width: 11.5cqw;
+  width: 11cqw;
   aspect-ratio: 1;
   place-items: center;
   pointer-events: auto;
@@ -175,7 +175,7 @@
   }
   .ai-home-orbit {
     grid-area: 1 / 1 / 2 / -1;
-    width: min(calc(100% + 1rem), 29rem);
+    width: min(calc(100% + 1rem), 24rem);
     aspect-ratio: 1;
     margin-inline: auto;
   }
