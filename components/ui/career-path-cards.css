@@ -216,29 +216,29 @@
   justify-content: space-between;
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.08);
   border-radius: 1.125rem;
-  box-shadow: 0 12px 30px -20px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 12px 30px -20px rgba(0, 0, 0, 0.2);
   color: #141517;
 }
 
 .mec-outcome-static-card--startup {
-  background-color: #f4f5f6 !important;
+  background-color: #dfe3e6 !important;
   min-height: clamp(29rem, 35vw, 33rem);
 }
 
 .mec-outcome-static-card--leadership {
-  background-color: #ffefd9 !important;
+  background-color: #f8d9ad !important;
   min-height: clamp(22.5rem, 26.5vw, 24.5rem);
 }
 
 .mec-outcome-static-card--software {
-  background-color: #eaf3ff !important;
+  background-color: #cbe0fb !important;
   min-height: clamp(20.5rem, 24vw, 22.5rem);
 }
 
 .mec-outcome-static-card--study {
-  background-color: #f1e4ff !important;
+  background-color: #dfc2fb !important;
   min-height: clamp(27.5rem, 33vw, 30.5rem);
 }
 
@@ -248,7 +248,7 @@
 
 .mec-landing .mec-outcome-static-card .mec-outcome-static-label {
   margin: 0 0 0.875rem !important;
-  color: #7c8085 !important;
+  color: #494d52 !important;
   font-size: 0.6875rem !important;
   font-weight: 500 !important;
   line-height: 1.3 !important;
@@ -267,7 +267,7 @@
 
 .mec-landing .mec-outcome-static-card .mec-outcome-static-desc {
   margin: 0.95rem 0 0 !important;
-  color: #4b4f54 !important;
+  color: #2d3035 !important;
   font-size: clamp(0.84375rem, 0.96vw, 0.9375rem) !important;
   font-weight: 300 !important;
   line-height: 1.48 !important;

@@ -68,17 +68,13 @@ export default function AcceleratedByTamilpreneur({
     >
       <div className="tamilpreneur-inner">
         <header className="tamilpreneur-header">
-          <p className="tamilpreneur-badge">
-            <span className="tamilpreneur-dot" aria-hidden="true" />
-            <span>Backed &amp; Supported</span>
-          </p>
+          <p className="tamilpreneur-badge">Backed &amp; Supported</p>
           <h2 id={headingId} className="tamilpreneur-heading">
-            Accelerated by Tamilpreneur
+            Accelerated by<br />
+            <span className="tamilpreneur-highlight">Tamilpreneur</span>
           </h2>
           <p className="tamilpreneur-description">
-            Big ideas start here. Build. Launch. Learn from founders. Plug into the Tamilpreneur{' '}
-            <br className="tamilpreneur-break" />
-            network of startups, partners and VC&apos;s to turn ideas into real products and careers.
+            Big ideas start here. Build. Launch. Learn from founders. Plug into the Tamilpreneur network of startups, partners and VCs to turn ideas into real products and careers.
           </p>
         </header>
 
