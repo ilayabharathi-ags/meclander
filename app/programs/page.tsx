@@ -1,4 +1,6 @@
-import { pageMetadata } from '@/lib/seo';
+import { breadcrumbJsonLd, pageMetadata, programsItemListJsonLd, webPageJsonLd } from '@/lib/seo';
+import { JsonLd } from '@/components/seo/json-ld';
+import { Breadcrumbs } from '@/components/seo/breadcrumbs';
 import Image from 'next/image';
 import { sitePath } from '@/lib/site-path';
 import PageShell from '@/components/page-shell';
@@ -13,6 +15,19 @@ export const metadata = pageMetadata({
 
 export default function ProgramsPage() {
   return <PageShell>
+    <JsonLd data={[
+      webPageJsonLd({
+        path: '/programs',
+        title: 'Engineering Programs in Chennai | Madras Engineering College',
+        description: 'Compare six B.E. and B.Tech engineering programs at MEC Chennai, including CSE, IT, artificial intelligence, data science, machine learning, cyber security and business systems.',
+        type: 'CollectionPage',
+      }),
+      programsItemListJsonLd(),
+      breadcrumbJsonLd([
+        { name: 'Home', path: '/home' },
+        { name: 'Programs', path: '/programs' },
+      ]),
+    ]} />
     <section className="page-wrap split mec-wide-layout">
       <div>
         <p className="eyebrow">Find your direction</p>
@@ -24,6 +39,7 @@ export default function ProgramsPage() {
     </section>
 
     <section id="degrees" className="mec-light-section page-wrap scroll-mt-24">
+      <Breadcrumbs items={[{ name: 'Home', path: '/home' }, { name: 'Programs', path: '/programs' }]} className="mb-4" />
       <p className="eyebrow">Our program stack / 06 pathways</p>
       <h2>Choose what you want to build.</h2>
       <div className="cards">

@@ -9,12 +9,12 @@ import ProgramOutcomeVideo from '@/components/program-outcome-video';
 import Testimonial from '@/components/ui/testimonial';
 import CareerNextStepCta from '@/components/ui/career-next-step-cta';
 import HomeFaqSection from '@/components/ui/faq1';
+import { Breadcrumbs } from '@/components/seo/breadcrumbs';
 import type { Program } from '@/lib/programs';
 import { sitePath } from '@/lib/site-path';
 
 export default function ProgramPageSections({ program }: { program: Program }) {
   const contactHref = `/contact-us?interest=${encodeURIComponent(program.title)}`;
-  const isGeneralCse = program.slug === 'be-computer-science-engineering';
   const programFaqs = [
     {
       question: `What will I study in ${program.title}?`,
@@ -68,6 +68,16 @@ export default function ProgramPageSections({ program }: { program: Program }) {
     <ProgramOutcomeVideo program={program} />
     <Testimonial />
     <CareerNextStepCta programsHref={sitePath('/programs')} admissionsHref={sitePath(contactHref)} />
-    <HomeFaqSection programFaqs={isGeneralCse ? undefined : programFaqs} />
+    <div className="bg-white text-black">
+      <Breadcrumbs
+        items={[
+          { name: 'Home', path: '/home' },
+          { name: 'Programs', path: '/programs' },
+          { name: `${program.degree} ${program.title}`, path: `/programs/${program.slug}` },
+        ]}
+        className="mec-container py-4"
+      />
+    </div>
+    <HomeFaqSection programFaqs={programFaqs} />
   </>;
 }

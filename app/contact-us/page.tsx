@@ -1,4 +1,6 @@
-import { pageMetadata } from '@/lib/seo';
+import { breadcrumbJsonLd, collegeStructuredData, pageMetadata, webPageJsonLd } from '@/lib/seo';
+import { JsonLd } from '@/components/seo/json-ld';
+import { Breadcrumbs } from '@/components/seo/breadcrumbs';
 import PageShell from '@/components/page-shell';
 import CampusLocationMap from '@/components/ui/campus-location-map';
 import FAQSection from '@/components/ui/faq1';
@@ -39,6 +41,8 @@ const CONTACT_CHANNELS = [
         Madras Engineering College
         <br />
         Tambaram Road, Vellarai, Tamil Nadu (Chennai) - 602105, India
+        <br />
+        TNEA Code 1203 · Anna University · AICTE
       </address>
     ),
     ctaLabel: 'Get directions',
@@ -73,10 +77,24 @@ const CONTACT_CHANNELS = [
 export default function ContactPage() {
   return (
     <PageShell className="mec-contact-page">
+      <JsonLd data={[
+        collegeStructuredData,
+        webPageJsonLd({
+          path: '/contact-us',
+          title: 'Admissions & Contact | Madras Engineering College, Chennai',
+          description: 'Contact the Madras Engineering College admissions team, get directions to the Vellarai campus, and ask about undergraduate engineering admissions and TNEA code 1203.',
+          type: 'ContactPage',
+        }),
+        breadcrumbJsonLd([
+          { name: 'Home', path: '/home' },
+          { name: 'Contact Us', path: '/contact-us' },
+        ]),
+      ]} />
       <h1 className="sr-only">Contact Madras Engineering College</h1>
       <CampusLocationMap mapsApiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY} />
 
       <section className="contact-channels" id="get-in-touch" aria-label="Direct contact options">
+        <Breadcrumbs items={[{ name: 'Home', path: '/home' }, { name: 'Contact Us', path: '/contact-us' }]} className="mb-4" />
         <div className="contact-channels-grid">
           {CONTACT_CHANNELS.map((channel) => (
             <article className="contact-channel-card" key={channel.key}>

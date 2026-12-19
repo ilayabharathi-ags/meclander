@@ -4,12 +4,16 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { JsonLd } from "@/components/seo/json-ld";
+import { faqPageJsonLd } from "@/lib/seo";
 import { faqs } from "./faq-content";
 import "./faq1.css";
 
 export default function FAQSection({ programFaqs = [] }: { programFaqs?: typeof faqs } = {}) {
+  const items = [...programFaqs, ...faqs];
   return (
     <section id="faq" className="home-faq-section home-faq-light w-full scroll-mt-24" aria-labelledby="home-faq-heading">
+      <JsonLd data={faqPageJsonLd(items)} />
       <div className="mec-container">
         <header className="mb-14 text-center lg:mb-20">
           <p className="home-section-label">Questions &amp; answers</p>
@@ -21,7 +25,7 @@ export default function FAQSection({ programFaqs = [] }: { programFaqs?: typeof 
           </p>
         </header>
         <Accordion className="home-faq-list" multiple={false}>
-          {[...programFaqs, ...faqs].map(({ question, answer }) => (
+          {items.map(({ question, answer }) => (
             <AccordionItem key={question} value={question}>
               <AccordionTrigger className="items-center hover:no-underline">
                 {question}

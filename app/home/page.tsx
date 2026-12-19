@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { preload } from 'react-dom';
-import { collegeStructuredData, homeMetadata } from '@/lib/seo';
+import { collegeStructuredData, homeMetadata, websiteStructuredData, webPageJsonLd } from '@/lib/seo';
+import { JsonLd } from '@/components/seo/json-ld';
 import Link from 'next/link';
 import { Plus } from 'lucide-react';
 import FirstHomeHero from '@/components/first-home-hero';
@@ -68,7 +69,15 @@ export default function Home() {
   });
   return (
     <main className="mec-home-page bg-background">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collegeStructuredData).replace(/</g, '\\u003c') }} />
+      <JsonLd data={[
+        collegeStructuredData,
+        websiteStructuredData,
+        webPageJsonLd({
+          path: '/home',
+          title: 'Madras Engineering College, Chennai | Engineering & AI',
+          description: 'Madras Engineering College (TNEA 1203) in Chennai offers B.E. and B.Tech programs in CSE, AI & ML, AI & Data Science, Cyber Security, IT and CSBS with hands-on AI learning.',
+        }),
+      ]} />
       <FirstHomeHero>
         <CoverFlowCarousel showHeader={false} embedded autoplay />
       </FirstHomeHero>

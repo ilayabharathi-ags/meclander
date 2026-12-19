@@ -40,7 +40,7 @@ const IMMERSION_PARALLAX_ITEMS: ParallaxFeatureItem[] = [
       },
     ],
     ctaLabel: 'Explore Industry Visits',
-    ctaHref: sitePath('/placements'),
+    ctaHref: sitePath('/about'),
   },
   {
     id: 'startup',
