@@ -248,10 +248,12 @@ body:has(.mec-home-page) {
 
 .mec-home-page #curriculum .program-table-number {
   color: var(--mec-light-muted);
+  font-weight: 300;
 }
 
-.mec-home-page #curriculum :is(.program-table-name, .program-table a) {
+.mec-home-page #curriculum :is(.program-table th, .program-table-name, .program-table a) {
   color: var(--mec-light-ink);
+  font-weight: 300;
 }
 
 .mec-home-page #curriculum .program-table a svg {
