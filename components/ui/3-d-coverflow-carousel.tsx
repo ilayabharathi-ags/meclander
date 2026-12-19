@@ -7,8 +7,6 @@ import { VideoPlayGlyph } from '@/components/ui/video-play-button';
 /* eslint-disable @next/next/no-img-element */
 
 import { sampleStartups } from "@/lib/sample-startups";
-
-import { useInView, useReducedMotion } from "framer-motion";
 import React, { useState, useEffect, useCallback, useRef } from "react";
 
 export interface CarouselItem {
@@ -17,6 +15,7 @@ export interface CarouselItem {
   titleLine2?: string;
   desc?: string;
   img: string;
+  imgSrcSet?: string;
   videoUrl?: string;
   captionsUrl?: string;
   ctaText?: string;
@@ -38,42 +37,49 @@ export const defaultDishes: CarouselItem[] = [
   {
     "titleLine1": "Pongal",
     "img": sitePath('/images/campus-media/pongal.webp'),
+    "imgSrcSet": `${sitePath('/images/campus-media/pongal-380.webp')} 380w, ${sitePath('/images/campus-media/pongal-420.webp')} 420w, ${sitePath('/images/campus-media/pongal.webp')} 608w`,
     "videoUrl": "https://www.madrascollege.ac.in/bucket/popup-videos/pongal.mp4",
     "ctaText": "Watch video"
   },
   {
     "titleLine1": "Madrascals",
     "img": sitePath('/images/campus-media/madrascals.webp'),
+    "imgSrcSet": `${sitePath('/images/campus-media/madrascals-380.webp')} 380w, ${sitePath('/images/campus-media/madrascals-420.webp')} 420w, ${sitePath('/images/campus-media/madrascals.webp')} 608w`,
     "videoUrl": "https://www.madrascollege.ac.in/bucket/popup-videos/madrascals.mp4",
     "ctaText": "Watch video"
   },
   {
     "titleLine1": "Football",
     "img": sitePath('/images/campus-media/football.webp'),
+    "imgSrcSet": `${sitePath('/images/campus-media/football-380.webp')} 380w, ${sitePath('/images/campus-media/football-420.webp')} 420w, ${sitePath('/images/campus-media/football.webp')} 608w`,
     "videoUrl": "https://www.madrascollege.ac.in/bucket/popup-videos/football.mp4",
     "ctaText": "Watch video"
   },
   {
     "titleLine1": "Student Life",
     "img": sitePath('/images/campus-media/student-life-one.webp'),
+    "imgSrcSet": `${sitePath('/images/campus-media/student-life-one-380.webp')} 380w, ${sitePath('/images/campus-media/student-life-one-420.webp')} 420w, ${sitePath('/images/campus-media/student-life-one.webp')} 608w`,
     "videoUrl": "https://www.madrascollege.ac.in/bucket/popup-videos/student-life.mp4",
     "ctaText": "Watch video"
   },
   {
     "titleLine1": "Campus Tour",
     "img": sitePath('/images/campus-media/campus-thumbnail.webp'),
+    "imgSrcSet": `${sitePath('/images/campus-media/campus-thumbnail-380.webp')} 380w, ${sitePath('/images/campus-media/campus-thumbnail-420.webp')} 420w, ${sitePath('/images/campus-media/campus-thumbnail.webp')} 608w`,
     "videoUrl": "https://www.madrascollege.ac.in/bucket/popup-videos/campus-tour.mp4",
     "ctaText": "Watch video"
   },
   {
     "titleLine1": "Roadies",
     "img": sitePath('/images/campus-media/roadies.webp'),
+    "imgSrcSet": `${sitePath('/images/campus-media/roadies-380.webp')} 380w, ${sitePath('/images/campus-media/roadies-420.webp')} 420w, ${sitePath('/images/campus-media/roadies.webp')} 608w`,
     "videoUrl": "https://www.madrascollege.ac.in/bucket/popup-videos/roadies.mp4",
     "ctaText": "Watch video"
   },
   {
     "titleLine1": "CampusOne App Launch",
     "img": sitePath('/images/campus-media/arun.webp'),
+    "imgSrcSet": `${sitePath('/images/campus-media/arun-380.webp')} 380w, ${sitePath('/images/campus-media/arun-420.webp')} 420w, ${sitePath('/images/campus-media/arun.webp')} 608w`,
     "videoUrl": "https://www.madrascollege.ac.in/bucket/popup-videos/campusone-app-launch.mp4",
     "ctaText": "Watch video"
   }
@@ -93,13 +99,31 @@ export function CoverFlowCarousel({
   const [isHovered, setIsHovered] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
-  const reduceMotion = useReducedMotion();
+  const [reduceMotion, setReduceMotion] = useState(false);
+  const [inView, setInView] = useState(true);
   const dragStartX = useRef(0);
   const dragStartY = useRef(0);
   const dragActive = useRef(false);
   const didDrag = useRef(false);
   const sectionRef = useRef<HTMLElement>(null);
-  const inView = useInView(sectionRef);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduceMotion(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    const node = sectionRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") return;
+    const obs = new IntersectionObserver(([entry]) => {
+      setInView(entry.isIntersecting);
+    });
+    obs.observe(node);
+    return () => obs.disconnect();
+  }, []);
   const total = items.length;
   const currentIndex = total > 0 ? slideIndex % total : 0;
 
@@ -302,9 +326,18 @@ export function CoverFlowCarousel({
                 {/* Photo */}
                 <img
                   src={item.img}
+                  srcSet={item.imgSrcSet}
+                  sizes={
+                    idx === 0
+                      ? "(max-width: 600px) 273px, 414px"
+                      : offset === 1 || offset === total - 1
+                        ? "(max-width: 600px) 214px, 353px"
+                        : "(max-width: 600px) 159px, 320px"
+                  }
                   alt={item.titleLine1}
                   draggable={false}
-                  loading="lazy"
+                  loading="eager"
+                  fetchPriority={idx === 0 ? "high" : "low"}
                   decoding="async"
                   style={{
                     position: "absolute",

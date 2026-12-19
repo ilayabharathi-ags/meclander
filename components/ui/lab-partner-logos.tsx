@@ -1,14 +1,18 @@
 import Image from 'next/image';
 import type { CSSProperties } from 'react';
 import { sitePath } from '@/lib/site-path';
-import { SiInfosys, SiTcs, SiZoho } from '@/components/ui/tech-icons';
+import { TechSpriteIcon } from '@/components/ui/tech-sprite-icon';
+
+const SiZohoLogo = (props: { 'aria-hidden'?: boolean }) => <TechSpriteIcon id="SiZoho" {...props} />;
+const SiTcsLogo = (props: { 'aria-hidden'?: boolean }) => <TechSpriteIcon id="SiTcs" {...props} />;
+const SiInfosysLogo = (props: { 'aria-hidden'?: boolean }) => <TechSpriteIcon id="SiInfosys" {...props} />;
 
 const partners = [
   { name: 'Siemens', file: 'siemens.webp', width: 136, height: 22 },
-  { name: 'Zoho', Icon: SiZoho },
+  { name: 'Zoho', Icon: SiZohoLogo },
   { name: 'PayPal', file: 'paypal.webp', width: 118, height: 32 },
-  { name: 'TCS Research', Icon: SiTcs },
-  { name: 'Infosys', Icon: SiInfosys },
+  { name: 'TCS Research', Icon: SiTcsLogo },
+  { name: 'Infosys', Icon: SiInfosysLogo },
   { name: 'Oracle', file: 'oracle.webp', width: 136, height: 18 },
   { name: 'Intel', file: 'intel.webp', width: 72, height: 47 },
   { name: 'Cisco', file: 'cisco.webp', width: 80, height: 42 },
@@ -32,7 +36,7 @@ export default function LabPartnerLogos() {
               >
                 {'Icon' in partner ? (
                   <>
-                    <partner.Icon aria-hidden="true" />
+                    <partner.Icon aria-hidden />
                     {!isClone && <span className="sr-only">{partner.name}</span>}
                   </>
                 ) : (

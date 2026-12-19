@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { preload } from 'react-dom';
 import { collegeStructuredData, homeMetadata } from '@/lib/seo';
 import Link from 'next/link';
 import { Plus } from 'lucide-react';
@@ -59,6 +60,12 @@ const engineeringYears = [
 export const metadata = homeMetadata;
 
 export default function Home() {
+  preload(sitePath('/images/campus-media/pongal.webp'), {
+    as: 'image',
+    imageSrcSet: `${sitePath('/images/campus-media/pongal-380.webp')} 380w, ${sitePath('/images/campus-media/pongal-420.webp')} 420w, ${sitePath('/images/campus-media/pongal.webp')} 608w`,
+    imageSizes: '(max-width: 600px) 273px, 414px',
+    fetchPriority: 'high',
+  });
   return (
     <main className="mec-home-page bg-background">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collegeStructuredData).replace(/</g, '\\u003c') }} />

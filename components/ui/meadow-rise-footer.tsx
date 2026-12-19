@@ -715,7 +715,7 @@ export default function MeadowRiseFooter({
       </div>
 
       <div className="mrf-body">
-        {flowers.length ? (
+        {inView && flowers.length ? (
           <svg className="mrf-botany" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
             {flowers.map((f, i) => (
               <g key={i} className="mrf-stem" style={{ transformOrigin: f.x + "px 420px", "--sd": i * 1.7 } as React.CSSProperties}>

@@ -167,7 +167,7 @@ export function Header1() {
     >
       <div className="mec-header-inner mec-container">
         <Link className="mec-header-brand" href={routePath("/home")} prefetch={false} aria-label="Madras Engineering College home">
-          <Image className="mec-logo-mark" src={sitePath("/mec-shield.png")} alt="" aria-hidden="true" width={73} height={100} unoptimized />
+          <Image className="mec-logo-mark" src={sitePath("/mec-shield.png")} alt="" aria-hidden="true" width={73} height={100} loading="eager" decoding="sync" unoptimized />
           <span className="mec-wordmark"><strong>Madras</strong><span>Engineering College</span></span>
         </Link>
 

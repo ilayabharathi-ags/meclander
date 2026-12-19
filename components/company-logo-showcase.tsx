@@ -1,8 +1,9 @@
 import { companyLogos } from '@/lib/company-logos';
 import { sitePath } from '@/lib/site-path';
-import { SkillLogoMarquee } from '@/components/ui/logo-clouds';
+import { SkillLogoMarquee } from '@/components/ui/skill-logo-marquee';
 import MobileListDisclosure from '@/components/ui/mobile-list-disclosure';
 import { DatabaseZap, Factory, Network, Table2, Workflow } from 'lucide-react';
+import { TechSpriteIcon } from '@/components/ui/tech-sprite-icon';
 import {
   DiMsqlServer, FaCss3Alt, SiApachespark, SiBootstrap, SiDatabricks, SiDocker,
   SiExpress, SiGrafana, SiHelm, SiHtml5, SiJavascript, SiJenkins, SiJson,
@@ -66,14 +67,42 @@ const skillLogos = skills.map(([name, Icon, color]) => ({
   icon: <Icon aria-hidden="true" className="size-8 shrink-0" style={{ color, "--skill-icon-scale": skillIconScale[name] } as React.CSSProperties} />,
 }));
 
-const placementSkills = new Set<string>([
-  "HTML5", "CSS3", "JavaScript", "React.js", "Node.js", "Express.js", "REST API",
-  "MongoDB", "PostgreSQL", "SQL and Stored Procedures", "Docker", "Kubernetes",
-  "Microsoft Azure", "Terraform", "Jenkins", "CI/CD", "Postman", "Helm", "Snowflake", "Python and PySpark",
-  "Apache Spark", "Azure Data Factory (ADF)", "Azure Databricks", "Azure Data Engineering",
-]);
+const placementSkills: ReadonlyArray<readonly [string, string, string, string?]> = [
+  ["HTML5", "SiHtml5", "#e34f26"],
+  ["CSS3", "FaCss3Alt", "#1572b6", "0 0 384 512"],
+  ["JavaScript", "SiJavascript", "#ba8900"],
+  ["React.js", "SiReact", "#087ea4"],
+  ["Node.js", "SiNodedotjs", "#43853d"],
+  ["Express.js", "SiExpress", "var(--mec-text)"],
+  ["REST API", "TbApi", "#137843"],
+  ["MongoDB", "SiMongodb", "#008c45"],
+  ["PostgreSQL", "SiPostgresql", "#336791"],
+  ["Docker", "SiDocker", "#1d63ed"],
+  ["Kubernetes", "SiKubernetes", "#326ce5"],
+  ["Microsoft Azure", "VscAzure", "#0078d4", "0 0 16 16"],
+  ["Terraform", "SiTerraform", "#7b42bc"],
+  ["Jenkins", "SiJenkins", "#d33833"],
+  ["CI/CD", "TbInfinity", "#6d28d9"],
+  ["Postman", "SiPostman", "#e94e1b"],
+  ["Helm", "SiHelm", "#277a9f"],
+  ["Snowflake", "SiSnowflake", "#0087b9"],
+  ["SQL and Stored Procedures", "TbSql", "#1565a7"],
+  ["Python and PySpark", "SiPython", "#3776ab"],
+  ["Apache Spark", "SiApachespark", "#e25a1c"],
+  ["Azure Data Factory (ADF)", "lucide:Factory", "#0078d4"],
+  ["Azure Databricks", "SiDatabricks", "#e04436"],
+  ["Azure Data Engineering", "lucide:DatabaseZap", "#0078d4"],
+];
 
-const placementSkillItems = skillLogos.filter(({ name }) => placementSkills.has(name));
+const placementSkillItems = placementSkills.map(([name, iconId, color, viewBox]) => {
+  const style = { color, "--skill-icon-scale": skillIconScale[name as (typeof skills)[number][0]] } as React.CSSProperties;
+  const icon = iconId === "lucide:Factory"
+    ? <Factory aria-hidden="true" className="size-8 shrink-0" style={style} />
+    : iconId === "lucide:DatabaseZap"
+      ? <DatabaseZap aria-hidden="true" className="size-8 shrink-0" style={style} />
+      : <TechSpriteIcon id={iconId} viewBox={viewBox} aria-hidden className="size-8 shrink-0" style={style} />;
+  return { name, icon };
+});
 
 export function TechnicalSkillsGrid() {
   return (

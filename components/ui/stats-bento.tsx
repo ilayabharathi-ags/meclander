@@ -59,6 +59,7 @@ function StatsVideoCard({
           aria-hidden="true"
           fill
           loading="lazy"
+          unoptimized
           sizes={homeTheme ? "(width < 768px) clamp(14rem, 76vw, 20rem), 414px" : "(width < 768px) clamp(176px, 58vw, 224px), 414px"}
           className="object-cover"
         />

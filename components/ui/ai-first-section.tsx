@@ -2,8 +2,23 @@ import { sitePath } from '@/lib/site-path';
 import { Anthropic, ClaudeAI, Figma, Github, GoogleCloud, GoogleGemini, Meta, Notion, OpenAI } from "@/components/ui/brand-logos";
 import { Bot, FlaskConical, Laptop, Layers } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
-import { FaAws, SiDocker, SiFirebase, SiGooglecolab, SiHuggingface, SiLangchain, SiStackblitz, SiVercel, VscVscode } from "@/components/ui/tech-icons";
+import { TechSpriteIcon } from "@/components/ui/tech-sprite-icon";
 import "./ai-first-section.css";
+
+const makeSpriteLogo = (id: string, viewBox = "0 0 24 24") =>
+  function SpriteLogo(props: { "aria-hidden": true; color?: string }) {
+    return <TechSpriteIcon id={id} viewBox={viewBox} {...props} />;
+  };
+
+const SiHuggingfaceLogo = makeSpriteLogo("SiHuggingface");
+const VscVscodeLogo = makeSpriteLogo("VscVscode", "0 0 16 16");
+const SiVercelLogo = makeSpriteLogo("SiVercel");
+const SiDockerLogo = makeSpriteLogo("SiDocker");
+const FaAwsLogo = makeSpriteLogo("FaAws", "0 0 640 512");
+const SiGooglecolabLogo = makeSpriteLogo("SiGooglecolab");
+const SiFirebaseLogo = makeSpriteLogo("SiFirebase");
+const SiLangchainLogo = makeSpriteLogo("SiLangchain");
+const SiStackblitzLogo = makeSpriteLogo("SiStackblitz");
 
 type ToolLogo = { name: string } & (
   | { src: string }
@@ -16,26 +31,26 @@ const homeFeatures: { index: number; Icon: typeof Laptop; tools: ToolLogo[] }[] 
     { name: "Claude", Logo: ClaudeAI },
     { name: "GitHub Copilot", src: sitePath('/images/campus-media/copilot.webp') },
     { name: "Gemini", Logo: GoogleGemini },
-    { name: "Hugging Face", Logo: SiHuggingface, color: "#805600" },
+    { name: "Hugging Face", Logo: SiHuggingfaceLogo, color: "#805600" },
   ] },
   { index: 1, Icon: Layers, tools: [
     { name: "GitHub", Logo: Github },
-    { name: "Visual Studio Code", Logo: VscVscode, color: "#007acc" },
+    { name: "Visual Studio Code", Logo: VscVscodeLogo, color: "#007acc" },
     { name: "Figma", Logo: Figma },
     { name: "Notion", Logo: Notion },
-    { name: "Vercel", Logo: SiVercel },
+    { name: "Vercel", Logo: SiVercelLogo },
   ] },
   { index: 3, Icon: FlaskConical, tools: [
-    { name: "Docker", Logo: SiDocker, color: "#086dd7" },
-    { name: "AWS", Logo: FaAws, color: "#232f3e" },
+    { name: "Docker", Logo: SiDockerLogo, color: "#086dd7" },
+    { name: "AWS", Logo: FaAwsLogo, color: "#232f3e" },
     { name: "Google Cloud", Logo: GoogleCloud },
-    { name: "Google Colab", Logo: SiGooglecolab, color: "#a95a00" },
-    { name: "Firebase", Logo: SiFirebase, color: "#ef9300" },
+    { name: "Google Colab", Logo: SiGooglecolabLogo, color: "#a95a00" },
+    { name: "Firebase", Logo: SiFirebaseLogo, color: "#ef9300" },
   ] },
   { index: 4, Icon: Bot, tools: [
-    { name: "LangChain", Logo: SiLangchain },
+    { name: "LangChain", Logo: SiLangchainLogo },
     { name: "Meta", Logo: Meta },
-    { name: "StackBlitz", Logo: SiStackblitz, color: "#7650ef" },
+    { name: "StackBlitz", Logo: SiStackblitzLogo, color: "#7650ef" },
     { name: "Anthropic", Logo: Anthropic },
   ] },
 ];

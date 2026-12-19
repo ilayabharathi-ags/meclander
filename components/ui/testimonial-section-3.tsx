@@ -1,8 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { ChevronLeft as ArrowLeft, ChevronRight as ArrowRight } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 
@@ -80,7 +79,14 @@ export default function Testimonial3({
     );
   };
 
-  const reducedMotion = useReducedMotion();
+  const [reducedMotion, setReducedMotion] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
   const handleKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>) => {
     if (event.key === "ArrowLeft") { event.preventDefault(); handlePrev(); }
     if (event.key === "ArrowRight") { event.preventDefault(); handleNext(); }
@@ -132,17 +138,19 @@ export default function Testimonial3({
                   </div>
                 )}
 
-                <motion.div
-                  layout={!reducedMotion}
+                <div
                   aria-hidden={!isCenter}
                   data-story-card=""
                   data-story-peek={!isSample && !isCenter ? (item.offset < 0 ? "previous" : "next") : undefined}
                   data-story-enter={!isSample && isCenter ? direction : undefined}
-                  initial={reducedMotion ? false : { opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  transition={{ duration: reducedMotion ? 0 : 0.5, type: "spring" }}
-                  style={{ willChange: "transform, opacity" }}
+                  style={
+                    reducedMotion
+                      ? undefined
+                      : {
+                          willChange: "transform, opacity",
+                          transition: "opacity 350ms ease, transform 350ms cubic-bezier(0.22, 1, 0.36, 1)",
+                        }
+                  }
                   className={cn(
                     "relative flex flex-col justify-between border p-6 2xl:p-8 min-h-[22.5rem] w-full md:w-0 md:flex-1 min-w-0 shrink-0 overflow-hidden",
                     !isSample && "md:min-h-[23.75rem] lg:p-9 xl:min-h-[25rem]",
@@ -220,7 +228,7 @@ export default function Testimonial3({
                       </span>
                     </div>
                   </div>
-                </motion.div>
+                </div>
               </React.Fragment>
             );
           })}

@@ -3,7 +3,6 @@
 import './career-path-cards.css';
 import { ArrowRight } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { useScroll } from 'motion/react';
 import CareerIntroVideo from './career-intro-video';
 
 const paths = [
@@ -30,11 +29,6 @@ export default function CareerPathCards({ outcomeLayout = false }: { outcomeLayo
       motionMedia.removeEventListener('change', update);
     };
   }, [outcomeLayout]);
-
-  const { scrollYProgress } = useScroll({
-    target: scrollTrackRef,
-    offset: ['start start', 'end end'],
-  });
 
   return (
     <section
@@ -76,7 +70,7 @@ export default function CareerPathCards({ outcomeLayout = false }: { outcomeLayo
             paths={outcomeLayout ? paths.slice(0, 3) : paths}
             outcomeLayout={outcomeLayout}
             phoneScroll={phoneScroll}
-            scrollProgress={scrollYProgress}
+            scrollTrackRef={scrollTrackRef}
           />
         </div>
       </div>

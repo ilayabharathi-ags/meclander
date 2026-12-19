@@ -2,7 +2,7 @@ import { sitePath } from '@/lib/site-path';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { SkillLogoMarquee } from './ui/logo-clouds';
+import { SkillLogoMarquee } from './ui/skill-logo-marquee';
 import { placementLogos } from '@/lib/placement-logos';
 import './education-funding.css';
 

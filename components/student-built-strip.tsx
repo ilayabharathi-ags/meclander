@@ -11,7 +11,7 @@ export default function StudentBuiltStrip() {
               width={44}
               height={44}
               key={index}
-              src={sitePath(`/student-${index + 1}.png`)}
+              src={sitePath(`/student-${index + 1}.webp`)}
               alt=""
               aria-hidden="true"
               className="-ml-3 size-9 rounded-full border-2 border-[var(--mrf-ground)] object-cover sm:size-11"

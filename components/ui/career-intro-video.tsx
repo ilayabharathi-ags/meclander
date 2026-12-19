@@ -4,8 +4,7 @@ import { VideoPlayGlyph } from '@/components/ui/video-play-button';
 import { VideoFullscreenControl } from '@/components/ui/video-fullscreen-control';
 
 import Image from 'next/image';
-import { useEffect, useRef, useState } from 'react';
-import { motion, useMotionValueEvent, useTransform, type MotionValue } from 'motion/react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
 
 import { campusVideos } from '@/lib/campus-videos';
 
@@ -13,55 +12,70 @@ type CareerPath = { type: string; label: string; title: string[]; description: s
 
 const PHONE_DECK_INPUT = [0, 0.14, 0.44, 0.56, 0.86, 1];
 const PHONE_DECK_KEYFRAMES: {
-  y: string[];
+  y: number[];
+  yUnit: 'px' | '%';
   scale: number[];
   opacity: number[];
   zIndex: number;
 }[] = [
   {
-    y: ['0px', '0px', '-14px', '-14px', '-22px', '-22px'],
+    y: [0, 0, -14, -14, -22, -22],
+    yUnit: 'px',
     scale: [1, 1, 0.94, 0.94, 0.88, 0.88],
     opacity: [1, 1, 0.45, 0.45, 0, 0],
     zIndex: 1,
   },
   {
-    y: ['104%', '104%', '0%', '0%', '-14px', '-14px'],
+    y: [104, 104, 0, 0, -14, -14],
+    yUnit: '%',
     scale: [0.96, 0.96, 1, 1, 0.94, 0.94],
     opacity: [1, 1, 1, 1, 0.45, 0.45],
     zIndex: 2,
   },
   {
-    y: ['104%', '104%', '104%', '104%', '0%', '0%'],
+    y: [104, 104, 104, 104, 0, 0],
+    yUnit: '%',
     scale: [0.96, 0.96, 0.96, 0.96, 1, 1],
     opacity: [1, 1, 1, 1, 1, 1],
     zIndex: 3,
   },
 ];
 
+function interpolate(progress: number, input: number[], output: number[]) {
+  if (progress <= input[0]) return output[0];
+  const last = input.length - 1;
+  if (progress >= input[last]) return output[last];
+  for (let i = 0; i < last; i++) {
+    if (progress <= input[i + 1]) {
+      const span = input[i + 1] - input[i];
+      const t = span === 0 ? 0 : (progress - input[i]) / span;
+      return output[i] + (output[i + 1] - output[i]) * t;
+    }
+  }
+  return output[last];
+}
+
 function PhoneDeckCardWrapper({
   index,
   isActive,
-  scrollProgress,
+  registerRef,
   children,
 }: {
   index: number;
   isActive: boolean;
-  scrollProgress: MotionValue<number>;
+  registerRef: (node: HTMLDivElement | null) => void;
   children: React.ReactNode;
 }) {
   const frames = PHONE_DECK_KEYFRAMES[index] ?? PHONE_DECK_KEYFRAMES[2];
-  const y = useTransform(scrollProgress, PHONE_DECK_INPUT, frames.y);
-  const scale = useTransform(scrollProgress, PHONE_DECK_INPUT, frames.scale);
-  const opacity = useTransform(scrollProgress, PHONE_DECK_INPUT, frames.opacity);
 
   return (
-    <motion.div
+    <div
+      ref={registerRef}
       className="mec-career-outcome-deck-slot"
       data-active={isActive ? 'true' : undefined}
       style={{
-        y,
-        scale,
-        opacity,
+        transform: `translate3d(0, ${frames.y[0]}${frames.yUnit}, 0) scale(${frames.scale[0]})`,
+        opacity: frames.opacity[0],
         zIndex: frames.zIndex,
         transformOrigin: 'top center',
       }}
@@ -69,7 +83,7 @@ function PhoneDeckCardWrapper({
       aria-hidden={!isActive || undefined}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -188,15 +202,16 @@ export default function CareerIntroVideo({
   paths,
   outcomeLayout = false,
   phoneScroll = false,
-  scrollProgress,
+  scrollTrackRef,
 }: {
   paths: CareerPath[];
   outcomeLayout?: boolean;
   phoneScroll?: boolean;
-  scrollProgress?: MotionValue<number>;
+  scrollTrackRef?: RefObject<HTMLDivElement | null>;
 }) {
   const track = useRef<HTMLDivElement>(null);
   const refs = useRef<(HTMLVideoElement | null)[]>([]);
+  const deckSlotRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [playing, setPlaying] = useState<number | null>(null);
   const [started, setStarted] = useState<Record<number, boolean>>({});
   const [failed, setFailed] = useState<number | null>(null);
@@ -210,18 +225,51 @@ export default function CareerIntroVideo({
     return () => observer.disconnect();
   }, [phoneScroll]);
 
-  useMotionValueEvent(scrollProgress as MotionValue<number>, 'change', (value) => {
-    if (!phoneScroll) return;
-    const next = value < 0.29 ? 0 : value < 0.71 ? 1 : 2;
-    setActivePhoneIndex((prev) => {
-      if (prev !== next) {
-        refs.current.forEach((video, idx) => {
-          if (idx !== next && video && !video.paused) video.pause();
-        });
-      }
-      return next;
-    });
-  });
+  useEffect(() => {
+    if (!outcomeLayout || !phoneScroll || !scrollTrackRef?.current) return;
+    const trackEl = scrollTrackRef.current;
+    let raf = 0;
+
+    const applyProgress = () => {
+      raf = 0;
+      const rect = trackEl.getBoundingClientRect();
+      const totalScrollable = rect.height - window.innerHeight;
+      const value = totalScrollable > 0 ? Math.max(0, Math.min(1, -rect.top / totalScrollable)) : 0;
+
+      deckSlotRefs.current.forEach((slot, idx) => {
+        if (!slot) return;
+        const frames = PHONE_DECK_KEYFRAMES[idx] ?? PHONE_DECK_KEYFRAMES[2];
+        const yVal = interpolate(value, PHONE_DECK_INPUT, frames.y);
+        const sVal = interpolate(value, PHONE_DECK_INPUT, frames.scale);
+        const oVal = interpolate(value, PHONE_DECK_INPUT, frames.opacity);
+        slot.style.transform = `translate3d(0, ${yVal}${frames.yUnit}, 0) scale(${sVal})`;
+        slot.style.opacity = String(oVal);
+      });
+
+      const next = value < 0.29 ? 0 : value < 0.71 ? 1 : 2;
+      setActivePhoneIndex((prev) => {
+        if (prev !== next) {
+          refs.current.forEach((video, idx) => {
+            if (idx !== next && video && !video.paused) video.pause();
+          });
+        }
+        return next;
+      });
+    };
+
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(applyProgress);
+    };
+
+    applyProgress();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
+  }, [outcomeLayout, phoneScroll, scrollTrackRef]);
 
   async function toggle(index: number) {
     const video = refs.current[index];
@@ -256,7 +304,7 @@ export default function CareerIntroVideo({
     );
   };
 
-  if (outcomeLayout && phoneScroll && scrollProgress) {
+  if (outcomeLayout && phoneScroll && scrollTrackRef) {
     return (
       <div id="career-options" className="mec-career-outcome-phone-stage scroll-mt-24" aria-label="Career path videos">
         <div className="mec-career-outcome-deck">
@@ -265,7 +313,7 @@ export default function CareerIntroVideo({
               key={campusVideos[index].id}
               index={index}
               isActive={activePhoneIndex === index}
-              scrollProgress={scrollProgress}
+              registerRef={(node) => { deckSlotRefs.current[index] = node; }}
             >
               {renderCard(path, index)}
             </PhoneDeckCardWrapper>
