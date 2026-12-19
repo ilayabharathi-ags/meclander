@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import { sitePath } from '@/lib/site-path';
+import { CompanyLogoSprite } from '@/components/ui/company-logo-sprite';
 import './mec-impact-cards.css';
 
 type StatSpec = {
@@ -14,8 +15,8 @@ type StatSpec = {
   values: number[];
 };
 
-type ProofAvatar = { src: string; alt: string };
-type ProofLogo = { src: string; alt: string };
+type ProofAvatar = { index: number; alt: string };
+type ProofLogo = { file: string; alt: string };
 
 type ImpactCardData = {
   id: string;
@@ -59,9 +60,9 @@ const cards: ImpactCardData[] = [
       },
     ],
     avatars: [
-      { src: sitePath('/images/student-founders/portrait-1.jpg'), alt: 'CSE student builder portrait' },
-      { src: sitePath('/images/student-founders/portrait-2.jpg'), alt: 'Student product lead portrait' },
-      { src: sitePath('/images/student-founders/portrait-3.jpg'), alt: 'Student systems engineer portrait' },
+      { index: 0, alt: 'CSE student builder portrait' },
+      { index: 1, alt: 'Student product lead portrait' },
+      { index: 2, alt: 'Student systems engineer portrait' },
     ],
     avatarCaption: 'Mentored builder cohorts',
   },
@@ -91,9 +92,9 @@ const cards: ImpactCardData[] = [
       },
     ],
     logos: [
-      { src: sitePath('/company-logos/microsoft-on-white.svg'), alt: 'Microsoft' },
-      { src: sitePath('/company-logos/amazon-on-white.svg'), alt: 'Amazon' },
-      { src: sitePath('/company-logos/google.svg'), alt: 'Google' },
+      { file: 'microsoft-on-white.svg', alt: 'Microsoft' },
+      { file: 'amazon-on-white.svg', alt: 'Amazon' },
+      { file: 'google.svg', alt: 'Google' },
     ],
   },
   {
@@ -123,9 +124,9 @@ const cards: ImpactCardData[] = [
       },
     ],
     avatars: [
-      { src: sitePath('/images/student-founders/portrait-4.jpg'), alt: 'AI & DS researcher portrait' },
-      { src: sitePath('/images/student-founders/portrait-5.jpg'), alt: 'Data systems engineer portrait' },
-      { src: sitePath('/images/student-founders/portrait-6.jpg'), alt: 'ML sprint lead portrait' },
+      { index: 3, alt: 'AI & DS researcher portrait' },
+      { index: 4, alt: 'Data systems engineer portrait' },
+      { index: 5, alt: 'ML sprint lead portrait' },
     ],
     avatarCaption: 'Research & model reviews',
   },
@@ -155,9 +156,9 @@ const cards: ImpactCardData[] = [
       },
     ],
     avatars: [
-      { src: sitePath('/images/student-founders/portrait-7.jpg'), alt: 'Student founder portrait' },
-      { src: sitePath('/images/student-founders/portrait-8.jpg'), alt: 'Venture co-founder portrait' },
-      { src: sitePath('/images/student-founders/portrait-9.jpg'), alt: 'Product strategist portrait' },
+      { index: 6, alt: 'Student founder portrait' },
+      { index: 7, alt: 'Venture co-founder portrait' },
+      { index: 8, alt: 'Product strategist portrait' },
     ],
     avatarCaption: 'Campus demo-day founders',
   },
@@ -302,7 +303,17 @@ export default function MecImpactCards() {
                     <div className="mec-impact-proof">
                       <div className="mec-impact-avatars">
                         {story.avatars.map((avatar) => (
-                          <Image key={avatar.src} src={avatar.src} alt={avatar.alt} width={32} height={32} unoptimized />
+                          <span
+                            key={avatar.index}
+                            role="img"
+                            aria-label={avatar.alt}
+                            className="inline-block size-8 bg-no-repeat"
+                            style={{
+                              backgroundImage: `url(${sitePath('/images/founders-strip-sprite.webp')})`,
+                              backgroundSize: '900% 100%',
+                              backgroundPosition: `${(avatar.index * 100) / 8}% 0%`,
+                            }}
+                          />
                         ))}
                       </div>
                       <span>{story.avatarCaption}</span>
@@ -311,7 +322,7 @@ export default function MecImpactCards() {
                   {story.logos && (
                     <div className="mec-impact-logos">
                       {story.logos.map((logo) => (
-                        <Image key={logo.src} src={logo.src} alt={logo.alt} width={70} height={20} unoptimized />
+                        <CompanyLogoSprite key={logo.file} file={logo.file} name={logo.alt} width={70} height={20} />
                       ))}
                     </div>
                   )}

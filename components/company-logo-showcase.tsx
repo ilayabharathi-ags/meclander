@@ -4,6 +4,7 @@ import { SkillLogoMarquee } from '@/components/ui/skill-logo-marquee';
 import MobileListDisclosure from '@/components/ui/mobile-list-disclosure';
 import { DatabaseZap, Factory, Network, Table2, Workflow } from 'lucide-react';
 import { TechSpriteIcon } from '@/components/ui/tech-sprite-icon';
+import { CompanyLogoSprite } from '@/components/ui/company-logo-sprite';
 import {
   DiMsqlServer, FaCss3Alt, SiApachespark, SiBootstrap, SiDatabricks, SiDocker,
   SiExpress, SiGrafana, SiHelm, SiHtml5, SiJavascript, SiJenkins, SiJson,
@@ -164,7 +165,7 @@ export default function CompanyLogoShowcase({
               key={name}
               data-extra-item={index >= (id === 'build-with-ai-title' ? 15 : 8) ? 'true' : undefined}
             >
-              <img src={sitePath(`/company-logos/${file}`)} alt={name} loading="lazy" style={{ width: logoSizes[file].width }} />
+              <CompanyLogoSprite file={file} name={name} width={logoSizes[file].width} />
             </li>
           ))}
         </ul>

@@ -7,6 +7,7 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import { Check } from "lucide-react";
 import { campusVideos } from "@/lib/campus-videos";
+import { sitePath } from "@/lib/site-path";
 import { placementOffers } from "@/lib/placement-offers";
 import { placementLogos } from "@/lib/placement-logos";
 const benefits = [
@@ -117,7 +118,7 @@ function Feature({ showAverageOffer = true, logoPanel, className = "" }: { showA
             <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-6 pb-6 pt-16">
               <div className="flex items-center gap-3">
                 <Image
-                  src="https://cdn.21st.dev/assets/mirror/59/5926d7983d8b49d335297de31e17ff824d4ca1da7ccad81d69d05768cb9e8f36.jpg"
+                  src={sitePath("/images/feature-avatar.webp")}
                   alt="Sample student profile"
                   width={48}
                   height={48}

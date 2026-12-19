@@ -47,7 +47,7 @@
   padding: 0.875rem clamp(0.75rem, 3vw, 3rem);
   background: var(--mec-background);
 }
-.company-showcase-logo img {
+.company-showcase-logo :is(img, svg, span[data-logo]) {
   display: block;
   max-width: 100%;
   height: auto;
@@ -57,7 +57,7 @@
 @media (width >= 768px) {
   .company-showcase-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .company-showcase-logo { min-height: clamp(6.875rem, 11vw, 9.5rem); padding-inline: clamp(0.75rem, 2vw, 2rem); }
-  .company-showcase-logo img { max-width: min(100%, 8.8125rem); max-height: 3.875rem; }
+  .company-showcase-logo :is(img, svg, span[data-logo]) { max-width: min(100%, 8.8125rem); max-height: 3.875rem; }
 }
 
 @media (max-width: 600px) {
@@ -229,17 +229,24 @@
   .placement-skills { height: 100%; grid-auto-rows: minmax(0, 1fr); }
 }
 
-.company-showcase-logo img[src$="github.svg"] {
+.company-showcase-logo :is(img[src$="github.svg"], svg[data-logo="github.svg"]) {
   filter: brightness(0) invert(1);
 }
-.company-showcase-logo img:is(
-  [src$="linkedin.webp"],
-  [src$="redhat.webp"],
-  [src$="autodesk.svg"],
-  [src$="service-now.webp"],
-  [src$="hpe.webp"],
-  [src$="vmware.webp"],
-  [src$="paypal.webp"]
+.company-showcase-logo :is(
+  img[src$="linkedin.webp"],
+  img[src$="redhat.webp"],
+  img[src$="autodesk.svg"],
+  img[src$="service-now.webp"],
+  img[src$="hpe.webp"],
+  img[src$="vmware.webp"],
+  img[src$="paypal.webp"],
+  [data-logo="linkedin.webp"],
+  [data-logo="redhat.webp"],
+  [data-logo="autodesk.svg"],
+  [data-logo="service-now.webp"],
+  [data-logo="hpe.webp"],
+  [data-logo="vmware.webp"],
+  [data-logo="paypal.webp"]
 ) {
   filter: drop-shadow(0 0 1px rgb(255 255 255 / 90%));
 }

@@ -236,6 +236,7 @@ export function CampusStoryShowcase() {
                       src={slide.image}
                       alt={slide.alt}
                       fill
+                      unoptimized
                       loading="lazy"
                       sizes="(max-width: 767px) 75vw, 40vw"
                       className={`object-cover ${slide.imageClassName}`}

@@ -1,7 +1,6 @@
-import Image from 'next/image';
 import type { CSSProperties } from 'react';
-import { sitePath } from '@/lib/site-path';
 import { TechSpriteIcon } from '@/components/ui/tech-sprite-icon';
+import { CompanyLogoSprite } from '@/components/ui/company-logo-sprite';
 
 const SiZohoLogo = (props: { 'aria-hidden'?: boolean }) => <TechSpriteIcon id="SiZoho" {...props} />;
 const SiTcsLogo = (props: { 'aria-hidden'?: boolean }) => <TechSpriteIcon id="SiTcs" {...props} />;
@@ -40,13 +39,12 @@ export default function LabPartnerLogos() {
                     {!isClone && <span className="sr-only">{partner.name}</span>}
                   </>
                 ) : (
-                  <Image
-                    src={sitePath(`/company-logos/${partner.file}`)}
-                    alt={isClone ? '' : partner.name}
+                  <CompanyLogoSprite
+                    file={partner.file}
+                    name={isClone ? '' : partner.name}
                     width={partner.width}
                     height={partner.height}
-                    loading="lazy"
-                    unoptimized
+                    style={{ width: `min(100%, ${partner.width}px)` }}
                   />
                 )}
               </li>
