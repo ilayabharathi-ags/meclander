@@ -1,6 +1,6 @@
 :root {
-  --mec-light-ink: #000;
-  --mec-light-muted: #000;
+  --mec-light-ink: #3a3c40;
+  --mec-light-muted: #52555a;
   --mec-light-accent: #405807;
   --mec-light-border: #dce1d7;
   --mec-campus-gradient: linear-gradient(118deg, #ff7b9c 0%, #ffa94d 16%, #ffe066 32%, #8ce99a 48%, #5ce1e6 64%, #74c0fc 80%, #b197fc 91%, #f783ac 100%);

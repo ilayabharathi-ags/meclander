@@ -227,7 +227,7 @@ body:has(.mec-home-page) {
   }
 
   & .mec-admissions-cta-copy .home-heading-highlight {
-    color: #172014;
+    color: var(--mec-light-ink);
   }
 
 }
@@ -317,7 +317,7 @@ body:has(.mec-home-page) {
 
   .mec-home-page #placement-program > .grid > div:first-child > ul li > div > p:first-child {
     font-size: clamp(1.0625rem, 1.2vw, 1.25rem);
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.3;
   }
 
@@ -340,7 +340,7 @@ body:has(.mec-home-page) {
 
   .mec-home-page #placement-program dl dd {
     font-size: clamp(1.875rem, 2.5vw, 2.5rem);
-    font-weight: 700;
+    font-weight: 500;
     line-height: 1.1;
   }
 
@@ -476,7 +476,7 @@ body:has(.mec-home-page) {
 
 .mec-engineering-experience {
   --home-dark: #fff;
-  --home-ink: var(--mec-background);
+  --home-ink: var(--mec-light-ink);
   --experience-line: color-mix(in srgb, var(--home-ink) 16%, var(--home-dark));
   position: relative;
   isolation: isolate;
@@ -529,7 +529,7 @@ body:has(.mec-home-page) {
   font-size: clamp(1.5rem, 2.6vw, 3rem);
   font-weight: var(--weight-display);
   line-height: 1.12;
-  letter-spacing: -.035em;
+  letter-spacing: -.02em;
 }
 
 .mec-engineering-experience h2 em {
@@ -537,11 +537,11 @@ body:has(.mec-home-page) {
   z-index: 0;
   display: inline-block;
   margin: 0 0 0.5rem;
-  color: #000;
+  color: var(--mec-light-ink);
   font-size: clamp(2.125rem, 5.5vw, 6.125rem);
   font-style: normal;
-  font-weight: 700;
-  letter-spacing: -.065em;
+  font-weight: 500;
+  letter-spacing: -.03em;
   white-space: nowrap;
 }
 
@@ -625,7 +625,7 @@ body:has(.mec-home-page) {
   margin: 0;
   color: var(--home-ink);
   font-size: 0.8125rem;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: .14em;
   text-transform: uppercase;
 }
@@ -634,9 +634,9 @@ body:has(.mec-home-page) {
   margin: 0;
   color: var(--home-ink);
   font-size: clamp(1.4375rem, 2.45vw, 2.625rem);
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.04;
-  letter-spacing: -.045em;
+  letter-spacing: -.025em;
   text-wrap: balance;
 }
 
@@ -656,7 +656,7 @@ body:has(.mec-home-page) {
   margin: auto 0 0;
   color: var(--home-ink);
   font-size: 0.75rem;
-  font-weight: 650;
+  font-weight: 500;
   letter-spacing: .08em;
   text-transform: uppercase;
 }
@@ -675,9 +675,9 @@ body:has(.mec-home-page) {
   position: relative;
   color: rgb(23 32 20 / 52%);
   font-size: clamp(2.75rem, 7vw, 10.5rem);
-  font-weight: 400;
+  font-weight: 300;
   line-height: .8;
-  letter-spacing: -.07em;
+  letter-spacing: -.03em;
 }
 
 .mec-engineering-experience__duration {
@@ -690,7 +690,7 @@ body:has(.mec-home-page) {
   font-size: clamp(1.625rem, 3.3vw, 3.625rem);
   font-variant-numeric: tabular-nums;
   line-height: 1;
-  letter-spacing: -.045em;
+  letter-spacing: -.025em;
   white-space: nowrap;
 }
 
@@ -754,7 +754,7 @@ body:has(.mec-home-page) {
     margin-top: 0.625rem;
     font-size: 0.9375rem;
     line-height: 1.45;
-    color: #000;
+    color: var(--mec-light-ink);
   }
 
   .mec-engineering-experience__years {
@@ -779,9 +779,9 @@ body:has(.mec-home-page) {
 
   .mec-landing .mec-engineering-experience__year-label {
     font-size: 0.71875rem;
-    font-weight: 700;
+    font-weight: 500;
     letter-spacing: 0.14em;
-    color: #000;
+    color: var(--mec-light-ink);
   }
 
   .mec-landing .mec-engineering-experience h3 {
@@ -793,7 +793,7 @@ body:has(.mec-home-page) {
   .mec-landing .mec-engineering-experience__description {
     font-size: 0.90625rem;
     line-height: 1.5;
-    color: #000;
+    color: var(--mec-light-ink);
   }
 
   .mec-landing .mec-engineering-experience__placement {
@@ -804,9 +804,9 @@ body:has(.mec-home-page) {
     margin: 0.25rem 0 0;
     padding-top: 0.625rem;
     font-size: 0.6875rem;
-    font-weight: 650;
+    font-weight: 500;
     letter-spacing: 0.11em;
-    color: #000;
+    color: var(--mec-light-ink);
   }
 
   .mec-engineering-experience__placement::before {
@@ -818,9 +818,9 @@ body:has(.mec-home-page) {
     display: block;
     color: #62665e;
     font-size: 2.5rem;
-    font-weight: 400;
+    font-weight: 300;
     line-height: 0.85;
-    letter-spacing: -0.06em;
+    letter-spacing: -0.025em;
   }
 
   .mec-engineering-experience__connector {
@@ -828,7 +828,7 @@ body:has(.mec-home-page) {
     align-items: center;
     justify-content: center;
     height: 2rem;
-    color: #191a1b;
+    color: var(--mec-light-ink);
   }
 
   .mec-landing .mec-engineering-experience svg.mec-engineering-experience__connector-icon {
@@ -876,13 +876,13 @@ body:has(.mec-home-page) {
 .mec-landing .mec-home-page .mec-video-coverflow {
   --mec-background: #fff;
   --mec-card: #fff;
-  --mec-text: #000;
-  --mec-secondary-text: #000;
-  --home-ink: #000;
-  --home-muted: #000;
+  --mec-text: var(--mec-light-ink);
+  --mec-secondary-text: var(--mec-light-muted);
+  --home-ink: var(--mec-light-ink);
+  --home-muted: var(--mec-light-muted);
   color-scheme: light;
   background: #fff !important;
-  color: #000 !important;
+  color: var(--mec-light-ink) !important;
 }
 
 .mec-landing .mec-home-page > section#mec-impact-showcase::after {
@@ -904,7 +904,7 @@ body:has(.mec-home-page) {
 .mec-landing .mec-home-page .mec-bootcamps-toggle {
   margin: 1.5rem auto 0;
   background: #fff;
-  color: #000;
+  color: var(--mec-light-ink);
 }
 
 .mec-landing .mec-home-page #mec-impact-showcase .mec-impact-header {
@@ -967,7 +967,7 @@ body:has(.mec-home-page) {
   display: block;
   margin: 0 0 var(--home-eyebrow-gap);
   font-size: var(--type-eyebrow);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.4;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1000,7 +1000,7 @@ body:has(.mec-home-page) {
   font-family: var(--font-heading);
   font-weight: var(--weight-display);
   line-height: 1.08;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
@@ -1056,7 +1056,7 @@ body:has(.mec-home-page) {
   max-width: 38rem;
   margin: var(--home-desc-gap) auto 0;
   font-size: var(--type-description);
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1.6;
   letter-spacing: normal;
   text-wrap: balance;
@@ -1085,7 +1085,7 @@ body:has(.mec-home-page) {
   .mec-video-coverflow header,
   #faq header
 ) :is(p, h2) {
-  color: #000;
+  color: var(--mec-light-ink);
 }
 
 .mec-landing .mec-home-page :is(
@@ -1102,7 +1102,7 @@ body:has(.mec-home-page) {
   position: relative;
   z-index: 0;
   display: inline-block;
-  color: #000;
+  color: var(--mec-light-ink);
 }
 
 .mec-landing .mec-home-page :is(

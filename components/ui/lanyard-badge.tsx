@@ -90,8 +90,8 @@ export function swingAngle(top: Pt, bottom: Pt) {
 }
 // #endregion
 
-const DISPLAY = '"Oswald", "Bebas Neue", "Arial Narrow", Impact, sans-serif'
-const SCRIPT = '"Segoe Script", "Brush Script MT", "Snell Roundhand", cursive'
+const DISPLAY = '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "SF Pro", "Inter", system-ui, "Helvetica Neue", Arial, sans-serif'
+const SCRIPT = '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "SF Pro", "Inter", system-ui, "Helvetica Neue", Arial, sans-serif'
 
 /** A mandala: rings, petals, a bead circle and a flower in the middle. */
 function drawMandala(ctx: CanvasRenderingContext2D, cx: number, cy: number, r: number) {

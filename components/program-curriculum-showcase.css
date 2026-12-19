@@ -33,9 +33,9 @@
 .curriculum-showcase__header h2 {
   margin: 0;
   font-size: clamp(36px, 4.6vw, 62px);
-  font-weight: 750;
+  font-weight: 500;
   line-height: 1.05;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.025em;
 }
 
 .curriculum-showcase__header h2 em {
@@ -62,7 +62,7 @@
   background: #0b0d09;
   color: var(--mec-secondary-text);
   font-size: 13px;
-  font-weight: 650;
+  font-weight: 500;
   cursor: pointer;
   transition: border-color .2s, background-color .2s, color .2s;
 }
@@ -207,7 +207,7 @@
   margin: 0;
   color: var(--mec-secondary-text);
   font-size: 12px;
-  font-weight: 650;
+  font-weight: 500;
   line-height: 1.2;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -216,17 +216,17 @@
 .curriculum-showcase__year-num {
   color: var(--mec-text);
   font-size: clamp(56px, 5.2vw, 84px);
-  font-weight: 650;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
   line-height: 0.84;
-  letter-spacing: -0.075em;
+  letter-spacing: -0.03em;
 }
 
 .curriculum-showcase__copy h3 {
   margin: 0;
   color: var(--mec-text);
   font-size: clamp(26px, 2.5vw, 38px);
-  font-weight: 750;
+  font-weight: 500;
   line-height: 1.12;
   letter-spacing: -0.028em;
 }
@@ -256,7 +256,7 @@
   padding: 5px 12px;
   border-radius: 999px;
   font-size: 12.5px;
-  font-weight: 650;
+  font-weight: 500;
 }
 
 .curriculum-showcase__tag-primary {
@@ -303,13 +303,13 @@
 
 .curriculum-showcase__media-caption strong {
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .curriculum-showcase__media-caption span {
   color: var(--mec-accent);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .curriculum-showcase__slice {
@@ -367,7 +367,7 @@
   z-index: 1;
   color: var(--mec-text);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
   text-align: center;
 }
@@ -411,7 +411,7 @@
 .curriculum-showcase__counter {
   color: var(--mec-secondary-text);
   font-size: 13px;
-  font-weight: 650;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.08em;
 }

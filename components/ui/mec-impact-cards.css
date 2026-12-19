@@ -43,7 +43,7 @@
 .mec-impact-stories :is(.mec-impact-kicker, .mec-impact-category) {
   margin: 0 0 var(--space-compact);
   font-size: var(--type-eyebrow);
-  font-weight: 650;
+  font-weight: 500;
   letter-spacing: .13em;
   text-transform: uppercase;
 }
@@ -147,7 +147,7 @@
   order: -1;
   margin: 0;
   font-size: clamp(1.75rem, 3.2vw, 3rem);
-  font-weight: 650;
+  font-weight: 500;
   line-height: 1;
   font-variant-numeric: lining-nums tabular-nums;
 }

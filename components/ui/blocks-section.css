@@ -25,7 +25,7 @@
 :is(.program-detail-page, .mec-home-page) .admissions-cta-content a svg { color: currentColor; }
 
 :is(.program-detail-page, .mec-home-page) .admissions-cta :is(h2, .home-section-label, .admissions-cta-content p) {
-  color: #000;
+  color: var(--mec-light-ink);
 }
 
 :is(.program-detail-page, .mec-home-page) .admissions-cta h2 em::after {

@@ -49,10 +49,10 @@ const footerPalette: MeadowPaletteOverrides = {
     ["#344A37", "#223426"],
   ],
   ground: "#172419",
-  ink: "#000000",
-  sub: "#000000",
+  ink: "#3a3c40",
+  sub: "#52555a",
   pill: "#C6FF35",
-  pillInk: "#000000",
+  pillInk: "#2c2e31",
   text: "#FFFFFF",
   muted: "#FFFFFF",
   line: "#435140",
@@ -65,7 +65,15 @@ export default function Footer4() {
       className="mec-meadow-footer"
       name="Madras Engineering College"
       brandHref={sitePath("/home")}
-      logo={<Image unoptimized src={sitePath("/footer-logo.png")} width={289} height={156} alt="" className="mec-footer-lockup" />}
+      logo={
+        <span className="mec-footer-lockup-brand" aria-hidden="true">
+          <Image unoptimized src={sitePath("/mec-shield.png")} width={73} height={100} alt="" className="mec-footer-lockup-shield" />
+          <span className="mec-footer-lockup-wordmark">
+            <strong>Madras</strong>
+            <span>Engineering College</span>
+          </span>
+        </span>
+      }
       heading={"Take the *first step*\nwith MEC."}
       subheading="Talk to our admissions team about programs and applying."
       cta={{ label: "Contact admissions", href: sitePath("/contact-us?interest=Admissions") }}

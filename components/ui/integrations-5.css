@@ -224,7 +224,7 @@
   color: var(--mec-text);
   font-size: clamp(2rem, 3.8vw, 3.5rem);
   line-height: 1.06;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
 }
 
 @media (prefers-reduced-motion: reduce) {

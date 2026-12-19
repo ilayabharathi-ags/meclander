@@ -26,7 +26,7 @@
   font-size: clamp(44px, 6vw, 88px);
   margin: 0;
   line-height: 1.08;
-  letter-spacing: -.045em;
+  letter-spacing: -.025em;
 }
 
 .cl-showcase-wrap h2 em {
@@ -53,8 +53,8 @@
   padding: 12px 22px;
   border-radius: 999px;
   background: var(--cl-lime);
-  color: #111;
-  font-weight: 600;
+  color: var(--mec-light-ink);
+  font-weight: 500;
 }
 
 .cl-showcase-mosaic {

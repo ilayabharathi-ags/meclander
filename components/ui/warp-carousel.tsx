@@ -67,7 +67,7 @@ export interface WarpCarouselProps {
 }
 
 const DEFAULT_FONT =
-  '"Inter", "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, system-ui, "Helvetica Neue", Arial, sans-serif';
+  '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "SF Pro", "Inter", system-ui, "Helvetica Neue", Arial, sans-serif';
 
 export const WARP_CAROUSEL_CARDS: WarpCard[] = [
   {

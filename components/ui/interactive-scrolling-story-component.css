@@ -93,7 +93,7 @@
   color: var(--mec-text);
   font-size: clamp(2.125rem, 4.5vw, 4.375rem);
   line-height: 1.06;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
 }
 
 .mec-landing .campus-story-title em {

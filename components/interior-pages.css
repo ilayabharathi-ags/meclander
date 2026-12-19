@@ -9,7 +9,7 @@
 .mec-interior .contact-faq h2{margin-bottom:2.25rem}
 .mec-interior .contact-faq summary{display:flex;align-items:center;justify-content:space-between;gap:var(--grid-gap);padding:1.625rem 1.75rem;list-style:none;text-align:left}
 .mec-interior .contact-faq summary::-webkit-details-marker{display:none}
-.mec-interior .contact-faq summary::after{content:'+';display:grid;place-items:center;flex:0 0 2.375rem;width:2.375rem;height:2.375rem;border-radius:50%;background:var(--lime);color:#111}
+.mec-interior .contact-faq summary::after{content:'+';display:grid;place-items:center;flex:0 0 2.375rem;width:2.375rem;height:2.375rem;border-radius:50%;background:var(--lime);color:var(--mec-light-ink)}
 .mec-interior .contact-faq details[open]{background:var(--mec-card);border-color:#dce6c9}
 .mec-interior .contact-faq details[open] summary::after{content:'−';background:#172018;color:var(--lime)}
 .mec-interior .contact-faq details p{max-width:none;margin:0;padding:0 5.375rem 1.75rem 1.75rem;text-align:left}
@@ -109,7 +109,7 @@
   margin: 0;
   font-size: clamp(4rem, 4.8vw, 4.75rem);
   line-height: 1.06;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   color: var(--mec-text);
 }
 
@@ -192,7 +192,7 @@
   background: var(--lime);
   color: var(--mec-button-text);
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.2;
   white-space: nowrap;
 }
@@ -524,7 +524,7 @@
 .mec-interior .contact-channel-title {
   margin: 0 0 0.625rem;
   font-size: clamp(1.5rem, 2vw, 1.875rem);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.15;
   letter-spacing: -0.025em;
   color: var(--mec-text);

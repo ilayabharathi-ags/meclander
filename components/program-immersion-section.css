@@ -51,12 +51,12 @@
 /* Editorial Theme Palettes (Open Cardless Layout) */
 .mec-immersion-section--white .flow-art-container {
   --immersion-bg: #faf9f6;
-  color: #000;
+  color: var(--mec-light-ink);
   --immersion-rule: #dcdcd5;
-  --immersion-muted: #000;
-  --immersion-kicker: #000;
+  --immersion-muted: var(--mec-light-muted);
+  --immersion-kicker: var(--mec-light-ink);
   --immersion-highlight-line: rgba(196, 255, 50, 0.56);
-  --immersion-eyebrow: #000;
+  --immersion-eyebrow: var(--mec-light-ink);
 }
 
 .mec-immersion-section--dark .flow-art-container {
@@ -89,7 +89,7 @@
 .mec-imm-kicker-line {
   margin: 0;
   font-size: clamp(0.75rem, 0.85vw, 0.8125rem);
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   font-variant-numeric: tabular-nums;
@@ -100,7 +100,7 @@
   margin: 0;
   color: inherit;
   font-size: clamp(2.85rem, 3.85vw, 4.5rem);
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.04;
   letter-spacing: -0.038em;
 }
@@ -173,7 +173,7 @@
   margin-bottom: 0.375rem;
   color: #c4ff32;
   font-size: clamp(0.75rem, 0.8vw, 0.8125rem);
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
@@ -181,7 +181,7 @@
 .mec-imm-media-title {
   margin: 0;
   font-size: clamp(1.5rem, 2.2vw, 2.25rem);
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.08;
   letter-spacing: -0.03em;
   color: #fff;
@@ -207,7 +207,7 @@
 
 .mec-imm-ed-label {
   font-size: clamp(0.75rem, 0.85vw, 0.8125rem);
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--immersion-muted);
@@ -215,9 +215,9 @@
 
 .mec-imm-metric-xl {
   font-size: clamp(3.15rem, 4.1vw, 5rem);
-  font-weight: 800;
+  font-weight: 500;
   line-height: 0.96;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.025em;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   color: inherit;
@@ -256,7 +256,7 @@
   display: block;
   margin-bottom: 0.625rem;
   font-size: clamp(0.75rem, 0.85vw, 0.8125rem);
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--immersion-eyebrow);
@@ -265,7 +265,7 @@
 .mec-imm-method-title {
   margin: 0 0 0.75rem;
   font-size: clamp(1.55rem, 1.9vw, 2rem);
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.14;
   letter-spacing: -0.025em;
   color: inherit;
@@ -302,9 +302,9 @@
 
 .mec-imm-ed-stat-num {
   font-size: clamp(2.25rem, 3vw, 3.65rem);
-  font-weight: 800;
+  font-weight: 500;
   line-height: 0.96;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   color: inherit;
@@ -329,7 +329,7 @@
 
 .mec-imm-workflow-label {
   font-size: clamp(0.75rem, 0.85vw, 0.8125rem);
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -344,7 +344,7 @@
 
 .mec-imm-workflow-list {
   font-size: clamp(0.95rem, 1.02vw, 1.0625rem);
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: -0.01em;
   color: inherit;
   white-space: nowrap;

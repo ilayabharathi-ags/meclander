@@ -1,8 +1,8 @@
 .mec-landing main > section.home-faq-section.home-faq-light,
 .mec-landing main .program-detail-page > section.home-faq-section.home-faq-light {
   color-scheme: light;
-  --home-ink: #000;
-  --home-muted: #000;
+  --home-ink: var(--mec-light-ink);
+  --home-muted: var(--mec-light-muted);
   --foreground: var(--home-ink);
   --muted-foreground: var(--home-muted);
   --mec-background: #fff;
@@ -49,7 +49,7 @@
   padding: clamp(1rem, 1.6vw, 1.625rem) 0.25rem;
   color: var(--home-ink);
   font-size: var(--type-card);
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1.35;
 }
 
