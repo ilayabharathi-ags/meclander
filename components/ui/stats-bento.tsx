@@ -7,8 +7,6 @@ import OutcomeVideoCarousel from "@/components/ui/outcome-video-carousel";
 
 import "./stats-bento.css";
 
-
-import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
@@ -53,15 +51,18 @@ function StatsVideoCard({
       className="mec-video-frame group relative snap-start overflow-hidden rounded-3xl bg-neutral-900"
     >
       {!hasStarted && (
-        <Image
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
           src={item.poster}
+          srcSet={`${item.poster.replace('.webp', '-380.webp')} 380w, ${item.poster.replace('.webp', '-420.webp')} 420w, ${item.poster} 608w`}
           alt=""
           aria-hidden="true"
-          fill
+          width={414}
+          height={736}
           loading="lazy"
-          unoptimized
-          sizes={homeTheme ? "(width < 768px) clamp(14rem, 76vw, 20rem), 414px" : "(width < 768px) clamp(176px, 58vw, 224px), 414px"}
-          className="object-cover"
+          decoding="async"
+          sizes={homeTheme ? "(max-width: 767px) 224px, 320px" : "(max-width: 767px) 224px, 320px"}
+          className="absolute inset-0 size-full object-cover"
         />
       )}
       {!homeTheme && <video

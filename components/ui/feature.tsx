@@ -78,14 +78,18 @@ function Feature({ showAverageOffer = true, logoPanel, className = "" }: { showA
         </div>
         <div ref={frameRef} data-mec-video-surface="true" className="mec-video-frame relative mx-auto overflow-hidden rounded-3xl bg-black">
           {!hasStarted && (
-            <Image
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
               src={campusVideos[0].poster}
+              srcSet={`${sitePath('/images/campus-media/student-life-one-380.webp')} 380w, ${sitePath('/images/campus-media/student-life-one-420.webp')} 420w, ${campusVideos[0].poster} 608w`}
+              sizes="(max-width: 767px) 224px, 320px"
               alt=""
               aria-hidden="true"
-              fill
+              width={414}
+              height={736}
               loading="lazy"
-              sizes="(max-width: 767px) 92vw, 414px"
-              className="object-cover"
+              decoding="async"
+              className="absolute inset-0 size-full object-cover"
             />
           )}
           <video

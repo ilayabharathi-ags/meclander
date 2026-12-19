@@ -87,9 +87,9 @@
   min-width: 0;
 }
 
-.mec-lb-partner-list img,
-.mec-lb-partner-list svg,
-.mec-lb-partner-list span[data-logo] {
+.mec-lb-partner-list li > img,
+.mec-lb-partner-list li > svg,
+.mec-lb-partner-list li > span[data-logo] {
   display: block;
   width: auto;
   height: clamp(1.375rem, 5.2vw, 2rem);
@@ -98,7 +98,7 @@
   color: var(--lb-ink);
   filter: brightness(0);
 }
-.mec-lb-partner-list span[data-logo] {
+.mec-lb-partner-list li > span[data-logo] {
   height: auto;
   max-height: clamp(1.375rem, 5.2vw, 2rem);
 }

@@ -307,13 +307,21 @@ export default function MecImpactCards() {
                             key={avatar.index}
                             role="img"
                             aria-label={avatar.alt}
-                            className="inline-block size-8 bg-no-repeat"
-                            style={{
-                              backgroundImage: `url(${sitePath('/images/founders-strip-sprite.webp')})`,
-                              backgroundSize: '900% 100%',
-                              backgroundPosition: `${(avatar.index * 100) / 8}% 0%`,
-                            }}
-                          />
+                            className="relative inline-block size-8 overflow-hidden"
+                          >
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={sitePath('/images/founders-strip-sprite.webp')}
+                              alt=""
+                              aria-hidden="true"
+                              width={864}
+                              height={96}
+                              loading="lazy"
+                              decoding="async"
+                              className="pointer-events-none absolute top-0 h-full max-w-none"
+                              style={{ width: '900%', left: `${-avatar.index * 100}%`, maxWidth: 'none', maxHeight: 'none', border: 0, borderRadius: 0, margin: 0 }}
+                            />
+                          </span>
                         ))}
                       </div>
                       <span>{story.avatarCaption}</span>

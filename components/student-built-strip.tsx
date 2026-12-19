@@ -11,13 +11,20 @@ export default function StudentBuiltStrip() {
             <span
               key={index}
               aria-hidden="true"
-              className="-ml-3 inline-block size-9 shrink-0 rounded-full border-2 border-[var(--mrf-ground)] bg-no-repeat sm:size-11"
-              style={{
-                backgroundImage: `url(${STUDENT_SPRITE_URL})`,
-                backgroundSize: '1000% 100%',
-                backgroundPosition: `${(index * 100) / 9}% 0%`,
-              }}
-            />
+              className="relative -ml-3 inline-block size-9 shrink-0 overflow-hidden rounded-full border-2 border-[var(--mrf-ground)] sm:size-11"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={STUDENT_SPRITE_URL}
+                alt=""
+                width={960}
+                height={96}
+                loading="lazy"
+                decoding="async"
+                className="pointer-events-none absolute top-0 h-full max-w-none"
+                style={{ width: '1000%', left: `${-index * 100}%`, maxWidth: 'none', maxHeight: 'none' }}
+              />
+            </span>
           ))}
         </div>
         <p className="text-center">

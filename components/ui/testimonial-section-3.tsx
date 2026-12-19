@@ -5,7 +5,7 @@ import { ChevronLeft as ArrowLeft, ChevronRight as ArrowRight } from "lucide-rea
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 
-type TestimonialEntry = { id: string; name: string; role: string; quote: string; description?: string; image?: string };
+type TestimonialEntry = { id: string; name: string; role: string; quote: string; description?: string; image?: string; avatarSprite?: { src: string; index: number; count: number } };
 
 const sampleTestimonials: TestimonialEntry[] = [
   {
@@ -195,7 +195,21 @@ export default function Testimonial3({
                       )}
                     >
                       <span aria-hidden="true" className="">{item.name.split(" ").map((part) => part[0]).join("")}</span>
-                      {item.image && !failedImages.includes(item.id) && <Image
+                      {item.avatarSprite ? (
+                        <span aria-hidden={!isSample || undefined} className="absolute inset-0 overflow-hidden">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={item.avatarSprite.src}
+                            alt=""
+                            width={128 * item.avatarSprite.count}
+                            height={128}
+                            loading="lazy"
+                            decoding="async"
+                            className="pointer-events-none absolute top-0 h-full max-w-none"
+                            style={{ width: `${item.avatarSprite.count * 100}%`, left: `${-item.avatarSprite.index * 100}%`, maxWidth: 'none', maxHeight: 'none' }}
+                          />
+                        </span>
+                      ) : item.image && !failedImages.includes(item.id) && <Image
                         onError={() => setFailedImages((previous) => previous.includes(item.id) ? previous : [...previous, item.id])}
                         unoptimized
                         src={item.image}

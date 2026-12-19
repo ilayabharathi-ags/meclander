@@ -89,8 +89,6 @@ export function CompanyLogoSprite({
     const boxH = meta.height * 2;
     const x = col * CELL_W + (CELL_W - boxW) / 2;
     const y = row * CELL_H + (CELL_H - boxH) / 2;
-    const posX = SHEET_W > boxW ? (x / (SHEET_W - boxW)) * 100 : 0;
-    const posY = SHEET_H > boxH ? (y / (SHEET_H - boxH)) * 100 : 0;
 
     return (
       <span
@@ -98,16 +96,33 @@ export function CompanyLogoSprite({
         aria-label={name || undefined}
         aria-hidden={!name || undefined}
         data-logo={file}
-        className={className ? `inline-block bg-no-repeat ${className}` : 'inline-block bg-no-repeat'}
+        className={className ? `relative inline-block overflow-hidden ${className}` : 'relative inline-block overflow-hidden'}
         style={{
           width: `${w}px`,
           aspectRatio: `${meta.width} / ${meta.height}`,
-          backgroundImage: `url(${RASTER_SPRITE_URL})`,
-          backgroundSize: `${(SHEET_W / boxW) * 100}% ${(SHEET_H / boxH) * 100}%`,
-          backgroundPosition: `${posX}% ${posY}%`,
           ...style,
         }}
-      />
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={RASTER_SPRITE_URL}
+          alt=""
+          aria-hidden="true"
+          width={SHEET_W}
+          height={SHEET_H}
+          loading="lazy"
+          decoding="async"
+          className="pointer-events-none absolute max-w-none"
+          style={{
+            width: `${(SHEET_W / boxW) * 100}%`,
+            height: `${(SHEET_H / boxH) * 100}%`,
+            left: `${-(x / boxW) * 100}%`,
+            top: `${-(y / boxH) * 100}%`,
+            maxWidth: 'none',
+            maxHeight: 'none',
+          }}
+        />
+      </span>
     );
   }
 

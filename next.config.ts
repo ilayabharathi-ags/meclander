@@ -26,27 +26,27 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/icons/:path*',
-        headers: [{ key: 'Cache-Control', value: 'public, max-age=2592000, stale-while-revalidate=31536000' }],
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },
       {
         source: '/company-logos/:path*',
-        headers: [{ key: 'Cache-Control', value: 'public, max-age=2592000, stale-while-revalidate=31536000' }],
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },
       {
         source: '/images/:path*',
-        headers: [{ key: 'Cache-Control', value: 'public, max-age=2592000, stale-while-revalidate=31536000' }],
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },
       {
         source: '/awards/:path*',
-        headers: [{ key: 'Cache-Control', value: 'public, max-age=2592000, stale-while-revalidate=31536000' }],
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },
       {
         source: '/career-paths/:path*',
-        headers: [{ key: 'Cache-Control', value: 'public, max-age=2592000, stale-while-revalidate=31536000' }],
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },
       {
-        source: '/:asset(mec-shield\\.png|footer-logo\\.png|og\\.png|hero-poster\\.webp|student-[0-9]+\\.webp|student-[0-9]+\\.png|mec-animated-steps\\.mp4|mec-animated-steps-mobile\\.mp4|mec-animated-steps-poster\\.webp|mec-campus-hero-desktop\\.mp4|mec-campus-hero-mobile\\.mp4)',
-        headers: [{ key: 'Cache-Control', value: 'public, max-age=2592000, stale-while-revalidate=31536000' }],
+        source: '/:asset(icon\\.png|favicon\\.ico|mec-shield\\.png|footer-logo\\.png|og\\.png|hero-poster\\.webp|student-[0-9]+\\.webp|student-[0-9]+\\.png|mec-animated-steps\\.mp4|mec-animated-steps-mobile\\.mp4|mec-animated-steps-poster\\.webp|mec-campus-hero-desktop\\.mp4|mec-campus-hero-mobile\\.mp4)',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },
     ];
   },
