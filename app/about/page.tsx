@@ -16,7 +16,7 @@ export const metadata = pageMetadata({
 
 export default function AboutPage() {
   return (
-    <main className="ab-buttery-page bg-black">
+    <main className="ab-buttery-page bg-white">
       <JsonLd data={[
         webPageJsonLd({
           path: '/about',

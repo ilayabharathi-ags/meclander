@@ -94,7 +94,7 @@ export function Header1() {
       // The header sits at the top of the document, so sample the hero directly behind it.
       let sibling: Element | null = header.nextElementSibling;
       while (sibling && sibling.tagName === 'SCRIPT') sibling = sibling.nextElementSibling;
-      if (sibling?.querySelector(':scope > .first-hero')) return true;
+      if (sibling?.querySelector(':scope > .first-hero') || sibling?.classList.contains('ab-buttery-page')) return true;
 
       const rect = header.getBoundingClientRect();
       if (

@@ -73,6 +73,13 @@ body::-webkit-scrollbar {
 .mec-landing .mec-header .mec-logo-mark {
   filter: brightness(0) invert(1);
 }
+/* Ensure header logo and links stay dark and readable on every light-background page */
+.mec-landing header.mec-header[data-on-light="true"] :is(.mec-header-brand, .mec-menu-button, .mec-nav-link, .mec-nav-trigger, .mec-contact-link) {
+  color: var(--mec-button-text, #2c2e31) !important;
+}
+.mec-landing header.mec-header[data-on-light="true"] .mec-logo-mark {
+  filter: brightness(0) opacity(0.78);
+}
 .mec-landing .mec-header :is(.mec-apply-link, .mec-mobile-apply):not(.mec-contact-link) {
   min-height: 2.625rem;
   border-radius: 999em !important;

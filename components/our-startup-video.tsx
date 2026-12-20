@@ -225,6 +225,7 @@ export default function OurStartupVideo() {
     >
       {/* Top centered header */}
       <header className="ss-header">
+        <p className="ss-eyebrow">Student Ventures</p>
         <h2 id="our-startup-video-heading" className="ss-heading">
           Our Startup
           <br />

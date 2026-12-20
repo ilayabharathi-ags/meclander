@@ -1,17 +1,33 @@
 .ab-buttery-page {
-  --ab-ink: var(--mec-text);
-  --ab-muted: var(--mec-secondary-text);
-  --ab-line: var(--mec-border);
-  background: #000;
+  --mec-background: #fff;
+  --mec-text: var(--mec-light-ink, #3a3c40);
+  --mec-secondary-text: var(--mec-light-muted, #52555a);
+  --mec-border: var(--mec-light-border, #dce1d7);
+  --mec-accent: var(--mec-light-ink, #3a3c40);
+  --ab-ink: var(--mec-light-ink, #3a3c40);
+  --ab-muted: var(--mec-light-muted, #52555a);
+  --ab-line: var(--mec-light-border, #dce1d7);
+  background: #fff !important;
   color: var(--ab-ink);
+}
+
+/* Keep the site header dark & legible over the white /about page */
+.mec-landing header.mec-header:has(+ .ab-buttery-page) :is(.mec-header-brand, .mec-menu-button, .mec-nav-link, .mec-nav-trigger, .mec-contact-link) {
+  color: var(--mec-button-text, #2c2e31) !important;
+}
+
+.mec-landing header.mec-header:has(+ .ab-buttery-page) .mec-logo-mark {
+  filter: brightness(0) opacity(0.78);
 }
 
 .ab-buttery-page section {
   scroll-margin-top: 5.25rem;
 }
 
+.mec-landing main.ab-buttery-page > section.campus-colorful-bridge,
+.ab-buttery-page .campus-colorful-bridge,
 .ab-buttery-page .campus-colorful-bridge-backdrop {
-  background: #000;
+  background: #fff !important;
 }
 
 .ab-buttery-page .campus-colorful-bridge-seam {
@@ -179,22 +195,109 @@
 
 /* About page editorial sections */
 .ab-profile {
-  --profile-paper: var(--mec-background);
-  --profile-accent: var(--mec-accent);
-  --profile-ink: var(--mec-text);
-  --profile-muted: var(--mec-secondary-text);
-  --profile-line: var(--mec-border);
-  --profile-card: #151515;
-  background: var(--profile-paper);
+  --profile-paper: #fff;
+  --profile-accent: var(--mec-light-ink, #3a3c40);
+  --profile-ink: var(--mec-light-ink, #3a3c40);
+  --profile-muted: var(--mec-light-muted, #52555a);
+  --profile-line: var(--mec-light-border, #dce1d7);
+  --profile-card: #f8faf5;
+  background: #fff !important;
   color: var(--profile-ink);
 }
 
 .ab-profile > section {
   padding-block: clamp(4rem, 9vw, 9.25rem);
+  background: #fff !important;
+  color: var(--profile-ink);
 }
 
 .ab-profile > #student-achievement {
   margin-block-end: clamp(1.75rem, 4vw, 4rem);
+  background: #fff !important;
+  color: var(--profile-ink);
+}
+
+.mec-landing .ab-buttery-page .career-next-step-section {
+  background: #fff !important;
+}
+
+.mec-landing .ab-buttery-page .home-awards-headline {
+  color: var(--mec-light-ink, #3a3c40);
+}
+
+.mec-landing main.ab-buttery-page :is(
+  #student-achievement,
+  #achievements-accreditations,
+  #teams,
+  #job-openings,
+  #perks-and-benefits
+) h2 :is(em, span),
+.mec-landing .ab-buttery-page .home-awards-headline span {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  color: var(--mec-light-ink, #3a3c40) !important;
+}
+
+.mec-landing main.ab-buttery-page :is(
+  #student-achievement,
+  #achievements-accreditations,
+  #teams,
+  #job-openings,
+  #perks-and-benefits
+) h2 :is(em, span)::after {
+  content: "" !important;
+  position: absolute;
+  z-index: -1;
+  left: -0.04em;
+  right: -0.04em;
+  bottom: 0.04em;
+  height: 0.34em;
+  border-radius: 0.125rem;
+  background: var(--lime, #c6ff35);
+  transform: rotate(-2deg);
+}
+
+.mec-landing .ab-buttery-page .home-awards-headline span {
+  display: inline;
+  background: linear-gradient(transparent 62%, var(--lime, #c6ff35) 62%, var(--lime, #c6ff35) 95%, transparent 95%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.mec-landing .ab-buttery-page .home-awards-headline span::after {
+  content: none !important;
+}
+
+.mec-landing .ab-buttery-page .home-awards-eyebrow {
+  border-color: var(--mec-light-border, #dce1d7);
+  color: var(--mec-light-muted, #52555a);
+}
+
+.mec-landing .ab-buttery-page .home-awards-shield {
+  filter: drop-shadow(0 0.75rem 1.75rem rgb(15 23 42 / 14%));
+}
+
+.mec-landing .ab-buttery-page .home-awards-metric-card {
+  background: #fafafa;
+  border-color: var(--mec-light-border, #dce1d7);
+}
+
+.mec-landing .ab-buttery-page .home-awards-metric-card:hover {
+  border-color: #b1e24a;
+  background: #f4f9e8;
+}
+
+.mec-landing .ab-buttery-page .home-awards-metric-value {
+  color: var(--mec-light-ink, #3a3c40);
+}
+
+.mec-landing .ab-buttery-page .home-awards-metric-desc {
+  color: var(--mec-light-muted, #52555a);
+}
+
+.mec-landing .ab-profile #job-openings p {
+  color: var(--mec-light-muted, #52555a) !important;
 }
 
 .mec-landing .ab-profile :is(h2, h3, p):where(:not(.home-awards *)) {
@@ -215,7 +318,7 @@
 
 .ab-heading-accent {
   display: block;
-  color: var(--mec-accent);
+  color: var(--mec-light-ink, #3a3c40);
 }
 
 .mec-landing .ab-profile #job-openings .ab-heading-accent {
@@ -271,7 +374,7 @@
   height: 4.5rem;
   margin-bottom: 0.625rem;
   border-radius: 50%;
-  background: #171717;
+  background: #f1f5f9;
   object-fit: cover;
   object-position: center 25%;
 }
@@ -316,8 +419,8 @@
 .mec-landing main.ab-buttery-page #purpose {
   padding: 0 !important;
   min-height: 100svh;
-  background: #000;
-  color: var(--mec-text);
+  background: #fff !important;
+  color: var(--mec-light-ink, #3a3c40) !important;
 }
 
 .ab-editorial-purpose {
@@ -336,7 +439,7 @@
 
 .mec-landing #purpose .ab-editorial-intro h1 {
   margin: 0 0 1.75rem;
-  color: var(--mec-accent);
+  color: var(--mec-light-ink, #3a3c40);
   font: italic var(--weight-display) clamp(4rem, 8.5vw, 9.25rem)/.88 var(--font-heading);
   letter-spacing: -.03em;
   text-align: left;
@@ -347,7 +450,7 @@
   max-width: 48ch;
   font-size: var(--type-description);
   line-height: var(--leading-copy);
-  color: inherit;
+  color: var(--mec-light-muted, #52555a);
 }
 
 .ab-editorial-students {
@@ -371,7 +474,7 @@
 
 .mec-landing #purpose .ab-editorial-purpose :is(.ab-editorial-experience, .ab-editorial-statement) p {
   margin: 0;
-  color: inherit;
+  color: var(--mec-light-muted, #52555a);
   font-size: clamp(0.9375rem, 1.12vw, 1.25rem);
   line-height: 1.55;
 }
@@ -458,8 +561,8 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-  background-image: linear-gradient(to right, #ffffff22 1px, transparent 1px),
-    linear-gradient(to bottom, #ffffff22 1px, transparent 1px);
+  background-image: linear-gradient(to right, rgb(15 23 42 / 7%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(15 23 42 / 7%) 1px, transparent 1px);
   background-size: 1.5rem 1.5rem;
   mask-image: radial-gradient(ellipse at 80% 0%, #000, transparent 66%);
   pointer-events: none;

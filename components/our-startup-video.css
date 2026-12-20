@@ -5,8 +5,8 @@
 .mec-landing main > section#our-startup-video.ss-section,
 .ss-section {
   --ss-bg: #FFFFFF;
-  --ss-ink: #09090B;
-  --ss-body: #52525B;
+  --ss-ink: var(--mec-light-ink, #3a3c40);
+  --ss-body: var(--mec-light-muted, #52555a);
   --ss-watermark: #B4B4BC;
   --ss-watermark-hover: #18181B;
   --ss-video-width: var(--video-frame-width, clamp(17.5rem, 22vw, 23rem));
@@ -32,15 +32,29 @@
   text-align: center !important;
 }
 
+.mec-landing main > section#our-startup-video.ss-section .ss-eyebrow,
+.ss-section .ss-eyebrow {
+  display: block;
+  margin: 0 0 0.75rem !important;
+  color: var(--mec-light-muted, #52555a) !important;
+  font-family: var(--font-primary) !important;
+  font-size: var(--type-eyebrow, 0.75rem) !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  text-align: center !important;
+}
+
 .mec-landing main > section#our-startup-video.ss-section h2.ss-heading,
 .ss-section h2.ss-heading {
   margin: 0 auto !important;
   color: var(--ss-ink) !important;
-  font-family: var(--font-primary) !important;
+  font-family: var(--font-heading, var(--font-primary)) !important;
   font-size: var(--type-section) !important;
   font-weight: var(--weight-display) !important;
   line-height: 1.06 !important;
-  letter-spacing: -0.03em !important;
+  letter-spacing: -0.025em !important;
   text-align: center !important;
 }
 
