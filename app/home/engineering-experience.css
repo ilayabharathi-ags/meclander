@@ -462,22 +462,22 @@
   }
 }
 
-/* Line 1 ("18 months") matches hero h1 size/weight (India's first.).
+/* Line 1 ("18 months") is oversized display scale (weight 500).
    Line 2 ("of software engineering experience.") matches section h2 size/weight (Find your Vibe.). */
 .mec-landing main :is(.mec-exp-cards-heading, .mec-ruler-heading) .mec-experience-lead {
   display: inline-flex;
   align-items: baseline;
   justify-content: center;
-  gap: 0.24em;
+  gap: 0.22em;
   width: fit-content;
   max-width: 100%;
-  font-size: clamp(2.5rem, 4.6vw, 4.5rem);
+  font-size: clamp(3.25rem, min(7.2vw, 11.5svh), 6.5rem);
   font-weight: 500;
-  line-height: 1.06;
-  letter-spacing: -0.02em;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
   white-space: nowrap;
   margin-inline: auto;
-  margin-bottom: clamp(0.2rem, 0.6svh, 0.45rem);
+  margin-bottom: clamp(0.35rem, 0.9svh, 0.65rem);
 }
 .mec-landing main :is(.mec-exp-cards-heading, .mec-ruler-heading) .mec-experience-number {
   font-size: 1em;
@@ -508,7 +508,8 @@
     letter-spacing: -0.025em;
   }
   .mec-landing main .mec-ruler-heading .mec-experience-lead {
-    font-size: clamp(2.5rem, 4.6vw, 4.5rem);
-    margin-bottom: 0.35rem;
+    font-size: clamp(3rem, 13.5vw, 4.75rem);
+    line-height: 0.98;
+    margin-bottom: 0.45rem;
   }
 }
