@@ -251,8 +251,4 @@
   .mec-home-page .first-hero .first-hero-description br {
     display: none;
   }
-
-  .mec-home-page .first-hero .mec-video-coverflow--embedded {
-    --video-frame-width: clamp(12rem, 70vw, 18rem);
-  }
 }

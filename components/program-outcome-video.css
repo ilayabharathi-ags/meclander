@@ -206,14 +206,17 @@
 
 .outcome-video__media-col {
   display: flex;
+  align-items: center;
+  justify-content: center;
   min-width: 0;
 }
 
 .outcome-video__media-card {
   position: relative;
-  flex: 1 1 auto;
-  width: 100%;
-  min-height: 26.25rem;
+  flex: none;
+  width: min(100%, var(--video-frame-width));
+  aspect-ratio: var(--video-frame-ratio);
+  max-height: 100%;
   overflow: hidden;
   border: 1px solid var(--ov-border-neutral);
   border-radius: 1rem;

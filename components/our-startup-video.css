@@ -9,7 +9,7 @@
   --ss-body: #52525B;
   --ss-watermark: #B4B4BC;
   --ss-watermark-hover: #18181B;
-  --ss-video-width: clamp(17.5rem, 22vw, 23rem);
+  --ss-video-width: var(--video-frame-width, clamp(17.5rem, 22vw, 23rem));
 
   position: relative;
   display: block;
@@ -383,12 +383,8 @@
 
 }
 
-/* Mobile: give the centered portrait video generous width on phones */
+/* Mobile: keep unified video card width padding comfortable */
 @media (max-width: 767px) {
-  .ss-section {
-    --ss-video-width: min(88vw, 24rem);
-  }
-
   .ss-section .ss-foreground {
     padding-inline: 1rem;
   }

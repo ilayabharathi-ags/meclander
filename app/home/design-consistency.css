@@ -353,7 +353,6 @@ body:has(.mec-home-page) {
 
 @media (width >= 1280px) {
   .mec-home-page > #placement-program {
-    --video-frame-width: min(26rem, 39svh);
     display: flex;
     min-height: auto;
     flex-direction: column;
@@ -1287,7 +1286,6 @@ body:has(.mec-home-page) {
 
 @media (width < 768px) {
   .mec-home-page .mec-video-coverflow:not(.mec-video-coverflow--embedded) {
-    --video-frame-width: clamp(12rem, 70vw, 18rem);
     min-height: auto;
   }
 }

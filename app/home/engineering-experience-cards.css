@@ -37,11 +37,11 @@
     top: 0;
     height: 100svh;
     min-height: 100vh;
-    padding-block: clamp(2rem, 5vh, 4rem);
+    padding-block: clamp(1.75rem, 4.5vh, 3.75rem);
   }
 }
 
-/* Top header row: centered heading (matching other /home sections) + right progress bar */
+/* Top header row: centered display heading (matching hero h1) + right progress bar */
 .mec-exp-cards-header {
   display: flex;
   flex-direction: column;
@@ -50,7 +50,7 @@
   gap: 1.25rem 2rem;
   width: 100%;
   padding-inline: clamp(1.25rem, 5vw, 5rem);
-  margin-bottom: clamp(3.5rem, 8.5svh, 6rem);
+  margin-bottom: clamp(2.75rem, 6.5svh, 5.25rem);
   text-align: center;
 }
 
@@ -82,34 +82,47 @@
 
 .mec-landing main .mec-exp-cards-section h2.mec-exp-cards-heading {
   margin: 0 !important;
-  color: #0f172a !important;
+  color: #3a3c40 !important;
   font-family: var(--font-heading) !important;
-  font-size: clamp(2rem, 3.5vw, 3.35rem) !important;
-  font-weight: 700 !important;
-  line-height: 1.1 !important;
-  letter-spacing: -0.028em !important;
+  font-size: clamp(2.5rem, 4.6vw, 4.5rem) !important;
+  font-weight: 500 !important;
+  line-height: 1.06 !important;
+  letter-spacing: -0.02em !important;
   text-wrap: balance;
 }
 
 .mec-exp-cards-highlight {
-  display: inline;
-  background: #c2f05f;
-  color: #111827;
-  padding: 0.02em 0.14em 0.05em;
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  background: transparent;
+  color: inherit;
+  padding: 0;
   border-radius: 0;
   font-style: normal;
   font-weight: inherit;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
+}
+
+.mec-exp-cards-highlight::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: -0.04em;
+  right: -0.04em;
+  bottom: 0.04em;
+  height: 0.36em;
+  border-radius: 0.125rem;
+  background: #c2f05f;
+  transform: rotate(-2deg);
 }
 
 .mec-landing main .mec-exp-cards-section p.mec-exp-cards-subtitle {
-  margin: clamp(1.1rem, 2svh, 1.5rem) 0 0 !important;
-  color: #374151 !important;
+  margin: clamp(1rem, 1.8svh, 1.5rem) 0 0 !important;
+  color: #3a3c40 !important;
   font-family: var(--font-primary) !important;
-  font-size: clamp(0.95rem, 1.15vw, 1.1rem) !important;
-  font-weight: 400 !important;
-  line-height: 1.5 !important;
+  font-size: clamp(1.0625rem, 1.45vw, 1.35rem) !important;
+  font-weight: 500 !important;
+  line-height: 1.45 !important;
 }
 
 /* Minimal top-right progress bar + tabular label */
@@ -210,7 +223,7 @@
 @media (min-width: 768px) {
   .mec-ec-card {
     flex: 0 0 clamp(19rem, 40.5vw, 24rem);
-    min-height: clamp(25rem, 52vh, 33rem);
+    min-height: clamp(23rem, 50vh, 32rem);
     padding: clamp(1.85rem, 2.8vw, 2.75rem);
   }
 }

@@ -1,15 +1,4 @@
 section[data-home-theme]{color:var(--mec-light-ink)}
-@media (width < 768px) {
-  section[data-home-theme] {
-    --video-frame-width: clamp(14rem, 76vw, 20rem);
-    --video-frame-ratio: 9 / 16;
-  }
-
-  .stats-bento-campus {
-    --video-frame-width: clamp(11rem, 58vw, 14rem);
-    --video-frame-ratio: 9 / 16;
-  }
-}
 section[data-home-theme] > div { display: flow-root; }
 section[data-home-theme] h2{color:var(--mec-light-ink)}
 .stats-home-highlight{position:relative;display:inline-block;isolation:isolate}

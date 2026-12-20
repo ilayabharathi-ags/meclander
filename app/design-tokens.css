@@ -24,7 +24,7 @@
   --card-padding: 2rem;
   --mec-corner-radius: 0.75rem;
   --grid-gap: 1.5rem;
-  --video-frame-width: min(25.875rem, calc(100vw - 2 * var(--mec-min-gutter)));
+  --video-frame-width: clamp(17.5rem, 22vw, 23rem);
   --video-frame-ratio: 414 / 864.5;
   --home-video-card-scale: 0.9;
   --home-video-card-gap: clamp(1rem, 1.5vw, 1.5rem);
