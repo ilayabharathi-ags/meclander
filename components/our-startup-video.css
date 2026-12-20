@@ -383,6 +383,17 @@
 
 }
 
+/* Mobile: give the centered portrait video generous width on phones */
+@media (max-width: 767px) {
+  .ss-section {
+    --ss-video-width: min(88vw, 24rem);
+  }
+
+  .ss-section .ss-foreground {
+    padding-inline: 1rem;
+  }
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .ss-section .ss-marquee-track--left,
