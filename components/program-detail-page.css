@@ -118,48 +118,26 @@
   stroke: var(--mec-light-ink);
 }
 
-/* Reused home Internship Program circle + background photo (without TidelineCta). */
+/* Reused home Internship Program circle + Real Outcomes 3-card showcase on white. */
 .program-detail-page .home-internships-admissions {
   position: relative;
   isolation: isolate;
-  background: #172014;
+  background: #fff;
   overflow: clip;
 }
 
-.program-detail-page .home-internships-admissions-media {
-  position: absolute;
-  z-index: -2;
-  inset: 0;
-  pointer-events: none;
+.mec-landing main .program-detail-page .home-internships-admissions > .mec-lab-production {
+  background: #fff;
+  background-color: #fff;
 }
 
-.program-detail-page .home-internships-admissions-media > img {
-  position: sticky;
-  inset-block-start: 0;
-  display: block;
-  block-size: 100svh;
-  inline-size: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-
-.program-detail-page .home-internships-admissions::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: linear-gradient(to bottom, transparent 22%, rgba(0, 0, 0, 0.55) 48%, rgba(0, 0, 0, 0.8) 100%);
-  pointer-events: none;
-  content: "";
-}
-
-/* Reused home Real Outcomes 3-card video showcase scrolling over the shared photo. */
 .mec-landing main .program-detail-page .home-internships-admissions > .mec-career-outcomes {
-  --mec-background: transparent;
-  --mec-text: #fff;
-  --mec-secondary-text: rgba(255, 255, 255, 0.88);
-  background: transparent;
-  background-color: transparent;
-  color: #fff;
+  --mec-background: #fff;
+  --mec-text: #3a3c40;
+  --mec-secondary-text: #3a3c40;
+  background: #fff;
+  background-color: #fff;
+  color: #3a3c40;
   padding-top: clamp(3rem, 7vw, 6rem);
   padding-bottom: clamp(3.5rem, 8vw, 6.5rem);
 }
@@ -173,7 +151,7 @@
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.14em;
-  color: rgba(255, 255, 255, 0.88);
+  color: #3a3c40;
 }
 
 .program-detail-page .mec-career-outcomes .mec-career-eyebrow::before,
@@ -186,17 +164,28 @@
   font-weight: 500;
   line-height: 1.08;
   letter-spacing: -0.025em;
-  color: #fff;
+  color: #3a3c40;
 }
 
 .program-detail-page .mec-career-outcomes h2 .home-heading-highlight {
   position: relative;
   display: inline-block;
-  color: var(--lime);
+  isolation: isolate;
+  color: #3a3c40;
+  z-index: 0;
 }
 
 .program-detail-page .mec-career-outcomes h2 .home-heading-highlight::after {
-  content: none;
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -0.04em;
+  right: -0.04em;
+  bottom: 0.055em;
+  height: 0.34em;
+  border-radius: 0.08em;
+  background: var(--lime);
+  transform: none;
 }
 
 .program-detail-page .mec-career-outcomes .mec-career-opening-description {
@@ -204,7 +193,7 @@
   font-size: clamp(0.95rem, 1.1vw, 1.125rem);
   font-weight: 300;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.88);
+  color: #3a3c40;
 }
 
 .program-detail-page .mec-career-outcomes .mec-career-outcome-control {

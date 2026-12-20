@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import ProgramYearOverview from '@/components/program-kpi-section';
 import ProgramFutureCta from '@/components/program-future-cta';
@@ -68,17 +67,6 @@ export default function ProgramPageSections({ program }: { program: Program }) {
       </Link>
     </VanishRun>
     <div className="home-internships-admissions">
-      <div className="home-internships-admissions-media" aria-hidden="true">
-        <Image
-          src={sitePath('/images/campus-media/hero-poster-video.webp')}
-          alt=""
-          width={1200}
-          height={794}
-          sizes="100vw"
-          loading="lazy"
-          unoptimized
-        />
-      </div>
       <LabToProduction placementHref={sitePath('/home#placement-program')} />
       <CareerPathCards outcomeLayout />
     </div>
