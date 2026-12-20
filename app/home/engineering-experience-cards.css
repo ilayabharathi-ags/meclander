@@ -41,16 +41,15 @@
   }
 }
 
-/* Top header row: centered display heading (matching hero h1) + right progress bar */
+/* Center the editorial lockup independently of the progress indicator. */
 .mec-exp-cards-header {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 1.25rem 2rem;
   width: 100%;
   padding-inline: clamp(1.25rem, 5vw, 5rem);
-  margin-bottom: clamp(2rem, 5svh, 4.25rem);
+  margin-bottom: var(--section-header-gap);
   text-align: center;
 }
 
@@ -58,37 +57,21 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  min-width: 0;
+  max-width: 100%;
   text-align: center;
-}
-
-@media (min-width: 1280px) {
-  .mec-exp-cards-header {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    align-items: end;
-    column-gap: 1.5rem;
-  }
-
-  .mec-exp-cards-intro {
-    grid-column: 2;
-  }
-
-  .mec-exp-cards-progress {
-    grid-column: 3;
-    justify-self: end;
-    align-self: end;
-  }
 }
 
 .mec-landing main .mec-exp-cards-section h2.mec-exp-cards-heading {
   margin: 0 !important;
   color: #3a3c40 !important;
   font-family: var(--font-heading) !important;
-  font-size: clamp(2.75rem, 5.8vw, 6.25rem) !important;
-  font-weight: 500 !important;
-  line-height: 1.04 !important;
-  letter-spacing: -0.025em !important;
-  text-wrap: balance;
+  font-size: clamp(1.8rem, min(3.4vw, 6.2svh), 3.75rem) !important;
+  font-weight: 750 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.04em !important;
+  text-wrap: pretty;
+  text-align: center;
 }
 
 .mec-exp-cards-highlight {
@@ -117,7 +100,7 @@
 }
 
 .mec-landing main .mec-exp-cards-section p.mec-exp-cards-subtitle {
-  margin: 1.125rem 0 0 !important;
+  margin: clamp(0.65rem, 1.5svh, 1.125rem) 0 0 !important;
   color: var(--mec-light-ink, #3a3c40) !important;
   font-family: var(--font-primary) !important;
   font-size: var(--type-description, 1.125rem) !important;
@@ -137,7 +120,10 @@
 
 @media (min-width: 768px) {
   .mec-exp-cards-progress {
-    width: min(100%, 14rem);
+    position: absolute;
+    width: min(30%, 14rem);
+    inset-inline-end: var(--mec-header-gutter);
+    bottom: calc(-0.5 * var(--section-header-gap));
   }
 }
 
@@ -230,7 +216,7 @@
 
 @media (min-width: 1024px) {
   .mec-ec-card {
-    flex: 0 0 clamp(22rem, 36.5vw, 35rem);
+    flex: 0 0 clamp(22rem, 36.5vw, 46rem);
   }
 }
 
@@ -430,15 +416,17 @@
   }
 }
 
-/* Match the editorial content cap on larger monitors. Short landscape
-   tablets and laptops get a naturally scrolling grid instead of a clipped
-   pinned stage; the corresponding media query in the component disables
-   scroll-driven transforms. */
+/* The heading keeps a readable inset, but the moving card track bleeds
+   across the entire viewport. Clip only at the display edges. */
 @media (min-width: 768px) {
-  .mec-exp-cards-header,
+  .mec-exp-cards-header {
+    max-width: none;
+    padding-inline: var(--mec-header-gutter);
+  }
   .mec-exp-cards-viewport {
-    max-width: var(--mec-wide-content-width);
-    margin-inline: auto;
+    max-width: none;
+    /* Start/end on the header gutter; moving cards still bleed to the screen edge. */
+    padding-inline: var(--mec-header-gutter);
   }
 }
 @media (min-width: 768px) and (max-height: 679px) {

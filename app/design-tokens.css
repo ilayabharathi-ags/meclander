@@ -20,6 +20,7 @@
   --mec-wide-content-width: 96rem;
   --mec-min-gutter: clamp(1.25rem, 2.75vw, 3rem);
   --mec-wide-gutter: max(var(--mec-min-gutter), (100vw - var(--mec-wide-content-width)) / 2);
+  --mec-header-gutter: var(--mec-wide-gutter);
   --mec-page-gutter: max(var(--mec-min-gutter), (100vw - var(--content-width)) / 2);
   --mec-container-width: calc(100% - 2 * var(--mec-page-gutter));
   --section-padding: clamp(3.25rem, 7vw, 6.5rem);
@@ -84,6 +85,18 @@
 .mec-wide-layout {
   --mec-page-gutter: var(--mec-wide-gutter);
   --mec-container-width: calc(100% - 2 * var(--mec-page-gutter));
+}
+
+/* Navigation spans the display rather than inheriting the editorial cap.
+   Keep symmetrical, proportional desktop insets even on 2K/4K monitors;
+   tablet and mobile navigation retain their existing compact gutters. */
+@media (min-width: 1360px) {
+  :root {
+    --mec-header-gutter: max(var(--mec-min-gutter), 3.125vw);
+  }
+  .mec-header.mec-wide-layout {
+    --mec-page-gutter: var(--mec-header-gutter);
+  }
 }
 
 /* Apply to a viewport-wide section’s foreground wrapper. Full-width surfaces

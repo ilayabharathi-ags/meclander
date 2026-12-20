@@ -91,8 +91,8 @@ export default function EngineeringExperienceCards({ years }: { years: Engineeri
         <header className="mec-exp-cards-header">
           <div className="mec-exp-cards-intro">
             <h2 id="mec-exp-cards-heading" className="mec-exp-cards-heading">
-              18 <mark className="mec-exp-cards-highlight">months</mark> of software<br />
-              engineering experience.
+              <span className="mec-experience-lead"><span className="mec-experience-number">18</span>{' '}<mark className="mec-exp-cards-highlight">months</mark></span>{' '}
+              <span className="mec-experience-headline-detail">of software engineering experience.</span>
             </h2>
             <p className="mec-exp-cards-subtitle">
               Real projects. Real teams. Real industry experience.

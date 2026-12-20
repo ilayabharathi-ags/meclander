@@ -189,12 +189,13 @@ export default function EngineeringExperienceArc({ years }: { years: Engineering
       <div className="mec-ruler-mobile">
         <header className="mec-ruler-mobile-header">
           <h2 id="mec-experience-mobile-heading" className="mec-ruler-heading">
-            18{' '}
-            <mark className="mec-ruler-highlight">
-              <span className="mec-ruler-highlight-bg" aria-hidden="true" />
-              <span className="mec-ruler-highlight-text">months</span>
-            </mark>{' '}
-            of software engineering experience.
+            <span className="mec-experience-lead"><span className="mec-experience-number">18</span>{' '}
+              <mark className="mec-ruler-highlight">
+                <span className="mec-ruler-highlight-bg" aria-hidden="true" />
+                <span className="mec-ruler-highlight-text">months</span>
+              </mark>
+            </span>{' '}
+            <span className="mec-experience-headline-detail">of software engineering experience.</span>
           </h2>
           <p className="mec-ruler-subtitle">
             Real projects. Real teams. Real industry experience.
@@ -298,12 +299,13 @@ export default function EngineeringExperienceArc({ years }: { years: Engineering
       <div className="mec-ruler-static">
         <header className="mec-ruler-static-header">
           <h2 className="mec-ruler-heading">
-            18{' '}
-            <mark className="mec-ruler-highlight">
-              <span className="mec-ruler-highlight-bg" aria-hidden="true" />
-              <span className="mec-ruler-highlight-text">months</span>
-            </mark>{' '}
-            of software engineering experience.
+            <span className="mec-experience-lead"><span className="mec-experience-number">18</span>{' '}
+              <mark className="mec-ruler-highlight">
+                <span className="mec-ruler-highlight-bg" aria-hidden="true" />
+                <span className="mec-ruler-highlight-text">months</span>
+              </mark>
+            </span>{' '}
+            <span className="mec-experience-headline-detail">of software engineering experience.</span>
           </h2>
           <p className="mec-ruler-subtitle">
             Real projects. Real teams. Real industry experience.
