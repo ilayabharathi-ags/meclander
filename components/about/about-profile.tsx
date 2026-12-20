@@ -34,7 +34,7 @@ const benefits = [
 const teamMembers: { name: string; role: string; team: string; photo: string }[] = [
   { name: "Dr. K. Srinivasan", role: "Principal", team: "Academic Leadership", photo: "/images/teams/k-srinivasan.jpg" },
   { name: "Dr. Ilaya Bharathi", role: "Chairperson", team: "Governing Council", photo: "/images/teams/ilaya-bharathi.png" },
-  { name: "Dr. Lakshmi Prabha", role: "Member", team: "Governing Council", photo: "/images/teams/placeholder-1.jpg" },
+  { name: "Dr. Lakshmi Prabha", role: "Member", team: "Governing Council", photo: "/images/teams/lakshmi-prabha.jpg" },
   { name: "Vinoth Pandian", role: "Member", team: "Governing Council", photo: "/images/teams/placeholder-2.jpg" },
   { name: "Vivek", role: "Member", team: "Governing Council", photo: "/images/teams/placeholder-3.jpg" },
   { name: "A. G. Sambath", role: "Member", team: "Governing Council", photo: "/images/teams/placeholder-4.jpg" },

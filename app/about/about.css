@@ -227,12 +227,10 @@
 
 .mec-landing main.ab-buttery-page :is(
   #student-achievement,
-  #achievements-accreditations,
   #teams,
   #job-openings,
   #perks-and-benefits
-) h2 :is(em, span),
-.mec-landing .ab-buttery-page .home-awards-headline span {
+) h2 :is(em, span) {
   position: relative;
   display: inline-block;
   isolation: isolate;
@@ -241,7 +239,6 @@
 
 .mec-landing main.ab-buttery-page :is(
   #student-achievement,
-  #achievements-accreditations,
   #teams,
   #job-openings,
   #perks-and-benefits
@@ -258,14 +255,17 @@
   transform: rotate(-2deg);
 }
 
-.mec-landing .ab-buttery-page .home-awards-headline span {
-  display: inline;
-  background: linear-gradient(transparent 62%, var(--lime, #c6ff35) 62%, var(--lime, #c6ff35) 95%, transparent 95%);
+.mec-landing main.ab-buttery-page #achievements-accreditations h2.home-awards-headline span {
+  display: inline !important;
+  color: var(--mec-light-ink, #3a3c40) !important;
+  background: linear-gradient(transparent 62%, var(--lime, #c6ff35) 62%, var(--lime, #c6ff35) 94%, transparent 94%);
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
+  padding-inline: 0.08em;
+  border-radius: 0.125rem;
 }
 
-.mec-landing .ab-buttery-page .home-awards-headline span::after {
+.mec-landing main.ab-buttery-page #achievements-accreditations h2.home-awards-headline span::after {
   content: none !important;
 }
 
@@ -459,37 +459,63 @@
   font-size: .8125rem;
 }
 
-@media (max-width: 1500px) {
+@media (max-width: 1709px) {
+  .ab-team-directory {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+}
+
+@media (max-width: 1279px) {
   .ab-team-directory {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     column-gap: 1.5rem;
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 959px) {
   .ab-team-directory {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: clamp(0.75rem, 2vw, 1.5rem);
   }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 767px) {
   .ab-team-heading { margin-bottom: 2.75rem; }
-  .ab-team-directory { padding-top: 0.875rem; }
-}
-
-@media (max-width: 620px) {
-  .ab-team-heading { margin-bottom: 1.75rem; }
-  .ab-team-directory { gap: 1.25rem 0.75rem; }
+  .ab-team-directory { padding-top: 0.875rem; gap: 1.25rem 0.75rem; }
   .ab-team-person > :is(h3, p) { max-inline-size: 100%; }
   .ab-team-avatar { inline-size: 4rem; block-size: 4rem; }
 }
 
+@media (max-width: 359px) {
+  .ab-team-directory { column-gap: 0.5rem; }
+  .ab-team-avatar { inline-size: 3.75rem; block-size: 3.75rem; }
+  .mec-landing .ab-profile .ab-team-person h3 { font-size: 0.9375rem; }
+  .mec-landing .ab-profile .ab-team-person p { font-size: 0.75rem; }
+}
+
+@media (max-width: 389px) {
+  .mec-landing main.ab-buttery-page #achievements-accreditations .home-awards-shields {
+    gap: 0.75rem;
+  }
+  .mec-landing main.ab-buttery-page #achievements-accreditations .home-awards-shield-card {
+    width: clamp(7.25rem, 42vw, 8.25rem);
+    min-height: 9.5rem;
+    padding: 0.75rem 0.5rem 1.25rem;
+  }
+}
+
 .mec-landing main.ab-buttery-page #purpose {
   padding: 0 !important;
-  min-height: 100svh;
+  min-height: min(100svh, 68rem);
   background: #fff !important;
   color: var(--mec-light-ink, #3a3c40) !important;
+}
+
+@media (max-width: 767px) {
+  .mec-landing main.ab-buttery-page #purpose {
+    min-height: auto;
+  }
 }
 
 .ab-editorial-purpose {
@@ -497,8 +523,11 @@
   grid-template-columns: 330fr 496fr;
   grid-template-rows: auto 1fr auto;
   gap: clamp(1.75rem, 4vw, 4.5rem) clamp(1.5rem, 5vw, 6rem);
-  min-height: 100svh;
-  padding-block: clamp(7rem, 8vw, 10rem) clamp(3rem, 6vw, 6.75rem);
+  inline-size: min(var(--mec-container-width), 96rem);
+  max-inline-size: 96rem;
+  margin-inline: auto;
+  min-height: min(100svh, 68rem);
+  padding-block: clamp(6rem, 8vw, 9rem) clamp(3rem, 6vw, 6rem);
 }
 
 .ab-editorial-intro {
@@ -507,9 +536,9 @@
 }
 
 .mec-landing #purpose .ab-editorial-intro h1 {
-  margin: 0 0 1.75rem;
+  margin: 0 0 1.5rem;
   color: var(--mec-light-ink, #3a3c40);
-  font: italic var(--weight-display) clamp(4rem, 8.5vw, 9.25rem)/.88 var(--font-heading);
+  font: italic var(--weight-display) clamp(2.875rem, 8.5vw, 8.5rem)/.88 var(--font-heading);
   letter-spacing: -.03em;
   text-align: left;
 }
@@ -585,15 +614,25 @@
   .ab-editorial-statement svg { left: 0; }
 }
 
-@media (max-width: 620px) {
+@media (max-width: 767px) {
   .ab-editorial-purpose {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto;
+    row-gap: 1.5rem;
+    min-height: auto;
+    padding-block-start: clamp(5rem, 12vw, 6.5rem);
   }
   .ab-editorial-purpose > * { grid-area: auto; }
-  .ab-editorial-students { max-width: 31rem; justify-self: center; }
-  .ab-editorial-statement { padding: 0; }
+  .ab-editorial-intro { padding-top: 0.75rem; }
+  .mec-landing #purpose .ab-editorial-intro h1 { margin-bottom: 1.125rem; }
+  .ab-editorial-students { max-width: 28rem; justify-self: center; }
+  .ab-editorial-statement { padding: 0; max-width: none; }
   .ab-editorial-statement svg { display: none; }
+}
+
+.mec-landing .ab-buttery-page #job-openings .program-stack-inner {
+  max-inline-size: 90rem;
+  margin-inline: auto;
 }
 
 .mec-landing .ab-profile .program-stack-header :is(h2, p) {
@@ -646,15 +685,15 @@
   margin-block: clamp(1.5rem, 3vw, 3rem) 0.5rem;
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 1023px) {
   .ab-benefits-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .ab-benefits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 429px) {
   .ab-benefits-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
