@@ -57,9 +57,12 @@ const routes = readdirSync(app, { recursive: true })
   .filter(route => !routeFilter || routeFilter.includes('/' + route)).sort();
 const viewportFilter = process.env.AUDIT_WIDTHS?.split(',').map(Number);
 const viewports = [
-  [320, 568], [360, 800], [393, 873], [390, 844], [430, 932],
-  [768, 1024], [1024, 768], [1280, 720], [1366, 768], [1440, 900],
-  [1920, 1080], [2560, 1440], [3840, 2160],
+  // Required 15-width MEC matrix (docs/quality-and-resolution-standard.md).
+  [320, 640], [360, 800], [390, 844], [430, 932],
+  [768, 1024], [960, 640], [1024, 768], [1280, 720], [1366, 768],
+  [1440, 900], [1710, 1000], [1920, 1080], [2048, 1280], [2560, 1440], [3840, 2160],
+  // Supplementary short and modern phone viewports.
+  [320, 568], [393, 873],
 ].filter(([width]) => !viewportFilter || viewportFilter.includes(width));
 const base = (process.env.AUDIT_BASE_URL || 'http://127.0.0.1:3000').replace(/\/$/, '');
 async function checkInteractions(route, width) {
@@ -249,7 +252,7 @@ const brokenLinks = internalLinks.filter(href => {
   return !routeIds.has(route) || Boolean(target.hash && !routeIds.get(route).has(decodeURIComponent(target.hash.slice(1))));
 });
 writeFileSync(join(out, 'links.json'), JSON.stringify({ checked: internalLinks.length, brokenLinks }, null, 2));
-if(brokenLinks.length || records.some(x=>x.error||!x.fontLoaded||!x.headingFontLoaded||x.badType.length||x.h1Count!==1||x.overflow>1||x.clipped.length||x.contrast.length||x.hierarchy.length||x.browserErrors.length||x.failedImages?.length||x.interactions.some(test=>!test.passed)))process.exitCode=1;
+if(brokenLinks.length || records.some(x=>x.error||!x.fontLoaded||!x.headingFontLoaded||x.badType.length||x.h1Count!==1||x.overflow!==0||x.clipped.length||x.contrast.length||x.hierarchy.length||x.browserErrors.length||x.failedImages?.length||x.interactions.some(test=>!test.passed)))process.exitCode=1;
 ws.close();
 } finally {
  chrome.kill();

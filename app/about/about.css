@@ -248,11 +248,11 @@
   z-index: -1;
   left: -0.04em;
   right: -0.04em;
-  bottom: 0.04em;
+  bottom: 0.055em;
   height: 0.34em;
   border-radius: 0.125rem;
   background: var(--lime, #c6ff35);
-  transform: rotate(-2deg);
+  transform: none;
 }
 
 .mec-landing main.ab-buttery-page #achievements-accreditations h2.home-awards-headline span {
@@ -330,7 +330,7 @@
 
 .mec-landing .ab-buttery-page :is(#student-achievement, #teams, #job-openings, #perks-and-benefits) header h2 {
   max-width: 24ch;
-  margin: 0 auto 1.25rem !important;
+  margin: 0 auto 1.125rem !important;
   text-align: center !important;
   color: var(--mec-light-ink, #3a3c40) !important;
 }
@@ -339,10 +339,10 @@
   max-width: 56ch;
   margin: 0 auto !important;
   text-align: center !important;
-  color: var(--mec-light-muted, #52555a) !important;
+  color: var(--mec-light-ink, #3a3c40) !important;
   font-size: var(--type-description, 1.125rem) !important;
   font-weight: 300 !important;
-  line-height: 1.55 !important;
+  line-height: 1.6 !important;
 }
 
 .mec-landing .ab-buttery-page #student-achievement h2 .ab-heading-accent {

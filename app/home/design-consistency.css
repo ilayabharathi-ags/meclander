@@ -1246,7 +1246,7 @@ body:has(.mec-home-page) {
   section[data-home-theme] > div > header,
   #student-testimonials > header
 ) :is(.home-section-label, .home-section-description, .home-intro-description, p) {
-  color: var(--mec-light-muted) !important;
+  color: var(--mec-light-ink) !important;
 }
 
 .mec-landing .mec-home-page :is(
@@ -1277,8 +1277,8 @@ body:has(.mec-home-page) {
   z-index: -1;
   left: -0.04em;
   right: -0.04em;
-  bottom: 0.05em;
-  height: 0.28em;
+  bottom: 0.055em;
+  height: 0.34em;
   border-radius: 0.125rem;
   background: var(--lime);
   transform: none;

@@ -26,19 +26,21 @@
 
 .mec-landing .home-faq-section.home-faq-light .home-section-label {
   display: block;
-  margin: 0 0 var(--space-standard);
-  color: var(--home-muted);
-  font-size: calc(var(--type-eyebrow) * 1.25);
+  margin: 0 0 0.875rem !important;
+  color: var(--home-ink) !important;
+  font-size: var(--type-eyebrow);
 }
 
 .mec-landing .home-faq-light h2 {
-  color: var(--home-ink);
-  font-size: calc(var(--type-section) * 1.25);
+  margin: 0 !important;
+  color: var(--home-ink) !important;
+  font-size: var(--type-section);
 }
 
 .mec-landing .home-faq-light .home-intro-description {
-  color: var(--home-muted);
-  font-size: calc(var(--type-description) * 1.2);
+  margin-top: 1.125rem !important;
+  color: var(--home-ink) !important;
+  font-size: var(--type-description);
 }
 
 .mec-landing .home-faq-light .home-faq-list {

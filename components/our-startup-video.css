@@ -35,8 +35,8 @@
 .mec-landing main > section#our-startup-video.ss-section .ss-eyebrow,
 .ss-section .ss-eyebrow {
   display: block;
-  margin: 0 0 0.75rem !important;
-  color: var(--mec-light-muted, #52555a) !important;
+  margin: 0 0 0.875rem !important;
+  color: var(--mec-light-ink, #3a3c40) !important;
   font-family: var(--font-primary) !important;
   font-size: var(--type-eyebrow, 0.75rem) !important;
   font-weight: 500 !important;
@@ -53,7 +53,7 @@
   font-family: var(--font-heading, var(--font-primary)) !important;
   font-size: var(--type-section) !important;
   font-weight: var(--weight-display) !important;
-  line-height: 1.06 !important;
+  line-height: 1.08 !important;
   letter-spacing: -0.025em !important;
   text-align: center !important;
 }
@@ -67,8 +67,8 @@
 .ss-section .ss-subtitle {
   display: block;
   max-width: 32rem;
-  margin: 1.25rem auto 0 !important;
-  color: var(--ss-body) !important;
+  margin: 1.125rem auto 0 !important;
+  color: var(--mec-light-ink, #3a3c40) !important;
   font-family: var(--font-primary) !important;
   font-size: var(--type-description) !important;
   font-weight: 300 !important;

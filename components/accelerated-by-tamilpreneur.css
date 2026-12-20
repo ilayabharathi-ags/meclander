@@ -26,8 +26,8 @@
 
 .mec-landing main > section.tamilpreneur-section .tamilpreneur-badge {
   display: block;
-  margin: 0 0 0.75rem !important;
-  color: var(--mec-light-muted) !important;
+  margin: 0 0 0.875rem !important;
+  color: var(--mec-light-ink) !important;
   font-size: var(--type-eyebrow) !important;
   font-weight: 500 !important;
   line-height: 1.4 !important;
@@ -44,7 +44,7 @@
   color: var(--mec-light-ink) !important;
   font-size: var(--type-section) !important;
   font-weight: var(--weight-display) !important;
-  line-height: 1.06 !important;
+  line-height: 1.08 !important;
   letter-spacing: -0.025em !important;
   text-wrap: balance;
 }
@@ -62,22 +62,23 @@
 .tamilpreneur-section .tamilpreneur-highlight::after {
   content: '';
   position: absolute;
-  left: -0.06em;
-  right: -0.06em;
-  bottom: 0.04em;
-  height: 0.24em;
+  left: -0.04em;
+  right: -0.04em;
+  bottom: 0.055em;
+  height: 0.34em;
   background: var(--lime);
-  border-radius: 0.1em;
+  border-radius: 0.125rem;
+  transform: none;
   z-index: -1;
 }
 
 .mec-landing main > section.tamilpreneur-section h2.tamilpreneur-heading + p.tamilpreneur-description {
   max-width: 38rem;
-  margin: 0.875rem auto 0 !important;
-  color: var(--mec-light-muted) !important;
+  margin: 1.125rem auto 0 !important;
+  color: var(--mec-light-ink) !important;
   font-size: var(--type-description) !important;
   font-weight: 300 !important;
-  line-height: 1.55 !important;
+  line-height: 1.6 !important;
   letter-spacing: normal !important;
   text-wrap: balance;
 }

@@ -73,20 +73,19 @@
   bottom: 0.055em;
   left: -0.04em;
   right: -0.04em;
-  height: 0.36em;
-  background: #d8ff80;
-  background: var(--lime, #d8ff80);
+  height: 0.34em;
+  background: var(--lime, #c6ff35);
   border-radius: 0.125rem;
-  transform: rotate(-2deg);
+  transform: none;
 }
 
 .mec-home-page .first-hero .first-hero-degree {
   margin: clamp(0.625rem, 1.2svh, 1rem) 0 0;
   color: var(--mec-light-ink);
   font-size: clamp(1.0625rem, 1.45vw, 1.375rem);
-  font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: -0.025em;
+  font-weight: 300;
+  line-height: 1.6;
+  letter-spacing: normal;
 }
 
 .mec-home-page .first-hero .first-hero-footer {

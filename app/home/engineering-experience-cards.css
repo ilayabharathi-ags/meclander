@@ -50,7 +50,7 @@
   gap: 1.25rem 2rem;
   width: 100%;
   padding-inline: clamp(1.25rem, 5vw, 5rem);
-  margin-bottom: clamp(2.75rem, 6.5svh, 5.25rem);
+  margin-bottom: clamp(2rem, 5svh, 4.25rem);
   text-align: center;
 }
 
@@ -84,10 +84,10 @@
   margin: 0 !important;
   color: #3a3c40 !important;
   font-family: var(--font-heading) !important;
-  font-size: clamp(2.5rem, 4.6vw, 4.5rem) !important;
+  font-size: clamp(2.75rem, 5.8vw, 6.25rem) !important;
   font-weight: 500 !important;
-  line-height: 1.06 !important;
-  letter-spacing: -0.02em !important;
+  line-height: 1.04 !important;
+  letter-spacing: -0.025em !important;
   text-wrap: balance;
 }
 
@@ -109,20 +109,20 @@
   z-index: -1;
   left: -0.04em;
   right: -0.04em;
-  bottom: 0.04em;
-  height: 0.36em;
+  bottom: 0.055em;
+  height: 0.34em;
   border-radius: 0.125rem;
-  background: #c2f05f;
-  transform: rotate(-2deg);
+  background: var(--lime, #c6ff35);
+  transform: none;
 }
 
 .mec-landing main .mec-exp-cards-section p.mec-exp-cards-subtitle {
-  margin: clamp(1rem, 1.8svh, 1.5rem) 0 0 !important;
-  color: #3a3c40 !important;
+  margin: 1.125rem 0 0 !important;
+  color: var(--mec-light-ink, #3a3c40) !important;
   font-family: var(--font-primary) !important;
-  font-size: clamp(1.0625rem, 1.45vw, 1.35rem) !important;
-  font-weight: 500 !important;
-  line-height: 1.45 !important;
+  font-size: var(--type-description, 1.125rem) !important;
+  font-weight: 300 !important;
+  line-height: 1.6 !important;
 }
 
 /* Minimal top-right progress bar + tabular label */
