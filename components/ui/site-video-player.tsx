@@ -24,7 +24,7 @@ export function playSiteVideo(source: string | HTMLVideoElement, title?: string,
   player.src = url;
   dialog.showModal();
   void player.play().catch(() => {
-    if (dialog.open) player.dispatchEvent(new Event('error'));
+    // Native controls let the viewer start playback when autoplay is restricted.
   });
 }
 
@@ -44,7 +44,7 @@ export default function SiteVideoPlayer() {
         setFailed(false);
       }}
     >
-      <video preload="none" playsInline onError={() => setFailed(true)}>
+      <video preload="none" controls playsInline onError={() => setFailed(true)}>
         <track kind="captions" srcLang="en" label="English" default />
       </video>
       {failed && <p className="absolute inset-x-0 top-1/2 text-center" role="alert">This video couldn’t play.</p>}

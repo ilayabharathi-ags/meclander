@@ -132,10 +132,7 @@ body::-webkit-scrollbar {
 }
 .mec-landing .mec-header :is(.mec-nav-link, .mec-nav-trigger, .mec-contact-link)[aria-current='page'] {
   box-shadow: none !important;
-  text-decoration: underline;
-  text-underline-offset: 0.35em;
-  text-decoration-thickness: 2px;
-  text-decoration-color: var(--mec-accent);
+  text-decoration: none;
 }
 .mec-landing .mec-header .mec-mobile-contact[aria-current='page'] {
   box-shadow: 0 0 0 2px var(--mec-accent), 0 0.125rem 0.5625rem #17201420;

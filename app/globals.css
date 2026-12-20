@@ -285,7 +285,7 @@
 .mec-desktop-nav{justify-self:end;min-width:0}
 .mec-logo-mark{width:1.625rem;height:2.375rem;object-fit:contain;flex:none;filter:brightness(0)}
 .mec-wordmark{display:flex;align-items:baseline;gap:0.375rem;font-size:1.125rem;font-weight:300;line-height:1;letter-spacing:0.02em;text-transform:uppercase}
-.mec-wordmark strong{font-weight:600}
+.mec-wordmark strong{font-weight:500}
 .mec-wordmark span{font-weight:300}
 .mec-header-actions{justify-self:end;display:flex;align-items:center;justify-content:flex-end;gap:1.125rem}
 .mec-call-link{display:inline-flex;align-items:center;gap:0.4375rem;text-transform:uppercase;white-space:nowrap;color:var(--ink)}

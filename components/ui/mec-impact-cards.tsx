@@ -274,7 +274,7 @@ export default function MecImpactCards() {
       cards.forEach((card, index) => {
         const current = bounds[index];
         const next = bounds[index + 1];
-        const overlap = current && next
+        const overlap = card.dataset.stackable === 'true' && current && next
           ? Math.max(0, Math.min(1, (current.bottom - next.top) / current.height))
           : 0;
         // Bring the frost in early, while most of the covered card is still visible.
@@ -287,19 +287,26 @@ export default function MecImpactCards() {
       if (!frame) frame = requestAnimationFrame(updateOverlap);
     }
 
-    const resizeObserver = new ResizeObserver(() => {
-      const cardHeight = Math.max(...cards.map((card) => card.offsetHeight));
-      track.style.setProperty('--impact-card-height', `${cardHeight}px`);
+    function updateCardSizes() {
+      const inset = parseFloat(getComputedStyle(document.documentElement).fontSize);
+      cards.forEach((card) => {
+        const stickyTop = parseFloat(getComputedStyle(card).scrollMarginBlockStart);
+        card.dataset.stackable = String(card.offsetHeight <= window.innerHeight - stickyTop - inset);
+      });
       scheduleUpdate();
-    });
+    }
+
+    const resizeObserver = new ResizeObserver(updateCardSizes);
     cards.forEach((card) => resizeObserver.observe(card));
+    window.addEventListener('resize', updateCardSizes, { passive: true });
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
     stacking.addEventListener('change', scheduleUpdate);
-    scheduleUpdate();
+    updateCardSizes();
 
     return () => {
       cancelAnimationFrame(frame);
       resizeObserver.disconnect();
+      window.removeEventListener('resize', updateCardSizes);
       window.removeEventListener('scroll', scheduleUpdate);
       stacking.removeEventListener('change', scheduleUpdate);
     };

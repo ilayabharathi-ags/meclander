@@ -61,7 +61,7 @@
   border-radius: 999px;
   background: #0b0d09;
   color: var(--mec-secondary-text);
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 500;
   cursor: pointer;
   transition: border-color .2s, background-color .2s, color .2s;
@@ -206,7 +206,7 @@
 .curriculum-showcase__year-label {
   margin: 0;
   color: var(--mec-secondary-text);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: 0.16em;
@@ -255,7 +255,7 @@
 .curriculum-showcase__tag-secondary {
   padding: 5px 12px;
   border-radius: 999px;
-  font-size: 12.5px;
+  font-size: 0.78125rem;
   font-weight: 500;
 }
 
@@ -302,13 +302,13 @@
 }
 
 .curriculum-showcase__media-caption strong {
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 0.875rem;
+  font-weight: 500;
 }
 
 .curriculum-showcase__media-caption span {
   color: var(--mec-accent);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 500;
 }
 
@@ -366,7 +366,7 @@
   inset: auto 0 10px;
   z-index: 1;
   color: var(--mec-text);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   text-align: center;
@@ -383,8 +383,8 @@
 .curriculum-showcase__controls button {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 2.75rem;
+  height: 2.75rem;
   border: 1px solid rgba(255, 255, 255, .2);
   border-radius: 999px;
   background: #0b0d09;
@@ -404,13 +404,13 @@
 }
 
 .curriculum-showcase__controls svg {
-  width: 17px;
-  height: 17px;
+  width: 1.0625rem;
+  height: 1.0625rem;
 }
 
 .curriculum-showcase__counter {
   color: var(--mec-secondary-text);
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.08em;

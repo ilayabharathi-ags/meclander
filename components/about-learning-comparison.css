@@ -193,7 +193,7 @@
 
   .mec-difference .mec-difference-intro {
     margin-top: 12px;
-    font-size: 15px;
+    font-size: 0.9375rem;
     line-height: 1.5;
   }
 
@@ -206,8 +206,8 @@
 
   .mec-difference-table :is(th, td) { padding: 13px 6px; }
   .mec-difference-table th:first-child { padding-inline-start: 12px; }
-  .mec-difference-table :is(thead, tbody) th { font-size: 14px; }
-  .mec-difference-closing { font-size: 14px; }
+  .mec-difference-table :is(thead, tbody) th { font-size: 0.875rem; }
+  .mec-difference-closing { font-size: 0.875rem; }
 
   .mec-landing:has(.mec-difference[data-whatsapp-overlap]) .mec-whatsapp {
     visibility: hidden;

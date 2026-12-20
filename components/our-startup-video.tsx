@@ -1,398 +1,289 @@
 'use client';
 
-import { useRef, useState } from 'react';
-import { Check } from 'lucide-react';
-import { campusVideos } from '@/lib/campus-videos';
-import { sampleStartups } from '@/lib/sample-startups';
-import { sitePath } from '@/lib/site-path';
+import type { ReactNode } from 'react';
+import { useEffect, useRef } from 'react';
 import { playSiteVideo } from '@/components/ui/site-video-player';
 import { VideoPlayGlyph } from '@/components/ui/video-play-button';
-import { VideoFullscreenControl } from '@/components/ui/video-fullscreen-control';
+import { sitePath } from '@/lib/site-path';
+import { CountUpNumber, MaskedHeading } from '@/components/ui/motion-primitives';
+import { prefersReducedMotion } from '@/lib/motion';
 import './our-startup-video.css';
 
-const startupPillars = [
-  {
-    title: 'Validate real problems',
-    description: 'Turn classroom observations into testable prototypes with early user feedback.',
-  },
-  {
-    title: 'Build & ship with AI',
-    description: 'Move from idea to live MVP using modern developer tools and rapid sprint cycles.',
-  },
-  {
-    title: 'Pitch to founders',
-    description: 'Defend product decisions before startup mentors, operators, and demo-day juries.',
-  },
-];
+/* -------------------------------------------------------------------------- */
+/* Configurable Theme Tokens                                                  */
+/* -------------------------------------------------------------------------- */
+export const STARTUP_SHOWCASE_TOKENS = {
+  background: '#FFFFFF',
+  ink: '#09090B',
+  body: '#52525B',
+  watermarkIdle: '#B4B4BC',
+  watermarkHover: '#18181B',
+} as const;
 
-const startupMetrics = [
-  {
-    value: '32+',
-    kicker: 'Pilot stage',
-    label: 'Student prototypes in live campus pilots',
-    featured: true,
-    visual: 'spark' as const,
-  },
-  {
-    value: '86%',
-    kicker: 'Demo day',
-    label: 'Venture sprints reaching live demo day',
-    featured: false,
-    visual: 'progress' as const,
-  },
-  {
-    value: '64+',
-    kicker: 'Real builds',
-    label: 'Industry-aligned student projects',
-    featured: false,
-    visual: 'segments' as const,
-  },
-  {
-    value: '29+',
-    kicker: 'Network',
-    label: 'Startup & VC ecosystem partners',
-    featured: false,
-    visual: 'bars' as const,
-  },
-];
+/* -------------------------------------------------------------------------- */
+/* Configurable Stats & Featured Video                                        */
+/* -------------------------------------------------------------------------- */
+export const STARTUP_STATS = [
+  { value: '32+', label: 'STARTUPS' },
+  { value: '150+', label: 'STUDENTS' },
+] as const;
 
-const productMeta: Record<string, { category: string; primary: string; accent: string }> = {
-  OrbitNest: { category: 'Team workspace', primary: '#1f2226', accent: '#8bbf00' },
-  LoopMint: { category: 'Inventory ops', primary: '#0f766e', accent: '#2dd4bf' },
-  SparkVale: { category: 'Energy analytics', primary: '#b45309', accent: '#f59e0b' },
-  NexaBloom: { category: 'Guided learning', primary: '#166534', accent: '#84cc16' },
-  PixelSprout: { category: 'Design studio', primary: '#1d4ed8', accent: '#60a5fa' },
-  BuildBerry: { category: 'Project planning', primary: '#be123c', accent: '#fb7185' },
-  FluxForge: { category: 'Automation', primary: '#0e7490', accent: '#22d3ee' },
-  BrightDock: { category: 'Career discovery', primary: '#9a3412', accent: '#fb923c' },
-};
+export const FEATURED_STARTUP_VIDEO = {
+  title: 'Vibe Coding Bootcamp',
+  posterUrl: sitePath('/images/campus-media/boot-camp.webp'),
+  videoUrl: 'https://www.madrascollege.ac.in/bucket/bootcamp.mp4',
+} as const;
 
-function ProductMark({ name }: { name: string }) {
-  const palette = productMeta[name] ?? { primary: '#1f2226', accent: '#8bbf00' };
-
-  switch (name) {
-    case 'OrbitNest':
-      return (
-        <svg viewBox="0 0 36 36" fill="none" aria-hidden="true" className="startup-product-svg">
-          <circle cx="18" cy="18" r="13" stroke={palette.primary} strokeWidth="2.2" />
-          <ellipse cx="18" cy="18" rx="13" ry="5.5" transform="rotate(-32 18 18)" stroke={palette.primary} strokeWidth="1.8" opacity="0.5" />
-          <circle cx="18" cy="18" r="4.2" fill={palette.accent} />
-          <circle cx="27.2" cy="11.8" r="2.2" fill={palette.primary} />
-        </svg>
-      );
-    case 'LoopMint':
-      return (
-        <svg viewBox="0 0 36 36" fill="none" aria-hidden="true" className="startup-product-svg">
-          <rect x="6" y="11" width="16" height="14" rx="7" stroke={palette.primary} strokeWidth="2.4" />
-          <rect x="14" y="11" width="16" height="14" rx="7" stroke={palette.accent} strokeWidth="2.4" />
-          <circle cx="18" cy="18" r="2.5" fill={palette.primary} />
-        </svg>
-      );
-    case 'SparkVale':
-      return (
-        <svg viewBox="0 0 36 36" fill="none" aria-hidden="true" className="startup-product-svg">
-          <path d="M18 4L30 18L18 32L6 18L18 4Z" stroke={palette.primary} strokeWidth="2" strokeLinejoin="round" />
-          <path d="M19.5 11L13.5 19H18L16.5 25L22.5 17H18L19.5 11Z" fill={palette.accent} />
-        </svg>
-      );
-    case 'NexaBloom':
-      return (
-        <svg viewBox="0 0 36 36" fill="none" aria-hidden="true" className="startup-product-svg">
-          <rect x="14" y="6" width="8" height="10" rx="4" fill={palette.primary} />
-          <rect x="14" y="20" width="8" height="10" rx="4" fill={palette.primary} opacity="0.72" />
-          <rect x="6" y="14" width="10" height="8" rx="4" fill={palette.accent} />
-          <rect x="20" y="14" width="10" height="8" rx="4" fill={palette.accent} opacity="0.82" />
-          <circle cx="18" cy="18" r="2.6" fill="#fff" />
-        </svg>
-      );
-    case 'PixelSprout':
-      return (
-        <svg viewBox="0 0 36 36" fill="none" aria-hidden="true" className="startup-product-svg">
-          <rect x="7" y="17" width="10" height="10" rx="2.5" fill={palette.primary} />
-          <rect x="19" y="17" width="10" height="10" rx="2.5" fill={palette.accent} />
-          <rect x="19" y="7" width="10" height="8" rx="2.5" stroke={palette.primary} strokeWidth="2" />
-          <path d="M12 15V10.5C12 8.5 13.5 7 15.5 7" stroke={palette.accent} strokeWidth="2.4" strokeLinecap="round" />
-        </svg>
-      );
-    case 'BuildBerry':
-      return (
-        <svg viewBox="0 0 36 36" fill="none" aria-hidden="true" className="startup-product-svg">
-          <rect x="7" y="20" width="10" height="9" rx="3" fill={palette.primary} />
-          <rect x="19" y="20" width="10" height="9" rx="3" fill={palette.accent} />
-          <rect x="13" y="8" width="10" height="9" rx="3" fill={palette.primary} opacity="0.85" />
-          <circle cx="18" cy="12.5" r="2" fill="#fff" />
-        </svg>
-      );
-    case 'FluxForge':
-      return (
-        <svg viewBox="0 0 36 36" fill="none" aria-hidden="true" className="startup-product-svg">
-          <path d="M7 11H21L27 17L21 23H7" stroke={palette.primary} strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M13 17H29" stroke={palette.accent} strokeWidth="2.4" strokeLinecap="round" />
-          <path d="M15 26H24" stroke={palette.primary} strokeWidth="2.2" strokeLinecap="round" opacity="0.45" />
-          <circle cx="9.5" cy="17" r="2.2" fill={palette.accent} />
-        </svg>
-      );
-    default:
-      return (
-        <svg viewBox="0 0 36 36" fill="none" aria-hidden="true" className="startup-product-svg">
-          <rect x="7" y="21" width="22" height="7" rx="3.5" fill={palette.primary} />
-          <circle cx="18" cy="12.5" r="5" fill={palette.accent} />
-          <circle cx="18" cy="12.5" r="2" fill="#fff" />
-          <rect x="11" y="23.5" width="6" height="2" rx="1" fill="#fff" opacity="0.7" />
-        </svg>
-      );
-  }
+/* -------------------------------------------------------------------------- */
+/* Configurable Startup Logos (drop in imageSrc later to replace SVG marks)   */
+/* -------------------------------------------------------------------------- */
+export interface StartupLogoItem {
+  name: string;
+  imageSrc?: string; // Optional PNG/SVG URL (automatically grayscale monochrome)
+  renderMark: () => ReactNode;
 }
 
-function MetricVisual({ kind }: { kind: 'spark' | 'progress' | 'segments' | 'bars' }) {
-  if (kind === 'spark') {
-    return (
-      <svg className="startup-stat-spark" viewBox="0 0 72 20" fill="none" aria-hidden="true">
-        <path
-          d="M2 16L18 13L34 11L50 6L70 3"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <circle cx="70" cy="3" r="2.5" fill="currentColor" />
+const MARQUEE_ROW_ONE: StartupLogoItem[] = [
+  {
+    name: 'OrbitNest',
+    renderMark: () => (
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true" className="ss-logo-mark">
+        <circle cx="20" cy="20" r="14" stroke="currentColor" strokeWidth="2.8" />
+        <ellipse cx="20" cy="20" rx="14" ry="6" transform="rotate(-32 20 20)" stroke="currentColor" strokeWidth="2" opacity="0.7" />
+        <circle cx="20" cy="20" r="3.8" fill="currentColor" />
+        <circle cx="30" cy="12.5" r="2.6" fill="currentColor" />
       </svg>
-    );
-  }
-  if (kind === 'progress') {
-    return (
-      <span className="startup-stat-progress" aria-hidden="true">
-        <span className="startup-stat-progress-fill" style={{ width: '86%' }} />
-      </span>
-    );
-  }
-  if (kind === 'segments') {
-    return (
-      <span className="startup-stat-segments" aria-hidden="true">
-        <i data-active="true" />
-        <i data-active="true" />
-        <i data-active="true" />
-        <i data-active="true" />
-        <i />
-      </span>
-    );
-  }
-  return (
-    <span className="startup-stat-bars" aria-hidden="true">
-      <i style={{ height: '38%' }} />
-      <i style={{ height: '58%' }} />
-      <i style={{ height: '74%' }} />
-      <i style={{ height: '100%' }} data-active="true" />
+    ),
+  },
+  {
+    name: 'LoopMint',
+    renderMark: () => (
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true" className="ss-logo-mark">
+        <rect x="4" y="11" width="20" height="18" rx="9" stroke="currentColor" strokeWidth="3" />
+        <rect x="16" y="11" width="20" height="18" rx="9" stroke="currentColor" strokeWidth="3" opacity="0.6" />
+        <circle cx="20" cy="20" r="2.8" fill="currentColor" />
+      </svg>
+    ),
+  },
+  {
+    name: 'SparkVale',
+    renderMark: () => (
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true" className="ss-logo-mark">
+        <path d="M20 4L35 20L20 36L5 20L20 4Z" stroke="currentColor" strokeWidth="2.6" strokeLinejoin="round" />
+        <path d="M20 12L23.2 17.8L29 20L23.2 22.2L20 28L16.8 22.2L11 20L16.8 17.8L20 12Z" fill="currentColor" />
+      </svg>
+    ),
+  },
+  {
+    name: 'NexaBloom',
+    renderMark: () => (
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true" className="ss-logo-mark">
+        <rect x="15.5" y="5" width="9" height="12" rx="4.5" fill="currentColor" />
+        <rect x="15.5" y="23" width="9" height="12" rx="4.5" fill="currentColor" opacity="0.68" />
+        <rect x="5" y="15.5" width="12" height="9" rx="4.5" fill="currentColor" opacity="0.82" />
+        <rect x="23" y="15.5" width="12" height="9" rx="4.5" fill="currentColor" opacity="0.58" />
+      </svg>
+    ),
+  },
+];
+
+const MARQUEE_ROW_TWO: StartupLogoItem[] = [
+  {
+    name: 'PixelSprout',
+    renderMark: () => (
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true" className="ss-logo-mark">
+        <rect x="6" y="20" width="11" height="11" rx="2" fill="currentColor" />
+        <rect x="23" y="20" width="11" height="11" rx="2" fill="currentColor" opacity="0.55" />
+        <rect x="23" y="9" width="11" height="8" rx="2" stroke="currentColor" strokeWidth="2.4" />
+        <path d="M11.5 17V12.5C11.5 10 13.5 8.5 16 8.5" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
+      </svg>
+    ),
+  },
+  {
+    name: 'BuildBerry',
+    renderMark: () => (
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true" className="ss-logo-mark">
+        <rect x="6" y="22" width="12" height="11" rx="3" fill="currentColor" />
+        <rect x="22" y="22" width="12" height="11" rx="3" fill="currentColor" opacity="0.55" />
+        <rect x="14" y="8" width="12" height="11" rx="3" fill="currentColor" opacity="0.85" />
+        <circle cx="20" cy="13.5" r="2.2" fill="#FFFFFF" />
+      </svg>
+    ),
+  },
+  {
+    name: 'FluxForge',
+    renderMark: () => (
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true" className="ss-logo-mark">
+        <path d="M6 12H25L32 19L25 26H6" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M13 19H34" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" opacity="0.6" />
+        <path d="M16 30H26" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" opacity="0.45" />
+      </svg>
+    ),
+  },
+  {
+    name: 'BrightDock',
+    renderMark: () => (
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true" className="ss-logo-mark">
+        <rect x="6" y="24" width="28" height="8" rx="4" fill="currentColor" />
+        <circle cx="20" cy="14" r="6" fill="currentColor" opacity="0.7" />
+      </svg>
+    ),
+  },
+];
+
+function MarqueeRow({
+  items,
+  direction,
+}: {
+  items: StartupLogoItem[];
+  direction: 'left' | 'right';
+}) {
+  // Repeat each group enough times so every half-track exceeds ultra-wide screens seamlessly
+  const baseGroup = [...items, ...items];
+
+  const renderItem = (logo: StartupLogoItem, key: string) => (
+    <span key={key} className="ss-logo-item">
+      {logo.imageSrc ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={logo.imageSrc}
+          alt={logo.name}
+          className="ss-logo-img"
+          loading="lazy"
+          decoding="async"
+        />
+      ) : (
+        logo.renderMark()
+      )}
+      <span className="ss-logo-wordmark">{logo.name}</span>
     </span>
+  );
+
+  return (
+    <div className="ss-marquee-viewport">
+      <div
+        className={
+          direction === 'left'
+            ? 'ss-marquee-track ss-marquee-track--left'
+            : 'ss-marquee-track ss-marquee-track--right'
+        }
+      >
+        <div className="ss-marquee-group">
+          {baseGroup.map((logo, idx) => renderItem(logo, `a-${logo.name}-${idx}`))}
+        </div>
+        <div className="ss-marquee-group" aria-hidden="true">
+          {baseGroup.map((logo, idx) => renderItem(logo, `b-${logo.name}-${idx}`))}
+        </div>
+      </div>
+    </div>
   );
 }
 
-const showcaseVideo = campusVideos[7];
-
 export default function OurStartupVideo() {
-  const [selectedIndex, setSelectedIndex] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [hasStarted, setHasStarted] = useState(false);
-  const frameRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const videoColRef = useRef<HTMLDivElement>(null);
 
-  const activeProduct = sampleStartups[selectedIndex] ?? sampleStartups[0];
-  const activeMeta = productMeta[activeProduct.name] ?? {
-    category: 'Student product',
-    primary: '#1f2226',
-    accent: '#8bbf00',
-  };
+  // Subtle vertical parallax on the centered portrait frame relative to background marquee (desktop only)
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    let rafId = 0;
 
-  const togglePlayback = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (!video.paused) {
-      video.pause();
-    } else {
-      try {
-        playSiteVideo(video);
-      } catch {
-        setIsPlaying(false);
+    const syncParallax = () => {
+      rafId = 0;
+      const section = sectionRef.current;
+      const videoCol = videoColRef.current;
+      if (!section || !videoCol) return;
+      if (window.innerWidth < 1024) {
+        videoCol.style.transform = '';
+        return;
       }
-    }
-  };
+      const rect = section.getBoundingClientRect();
+      const span = window.innerHeight + rect.height;
+      const progress = Math.min(1, Math.max(0, (window.innerHeight - rect.top) / span));
+      const shiftPct = (progress - 0.5) * -7; // +3.5% -> -3.5%
+      videoCol.style.transform = `translate3d(0, ${shiftPct.toFixed(2)}%, 0)`;
+    };
+
+    const schedule = () => {
+      if (!rafId) rafId = requestAnimationFrame(syncParallax);
+    };
+
+    syncParallax();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, []);
 
   return (
     <section
+      ref={sectionRef}
       id="our-startup-video"
-      className="mec-light-section our-startup-video-section"
+      className="mec-light-section our-startup-video-section ss-section"
       aria-labelledby="our-startup-video-heading"
     >
-      <div className="startup-showcase-inner">
-        <header className="startup-reel-header">
-          <p className="startup-reel-eyebrow">Startup Showcase</p>
-          <h2 id="our-startup-video-heading" className="startup-reel-heading">
-            Our Startup<br />
-            <span className="startup-reel-highlight">Showcase.</span>
-          </h2>
-          <p className="startup-reel-description">
-            See how our students turn learning into startups, products and real-world opportunities.
-          </p>
-        </header>
+      {/* Top centered header */}
+      <header className="ss-header">
+        <h2 id="our-startup-video-heading" className="ss-heading">
+          <MaskedHeading>Our Startup</MaskedHeading>
+          <br />
+          <MaskedHeading delayMs={70}>Showcase.</MaskedHeading>
+        </h2>
+        <p className="ss-subtitle">
+          MEC shifts engineering education away from passive theory toward shipping real products and founder-led ventures.
+        </p>
+      </header>
 
-        <div className="startup-showcase-grid">
-          <div className="startup-showcase-left">
-            <p className="startup-lead">
-              MEC shifts engineering education away from passive theory toward shipping real products, early user validation, and founder-led ventures.
-            </p>
+      {/* Middle stage: desktop watermark marquee behind flanking stats + centered portrait video */}
+      <div className="ss-stage">
+        <div className="ss-marquee-bg" aria-label="Student venture logos">
+          <MarqueeRow items={MARQUEE_ROW_ONE} direction="left" />
+          <MarqueeRow items={MARQUEE_ROW_TWO} direction="right" />
+        </div>
 
-            <ul className="startup-pillars">
-              {startupPillars.map((pillar) => (
-                <li key={pillar.title} className="startup-pillar-item">
-                  <span className="startup-pillar-icon" aria-hidden="true">
-                    <Check strokeWidth={2.2} />
-                  </span>
-                  <div className="startup-pillar-copy">
-                    <p className="startup-pillar-title">{pillar.title}</p>
-                    <p className="startup-pillar-desc">{pillar.description}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-
-            <dl className="startup-metrics" aria-label="Startup ecosystem metrics">
-              {startupMetrics.map((metric) => (
-                <div
-                  key={metric.kicker}
-                  className={
-                    metric.featured
-                      ? 'startup-stat-card startup-stat-card--featured'
-                      : 'startup-stat-card'
-                  }
-                >
-                  <div className="startup-stat-top">
-                    <span className="startup-stat-kicker">{metric.kicker}</span>
-                    <MetricVisual kind={metric.visual} />
-                  </div>
-                  <dd className="startup-stat-value">{metric.value}</dd>
-                  <dt className="startup-stat-label">{metric.label}</dt>
-                </div>
-              ))}
-            </dl>
+        <div className="ss-foreground">
+          <div className="ss-stat ss-stat--left">
+            <CountUpNumber value={STARTUP_STATS[0].value} className="ss-stat-value" />
+            <span className="ss-stat-label">{STARTUP_STATS[0].label}</span>
           </div>
 
-          <div className="startup-showcase-mid">
-            <div className="startup-products-head">
-              <p className="startup-products-kicker">Student product logos</p>
-              <span className="startup-products-note">Sample preview</span>
-            </div>
-
-            <div className="startup-products-grid" role="group" aria-label="Student product logos">
-              {sampleStartups.map((startup, index) => {
-                const isSelected = index === selectedIndex;
-                const meta = productMeta[startup.name];
-                return (
-                  <button
-                    key={startup.name}
-                    type="button"
-                    aria-pressed={isSelected}
-                    className={
-                      isSelected
-                        ? 'startup-product-tile startup-product-tile--active'
-                        : 'startup-product-tile'
-                    }
-                    onClick={() => setSelectedIndex(index)}
-                  >
-                    <span className="startup-product-mark-wrap">
-                      <ProductMark name={startup.name} />
-                    </span>
-                    <span className="startup-product-name">{startup.name}</span>
-                    <span className="startup-product-category">
-                      {meta?.category ?? 'Student product'}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="startup-product-spotlight" aria-live="polite" data-sample="true">
-              <div className="startup-spotlight-head">
-                <span className="startup-spotlight-mark">
-                  <ProductMark name={activeProduct.name} />
-                </span>
-                <div className="startup-spotlight-meta">
-                  <strong>{activeProduct.name}</strong>
-                  <span>{activeMeta.category}</span>
-                </div>
-              </div>
-              <p className="startup-spotlight-desc">{activeProduct.description}</p>
-            </div>
-          </div>
-
-          <div className="startup-showcase-right">
-            <div
-              ref={frameRef}
-              data-mec-video-surface="true"
-              className="startup-video-frame"
+          <div ref={videoColRef} className="ss-video-col">
+            <button
+              type="button"
+              className="ss-video-card"
+              onClick={() => playSiteVideo(FEATURED_STARTUP_VIDEO.videoUrl, FEATURED_STARTUP_VIDEO.title)}
+              aria-label={`Play ${FEATURED_STARTUP_VIDEO.title} video`}
             >
-              {!hasStarted && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={showcaseVideo.poster}
-                  srcSet={`${sitePath('/images/campus-media/boot-camp-380.webp')} 380w, ${sitePath('/images/campus-media/boot-camp-420.webp')} 420w, ${showcaseVideo.poster} 608w`}
-                  sizes="(max-width: 767px) 90vw, (max-width: 1279px) 42vw, 370px"
-                  alt=""
-                  aria-hidden="true"
-                  width={608}
-                  height={1080}
-                  loading="lazy"
-                  decoding="async"
-                  className="startup-video-poster"
-                />
-              )}
-
-              <video
-                ref={videoRef}
-                className="startup-video-el"
-                src={showcaseVideo.video}
-                playsInline
-                preload="none"
-                aria-label="Vibe coding Bootcamp at MEC"
-                onPlay={() => {
-                  setHasStarted(true);
-                  setIsPlaying(true);
-                }}
-                onPause={() => setIsPlaying(false)}
-                onEnded={() => setIsPlaying(false)}
-              >
-                <track kind="captions" />
-              </video>
-
-              <button
-                type="button"
-                onClick={togglePlayback}
-                aria-label={isPlaying ? 'Pause Vibe coding Bootcamp video' : 'Play Vibe coding Bootcamp video'}
-                className="startup-video-trigger"
-              >
-                {!isPlaying && <VideoPlayGlyph />}
-              </button>
-
-              {!isPlaying && (
-                <div className="startup-video-caption">
-                  <span className="startup-video-kicker">
-                    <i aria-hidden="true" />
-                    Campus build sprint
-                  </span>
-                  <p className="startup-video-title">Vibe coding Bootcamp</p>
-                  <p className="startup-video-sub">Student teams shipping real prototypes</p>
-                </div>
-              )}
-
-              <VideoFullscreenControl
-                containerRef={frameRef}
-                videoRef={videoRef}
-                playing={isPlaying}
-                label="Vibe coding Bootcamp"
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={FEATURED_STARTUP_VIDEO.posterUrl}
+                alt={FEATURED_STARTUP_VIDEO.title}
+                loading="lazy"
+                decoding="async"
+                className="ss-video-poster"
               />
-            </div>
+              <span className="ss-video-scrim" aria-hidden="true" />
+              <span className="ss-video-label">{FEATURED_STARTUP_VIDEO.title}</span>
+              <span className="ss-play-btn" aria-hidden="true"><VideoPlayGlyph /></span>
+            </button>
+          </div>
+
+          <div className="ss-stat ss-stat--right">
+            <CountUpNumber value={STARTUP_STATS[1].value} className="ss-stat-value" />
+            <span className="ss-stat-label">{STARTUP_STATS[1].label}</span>
           </div>
         </div>
       </div>
+
+      {/* Mobile / tablet (< lg) marquee placed cleanly below stats */}
+      <div className="ss-marquee-mobile" aria-label="Student venture logos">
+        <MarqueeRow items={MARQUEE_ROW_ONE} direction="left" />
+        <MarqueeRow items={MARQUEE_ROW_TWO} direction="right" />
+      </div>
+
     </section>
   );
 }

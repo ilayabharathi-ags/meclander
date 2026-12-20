@@ -7,8 +7,10 @@ import './globals.css';
 import './dark-theme.css';
 import './design-tokens.css';
 import './typography.css';
+import './motion.css';
 import { Header1 } from '@/components/ui/header';
 import Footer4 from '@/components/ui/footer-section-4';
+import SiteMotionRuntime from '@/components/ui/site-motion-runtime';
 
 export const metadata: Metadata = homeMetadata;
 
@@ -36,6 +38,7 @@ export default function RootLayout({
           {children}
           <Footer4 />
           <SiteVideoPlayer />
+          <SiteMotionRuntime />
           <aside aria-label="Quick contact">
             <div className="mec-mobile-tnea">TNEA Code 1203</div>
             <a

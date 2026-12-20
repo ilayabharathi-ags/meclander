@@ -150,7 +150,7 @@
 
 .contact-visit-info-copy strong {
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--mec-text);
 }
 
@@ -246,7 +246,7 @@
   background: transparent;
   color: var(--mec-text);
   font-size: 1rem;
-  font-weight: 400;
+  font-weight: 300;
   outline: none;
 }
 

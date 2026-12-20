@@ -13,8 +13,7 @@ body:has(.mec-home-page) {
   --home-ink: var(--mec-text);
   --home-muted: var(--mec-secondary-text);
   --home-highlight: var(--lime);
-  --home-section-pad-y: clamp(4.5rem, 10.5svh, 8.5rem);
-  --section-edge-space: var(--home-section-pad-y);
+  --home-section-pad-y: var(--section-edge-space);
   --home-eyebrow-gap: 0.875rem;
   --home-desc-gap: 1.125rem;
   --home-header-gap: var(--section-header-gap);
@@ -804,6 +803,20 @@ body:has(.mec-home-page) {
   opacity: var(--counter-opacity, 0);
 }
 
+@media (min-width: 1024px) {
+  .mec-engineering-experience {
+    scroll-margin-block-start: 1rem;
+  }
+
+  .mec-engineering-experience__intro {
+    max-width: 56%;
+  }
+
+  .mec-engineering-experience__year {
+    --staircase-height: clamp(36rem, min(54vw, calc(100svh - 21rem)), 55rem);
+  }
+}
+
 @media (max-width: 1023px) {
   .mec-engineering-experience__years {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -952,11 +965,20 @@ body:has(.mec-home-page) {
     section#faq,
     section#mec-impact-showcase,
     section#internships,
-    section.mec-bootcamps,
-    section.mec-engineering-experience
+    section.mec-bootcamps
   ),
   .mec-landing .mec-home-page .home-internships-admissions > section#internships {
     padding-block: var(--home-section-pad-y) !important;
+  }
+
+  @media (width >= 1024px) {
+    .mec-landing .mec-home-page > .admissions-cta.mec-experience-transition {
+      padding-block-end: clamp(1.5rem, 3svh, 2.5rem) !important;
+    }
+
+    .mec-landing .mec-home-page > section.mec-engineering-experience {
+      padding-block: clamp(1.5rem, 2.8svh, 2.5rem) clamp(1rem, 2svh, 1.75rem) !important;
+    }
   }
 
   @media (width < 768px) {

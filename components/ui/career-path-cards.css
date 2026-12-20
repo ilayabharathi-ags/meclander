@@ -260,7 +260,7 @@
   margin: 0 !important;
   color: #141517 !important;
   font-size: clamp(1.3rem, 1.65vw, 1.625rem) !important;
-  font-weight: 600 !important;
+  font-weight: 500 !important;
   line-height: 1.12 !important;
   letter-spacing: -0.025em !important;
 }

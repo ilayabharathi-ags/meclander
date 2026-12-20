@@ -1,7 +1,7 @@
 /* Shared type roles. Layout, colour, and motion remain with each component. */
 :root {
   --font-primary: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'SF Pro', 'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif;
-  --font-heading: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro', 'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif;
+  --font-heading: var(--font-primary);
   --type-hero: clamp(2.5rem, calc(1.125rem + 3.7vw), 5rem);
   --type-section: clamp(2rem, calc(1.125rem + 2.4vw), 3.5rem);
   --type-subheading: clamp(1.5rem, calc(1.1875rem + 0.9vw), 2rem);
@@ -28,7 +28,7 @@
   --control-radius: 999em;
   --field-radius: 0.5rem;
   --control-height: 2.75rem;
-  --section-header-gap: clamp(4rem, 9svh, 6.5rem);
+  --section-header-gap: clamp(2.5rem, 5svh, 4rem);
   --play-size: 5.25rem;
   --play-icon-size: 2.125rem;
   --media-control-background: #fff;
@@ -68,12 +68,12 @@ p, .type-description { font-size: var(--type-description); font-weight: 300; lin
 :is(.type-body, .type-secondary, p.text-muted-foreground:not(.home-intro-description, .home-section-description, .type-description)) { font-size: var(--type-body); }
 :is(.type-description, .home-section-description, .home-intro-description, .first-hero-description, .awards-carousel-description, [class$='-section-description']) { font-size: var(--type-description); font-weight: 300; line-height: var(--leading-copy); letter-spacing: normal; }
 :is(.type-eyebrow, [class*='eyebrow'], [class$='-kicker'], .home-section-label, .home-section-kicker, .mec-bootcamps-badge, .mec-admissions-cta-label) { font-size: var(--type-eyebrow); font-weight: 500; line-height: 1.4; letter-spacing: .14em; text-transform: uppercase; }
-small, figcaption, caption, .type-caption, [class$='-caption'] { font-size: var(--type-caption); font-weight: 350; line-height: var(--leading-copy); letter-spacing: normal; }
+small, figcaption, caption, .type-caption, [class$='-caption'] { font-size: var(--type-caption); font-weight: 300; line-height: var(--leading-copy); letter-spacing: normal; }
 button, [role='button'], .button, [data-slot='button'], [class$='-button'], a[class$='-cta'], [class$='-apply'], .mec-hero-apply { font-size: var(--type-button); font-weight: 500; line-height: 1.4; letter-spacing: normal; }
 nav, nav a, nav button, .mec-nav-link, .mec-nav-trigger, .mec-mobile-menu a { font-size: var(--type-nav); font-weight: 400; line-height: 1.4; letter-spacing: normal; }
 input, textarea, select, option, label { font-size: var(--type-body); line-height: var(--leading-copy); }
 input::placeholder, textarea::placeholder { font: inherit; color: var(--mec-secondary-text); opacity: 0.6; }
-strong, b { font-weight: 600; }
+strong, b { font-weight: 500; }
 .type-stat, dd, [class$='-stat-value'] { font-size: var(--type-subheading); font-weight: var(--weight-heading); line-height: var(--leading-heading); letter-spacing: -.015em; font-variant-numeric: lining-nums tabular-nums; }
 [data-slot='accordion-header'], [data-slot='accordion-trigger'], h3:has(> button) { font-size: var(--type-body); line-height: var(--leading-copy); font-weight: 500; letter-spacing: normal; }
 /* Lucide UI icons inherit their control's colour. Brand artwork is untouched. */

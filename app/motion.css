@@ -1,0 +1,464 @@
+/* -------------------------------------------------------------------------- */
+/* Unified Swiss-Mechanical Motion Language & Reusable Micro-Interactions     */
+/* Compositor-only (transform, opacity, clip-path). Zero new fonts or px.     */
+/* -------------------------------------------------------------------------- */
+
+:root {
+  --motion-ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-micro: cubic-bezier(0.25, 1, 0.5, 1);
+  --motion-ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
+  --motion-dur-micro: 260ms;
+  --motion-dur-standard: 580ms;
+  --motion-dur-media: 920ms;
+  --motion-stagger: 65ms;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 1. Navigation micro-interactions                                            */
+/* -------------------------------------------------------------------------- */
+/* Sliding underline indicator for desktop navigation items */
+.mec-landing .mec-header :is(.mec-nav-link, .mec-nav-trigger, .mec-contact-link) {
+  position: relative;
+  text-decoration: none !important;
+}
+
+.mec-landing .mec-header :is(.mec-nav-link, .mec-nav-trigger, .mec-contact-link)::after {
+  content: '';
+  position: absolute;
+  left: clamp(0.75rem, 1vw, 1.1875rem);
+  right: clamp(0.75rem, 1vw, 1.1875rem);
+  bottom: 0.45em;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform var(--motion-dur-micro) var(--motion-ease-micro);
+}
+
+.mec-landing .mec-header :is(.mec-nav-link, .mec-nav-trigger, .mec-contact-link):hover::after,
+.mec-landing .mec-header :is(.mec-nav-link, .mec-nav-trigger, .mec-contact-link)[aria-current='page']::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.mec-landing .mec-header :is(.mec-nav-link, .mec-nav-trigger, .mec-contact-link)[aria-current='page']::after {
+  background: var(--mec-accent);
+}
+
+/* Subtle header-aware hover without jarring opacity washout */
+.mec-landing .mec-header :is(.mec-nav-link, .mec-nav-trigger, .mec-contact-link):hover {
+  opacity: 0.92;
+}
+
+/* Mobile drawer compositor transition */
+.mec-landing header.mec-header .mec-mobile-backdrop {
+  transition: opacity var(--motion-dur-micro) var(--motion-ease-editorial);
+}
+
+.mec-landing header.mec-header .mec-mobile-menu {
+  transition:
+    transform var(--motion-dur-standard) var(--motion-ease-editorial),
+    opacity var(--motion-dur-micro) var(--motion-ease-editorial);
+}
+
+/* -------------------------------------------------------------------------- */
+/* 2. First-Load Hero Sequence (immediate on mount, <= ~1.05s)                */
+/* Progressive enhancement: only plays under prefers-reduced-motion: no-pref. */
+/* -------------------------------------------------------------------------- */
+@keyframes mec-line-reveal {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0%);
+  }
+}
+
+@keyframes mec-fade-settle {
+  from {
+    opacity: 0;
+    transform: translateY(0.875rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mec-media-curtain {
+  from {
+    clip-path: inset(0% 0% 12% 0%);
+    transform: scale(1.04);
+  }
+  to {
+    clip-path: inset(0% 0% 0% 0%);
+    transform: scale(1);
+  }
+}
+
+@keyframes mec-highlighter-draw {
+  from {
+    transform: rotate(-2deg) scaleX(0);
+  }
+  to {
+    transform: rotate(-2deg) scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mec-hero-line {
+    display: inline-block;
+    overflow: clip;
+    vertical-align: bottom;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+
+  .mec-hero-line__inner {
+    display: inline-block;
+    transform: translateY(0%);
+    animation: mec-line-reveal 0.68s var(--motion-ease-editorial) both;
+    animation-delay: var(--hero-delay, 0ms);
+  }
+
+  .mec-home-page .first-hero .home-section-label {
+    animation: mec-fade-settle 0.48s var(--motion-ease-editorial) 40ms both;
+  }
+
+  .mec-home-page .first-hero h1 em::after {
+    transform-origin: left center;
+    animation: mec-highlighter-draw 0.52s var(--motion-ease-curtain) 420ms both;
+  }
+
+  .mec-home-page .first-hero .first-hero-degree {
+    animation: mec-fade-settle 0.54s var(--motion-ease-editorial) 290ms both;
+  }
+
+  .mec-home-page .first-hero .mec-video-coverflow--embedded {
+    animation: mec-media-curtain 0.92s var(--motion-ease-editorial) 180ms both;
+  }
+
+  .mec-home-page .first-hero .first-hero-description {
+    animation: mec-fade-settle 0.52s var(--motion-ease-editorial) 460ms both;
+  }
+
+  .mec-home-page .first-hero .first-hero-actions {
+    animation: mec-fade-settle 0.52s var(--motion-ease-editorial) 540ms both;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* 3. Reusable Reveal Primitives (safe fallback: default visible if no JS)    */
+/* -------------------------------------------------------------------------- */
+.mec-masked-heading {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: top;
+}
+
+.mec-masked-heading__inner {
+  display: inline-block;
+  transition: transform var(--motion-dur-standard) var(--motion-ease-editorial);
+}
+
+.mec-masked-heading[data-reveal-state="pending"] .mec-masked-heading__inner {
+  transform: translateY(104%);
+}
+
+.mec-masked-heading[data-reveal-state="visible"] .mec-masked-heading__inner {
+  transform: translateY(0%);
+}
+
+.mec-hairline-draw {
+  display: block;
+  width: 100%;
+  height: 1px;
+  border: 0;
+  margin: 0;
+  background: currentColor;
+  transform-origin: left center;
+  transition: transform 0.72s var(--motion-ease-curtain);
+}
+
+.mec-hairline-draw--vertical {
+  width: 1px;
+  height: 100%;
+  transform-origin: top center;
+}
+
+.mec-hairline-draw[data-reveal-state="pending"] {
+  transform: scaleX(0);
+}
+
+.mec-hairline-draw--vertical[data-reveal-state="pending"] {
+  transform: scaleY(0);
+}
+
+.mec-hairline-draw[data-reveal-state="visible"] {
+  transform: scaleX(1) scaleY(1);
+}
+
+.mec-media-aperture {
+  position: relative;
+  overflow: hidden;
+  transition: clip-path var(--motion-dur-media) var(--motion-ease-curtain);
+}
+
+.mec-media-aperture[data-reveal-state="pending"] {
+  clip-path: inset(0% 0% 10% 0%);
+}
+
+.mec-media-aperture[data-reveal-state="visible"] {
+  clip-path: inset(0% 0% 0% 0%);
+}
+
+.mec-media-aperture__inner {
+  width: 100%;
+  height: 100%;
+  transition: transform var(--motion-dur-media) var(--motion-ease-editorial);
+}
+
+.mec-media-aperture[data-reveal-state="pending"] .mec-media-aperture__inner {
+  transform: scale(1.05);
+}
+
+.mec-media-aperture[data-reveal-state="visible"] .mec-media-aperture__inner {
+  transform: scale(1);
+}
+
+/* Automatic progressive reveal for homepage sections marked by SectionRevealObserver */
+[data-mec-reveal="pending"] {
+  opacity: 0;
+  transform: translateY(1rem);
+  transition:
+    opacity var(--motion-dur-standard) var(--motion-ease-editorial),
+    transform var(--motion-dur-standard) var(--motion-ease-editorial);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-mec-reveal="visible"] {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity var(--motion-dur-standard) var(--motion-ease-editorial),
+    transform var(--motion-dur-standard) var(--motion-ease-editorial);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-mec-reveal-style="clip"][data-mec-reveal="pending"] {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0% 0% 10% 0%);
+  transition: clip-path var(--motion-dur-media) var(--motion-ease-curtain);
+}
+
+[data-mec-reveal-style="clip"][data-mec-reveal="visible"] {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0% 0% 0% 0%);
+  transition: clip-path var(--motion-dur-media) var(--motion-ease-curtain);
+}
+
+[data-mec-reveal-style="mask"][data-mec-reveal="pending"] {
+  opacity: 0;
+  transform: translateY(0.75rem);
+  clip-path: inset(0% 0% 100% 0%);
+  transition:
+    transform var(--motion-dur-standard) var(--motion-ease-editorial),
+    clip-path var(--motion-dur-standard) var(--motion-ease-editorial),
+    opacity 0.35s var(--motion-ease-editorial);
+}
+
+[data-mec-reveal-style="mask"][data-mec-reveal="visible"] {
+  opacity: 1;
+  transform: translateY(0);
+  clip-path: inset(0% 0% 0% 0%);
+  transition:
+    transform var(--motion-dur-standard) var(--motion-ease-editorial),
+    clip-path var(--motion-dur-standard) var(--motion-ease-editorial),
+    opacity 0.35s var(--motion-ease-editorial);
+}
+
+/* -------------------------------------------------------------------------- */
+/* 4. Global Button, Editorial Link & Card Micro-Interactions                 */
+/* -------------------------------------------------------------------------- */
+.mec-landing :is(
+  .first-hero-primary,
+  .first-hero-secondary,
+  .admissions-cta-content a,
+  .mec-lb-placement-link,
+  .mrf-cta,
+  .roe-ed-cta
+) {
+  transition:
+    transform var(--motion-dur-micro) var(--motion-ease-micro),
+    background-color var(--motion-dur-micro) var(--motion-ease-micro),
+    border-color var(--motion-dur-micro) var(--motion-ease-micro),
+    color var(--motion-dur-micro) var(--motion-ease-micro);
+}
+
+.mec-landing :is(
+  .first-hero-primary,
+  .first-hero-secondary,
+  .admissions-cta-content a,
+  .mrf-cta,
+  .roe-ed-cta
+):active {
+  transform: scale(0.985);
+}
+
+.mec-landing :is(
+  .first-hero-primary,
+  .first-hero-secondary,
+  .admissions-cta-content a,
+  .mrf-cta
+) svg {
+  transition: transform var(--motion-dur-micro) var(--motion-ease-micro);
+}
+
+.mec-landing :is(
+  .first-hero-primary,
+  .first-hero-secondary,
+  .admissions-cta-content a,
+  .mrf-cta
+):hover svg {
+  transform: translateX(0.25em);
+}
+
+.mec-landing .program-table tbody tr {
+  transition: background-color var(--motion-dur-micro) var(--motion-ease-micro);
+}
+
+.mec-landing .program-table tbody tr:hover {
+  background-color: rgb(9 9 11 / 2.2%);
+}
+
+.mec-landing .program-table-action a svg {
+  transition: transform var(--motion-dur-micro) var(--motion-ease-micro);
+}
+
+.mec-landing .program-table tbody tr:hover .program-table-action a svg {
+  transform: translate(0.18em, -0.18em);
+}
+
+.mec-landing .mec-lb-placement-link {
+  position: relative;
+  text-decoration: none;
+}
+
+.mec-landing .mec-lb-placement-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.15em;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform var(--motion-dur-micro) var(--motion-ease-micro);
+}
+
+.mec-landing .mec-lb-placement-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.mec-landing .mec-lb-placement-link svg {
+  transition: transform var(--motion-dur-micro) var(--motion-ease-micro);
+}
+
+.mec-landing .mec-lb-placement-link:hover svg {
+  transform: translate(0.18em, -0.18em);
+}
+
+/* Inline footer & link hairline draw */
+.mec-landing .mrf-root .mrf-link {
+  position: relative;
+  display: inline-block;
+}
+
+.mec-landing .mrf-root .mrf-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform var(--motion-dur-micro) var(--motion-ease-micro);
+}
+
+.mec-landing .mrf-root .mrf-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Quiet architectural hover on impact cards & Tamilpreneur grid cells */
+.mec-landing .mec-impact-stories > article img {
+  transition: transform 0.6s var(--motion-ease-editorial);
+}
+
+.mec-landing .mec-impact-stories > article:hover img {
+  transform: scale(1.03);
+}
+
+.mec-landing .tamilpreneur-cell {
+  transition: background-color var(--motion-dur-micro) var(--motion-ease-micro);
+}
+
+.mec-landing .tamilpreneur-cell img {
+  transition: transform var(--motion-dur-micro) var(--motion-ease-micro), opacity var(--motion-dur-micro) var(--motion-ease-micro);
+}
+
+.mec-landing .tamilpreneur-cell:hover img {
+  transform: scale(1.04);
+}
+
+/* -------------------------------------------------------------------------- */
+/* 5. Strict Reduced-Motion Overrides                                         */
+/* -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .mec-hero-line__inner,
+  .mec-home-page .first-hero .home-section-label,
+  .mec-home-page .first-hero h1 em::after,
+  .mec-home-page .first-hero .first-hero-degree,
+  .mec-home-page .first-hero .mec-video-coverflow--embedded,
+  .mec-home-page .first-hero .first-hero-description,
+  .mec-home-page .first-hero .first-hero-actions {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+  .mec-home-page .first-hero h1 em::after {
+    transform: rotate(-2deg) !important;
+  }
+
+  .mec-masked-heading__inner,
+  .mec-hairline-draw,
+  .mec-media-aperture,
+  .mec-media-aperture__inner,
+  [data-mec-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+
+  .mec-landing header.mec-header .mec-mobile-backdrop,
+  .mec-landing header.mec-header .mec-mobile-menu,
+  .mec-landing .mec-header :is(.mec-nav-link, .mec-nav-trigger, .mec-contact-link)::after,
+  .mec-landing :is(.first-hero-primary, .first-hero-secondary, .admissions-cta-content a, .mec-lb-placement-link, .mrf-cta, .roe-ed-cta),
+  .mec-landing :is(.first-hero-primary, .first-hero-secondary, .admissions-cta-content a, .mrf-cta, .program-table-action a, .mec-lb-placement-link) svg,
+  .mec-landing .program-table tbody tr,
+  .mec-landing .mrf-root .mrf-link::after,
+  .mec-landing .mec-impact-stories > article img,
+  .mec-landing .tamilpreneur-cell,
+  .mec-landing .tamilpreneur-cell img {
+    transition: none !important;
+  }
+}

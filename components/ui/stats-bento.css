@@ -1,10 +1,8 @@
-section[data-home-theme]{color:var(--mec-light-ink)}
+section[data-home-theme] {
+  color: var(--mec-light-ink);
+  --video-frame-width: var(--home-video-card-width);
+}
 @media (width < 768px) {
-  section[data-home-theme] {
-    --video-frame-width: clamp(14rem, 76vw, 20rem);
-    --video-frame-ratio: 9 / 16;
-  }
-
   .stats-bento-campus {
     --video-frame-width: clamp(11rem, 58vw, 14rem);
     --video-frame-ratio: 9 / 16;
@@ -23,7 +21,16 @@ section[data-home-theme] .bg-neutral-950{background:#172014}
 section[data-home-theme] .opacity-30{opacity:.12}
 @media(max-width:640px){}
 
-.stats-infinite-track{gap:0.75rem;scroll-behavior:auto;overflow-anchor:none;scroll-snap-type:none}
+.stats-infinite-track {
+  gap: var(--home-video-card-gap);
+  scroll-behavior: auto;
+  overflow-anchor: none;
+  scroll-snap-type: none;
+}
+.stats-infinite-track > .mec-video-frame {
+  height: var(--home-video-card-height);
+  aspect-ratio: auto;
+}
 
 .stats-video-nav{
   display:flex;

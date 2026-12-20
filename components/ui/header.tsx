@@ -57,6 +57,9 @@ export function Header1() {
   useEffect(() => {
     if (!isOpen) return;
 
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return;
       setOpen(false);
@@ -71,6 +74,7 @@ export function Header1() {
     desktop.addEventListener('change', closeOnDesktop);
     window.addEventListener('keydown', closeOnEscape);
     return () => {
+      document.body.style.overflow = prevOverflow;
       desktop.removeEventListener('change', closeOnDesktop);
       window.removeEventListener('keydown', closeOnEscape);
     };

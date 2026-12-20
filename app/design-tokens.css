@@ -26,10 +26,21 @@
   --grid-gap: 1.5rem;
   --video-frame-width: min(25.875rem, calc(100vw - 2 * var(--mec-min-gutter)));
   --video-frame-ratio: 414 / 864.5;
+  --home-video-card-gap: clamp(1rem, 1.5vw, 1.5rem);
+  --home-video-card-width: calc((min(90vw, 92rem) - 2 * var(--home-video-card-gap)) / 3);
+  --home-video-card-height: clamp(26rem, 62svh, 42rem);
 }
 @media (width < 1024px) {
   :root {
     --card-padding: 1.5rem;
+    --home-video-card-height: clamp(27rem, 62svh, 36rem);
+  }
+}
+@media (width < 768px) {
+  :root {
+    --home-video-card-gap: 1rem;
+    --home-video-card-width: 82vw;
+    --home-video-card-height: min(33rem, 64svh);
   }
 }
 @media (width < 600px) {

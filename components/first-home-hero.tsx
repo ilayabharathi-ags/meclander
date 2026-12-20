@@ -9,9 +9,17 @@ export default function FirstHomeHero({ children }: { children?: ReactNode }) {
       <div className="first-hero-main">
         <p className="home-section-label">Engineering, reimagined</p>
         <h1 id="first-hero-title">
-          India&apos;s first.
+          <span className="mec-hero-line">
+            <span className="mec-hero-line__inner" style={{ '--hero-delay': '60ms' } as React.CSSProperties}>
+              India&apos;s first.
+            </span>
+          </span>
           <br />
-          <em>AI-native.</em> By design.
+          <span className="mec-hero-line">
+            <span className="mec-hero-line__inner" style={{ '--hero-delay': '135ms' } as React.CSSProperties}>
+              <em>AI-native.</em> By design.
+            </span>
+          </span>
         </h1>
         <p className="first-hero-degree">B.Tech in Computer Science &amp; AI</p>
       </div>
