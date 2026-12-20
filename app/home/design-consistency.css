@@ -949,7 +949,7 @@ body:has(.mec-home-page) {
   }
 
   .mec-landing .mec-home-page > section.admissions-cta.mec-experience-transition {
-    padding-block-end: clamp(0.75rem, 1.5vh, 1.25rem) !important;
+    padding-block-end: clamp(4.5rem, 9.5svh, 6rem) !important;
   }
 
   .mec-landing .mec-home-page > section.mec-engineering-experience,
