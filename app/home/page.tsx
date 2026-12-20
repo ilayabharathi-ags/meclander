@@ -3,7 +3,6 @@ import { preload } from 'react-dom';
 import { collegeStructuredData, homeMetadata, websiteStructuredData, webPageJsonLd } from '@/lib/seo';
 import { JsonLd } from '@/components/seo/json-ld';
 import Link from 'next/link';
-import { Plus } from 'lucide-react';
 import FirstHomeHero from '@/components/first-home-hero';
 import './hero.css';
 import './section-headings.css';
@@ -23,6 +22,7 @@ import { sitePath } from "@/lib/site-path";
 import BlocksSection from '@/components/ui/blocks-section';
 import CareerNextStepCta from '@/components/ui/career-next-step-cta';
 import EngineeringExperienceMotion from './engineering-experience-motion';
+import './engineering-experience.css';
 import './design-consistency.css';
 
 const engineeringYears = [
@@ -81,46 +81,35 @@ export default function Home() {
       </FirstHomeHero>
       <BlocksSection className="mec-experience-transition" actionHref="/contact-us?interest=Admissions" />
       <EngineeringExperienceMotion>
-        <div className="mec-engineering-experience__intro">
-          <p className="mec-engineering-experience__eyebrow">Experience beyond the classroom</p>
+        <div className="mec-exp-intro">
           <h2 id="mec-experience-heading">
-            <em>
-              <span className="mec-engineering-experience__number">
-                <span>18</span><span aria-hidden="true">0</span>
-              </span>{' '}
-              <span data-heading-word>months</span>
-            </em>{' '}
-            <span className="mec-engineering-experience__heading-copy">
-              {'of software engineering experience.'.split(' ').map((word, index) => (
-                <span key={word}>{index > 0 && ' '}<span data-heading-word>{word}</span></span>
-              ))}
-            </span>
+            <mark className="mec-exp-highlight">18 months</mark> of software<br />
+            engineering experience.
           </h2>
-          <p data-experience-subtitle>Real projects. Real teams. Real industry experience.</p>
+          <p className="mec-exp-subtitle">Real projects. Real teams. Real industry experience.</p>
         </div>
-        <ol className="mec-engineering-experience__years" aria-label="Four-year software engineering journey">
-          {engineeringYears.map(({ year, title, description, placement, duration }, index) => (
-            <li key={year} className="mec-engineering-experience__year">
-              <strong className="mec-engineering-experience__duration" data-duration={duration} data-duration-plus={duration === 4}>
-                <span>{duration} months{duration === 4 && '\u2009+'}</span>
-                <span aria-hidden="true">0 months{duration === 4 && '\u2009+'}</span>
-              </strong>
-              <div className="mec-engineering-experience__step">
-                <p className="mec-engineering-experience__year-label">Year {year}</p>
-                <h3>{title}</h3>
-                <p className="mec-engineering-experience__description">{description}</p>
-                <p className="mec-engineering-experience__placement">
-                  <span>{placement}</span>
-                  <span className="mec-engineering-experience__placement-number" aria-hidden="true">{duration}{duration === 4 && '+'}</span>
-                </p>
-              </div>
-              {index < engineeringYears.length - 1 && (
-                <div className="mec-engineering-experience__connector" aria-hidden="true">
-                  <Plus className="mec-engineering-experience__connector-icon" strokeWidth={1.8} />
+        <ol className="mec-exp-grid" aria-label="Four-year software engineering journey">
+          {engineeringYears.map(({ year, title, description, placement, duration }) => {
+            const isFeatured = duration === 12;
+            return (
+              <li
+                key={year}
+                className={isFeatured ? 'mec-exp-card mec-exp-card--featured' : 'mec-exp-card'}
+              >
+                <div className="mec-exp-meta">
+                  <span className="mec-exp-year">Year {year}</span>
+                  <span className={isFeatured ? 'mec-exp-badge mec-exp-badge--featured' : 'mec-exp-badge'}>
+                    {placement}
+                  </span>
                 </div>
-              )}
-            </li>
-          ))}
+                <strong className="mec-exp-duration">
+                  {duration} months{duration === 4 ? ' +' : ''}
+                </strong>
+                <h3 className="mec-exp-title">{title}</h3>
+                <p className="mec-exp-desc">{description}</p>
+              </li>
+            );
+          })}
         </ol>
       </EngineeringExperienceMotion>
       <ProgramStack />

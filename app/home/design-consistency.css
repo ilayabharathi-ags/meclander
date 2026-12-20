@@ -574,16 +574,10 @@ body:has(.mec-home-page) {
 }
 
 .mec-engineering-experience {
-  --home-dark: #fff;
-  --home-ink: var(--mec-light-ink);
-  --experience-line: color-mix(in srgb, var(--home-ink) 16%, var(--home-dark));
   position: relative;
   isolation: isolate;
-  background: var(--home-dark);
-  color: var(--home-ink);
-  display: grid;
-  gap: clamp(0.5rem, 1vw, 1rem);
-  padding: clamp(2rem, 4vw, 4rem) var(--mec-page-gutter) clamp(1.25rem, 2.5vw, 2.5rem);
+  background: #fff;
+  color: #111827;
 }
 
 .mec-landing main.mec-home-page > .admissions-cta.mec-experience-transition {
@@ -952,11 +946,14 @@ body:has(.mec-home-page) {
     section#faq,
     section#mec-impact-showcase,
     section#internships,
-    section.mec-bootcamps,
-    section.mec-engineering-experience
+    section.mec-bootcamps
   ),
   .mec-landing .mec-home-page .home-internships-admissions > section#internships {
     padding-block: var(--home-section-pad-y) !important;
+  }
+
+  .mec-landing .mec-home-page > section#mec-impact-showcase {
+    padding-block-end: clamp(7rem, 16svh, 13rem) !important;
   }
 
   @media (width < 768px) {

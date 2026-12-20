@@ -1,0 +1,219 @@
+/* "18 months of software engineering experience." — 4-column architectural hairline grid */
+
+.mec-landing main.mec-home-page > section.mec-engineering-experience {
+  background: #ffffff !important;
+  color: #111827;
+  padding-inline: 0 !important;
+  padding-block: clamp(3.5rem, 8svh, 6.5rem) clamp(2.5rem, 5svh, 4rem) !important;
+}
+
+/* Top split header row */
+.mec-exp-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem 2.5rem;
+  padding-inline: var(--mec-wide-gutter);
+  margin-bottom: clamp(2.5rem, 5.5svh, 4.25rem);
+}
+
+@media (min-width: 1024px) {
+  .mec-exp-intro {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+.mec-landing .mec-engineering-experience h2#mec-experience-heading {
+  margin: 0;
+  max-width: 38rem;
+  color: #111827;
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 3.6vw, 3.35rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+.mec-exp-highlight {
+  display: inline;
+  background: var(--lime);
+  color: #111827;
+  padding: 0.02em 0.14em 0.06em;
+  border-radius: 0.05em;
+  font-style: normal;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.mec-exp-subtitle {
+  margin: 0;
+  color: #3a3c40;
+  font-family: var(--font-primary);
+  font-size: clamp(0.9375rem, 1.05vw, 1.0625rem);
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: -0.005em;
+}
+
+@media (min-width: 1024px) {
+  .mec-exp-subtitle {
+    white-space: nowrap;
+    padding-bottom: 0.3em;
+  }
+}
+
+/* Full-width 4-column hairline grid */
+.mec-exp-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  border-top: 1px solid #e5e7eb;
+}
+
+@media (min-width: 600px) and (max-width: 1023px) {
+  .mec-exp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .mec-exp-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Individual year column */
+.mec-exp-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: #ffffff;
+  padding: clamp(1.75rem, 2.6vw, 2.5rem) var(--mec-wide-gutter) clamp(2.25rem, 4vw, 3.75rem);
+  border-bottom: 1px solid #e5e7eb;
+}
+
+@media (min-width: 600px) and (max-width: 1023px) {
+  .mec-exp-card {
+    padding-inline: clamp(1.5rem, 3vw, 2.25rem);
+    border-right: 1px solid #e5e7eb;
+  }
+
+  .mec-exp-card:nth-child(2n) {
+    border-right: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mec-exp-card {
+    padding: clamp(2rem, 2.6vw, 2.75rem) clamp(1.5rem, 2.4vw, 2.5rem) clamp(2.75rem, 5vw, 4.75rem);
+    border-right: 1px solid #e5e7eb;
+    border-bottom: 0;
+  }
+
+  .mec-exp-card:first-child {
+    padding-inline-start: var(--mec-wide-gutter);
+  }
+
+  .mec-exp-card:last-child {
+    padding-inline-end: var(--mec-wide-gutter);
+    border-right: 0;
+  }
+}
+
+/* Featured Year 04 — Industry Residency */
+.mec-exp-card--featured {
+  background: color-mix(in srgb, var(--lime) 14%, #ffffff);
+  border-top: 3px solid var(--lime);
+  margin-top: -1px;
+}
+
+@media (min-width: 600px) and (max-width: 1023px) {
+  .mec-exp-card--featured {
+    margin-top: 0;
+  }
+}
+
+/* Top metadata row: YEAR XX + pill badge */
+.mec-exp-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.mec-exp-year {
+  color: #3a3c40;
+  font-family: var(--font-primary);
+  font-size: clamp(0.75rem, 0.85vw, 0.8125rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.mec-exp-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.72rem;
+  border: 1px solid #d1d5db;
+  border-radius: 9999px;
+  background: transparent;
+  color: #52555a;
+  font-family: var(--font-primary);
+  font-size: 0.65rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.mec-exp-badge--featured {
+  border-color: transparent;
+  background: var(--lime);
+  color: #111827;
+}
+
+/* Duration KPI */
+.mec-exp-duration {
+  display: block;
+  margin: clamp(2rem, 4.2vw, 3.5rem) 0 clamp(1.375rem, 2.6vw, 2.125rem);
+  color: #111827;
+  font-family: var(--font-heading);
+  font-size: clamp(1.875rem, 2.8vw, 2.625rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Card title & description */
+.mec-landing .mec-engineering-experience h3.mec-exp-title {
+  margin: 0 0 clamp(0.75rem, 1.2vw, 1rem);
+  color: #111827;
+  font-family: var(--font-heading);
+  font-size: clamp(1.125rem, 1.4vw, 1.375rem);
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.mec-exp-desc {
+  margin: 0;
+  max-width: 32ch;
+  color: #3a3c40;
+  font-family: var(--font-primary);
+  font-size: clamp(0.9rem, 0.98vw, 1rem);
+  font-weight: 400;
+  line-height: 1.56;
+}
