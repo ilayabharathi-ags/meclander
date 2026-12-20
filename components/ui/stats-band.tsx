@@ -10,6 +10,7 @@ type Stat = {
 
 type StatsBandProps = {
   id: string;
+  eyebrow?: string;
   title: ReactNode;
   description: string;
   stats: readonly Stat[];
@@ -68,13 +69,14 @@ function StatGraphic({ index, id }: { index: number; id: string }) {
   );
 }
 
-export default function StatsBand({ id, title, description, stats }: StatsBandProps) {
+export default function StatsBand({ id, eyebrow, title, description, stats }: StatsBandProps) {
   const titleId = `${id}-title`;
 
   return (
     <section id={id} className={styles.band} aria-labelledby={titleId}>
       <div className="mec-container">
         <header className={styles.header}>
+          {eyebrow && <p className="ab-eyebrow">{eyebrow}</p>}
           <h2 id={titleId}>{title}</h2>
           <p>{description}</p>
         </header>

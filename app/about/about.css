@@ -269,9 +269,31 @@
   content: none !important;
 }
 
-.mec-landing .ab-buttery-page .home-awards-eyebrow {
-  border-color: var(--mec-light-border, #dce1d7);
-  color: var(--mec-light-muted, #52555a);
+.mec-landing main.ab-buttery-page .ab-eyebrow,
+.mec-landing main.ab-buttery-page #job-openings .home-section-label,
+.mec-landing main.ab-buttery-page .home-awards-panel > .home-awards-eyebrow {
+  display: block !important;
+  margin: 0 auto 0.875rem !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--mec-light-ink, #3a3c40) !important;
+  font-family: var(--font-primary) !important;
+  font-size: var(--type-eyebrow, 0.75rem) !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  text-align: center !important;
+}
+
+.mec-landing main.ab-buttery-page #achievements-accreditations .home-awards-panel > .home-awards-eyebrow {
+  margin-bottom: calc(0.875rem - clamp(2.5rem, 5vw, 4.25rem)) !important;
+}
+
+.mec-landing .ab-buttery-page .home-awards-eyebrow span {
+  display: none !important;
 }
 
 .mec-landing .ab-buttery-page .home-awards-shield {
@@ -294,6 +316,53 @@
 
 .mec-landing .ab-buttery-page .home-awards-metric-desc {
   color: var(--mec-light-muted, #52555a);
+}
+
+/* Unify all /about section headers to match the centered FAQ reference */
+.mec-landing .ab-buttery-page #student-achievement header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0;
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.mec-landing .ab-buttery-page :is(#student-achievement, #teams, #job-openings, #perks-and-benefits) header h2 {
+  max-width: 24ch;
+  margin: 0 auto 1.25rem !important;
+  text-align: center !important;
+  color: var(--mec-light-ink, #3a3c40) !important;
+}
+
+.mec-landing .ab-buttery-page :is(#student-achievement, #teams, #job-openings, #perks-and-benefits) header p:not(.ab-eyebrow):not(.home-section-label) {
+  max-width: 56ch;
+  margin: 0 auto !important;
+  text-align: center !important;
+  color: var(--mec-light-muted, #52555a) !important;
+  font-size: var(--type-description, 1.125rem) !important;
+  font-weight: 300 !important;
+  line-height: 1.55 !important;
+}
+
+.mec-landing .ab-buttery-page #student-achievement h2 .ab-heading-accent {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+}
+
+.mec-landing .ab-buttery-page :is(#job-openings, #perks-and-benefits) h2 .ab-heading-accent {
+  display: inline-block;
+}
+
+.mec-landing .ab-buttery-page .ab-team-heading {
+  margin-bottom: clamp(2.5rem, 5vw, 4.25rem);
+  text-align: center;
+}
+
+.mec-landing .ab-buttery-page .ab-benefits header {
+  margin-bottom: clamp(2.5rem, 5vw, 4.25rem);
+  text-align: center;
 }
 
 .mec-landing .ab-profile #job-openings p {

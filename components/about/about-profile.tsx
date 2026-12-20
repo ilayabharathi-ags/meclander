@@ -86,6 +86,7 @@ export default function AboutProfile() {
     <div className="ab-profile">
       <StatsBand
         id="student-achievement"
+        eyebrow="MEC in Numbers"
         title={<>Small by Design. <span className="ab-heading-accent">Big on Ambition.</span></>}
         description="Explore MEC’s engineering programs and the internship and placement opportunities available to students."
         stats={[
@@ -105,6 +106,7 @@ export default function AboutProfile() {
       <section className="mec-light-section" id="teams" aria-labelledby="teams-title">
         <div className="ab-profile-wrap mec-container">
           <header className="ab-team-heading">
+            <p className="ab-eyebrow">Leadership &amp; Mentors</p>
             <h2 id="teams-title"><span className="ab-heading-accent">Teams</span></h2>
             <p>Meet the academic leaders, council members, and industry mentors who support students at MEC. Some profiles use stock portraits.</p>
           </header>
@@ -121,10 +123,11 @@ export default function AboutProfile() {
           </MobileListDisclosure>
         </div>
       </section>
-      <ProgramStack heading={<>Job <span className="ab-heading-accent">Listing</span></>} sectionId="job-openings" />
+      <ProgramStack eyebrow="Our Programs" heading={<>Job <span className="ab-heading-accent">Listing</span></>} sectionId="job-openings" />
       <section id="perks-and-benefits" aria-labelledby="perks-and-benefits-title">
         <div className="ab-profile-wrap mec-container ab-benefits">
           <header>
+            <p className="ab-eyebrow">Campus Facilities</p>
             <h2 id="perks-and-benefits-title">Perks &amp; <span className="ab-heading-accent">Benefits</span></h2>
             <p>Explore the facilities and support available to MEC students.</p>
           </header>
