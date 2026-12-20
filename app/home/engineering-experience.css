@@ -1,219 +1,493 @@
-/* "18 months of software engineering experience." — 4-column architectural hairline grid */
+/* "18 months of software engineering experience." — scroll-driven sticky semicircle dial */
 
 .mec-landing main.mec-home-page > section.mec-engineering-experience {
+  position: relative;
+  display: block;
+  height: 260vh;
   background: #ffffff !important;
-  color: #111827;
-  padding-inline: 0 !important;
-  padding-block: clamp(3.5rem, 8svh, 6.5rem) clamp(2.5rem, 5svh, 4rem) !important;
-}
-
-/* Top split header row */
-.mec-exp-intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1.25rem 2.5rem;
-  padding-inline: var(--mec-wide-gutter);
-  margin-bottom: clamp(2.5rem, 5.5svh, 4.25rem);
+  color: #111827 !important;
+  padding: 0 !important;
 }
 
 @media (min-width: 1024px) {
-  .mec-exp-intro {
-    flex-direction: row;
-    align-items: flex-end;
+  .mec-landing main.mec-home-page > section.mec-engineering-experience {
+    height: 320vh;
   }
 }
 
-.mec-landing .mec-engineering-experience h2#mec-experience-heading {
+/* Sticky full-viewport stage */
+.mec-sd-stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(1.25rem, 3svh, 2rem);
+  overflow-x: clip;
+  overflow-y: clip;
+  background: #ffffff;
+  padding-block: clamp(1.5rem, 4svh, 2.5rem);
+}
+
+@media (min-width: 1024px) {
+  .mec-sd-stage {
+    height: 100vh;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5%;
+    padding-block: 0;
+  }
+}
+
+/* Left region: headline + flush-left semicircle dial */
+.mec-sd-left {
+  position: relative;
+  width: 90%;
+  margin-inline: auto;
+  min-width: 0;
+}
+
+.mec-sd-arc-box {
+  display: none;
+}
+
+.mec-sd-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.mec-landing .mec-engineering-experience h2#mec-experience-heading,
+.mec-landing .mec-engineering-experience h2.mec-sd-static-heading {
   margin: 0;
-  max-width: 38rem;
   color: #111827;
   font-family: var(--font-heading);
-  font-size: clamp(2rem, 3.6vw, 3.35rem);
+  font-size: clamp(1.5rem, 2.05vw, 2.05rem);
   font-weight: 500;
-  line-height: 1.12;
-  letter-spacing: -0.028em;
-  text-wrap: balance;
+  line-height: 1.2;
+  letter-spacing: -0.022em;
 }
 
-.mec-exp-highlight {
-  display: inline;
-  background: var(--lime);
+.mec-sd-highlight {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  background: transparent;
   color: #111827;
-  padding: 0.02em 0.14em 0.06em;
-  border-radius: 0.05em;
+  padding-inline: 0.03em;
   font-style: normal;
   font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
 }
 
-.mec-exp-subtitle {
-  margin: 0;
-  color: #3a3c40;
+.mec-sd-highlight::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: -0.04em;
+  right: -0.04em;
+  bottom: 0.05em;
+  height: 0.28em;
+  border-radius: 0.1rem;
+  background: #b5f23d;
+}
+
+.mec-sd-subtitle {
+  margin: clamp(0.65rem, 1.3svh, 0.95rem) 0 0;
+  color: #4b5563;
   font-family: var(--font-primary);
-  font-size: clamp(0.9375rem, 1.05vw, 1.0625rem);
+  font-size: clamp(0.9rem, 1vw, 1rem);
   font-weight: 400;
-  line-height: 1.45;
-  letter-spacing: -0.005em;
+  line-height: 1.5;
+  max-width: 26ch;
 }
 
+/* Desktop semicircle anchored flush to left viewport edge */
 @media (min-width: 1024px) {
-  .mec-exp-subtitle {
+  .mec-sd-left {
+    flex: 0 0 46%;
+    width: 46%;
+    height: 100%;
+    margin-inline: 0;
+    display: flex;
+    align-items: center;
+  }
+
+  .mec-sd-arc-box {
+    position: absolute;
+    display: block;
+    left: 0;
+    top: 0;
+    height: 100%;
+    aspect-ratio: 580 / 900;
+    pointer-events: none;
+  }
+
+  .mec-sd-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .mec-sd-arc-progress {
+    will-change: stroke-dashoffset;
+  }
+
+  /* Keep headline cleanly inside the open white interior with zero arc overlap */
+  .mec-sd-copy {
+    padding-left: var(--mec-wide-gutter);
+    max-width: min(35vh, 20.5rem);
+  }
+
+  .mec-landing .mec-engineering-experience h2#mec-experience-heading {
+    font-size: clamp(1.4rem, min(1.95vw, 3.1vh), 1.95rem);
+    line-height: 1.22;
+    font-weight: 500;
+  }
+
+  .mec-sd-subtitle {
+    font-size: clamp(0.85rem, min(0.96vw, 1.55vh), 0.98rem);
+    max-width: 23ch;
+  }
+
+  /* 4 milestone node buttons locked to exact semicircle coordinates */
+  .mec-landing .mec-engineering-experience .mec-sd-node {
+    position: absolute;
+    transform: translate(-15px, -50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin: 0;
+    padding: 0.4rem 0.6rem 0.4rem 0;
+    border: 0 !important;
+    border-radius: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    cursor: pointer;
+    pointer-events: auto;
     white-space: nowrap;
-    padding-bottom: 0.3em;
+    appearance: none;
+  }
+
+  .mec-landing .mec-engineering-experience .mec-sd-node:focus-visible {
+    outline: 2px solid #111827 !important;
+    outline-offset: 4px;
+    border-radius: 9999px !important;
+  }
+
+  .mec-sd-dot {
+    display: inline-grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    flex: none;
+    border-radius: 9999px;
+    border: 1.5px solid transparent;
+    background: transparent;
+    transition:
+      border-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .mec-sd-dot::before {
+    content: '';
+    width: 11px;
+    height: 11px;
+    border-radius: 9999px;
+    background: #d1d5db;
+    transition:
+      width 240ms cubic-bezier(0.22, 1, 0.36, 1),
+      height 240ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .mec-sd-node:hover .mec-sd-dot::before {
+    background: #9ca3af;
+  }
+
+  .mec-sd-node--active .mec-sd-dot {
+    border-color: #111827;
+    background: #ffffff;
+  }
+
+  .mec-sd-node--active .mec-sd-dot::before {
+    width: 15px;
+    height: 15px;
+    background: #b5f23d;
+  }
+
+  .mec-sd-node-label {
+    color: #6b7280;
+    font-family: var(--font-primary);
+    font-size: clamp(1rem, 1.3vw, 1.35rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+    transition: color 220ms ease;
+  }
+
+  .mec-sd-node:hover .mec-sd-node-label {
+    color: #374151;
+  }
+
+  .mec-sd-node--active .mec-sd-node-label {
+    color: #111827;
+    font-weight: 600;
   }
 }
 
-/* Full-width 4-column hairline grid */
-.mec-exp-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  border-top: 1px solid #e5e7eb;
-}
-
-@media (min-width: 600px) and (max-width: 1023px) {
-  .mec-exp-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1024px) {
-  .mec-exp-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-/* Individual year column */
-.mec-exp-card {
+/* Tablet & Mobile horizontal 4-step progress bar */
+.mec-sd-mobile-nav {
+  width: 90%;
+  margin-inline: auto;
   display: flex;
   flex-direction: column;
-  min-width: 0;
-  background: #ffffff;
-  padding: clamp(1.75rem, 2.6vw, 2.5rem) var(--mec-wide-gutter) clamp(2.25rem, 4vw, 3.75rem);
-  border-bottom: 1px solid #e5e7eb;
-}
-
-@media (min-width: 600px) and (max-width: 1023px) {
-  .mec-exp-card {
-    padding-inline: clamp(1.5rem, 3vw, 2.25rem);
-    border-right: 1px solid #e5e7eb;
-  }
-
-  .mec-exp-card:nth-child(2n) {
-    border-right: 0;
-  }
+  gap: 0.55rem;
 }
 
 @media (min-width: 1024px) {
-  .mec-exp-card {
-    padding: clamp(2rem, 2.6vw, 2.75rem) clamp(1.5rem, 2.4vw, 2.5rem) clamp(2.75rem, 5vw, 4.75rem);
-    border-right: 1px solid #e5e7eb;
-    border-bottom: 0;
-  }
-
-  .mec-exp-card:first-child {
-    padding-inline-start: var(--mec-wide-gutter);
-  }
-
-  .mec-exp-card:last-child {
-    padding-inline-end: var(--mec-wide-gutter);
-    border-right: 0;
+  .mec-sd-mobile-nav {
+    display: none;
   }
 }
 
-/* Featured Year 04 — Industry Residency */
-.mec-exp-card--featured {
-  background: color-mix(in srgb, var(--lime) 14%, #ffffff);
-  border-top: 3px solid var(--lime);
-  margin-top: -1px;
+.mec-sd-mobile-track {
+  position: relative;
+  width: 100%;
+  height: 3px;
+  border-radius: 9999px;
+  background: #e5e7eb;
+  overflow: hidden;
 }
 
-@media (min-width: 600px) and (max-width: 1023px) {
-  .mec-exp-card--featured {
-    margin-top: 0;
+.mec-sd-mobile-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #b5f23d;
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.mec-sd-mobile-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.mec-landing .mec-engineering-experience .mec-sd-mobile-step {
+  padding: 0.25rem 0;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  text-align: left;
+  color: #6b7280;
+  font-family: var(--font-primary);
+  font-size: clamp(0.85rem, 3.2vw, 0.95rem);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  appearance: none;
+}
+
+.mec-landing .mec-engineering-experience .mec-sd-mobile-step:focus-visible {
+  outline: 2px solid #111827 !important;
+  outline-offset: 2px;
+}
+
+.mec-landing .mec-engineering-experience .mec-sd-mobile-step--active {
+  color: #111827;
+  font-weight: 700;
+}
+
+/* Right region: single active-year showcase card */
+.mec-sd-right {
+  width: 90%;
+  margin-inline: auto;
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .mec-sd-right {
+    flex: 0 0 52%;
+    width: 52%;
+    margin-inline: 0;
+    padding-right: var(--mec-wide-gutter);
   }
 }
 
-/* Top metadata row: YEAR XX + pill badge */
-.mec-exp-meta {
+.mec-sd-card {
+  position: relative;
+  background: #fafafa;
+  border: 1px solid #e5e7eb;
+  border-left: 4px solid #b5f23d;
+  border-radius: 14px;
+  padding: clamp(2rem, 4.2vw, 3.75rem);
+  min-height: clamp(20rem, 48svh, 34rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  transition: background-color 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 1024px) {
+  .mec-sd-card {
+    min-height: clamp(26rem, 58vh, 36rem);
+    padding: clamp(2.75rem, 4.5vw, 4.25rem) clamp(2.5rem, 4.2vw, 4rem);
+  }
+}
+
+.mec-sd-card--residency {
+  background: #f7fee7;
+}
+
+.mec-sd-card-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: space-between;
+  gap: clamp(1.5rem, 3svh, 2.5rem);
+  animation: mec-sd-swap 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes mec-sd-swap {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mec-sd-card-meta {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 1rem;
+  margin-bottom: clamp(1rem, 2.2svh, 1.75rem);
 }
 
-.mec-exp-year {
-  color: #3a3c40;
+.mec-sd-card-label {
+  color: #111827;
   font-family: var(--font-primary);
-  font-size: clamp(0.75rem, 0.85vw, 0.8125rem);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  font-variant-numeric: tabular-nums;
-}
-
-.mec-exp-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.3rem 0.72rem;
-  border: 1px solid #d1d5db;
-  border-radius: 9999px;
-  background: transparent;
-  color: #52555a;
-  font-family: var(--font-primary);
-  font-size: 0.65rem;
-  font-weight: 500;
+  font-size: clamp(0.78rem, 0.9vw, 0.875rem);
+  font-weight: 600;
   line-height: 1;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.mec-exp-badge--featured {
-  border-color: transparent;
-  background: var(--lime);
-  color: #111827;
-}
-
-/* Duration KPI */
-.mec-exp-duration {
-  display: block;
-  margin: clamp(2rem, 4.2vw, 3.5rem) 0 clamp(1.375rem, 2.6vw, 2.125rem);
-  color: #111827;
-  font-family: var(--font-heading);
-  font-size: clamp(1.875rem, 2.8vw, 2.625rem);
-  font-weight: 600;
-  line-height: 1.06;
-  letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
 }
 
-/* Card title & description */
-.mec-landing .mec-engineering-experience h3.mec-exp-title {
-  margin: 0 0 clamp(0.75rem, 1.2vw, 1rem);
-  color: #111827;
-  font-family: var(--font-heading);
-  font-size: clamp(1.125rem, 1.4vw, 1.375rem);
-  font-weight: 600;
-  line-height: 1.28;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
+.mec-sd-card-count {
+  color: #6b7280;
+  font-family: var(--font-primary);
+  font-size: clamp(0.82rem, 0.95vw, 0.95rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
-.mec-exp-desc {
+.mec-sd-card-metric {
+  display: block;
+  margin: 0 0 clamp(1.125rem, 2.4svh, 1.875rem);
+  color: #111827;
+  font-family: var(--font-heading);
+  font-size: clamp(2.85rem, 5vw, 4.75rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.032em;
+  font-variant-numeric: tabular-nums;
+}
+
+.mec-sd-metric-underline {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+
+.mec-sd-metric-underline::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: -0.04em;
+  right: -0.04em;
+  bottom: 0.05em;
+  height: 0.28em;
+  border-radius: 0.1rem;
+  background: #b5f23d;
+}
+
+.mec-landing .mec-engineering-experience h3.mec-sd-card-title {
+  margin: 0 0 clamp(0.6rem, 1.2svh, 0.9rem);
+  color: #111827;
+  font-family: var(--font-heading);
+  font-size: clamp(1.375rem, 1.95vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.018em;
+}
+
+.mec-sd-card-desc {
   margin: 0;
-  max-width: 32ch;
-  color: #3a3c40;
+  max-width: 44ch;
+  color: #4b5563;
   font-family: var(--font-primary);
-  font-size: clamp(0.9rem, 0.98vw, 1rem);
+  font-size: clamp(1rem, 1.22vw, 1.1875rem);
   font-weight: 400;
-  line-height: 1.56;
+  line-height: 1.6;
+}
+
+/* Static reduced-motion fallback (hidden when motion allowed) */
+.mec-sd-static {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mec-landing main.mec-home-page > section.mec-engineering-experience {
+    height: auto !important;
+    padding-block: clamp(2.5rem, 5svh, 4rem) !important;
+  }
+
+  .mec-sd-stage {
+    display: none !important;
+  }
+
+  .mec-sd-static {
+    display: block;
+    width: 90%;
+    max-width: 56rem;
+    margin-inline: auto;
+  }
+
+  .mec-sd-static-header {
+    margin-bottom: 2rem;
+  }
+
+  .mec-sd-static-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .mec-sd-static .mec-sd-card {
+    min-height: 0;
+  }
 }

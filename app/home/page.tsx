@@ -21,7 +21,7 @@ import { TidelineCta } from "@/components/ui/tideline-cta";
 import { sitePath } from "@/lib/site-path";
 import BlocksSection from '@/components/ui/blocks-section';
 import CareerNextStepCta from '@/components/ui/career-next-step-cta';
-import EngineeringExperienceMotion from './engineering-experience-motion';
+import EngineeringExperienceArc from './engineering-experience-arc';
 import './engineering-experience.css';
 import './design-consistency.css';
 
@@ -80,38 +80,7 @@ export default function Home() {
         <CoverFlowCarousel showHeader={false} embedded autoplay />
       </FirstHomeHero>
       <BlocksSection className="mec-experience-transition" actionHref="/contact-us?interest=Admissions" />
-      <EngineeringExperienceMotion>
-        <div className="mec-exp-intro">
-          <h2 id="mec-experience-heading">
-            <mark className="mec-exp-highlight">18 months</mark> of software<br />
-            engineering experience.
-          </h2>
-          <p className="mec-exp-subtitle">Real projects. Real teams. Real industry experience.</p>
-        </div>
-        <ol className="mec-exp-grid" aria-label="Four-year software engineering journey">
-          {engineeringYears.map(({ year, title, description, placement, duration }) => {
-            const isFeatured = duration === 12;
-            return (
-              <li
-                key={year}
-                className={isFeatured ? 'mec-exp-card mec-exp-card--featured' : 'mec-exp-card'}
-              >
-                <div className="mec-exp-meta">
-                  <span className="mec-exp-year">Year {year}</span>
-                  <span className={isFeatured ? 'mec-exp-badge mec-exp-badge--featured' : 'mec-exp-badge'}>
-                    {placement}
-                  </span>
-                </div>
-                <strong className="mec-exp-duration">
-                  {duration} months{duration === 4 ? ' +' : ''}
-                </strong>
-                <h3 className="mec-exp-title">{title}</h3>
-                <p className="mec-exp-desc">{description}</p>
-              </li>
-            );
-          })}
-        </ol>
-      </EngineeringExperienceMotion>
+      <EngineeringExperienceArc years={engineeringYears} />
       <ProgramStack />
       <AiFirstSection theme="home" />
       <MecImpactCards />
