@@ -95,7 +95,8 @@
 
 .roe-reel-section .roe-reel-track {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, var(--home-video-card-width)));
+  justify-content: center;
   gap: var(--home-video-card-gap);
   width: 100%;
 }

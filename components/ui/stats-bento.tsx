@@ -61,7 +61,7 @@ function StatsVideoCard({
           height={736}
           loading="lazy"
           decoding="async"
-          sizes={homeTheme ? "(max-width: 767px) 82vw, (max-width: 1635px) 30vw, 475px" : "(max-width: 767px) 320px, 414px"}
+          sizes={homeTheme ? "(max-width: 767px) 74vw, (max-width: 1635px) 27vw, 428px" : "(max-width: 767px) 320px, 414px"}
           className="absolute inset-0 size-full object-cover"
         />
       )}
