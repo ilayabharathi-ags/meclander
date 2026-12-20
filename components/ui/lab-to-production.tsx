@@ -3,7 +3,11 @@ import LabPlacementStats from './lab-placement-stats';
 import LabPartnerLogos from './lab-partner-logos';
 import './lab-to-production.css';
 
-export default function LabToProduction() {
+export default function LabToProduction({
+  placementHref = '#placement-program',
+}: {
+  placementHref?: string;
+} = {}) {
   return (
     <section
       id="internships"
@@ -18,7 +22,7 @@ export default function LabToProduction() {
               From Lab Bench to <span>Real-World Impact</span>
             </h2>
             <p>Work on real products, solve real problems and ship in the industry before you graduate.</p>
-            <a className="mec-lb-placement-link" href="#placement-program">
+            <a className="mec-lb-placement-link" href={placementHref}>
               Explore the placement program <ArrowUpRight size={14} aria-hidden="true" />
             </a>
             <LabPlacementStats />

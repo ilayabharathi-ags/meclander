@@ -493,7 +493,7 @@ body::-webkit-scrollbar {
   background-color: var(--mec-background);
 }
 .mec-landing main > section:not(.mec-light-section, .first-hero, .hero-quote-section, .mec-stacking-journey, .mec-impact-section, .tlc, .mec-lab-production, .home-awards--editorial, .ai-home-redesign),
-.mec-landing main .program-detail-page > section:not(.cse-program-hero, .mec-immersion-art) {
+.mec-landing main .program-detail-page > section:not(.cse-program-hero, .mec-immersion-art, .mec-career-outcomes) {
   background-color: var(--mec-background);
 }
 

@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import ProgramYearOverview from '@/components/program-kpi-section';
 import ProgramFutureCta from '@/components/program-future-cta';
@@ -5,7 +6,8 @@ import ProgramFourYearCurriculum from '@/components/program-four-year-curriculum
 import AnimatedSection from '@/components/ui/animated-section-with-gradient-and-dynamic-lines';
 import ProgramImmersionSection from '@/components/program-immersion-section';
 import VanishRun from '@/components/ui/hero-ascii-tunnel';
-import ProgramOutcomeVideo from '@/components/program-outcome-video';
+import LabToProduction from '@/components/ui/lab-to-production';
+import CareerPathCards from '@/components/ui/career-path-cards';
 import Testimonial from '@/components/ui/testimonial';
 import CareerNextStepCta from '@/components/ui/career-next-step-cta';
 import HomeFaqSection from '@/components/ui/faq1';
@@ -65,7 +67,21 @@ export default function ProgramPageSections({ program }: { program: Program }) {
         Get started
       </Link>
     </VanishRun>
-    <ProgramOutcomeVideo program={program} />
+    <div className="home-internships-admissions">
+      <div className="home-internships-admissions-media" aria-hidden="true">
+        <Image
+          src={sitePath('/images/campus-media/hero-poster-video.webp')}
+          alt=""
+          width={1200}
+          height={794}
+          sizes="100vw"
+          loading="lazy"
+          unoptimized
+        />
+      </div>
+      <LabToProduction placementHref={sitePath('/home#placement-program')} />
+      <CareerPathCards outcomeLayout />
+    </div>
     <Testimonial />
     <CareerNextStepCta programsHref={sitePath('/programs')} admissionsHref={sitePath(contactHref)} />
     <div className="bg-white text-black">

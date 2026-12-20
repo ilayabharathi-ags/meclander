@@ -1,4 +1,4 @@
-.mec-landing .mec-home-page .mec-lab-production {
+.mec-landing :is(.mec-home-page, .program-detail-page) .mec-lab-production {
   --lb-ink: #131911;
   --lb-circle: var(--mec-accent);
   position: relative;
@@ -174,7 +174,7 @@
 }
 
 @media (width < 900px) {
-  .mec-landing .mec-home-page .mec-lab-production {
+  .mec-landing :is(.mec-home-page, .program-detail-page) .mec-lab-production {
     min-height: auto;
     padding: clamp(1.25rem, 3svh, 2.25rem) var(--mec-page-gutter);
   }
