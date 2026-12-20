@@ -289,7 +289,10 @@ code, pre, kbd, samp { font-family: var(--font-primary); }
   .outcome-video__header,
   .mec-flow-section.mec-light-section,
   .mec-flow-section[data-theme="light"],
-  .mec-immersion-section--white
+  .mec-immersion-section--white,
+  .four-year-curriculum,
+  .mec-curriculum-cta,
+  .mec-ascii-tunnel
 ) h2 :is(em, span):not(.mec-imm-heading-line, .first-hero *, .mec-engineering-experience *, .tlc *) {
   position: relative;
   z-index: 0;
@@ -305,7 +308,10 @@ code, pre, kbd, samp { font-family: var(--font-primary); }
   .outcome-video__header,
   .mec-flow-section.mec-light-section,
   .mec-flow-section[data-theme="light"],
-  .mec-immersion-section--white
+  .mec-immersion-section--white,
+  .four-year-curriculum,
+  .mec-curriculum-cta,
+  .mec-ascii-tunnel
 ) h2 :is(em, span):not(.mec-imm-heading-line, .first-hero *, .mec-engineering-experience *, .tlc *)::after {
   content: '' !important;
   position: absolute;
@@ -332,9 +338,6 @@ code, pre, kbd, samp { font-family: var(--font-primary); }
   #build-your-profile,
   #education-loan,
   .study-faq,
-  .four-year-curriculum,
-  .mec-curriculum-cta,
-  .mec-ascii-tunnel,
   .mec-flow-section:not(.mec-light-section, [data-theme="light"], .mec-immersion-section--white)
 ) h2 :is(em, span):not(.mec-imm-heading-line, .first-hero *, .mec-engineering-experience *, .tlc *) {
   color: var(--lime) !important;
@@ -353,9 +356,6 @@ code, pre, kbd, samp { font-family: var(--font-primary); }
   #build-your-profile,
   #education-loan,
   .study-faq,
-  .four-year-curriculum,
-  .mec-curriculum-cta,
-  .mec-ascii-tunnel,
   .mec-flow-section:not(.mec-light-section, [data-theme="light"], .mec-immersion-section--white)
 ) h2 :is(em, span):not(.mec-imm-heading-line, .first-hero *, .mec-engineering-experience *, .tlc *)::after {
   content: none !important;

@@ -34,14 +34,14 @@ export default function AnimatedSection({
   return (
     <section
       ref={sectionRef}
-      style={{ backgroundColor: '#0a0a0a' }}
+      style={{ backgroundColor: '#ffffff' }}
       aria-label={`${headingLead} ${headingHighlight}`}
       className={cn(
-        'mec-curriculum-cta relative bg-[#0a0a0a] text-white overflow-hidden flex items-center justify-center min-h-[100svh] py-20',
+        'mec-curriculum-cta mec-light-section relative bg-white text-[var(--mec-light-ink)] overflow-hidden flex items-center justify-center min-h-[100svh] py-20',
         className,
       )}
     >
-      <div className="absolute inset-0 z-10 pointer-events-none text-white/[0.22]" aria-hidden="true">
+      <div className="absolute inset-0 z-10 pointer-events-none text-[var(--mec-light-ink)]/50" aria-hidden="true">
         {/* Corner Animations */}
         <div className="hidden sm:block absolute top-1/2 left-0 right-0 -translate-y-1/2 h-[5rem]">
           {/* Left corner */}
@@ -130,7 +130,7 @@ export default function AnimatedSection({
               </defs>
               <path
                 d="M0 1H179.567L254.595 76H1081.4L1156.43 1H1336"
-                stroke="#ffffff"
+                stroke="var(--mec-light-ink)"
                 strokeWidth="3.2"
                 mask={`url(#${uid}-gradient-mask-1)`}
               />
@@ -179,7 +179,7 @@ export default function AnimatedSection({
               </defs>
               <path
                 d="M0 1H107.5L182.528 97H1154L1229.03 1H1336"
-                stroke="var(--mec-accent, #d9ff00)"
+                stroke="var(--mec-light-ink)"
                 strokeWidth="3.5"
                 mask={`url(#${uid}-gradient-mask-2)`}
               />
@@ -228,7 +228,7 @@ export default function AnimatedSection({
               </defs>
               <path
                 d="M0 97H107.5L182.528 1H1154L1229.03 97H1336"
-                stroke="var(--mec-accent, #d9ff00)"
+                stroke="var(--mec-light-ink)"
                 strokeWidth="3.5"
                 mask={`url(#${uid}-gradient-mask-3)`}
               />
@@ -277,7 +277,7 @@ export default function AnimatedSection({
               </defs>
               <path
                 d="M1336 76H1156.43L1081.4 1H254.595L179.567 76H0"
-                stroke="var(--mec-accent, #d9ff00)"
+                stroke="var(--mec-light-ink)"
                 strokeWidth="3.2"
                 mask={`url(#${uid}-gradient-mask-4)`}
               />
@@ -302,11 +302,11 @@ export default function AnimatedSection({
             lineHeight: 1.04,
             letterSpacing: '-0.04em',
           }}
-          className="font-bold mb-11 text-white"
+          className="font-bold mb-11 text-[var(--mec-light-ink)]"
         >
           {headingLead}
           <br />
-          <span className="text-[var(--mec-accent)]">
+          <span className="text-[var(--mec-light-ink)]">
             {headingHighlight}
           </span>
         </h2>
@@ -317,7 +317,7 @@ export default function AnimatedSection({
             color: 'var(--mec-light-ink)',
             fontSize: 'clamp(1.0625rem, 1.3vw, 1.25rem)',
           }}
-          className="inline-flex items-center justify-center py-4.5 px-10 bg-white text-black rounded-lg font-bold tracking-tight transition-[transform,box-shadow,background-color] duration-200 ease-in-out hover:-translate-y-0.5 hover:bg-[var(--mec-accent)] hover:shadow-lg focus-visible:outline-2 focus-visible:outline-[var(--mec-accent)] focus-visible:outline-offset-4"
+          className="inline-flex items-center justify-center py-4.5 px-10 bg-[var(--lime)] text-black rounded-lg font-bold tracking-tight transition-[transform,box-shadow,background-color] duration-200 ease-in-out hover:-translate-y-0.5 hover:bg-[#b6ed2c] hover:shadow-lg focus-visible:outline-2 focus-visible:outline-[var(--mec-accent)] focus-visible:outline-offset-4"
         >
           {ctaLabel}
         </Link>

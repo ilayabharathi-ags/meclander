@@ -4,7 +4,7 @@
   width: 100%;
   padding-block: 0;
   overflow-x: clip;
-  background: #000;
+  background: #fff;
 }
 
 .mec-landing main .program-detail-page > .four-year-curriculum + .mec-immersion-art,
@@ -42,7 +42,7 @@
   position: absolute;
   inset: 0;
   z-index: 4;
-  background: #000;
+  background: #fff;
   opacity: 0;
   pointer-events: none;
   will-change: opacity;
@@ -50,7 +50,7 @@
 
 /* Editorial Theme Palettes (Open Cardless Layout) */
 .mec-immersion-section--white .flow-art-container {
-  --immersion-bg: #faf9f6;
+  --immersion-bg: #ffffff;
   color: var(--mec-light-ink);
   --immersion-rule: #dcdcd5;
   --immersion-muted: var(--mec-light-muted);
@@ -59,24 +59,18 @@
   --immersion-eyebrow: var(--mec-light-ink);
 }
 
-.mec-immersion-section--dark .flow-art-container {
-  --immersion-bg: #0d0e0c;
-  color: #fff;
-  --immersion-rule: rgba(255, 255, 255, 0.16);
-  --immersion-muted: #fff;
-  --immersion-kicker: #c4ff32;
-  --immersion-highlight-line: rgba(196, 255, 50, 0.42);
-  --immersion-eyebrow: #c4ff32;
-}
-
 .mec-immersion-section--black .flow-art-container {
   --immersion-bg: #000000;
   color: #fff;
   --immersion-rule: rgba(255, 255, 255, 0.18);
-  --immersion-muted: #fff;
-  --immersion-kicker: #c4ff32;
-  --immersion-highlight-line: rgba(196, 255, 50, 0.42);
-  --immersion-eyebrow: #c4ff32;
+  --immersion-muted: #e0e0e0;
+  --immersion-kicker: var(--lime);
+  --immersion-highlight-line: transparent;
+  --immersion-eyebrow: var(--lime);
+}
+
+.mec-immersion-section--black .flow-art-dim {
+  background: #000;
 }
 
 /* Grid Row 1: Full-Width Editorial Header */

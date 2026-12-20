@@ -4,13 +4,26 @@
   padding-block: clamp(5rem, 10vh, 8.5rem) !important;
   padding-inline: 0 !important;
   margin: 0 !important;
-  background-color: #0a0a0a !important;
-  color: #f5f5f2;
+  background-color: #ffffff !important;
+  color: var(--mec-light-ink);
   overflow-x: clip;
 }
 
+/* MEC signature marker on former accent text; never change the text's ink or layout. */
+.four-year-curriculum .curriculum-marker {
+  color: var(--mec-light-ink);
+  background-image: linear-gradient(
+    transparent 62%,
+    var(--lime) 62%,
+    var(--lime) 94%,
+    transparent 94%
+  );
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
 .four-year-curriculum[data-compact] .curriculum-year-group {
-  border-block-start: 1px solid #27272a;
+  border-block-start: 1px solid var(--mec-light-border);
   padding-block-start: 1rem;
 }
 
@@ -42,7 +55,7 @@
 
   .c-mob-header {
     padding-bottom: 1.5rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom: 1px solid var(--mec-light-border);
   }
 
   .four-year-curriculum .c-mob-program-eyebrow {
@@ -52,7 +65,7 @@
     line-height: 1.35;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #9ca3af;
+    color: var(--mec-light-muted);
   }
 
   .four-year-curriculum h2.c-mob-main-heading {
@@ -61,12 +74,12 @@
     font-weight: 500;
     line-height: 1.12;
     letter-spacing: -0.025em;
-    color: #f5f5f2;
+    color: var(--mec-light-ink);
     text-wrap: balance;
   }
 
   .four-year-curriculum h2.c-mob-main-heading span {
-    color: var(--curriculum-accent, #c6ff35);
+    color: var(--curriculum-accent, var(--mec-light-ink));
   }
 
   .c-mob-years {
@@ -75,7 +88,7 @@
   }
 
   .c-mob-year-item {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom: 1px solid var(--mec-light-border);
   }
 
   .four-year-curriculum h3.c-mob-year-heading {
@@ -101,7 +114,7 @@
   }
 
   .mec-landing .four-year-curriculum button.c-mob-year-trigger:focus-visible {
-    outline: 2px solid var(--curriculum-accent, #c6ff35);
+    outline: 2px solid var(--curriculum-accent, var(--mec-light-ink));
     outline-offset: 2px;
   }
 
@@ -118,7 +131,7 @@
     line-height: 1.3;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--curriculum-accent, #c6ff35);
+    color: var(--curriculum-accent, var(--mec-light-ink));
   }
 
   .c-mob-year-title {
@@ -126,7 +139,7 @@
     font-weight: 500;
     line-height: 1.18;
     letter-spacing: -0.02em;
-    color: #ffffff;
+    color: var(--mec-light-ink);
   }
 
   .c-mob-acc-icon-wrap {
@@ -137,14 +150,14 @@
     width: 2rem;
     height: 2rem;
     border-radius: 50%;
-    background: #171a18;
-    color: #9ca3af;
+    background: #f2f2f2;
+    color: var(--mec-light-muted);
     transition: color 180ms ease;
   }
 
   .c-mob-year-item[data-expanded='true'] .c-mob-acc-icon-wrap {
-    background: #233113;
-    color: var(--curriculum-accent, #c6ff35);
+    background: #eeeeee;
+    color: var(--curriculum-accent, var(--mec-light-ink));
   }
 
   .four-year-curriculum svg.lucide.c-mob-acc-icon {
@@ -166,7 +179,7 @@
     font-size: clamp(0.875rem, 3.8vw, 0.9375rem);
     font-weight: 300;
     line-height: 1.5;
-    color: #fff;
+    color: var(--mec-light-ink);
   }
 
   .c-mob-semesters {
@@ -176,7 +189,7 @@
 
   .c-mob-semester {
     padding: 1rem 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid var(--mec-light-border);
   }
 
   .four-year-curriculum p.c-mob-sem-kicker {
@@ -186,7 +199,7 @@
     line-height: 1.3;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #fff;
+    color: var(--mec-light-ink);
   }
 
   .four-year-curriculum h4.c-mob-sem-title {
@@ -194,7 +207,7 @@
     font-size: 0.96875rem;
     font-weight: 500;
     line-height: 1.3;
-    color: #ffffff;
+    color: var(--mec-light-ink);
   }
 
   .four-year-curriculum p.c-mob-sem-outcome {
@@ -202,7 +215,7 @@
     font-size: clamp(0.84375rem, 3.7vw, 0.90625rem);
     font-weight: 300;
     line-height: 1.48;
-    color: #fff;
+    color: var(--mec-light-ink);
   }
 
   .four-year-curriculum p.c-mob-sem-skills {
@@ -210,7 +223,7 @@
     font-size: 0.84375rem;
     font-weight: 300;
     line-height: 1.45;
-    color: #fff;
+    color: var(--mec-light-ink);
   }
 
   .c-mob-metrics {
@@ -232,7 +245,7 @@
     font-size: 0.875rem;
     font-weight: 300;
     line-height: 1.4;
-    color: #9ca3af;
+    color: var(--mec-light-muted);
   }
 
   .four-year-curriculum dd.c-mob-metric-value {
@@ -242,11 +255,11 @@
     font-weight: 500;
     line-height: 1.4;
     text-align: right;
-    color: #ffffff;
+    color: var(--mec-light-ink);
   }
 
   .four-year-curriculum dd.c-mob-metric-value.c-mob-metric-value--accent {
-    color: var(--curriculum-accent, #c6ff35);
+    color: var(--curriculum-accent, var(--mec-light-ink));
     font-size: 0.96875rem;
     font-weight: 500;
     font-variant-numeric: lining-nums tabular-nums;
@@ -263,7 +276,7 @@
     line-height: 1.3;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #9ca3af;
+    color: var(--mec-light-muted);
   }
 
   .c-mob-tools-grid {
@@ -297,7 +310,7 @@
     font-size: 0.8125rem;
     font-weight: 500;
     line-height: 1.25;
-    color: #e4e4e7;
+    color: var(--mec-light-ink);
   }
 }
 

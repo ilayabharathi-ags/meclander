@@ -47,7 +47,7 @@ export default function ProgramImmersionSection({ program }: { program: Program 
     },
     {
       id: 'sprints',
-      themeClass: 'mec-immersion-section--dark',
+      themeClass: 'mec-immersion-section--black',
       ariaLabel: '02 — Studio Immersion',
       number: '02',
       heading: 'STUDIO SPRINTS',

@@ -64,7 +64,7 @@ export default function ImmersionFlowShowcase({
         <FlowSection
           key={card.id}
           aria-label={card.ariaLabel}
-          className={`mec-immersion-section ${card.themeClass}`}
+          className={`mec-immersion-section ${card.themeClass} ${card.themeClass === "mec-immersion-section--white" ? "mec-light-section" : ""}`}
         >
           {/* Full-Width Editorial Header */}
           <div className="mec-imm-editorial-header">

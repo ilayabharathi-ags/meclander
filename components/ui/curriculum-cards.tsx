@@ -171,7 +171,7 @@ const toolIconMap: Record<CurriculumToolKey, { Icon: IconType; color: string }> 
   python: { Icon: SiPython, color: '#4B9CD3' },
   vscode: { Icon: VscVscode, color: '#38BDF8' },
   git: { Icon: SiGit, color: '#F05032' },
-  github: { Icon: SiGithub, color: '#F5F5F2' },
+  github: { Icon: SiGithub, color: '#24272b' },
   linux: { Icon: SiLinux, color: '#FACC15' },
   figma: { Icon: SiFigma, color: '#F24E1E' },
   c: { Icon: SiC, color: '#60A5FA' },
@@ -189,12 +189,12 @@ const toolIconMap: Record<CurriculumToolKey, { Icon: IconType; color: string }> 
   kubernetes: { Icon: SiKubernetes, color: '#528BFF' },
   terraform: { Icon: SiTerraform, color: '#A78BFA' },
   githubactions: { Icon: SiGithubactions, color: '#60A5FA' },
-  vercel: { Icon: SiVercel, color: '#F5F5F2' },
+  vercel: { Icon: SiVercel, color: '#24272b' },
   prometheus: { Icon: SiPrometheus, color: '#F97316' },
   grafana: { Icon: SiGrafana, color: '#FB923C' },
-  anthropic: { Icon: SiAnthropic, color: '#F5F5F2' },
-  cursor: { Icon: SiCursor, color: '#D9FF00' },
-  copilot: { Icon: SiGithubcopilot, color: '#F5F5F2' },
+  anthropic: { Icon: SiAnthropic, color: '#24272b' },
+  cursor: { Icon: SiCursor, color: '#3a3c40' },
+  copilot: { Icon: SiGithubcopilot, color: '#24272b' },
   huggingface: { Icon: SiHuggingface, color: '#FACC15' },
   jupyter: { Icon: SiJupyter, color: '#F37626' },
   pandas: { Icon: SiPandas, color: '#A78BFA' },
@@ -203,20 +203,20 @@ const toolIconMap: Record<CurriculumToolKey, { Icon: IconType; color: string }> 
   langchain: { Icon: SiLangchain, color: '#4ADE80' },
   tensorflow: { Icon: SiTensorflow, color: '#FF6F00' },
   react: { Icon: SiReact, color: '#61DAFB' },
-  nextjs: { Icon: SiNextdotjs, color: '#F5F5F2' },
+  nextjs: { Icon: SiNextdotjs, color: '#24272b' },
   nginx: { Icon: SiNginx, color: '#22C55E' },
   cloudflare: { Icon: SiCloudflare, color: '#F38020' },
   wireshark: { Icon: SiWireshark, color: '#38BDF8' },
   kalilinux: { Icon: SiKalilinux, color: '#60A5FA' },
   burpsuite: { Icon: SiBurpsuite, color: '#FF6633' },
-  owasp: { Icon: SiOwasp, color: '#F5F5F2' },
+  owasp: { Icon: SiOwasp, color: '#24272b' },
   fastapi: { Icon: SiFastapi, color: '#10B981' },
   mlflow: { Icon: SiMlflow, color: '#38BDF8' },
   spark: { Icon: SiApachespark, color: '#F97316' },
   snowflake: { Icon: SiSnowflake, color: '#38BDF8' },
   gcp: { Icon: SiGooglecloud, color: '#4285F4' },
   firebase: { Icon: SiFirebase, color: '#FFCA28' },
-  notion: { Icon: SiNotion, color: '#F5F5F2' },
+  notion: { Icon: SiNotion, color: '#24272b' },
   streamlit: { Icon: SiStreamlit, color: '#FF4B4B' },
   databricks: { Icon: SiDatabricks, color: '#FF3621' },
   azure: { Icon: VscAzure, color: '#38BDF8' },
@@ -328,7 +328,7 @@ function MobileCurriculumView({
                   onClick={() => setExpandedYear(isExpanded ? null : idx)}
                 >
                   <span className="c-mob-year-meta">
-                    <span className="c-mob-year-kicker">YEAR {yearNum}</span>
+                    <span className="c-mob-year-kicker"><span className="curriculum-marker">YEAR {yearNum}</span></span>
                     <span className="c-mob-year-title">{item.title}</span>
                   </span>
                   <span className="c-mob-acc-icon-wrap" aria-hidden="true">
@@ -369,7 +369,7 @@ function MobileCurriculumView({
                       <div className="c-mob-semesters">
                         {item.modules.map((mod) => (
                           <div key={mod.semester} className="c-mob-semester">
-                            <p className="c-mob-sem-kicker">{mod.semester}</p>
+                            <p className="c-mob-sem-kicker"><span className="curriculum-marker">{mod.semester}</span></p>
                             <h4 className="c-mob-sem-title">{mod.title}</h4>
                             <p className="c-mob-sem-outcome">{mod.outcome}</p>
                             <p className="c-mob-sem-skills">
@@ -398,7 +398,7 @@ function MobileCurriculumView({
                                     : 'c-mob-metric-value'
                                 }
                               >
-                                {displayValue}
+                                {isLabHours ? <span className="curriculum-marker">{displayValue}</span> : displayValue}
                               </dd>
                             </div>
                           );
@@ -679,7 +679,7 @@ export default function CurriculumCards({
   return (
     <section
       id="four-year-curriculum"
-      className="four-year-curriculum mec-wide-layout relative w-full bg-[#0A0A0A]"
+      className="four-year-curriculum mec-light-section mec-wide-layout relative w-full bg-white"
       data-compact={compact ? 'true' : undefined}
       aria-label="Four Years. Structured to Ship."
     >
@@ -689,14 +689,14 @@ export default function CurriculumCards({
         reducedMotion={reducedMotion}
       />
 
-      <div ref={trackRef} className={compact ? "curriculum-desktop-shell relative w-full" : "curriculum-desktop-shell relative h-[520vh] w-full bg-[#0A0A0A]"}>
-        <div ref={stageRef} className={compact ? "mec-container" : "sticky top-0 h-screen mec-container overflow-hidden bg-[#0A0A0A]"}>
+      <div ref={trackRef} className={compact ? "curriculum-desktop-shell relative w-full" : "curriculum-desktop-shell relative h-[520vh] w-full bg-white"}>
+        <div ref={stageRef} className={compact ? "mec-container" : "sticky top-0 h-screen mec-container overflow-hidden bg-white"}>
           {/* Centered Supporting Copy for Intro State (fades out on morph) */}
           {!compact && <motion.div
             ref={copyMeasureRef}
             aria-hidden={!canInteract ? undefined : true}
             style={{ top: copyTop, maxWidth: copyMaxW, opacity: copyOpacity, y: copyY }}
-            className="pointer-events-none absolute left-1/2 z-20 w-full -translate-x-1/2 px-4 text-center text-base leading-relaxed text-white sm:text-lg lg:text-xl"
+            className="pointer-events-none absolute left-1/2 z-20 w-full -translate-x-1/2 px-4 text-center text-base leading-relaxed text-[var(--mec-light-ink)] sm:text-lg lg:text-xl"
           >
             Build, test, and ship real-world software systems every semester. Progress from core
             programming foundations to production-grade cloud architecture.
@@ -714,10 +714,10 @@ export default function CurriculumCards({
                       scale: eyebrowScale,
                       transformOrigin: 'center center',
                     }}
-                    className="flex w-fit max-w-full items-center gap-2 text-[0.625rem] leading-snug font-semibold tracking-[0.18em] text-white uppercase sm:tracking-[0.2em] lg:whitespace-nowrap lg:text-xs"
+                    className="flex w-fit max-w-full items-center gap-2 text-[0.625rem] leading-snug font-semibold tracking-[0.18em] text-[var(--mec-light-ink)] uppercase sm:tracking-[0.2em] lg:whitespace-nowrap lg:text-xs"
                   >
                     <span
-                      className="inline-block h-1.5 w-1.5 shrink-0 bg-[var(--curriculum-accent,#C8FF00)]"
+                      className="inline-block h-1.5 w-1.5 shrink-0 bg-[var(--lime)]"
                       aria-hidden="true"
                     />
                     <span>{programLabel} / 4-YEAR CURRICULUM</span>
@@ -732,15 +732,15 @@ export default function CurriculumCards({
                       scale: headingScale,
                       transformOrigin: 'center center',
                     }}
-                    className="w-fit text-xl leading-tight font-extrabold tracking-tight text-white sm:text-2xl lg:whitespace-nowrap lg:text-3xl xl:text-4xl 2xl:text-[2.65rem]"
+                    className="w-fit text-xl leading-tight font-extrabold tracking-tight text-[var(--mec-light-ink)] sm:text-2xl lg:whitespace-nowrap lg:text-3xl xl:text-4xl 2xl:text-[2.65rem]"
                   >
-                    Four Years. <span className="text-[var(--curriculum-accent,#C8FF00)]">Structured to Ship.</span>
+                    Four Years. <span className="text-[var(--curriculum-accent,#3a3c40)]">Structured to Ship.</span>
                   </motion.h2>
                 </div>
               </div>
               <motion.div
                 style={compact ? undefined : { opacity: rightCaptionOpacity, y: rightCaptionY }}
-                className="hidden max-w-md text-right text-sm text-white lg:block xl:text-base"
+                className="hidden max-w-md text-right text-sm text-[var(--mec-light-ink)] lg:block xl:text-base"
               >
                 Build, test, and ship real-world software systems every semester.
               </motion.div>
@@ -749,16 +749,16 @@ export default function CurriculumCards({
             <motion.div
               aria-hidden="true"
               style={compact ? undefined : { opacity: dividerOpacity, scaleX: dividerScaleX }}
-              className="h-px w-full shrink-0 origin-center bg-white/10"
+              className="h-px w-full shrink-0 origin-center bg-[var(--mec-light-border)]"
             />
 
             <motion.nav
               style={compact ? undefined : { opacity: col1Opacity, y: col1Y }}
-              className={`flex shrink-0 items-center justify-between gap-1 border-b border-zinc-800/80 py-1 ${compact ? "" : "lg:hidden"}`}
+              className={`flex shrink-0 items-center justify-between gap-1 border-b border-[var(--mec-light-border)] py-1 ${compact ? "" : "lg:hidden"}`}
               aria-label="Curriculum years"
               inert={!compact && !canInteract}
             >
-              <span className="text-[0.625rem] font-semibold tracking-[0.2em] text-zinc-500 uppercase">
+              <span className="text-[0.625rem] font-semibold tracking-[0.2em] text-[var(--mec-light-muted)] uppercase">
                 YEARS
               </span>
               <div className="flex items-center gap-2">
@@ -772,8 +772,8 @@ export default function CurriculumCards({
                       aria-current={isActive ? 'step' : undefined}
                       className={
                         isActive
-                          ? 'border-b-2 border-[var(--curriculum-accent,#D9FF00)] min-h-11 min-w-11 px-1 text-sm font-extrabold text-[var(--curriculum-accent,#D9FF00)] tabular-nums'
-                          : 'min-h-11 min-w-11 px-1 text-sm font-semibold text-zinc-400 tabular-nums transition-colors hover:text-zinc-200'
+                          ? 'border-b-2 border-[var(--lime)] min-h-11 min-w-11 px-1 text-sm font-extrabold text-[var(--curriculum-accent,#3a3c40)] tabular-nums'
+                          : 'min-h-11 min-w-11 px-1 text-sm font-semibold text-[var(--mec-light-muted)] tabular-nums transition-colors hover:text-[var(--mec-light-ink)]'
                       }
                     >
                       {yearNumber(navIdx)}
@@ -796,30 +796,30 @@ export default function CurriculumCards({
                 {/* Column 1: Active Year & 4-line Summary */}
                 <motion.aside
                   style={compact ? undefined : { opacity: col1Opacity, y: col1Y }}
-                  className="hidden h-full flex-col justify-start border-r border-zinc-800/80 px-8 pt-5 pb-5 lg:col-span-3 lg:flex xl:px-10 xl:pt-6 xl:pb-6 2xl:px-12 2xl:pt-10 2xl:pb-12"
+                  className="hidden h-full flex-col justify-start border-r border-[var(--mec-light-border)] px-8 pt-5 pb-5 lg:col-span-3 lg:flex xl:px-10 xl:pt-6 xl:pb-6 2xl:px-12 2xl:pt-10 2xl:pb-12"
                   aria-label="Active curriculum year summary"
                 >
                   <div className="shrink-0 lg:min-h-[9.5rem] xl:min-h-[10rem] 2xl:min-h-[12.25rem]">
-                    <div className="mb-2 text-xs font-semibold tracking-[0.2em] text-zinc-500 uppercase xl:text-sm">
+                    <div className="mb-2 text-xs font-semibold tracking-[0.2em] text-[var(--mec-light-muted)] uppercase xl:text-sm">
                       YEARS
                     </div>
                     <div
                       className="mb-2 text-[1.95rem] leading-[1.05] font-extrabold tracking-tight xl:text-[2.25rem] 2xl:text-[2.9rem]"
                     >
-                      <span className="text-white">Year</span>{' '}
-                      <span className="text-[var(--curriculum-accent,#D9FF00)] tabular-nums">{activeNum}</span>
+                      <span className="text-[var(--mec-light-ink)]">Year</span>{' '}
+                      <span className="curriculum-marker text-[var(--curriculum-accent,#3a3c40)] tabular-nums">{activeNum}</span>
                     </div>
-                    <div className="text-sm leading-relaxed text-zinc-400 2xl:text-base">
+                    <div className="text-sm leading-relaxed text-[var(--mec-light-muted)] 2xl:text-base">
                       Progressive engineering track.
                     </div>
                   </div>
                   <div className="lg:mt-5 xl:mt-6 2xl:mt-10">
                     <div className="relative">
                       <span
-                        className="absolute top-0.5 bottom-0.5 -left-8 w-[0.1875rem] bg-[var(--curriculum-accent,#D9FF00)] xl:-left-10 xl:w-1 2xl:-left-12"
+                        className="absolute top-0.5 bottom-0.5 -left-8 w-[0.1875rem] bg-[var(--lime)] xl:-left-10 xl:w-1 2xl:-left-12"
                         aria-hidden="true"
                       />
-                      <div className="text-sm leading-relaxed text-zinc-400 xl:text-[0.9375rem] 2xl:text-base">
+                      <div className="text-sm leading-relaxed text-[var(--mec-light-muted)] xl:text-[0.9375rem] 2xl:text-base">
                         {formatYearSummary(activeItem)}
                       </div>
                     </div>
@@ -835,22 +835,22 @@ export default function CurriculumCards({
                     {/* Column 2: CLASS + Year Header at top, Semesters aligned straight across */}
                     <motion.div
                       style={compact ? undefined : { opacity: col2Opacity, y: col2Y }}
-                      className="flex flex-col justify-start lg:col-span-4 lg:h-full lg:border-r lg:border-zinc-800/80 lg:px-8 lg:pt-5 lg:pb-5 xl:px-10 xl:pt-6 xl:pb-6 2xl:px-12 2xl:pt-10 2xl:pb-12"
+                      className="flex flex-col justify-start lg:col-span-4 lg:h-full lg:border-r lg:border-[var(--mec-light-border)] lg:px-8 lg:pt-5 lg:pb-5 xl:px-10 xl:pt-6 xl:pb-6 2xl:px-12 2xl:pt-10 2xl:pb-12"
                     >
                       <div className="shrink-0 lg:min-h-[9.5rem] xl:min-h-[10rem] 2xl:min-h-[12.25rem]">
-                        <div className="mb-1 text-[0.625rem] font-semibold tracking-[0.2em] text-zinc-500 uppercase sm:mb-2 sm:text-xs xl:text-sm">
+                        <div className="mb-1 text-[0.625rem] font-semibold tracking-[0.2em] text-[var(--mec-light-muted)] uppercase sm:mb-2 sm:text-xs xl:text-sm">
                           CLASS
                         </div>
                         <h3 className="mb-1.5 flex items-baseline gap-2.5 !text-2xl !leading-[1.05] !font-extrabold !tracking-tight sm:mb-2 sm:!text-4xl lg:!text-[1.95rem] xl:!text-[2.25rem] 2xl:!text-[2.9rem]">
                           <span
-                            className="shrink-0 whitespace-nowrap text-[var(--curriculum-accent,#D9FF00)] tabular-nums"
+                            className="curriculum-marker shrink-0 whitespace-nowrap text-[var(--curriculum-accent,#3a3c40)] tabular-nums"
                             aria-hidden="true"
                           >
                             {activeNum}
                           </span>
-                          <span className="text-white">{activeItem.title}</span>
+                          <span className="text-[var(--mec-light-ink)]">{activeItem.title}</span>
                         </h3>
-                        <div className="mb-4 text-sm leading-relaxed text-zinc-400 lg:mb-0 2xl:text-base">
+                        <div className="mb-4 text-sm leading-relaxed text-[var(--mec-light-muted)] lg:mb-0 2xl:text-base">
                           {activeItem.description}
                         </div>
                       </div>
@@ -858,20 +858,20 @@ export default function CurriculumCards({
                       <div className="space-y-3 sm:space-y-4 lg:mt-5 lg:space-y-4 xl:mt-6 xl:space-y-4 2xl:mt-10 2xl:space-y-7">
                         {activeItem.modules.map((mod) => (
                           <section key={mod.semester}>
-                            <div className="mb-0.5 text-[0.625rem] font-bold tracking-[0.16em] text-[var(--curriculum-accent,#D9FF00)] uppercase sm:mb-1 sm:text-xs xl:text-[0.8125rem] 2xl:text-sm">
-                              {mod.semester}
+                            <div className="mb-0.5 text-[0.625rem] font-bold tracking-[0.16em] text-[var(--curriculum-accent,#3a3c40)] uppercase sm:mb-1 sm:text-xs xl:text-[0.8125rem] 2xl:text-sm">
+                              <span className="curriculum-marker">{mod.semester}</span>
                             </div>
-                            <h4 className="mb-0.5 !text-sm !leading-snug !font-bold text-white sm:mb-1 sm:!text-xl xl:!text-[1.2rem] 2xl:!text-2xl">
+                            <h4 className="mb-0.5 !text-sm !leading-snug !font-bold text-[var(--mec-light-ink)] sm:mb-1 sm:!text-xl xl:!text-[1.2rem] 2xl:!text-2xl">
                               {mod.title}
                             </h4>
-                            <div className="mb-2 text-sm leading-snug text-zinc-400 sm:mb-2 lg:text-[0.8125rem] xl:text-[0.875rem] 2xl:mb-3.5 2xl:leading-relaxed">
+                            <div className="mb-2 text-sm leading-snug text-[var(--mec-light-muted)] sm:mb-2 lg:text-[0.8125rem] xl:text-[0.875rem] 2xl:mb-3.5 2xl:leading-relaxed">
                               {mod.outcome}
                             </div>
                             <ul className="flex flex-wrap gap-1.5 sm:gap-1.5" aria-label="Topics">
                               {mod.tags.map((tag) => (
                                 <li
                                   key={tag}
-                                  className="rounded-full border border-zinc-800 bg-[#121215] px-2.5 py-0.5 text-[0.625rem] text-zinc-300 sm:px-3 sm:py-0.5 sm:text-xs xl:text-[0.8125rem] 2xl:px-3.5 2xl:py-1 2xl:text-sm"
+                                  className="rounded-full border border-[var(--mec-light-border)] bg-[#f5f7f1] px-2.5 py-0.5 text-[0.625rem] text-[var(--mec-light-ink)] sm:px-3 sm:py-0.5 sm:text-xs xl:text-[0.8125rem] 2xl:px-3.5 2xl:py-1 2xl:text-sm"
                                 >
                                   {tag}
                                 </li>
@@ -881,13 +881,13 @@ export default function CurriculumCards({
                         ))}
 
                         <section className="hidden lg:block">
-                          <div className="mb-0.5 text-[0.625rem] font-bold tracking-[0.16em] text-[var(--curriculum-accent,#D9FF00)] uppercase lg:text-xs xl:text-[0.8125rem] 2xl:text-sm">
-                            ENGINEERING WORKFLOW
+                          <div className="mb-0.5 text-[0.625rem] font-bold tracking-[0.16em] text-[var(--curriculum-accent,#3a3c40)] uppercase lg:text-xs xl:text-[0.8125rem] 2xl:text-sm">
+                            <span className="curriculum-marker">ENGINEERING WORKFLOW</span>
                           </div>
-                          <h4 className="mb-0.5 !text-sm !leading-snug !font-bold text-white lg:!text-[1.1rem] xl:!text-[1.2rem] 2xl:!text-2xl">
+                          <h4 className="mb-0.5 !text-sm !leading-snug !font-bold text-[var(--mec-light-ink)] lg:!text-[1.1rem] xl:!text-[1.2rem] 2xl:!text-2xl">
                             Studio &amp; Review Cadence
                           </h4>
-                          <div className="text-xs leading-snug text-zinc-400 lg:text-[0.8125rem] xl:text-[0.875rem] 2xl:leading-relaxed">
+                          <div className="text-xs leading-snug text-[var(--mec-light-muted)] lg:text-[0.8125rem] xl:text-[0.875rem] 2xl:leading-relaxed">
                             {activeItem.workflowNote ??
                               activeItem.coreOutcome ??
                               activeItem.description}
@@ -899,18 +899,18 @@ export default function CurriculumCards({
                     {/* Column 3: PRACTICAL Header at top, 4 Deliverables stretched vertically */}
                     <motion.div
                       style={compact ? undefined : { opacity: col3Opacity, y: col3Y }}
-                      className="curriculum-year-group lg:col-span-3 lg:mt-0 lg:flex lg:h-full lg:flex-col lg:justify-start lg:border-r lg:border-zinc-800/80 lg:px-8 lg:pt-5 lg:pb-5 xl:px-10 xl:pt-6 xl:pb-6 2xl:px-12 2xl:pt-10 2xl:pb-12"
+                      className="curriculum-year-group lg:col-span-3 lg:mt-0 lg:flex lg:h-full lg:flex-col lg:justify-start lg:border-r lg:border-[var(--mec-light-border)] lg:px-8 lg:pt-5 lg:pb-5 xl:px-10 xl:pt-6 xl:pb-6 2xl:px-12 2xl:pt-10 2xl:pb-12"
                     >
                       <div className="hidden shrink-0 lg:block lg:min-h-[9.5rem] xl:min-h-[10rem] 2xl:min-h-[12.25rem]">
-                        <div className="mb-2 text-xs font-semibold tracking-[0.2em] text-zinc-500 uppercase xl:text-sm">
+                        <div className="mb-2 text-xs font-semibold tracking-[0.2em] text-[var(--mec-light-muted)] uppercase xl:text-sm">
                           PRACTICAL
                         </div>
                         <div
                           className="mb-2 text-[1.95rem] leading-[1.05] font-extrabold tracking-tight xl:text-[2.25rem] 2xl:text-[2.9rem]"
                         >
-                          <span className="text-[var(--curriculum-accent,#D9FF00)]">Practical</span>
+                          <span className="curriculum-marker text-[var(--curriculum-accent,#3a3c40)]">Practical</span>
                         </div>
-                        <div className="max-w-[16.25rem] text-sm leading-relaxed text-zinc-400 2xl:text-base">
+                        <div className="max-w-[16.25rem] text-sm leading-relaxed text-[var(--mec-light-muted)] 2xl:text-base">
                           Applied engineering &amp; production builds.
                         </div>
                       </div>
@@ -923,13 +923,13 @@ export default function CurriculumCards({
                             key={metric.label}
                             className={metricIdx === 3 ? 'hidden lg:block' : undefined}
                           >
-                            <div className="mb-0.5 min-h-[1.5rem] text-[0.5625rem] leading-tight font-semibold tracking-[0.14em] text-zinc-500 uppercase sm:mb-1 sm:min-h-0 sm:text-xs sm:tracking-[0.18em] xl:text-sm">
+                            <div className="mb-0.5 min-h-[1.5rem] text-[0.5625rem] leading-tight font-semibold tracking-[0.14em] text-[var(--mec-light-muted)] uppercase sm:mb-1 sm:min-h-0 sm:text-xs sm:tracking-[0.18em] xl:text-sm">
                               {metric.label}
                             </div>
-                            <div className="text-xs leading-snug font-bold text-white sm:text-base lg:text-lg xl:text-[1.12rem] 2xl:text-2xl">
+                            <div className="text-xs leading-snug font-bold text-[var(--mec-light-ink)] sm:text-base lg:text-lg xl:text-[1.12rem] 2xl:text-2xl">
                               {metric.value}
                             </div>
-                            <div className="mt-0.5 hidden text-[0.8125rem] leading-snug text-zinc-400 lg:block xl:text-[0.875rem] 2xl:text-[0.9375rem]">
+                            <div className="mt-0.5 hidden text-[0.8125rem] leading-snug text-[var(--mec-light-muted)] lg:block xl:text-[0.875rem] 2xl:text-[0.9375rem]">
                               {metric.subtitle}
                             </div>
                           </div>
@@ -943,23 +943,23 @@ export default function CurriculumCards({
                       className="curriculum-year-group lg:col-span-2 lg:mt-0 lg:flex lg:h-full lg:flex-col lg:justify-start lg:px-5 lg:pt-5 lg:pb-5 xl:px-7 xl:pt-6 xl:pb-6 2xl:px-9 2xl:pt-10 2xl:pb-12"
                     >
                       <div className="hidden shrink-0 lg:block lg:min-h-[9.5rem] xl:min-h-[10rem] 2xl:min-h-[12.25rem]">
-                        <div className="mb-2 text-xs font-semibold tracking-[0.2em] text-zinc-500 uppercase xl:text-sm">
+                        <div className="mb-2 text-xs font-semibold tracking-[0.2em] text-[var(--mec-light-muted)] uppercase xl:text-sm">
                           TOOLS
                         </div>
                         <div
                           className="mb-2 text-[1.95rem] leading-[1.05] font-extrabold tracking-tight whitespace-nowrap xl:text-[2.25rem] 2xl:text-[2.85rem]"
                         >
-                          <span className="text-[var(--curriculum-accent,#D9FF00)] tabular-nums">
+                          <span className="curriculum-marker text-[var(--curriculum-accent,#3a3c40)] tabular-nums">
                             {String(activeTools.length).padStart(2, '0')}
                           </span>{' '}
-                          <span className="text-white">Tools</span>
+                          <span className="text-[var(--mec-light-ink)]">Tools</span>
                         </div>
-                        <div className="text-sm leading-relaxed text-zinc-400 2xl:text-base">
+                        <div className="text-sm leading-relaxed text-[var(--mec-light-muted)] 2xl:text-base">
                           Core production stack.
                         </div>
                       </div>
 
-                      <div className="mb-2 text-[0.625rem] font-semibold tracking-[0.18em] text-zinc-500 uppercase lg:hidden">
+                      <div className="mb-2 text-[0.625rem] font-semibold tracking-[0.18em] text-[var(--mec-light-muted)] uppercase lg:hidden">
                         TOOLS &amp; STACK
                       </div>
                       <ul
@@ -984,10 +984,10 @@ export default function CurriculumCards({
                                 <ToolIcon size={25} focusable="false" />
                               </span>
                               <span className="min-w-0">
-                                <span className="block break-words text-xs leading-tight font-bold text-white lg:text-[0.9375rem] xl:text-base 2xl:text-lg">
+                                <span className="block break-words text-xs leading-tight font-bold text-[var(--mec-light-ink)] lg:text-[0.9375rem] xl:text-base 2xl:text-lg">
                                   {tool.name}
                                 </span>
-                                <span className="hidden text-[0.6875rem] text-zinc-400 lg:mt-0.5 lg:block xl:text-[0.8125rem]">
+                                <span className="hidden text-[0.6875rem] text-[var(--mec-light-muted)] lg:mt-0.5 lg:block xl:text-[0.8125rem]">
                                   {tool.role}
                                 </span>
                               </span>

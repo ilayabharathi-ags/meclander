@@ -10,17 +10,11 @@
 }
 
 .program-detail-page .mec-immersion-section--white .flow-art-container {
-  --immersion-highlight-line: color-mix(in srgb, var(--mec-accent) 56%, transparent);
-}
-
-.program-detail-page :is(.mec-immersion-section--dark, .mec-immersion-section--black) .flow-art-container {
-  --immersion-kicker: var(--mec-accent);
-  --immersion-eyebrow: var(--mec-accent);
-  --immersion-highlight-line: color-mix(in srgb, var(--mec-accent) 42%, transparent);
+  --immersion-highlight-line: color-mix(in srgb, var(--lime) 56%, transparent);
 }
 
 .program-detail-page .mec-imm-media-kicker {
-  color: var(--mec-accent);
+  color: var(--lime);
 }
 
 .program-detail-page .mec-ascii-tunnel {
@@ -29,7 +23,7 @@
 }
 
 .program-detail-page .mec-ascii-tunnel canvas {
-  color: color-mix(in srgb, var(--mec-accent) 88%, transparent);
+  color: var(--mec-light-ink);
 }
 
 .program-detail-page{--program-ink:#121610;--program-muted:#64685f;--program-line:#e6e8e1;color:var(--program-ink)}
@@ -110,4 +104,16 @@
   margin: 0;
 }
 @media (min-width: 768px) {
+}
+
+/* Shared light palette for the consecutive program sections. */
+.program-detail-page :is(.four-year-curriculum, .mec-curriculum-cta) {
+  --curriculum-accent: var(--mec-light-ink);
+}
+
+.program-detail-page .mec-curriculum-cta .line-background {
+  stroke: color-mix(in srgb, var(--mec-light-ink) 50%, white);
+}
+.program-detail-page .mec-curriculum-cta .line-animation-path {
+  stroke: var(--mec-light-ink);
 }

@@ -77,7 +77,7 @@ export default function ProgramFutureCta({
   return (
     <section
       ref={sectionRef}
-      className="program-future-cta"
+      className="program-future-cta mec-light-section"
       data-variant={variant}
       data-seen={seen}
       data-inview={inView}

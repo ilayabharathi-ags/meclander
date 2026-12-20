@@ -162,7 +162,17 @@ Use this checklist at the end of **each** website change:
 - [ ] Performance: responsive media sizes, appropriate lazy loading, stable dimensions and no unnecessary font or script duplication.
 - [ ] All required viewports checked from header to footer; adjacent breakpoint boundaries and relevant height/orientation cases checked. Inspect evidence and correct any regressions before finishing.
 
-## 8. Repeatable audit command and completion evidence
+## 8. Mandatory localhost restart after every website change
+
+Restart the MEC local preview on port **3000** after any website change, including small text and CSS edits. A refresh by itself does not update a standalone production server.
+
+1. Identify the listener on port 3000 (`lsof -nP -iTCP:3000 -sTCP:LISTEN`); verify its working directory belongs to this MEC project before stopping it. Do not stop unrelated services.
+2. Stop the verified local MEC server gracefully. If using standalone mode, ensure a successful fresh production build and packaging before starting `npm run start`; for everyday editing, prefer `npm run dev -- --port 3000` so the preview also supports hot refresh between restarts.
+3. Restart locally, open/reload the affected page at `http://localhost:3000`, and verify the new markup, computed styles and intended change. Do not treat a previously open tab, a successful build alone, or stale cached content as proof.
+4. Run the full responsive audit against the restarted preview. After further corrections, repeat restart and verification before completion.
+5. If process control or local networking is blocked, explicitly report that localhost is not updated and provide the user with the exact manual restart steps. Do not bypass permissions or deploy to production as a workaround.
+
+## 9. Repeatable audit command and completion evidence
 
 Start the local preview, then run the existing project audit:
 
@@ -177,6 +187,6 @@ Review `results.json`, `links.json` and full-page image captures. The automated 
 Include a brief completion report with:
 - Changed files and affected pages.
 - Viewport matrix coverage (passed / failed / not tested), full-page inspection and interaction checks.
-- Build/lint status, resolved regressions and any outstanding blockers or intentional exceptions.
+- Local server restart and live preview verification status; build/lint status, resolved regressions and any outstanding blockers or intentional exceptions.
 
 If a browser, local server or tool is unavailable, say exactly which checks could not be completed; never mark untested checks as passed. Documentation-only or tooling-only changes do not require a full website visual test when they cannot change the rendered interface.

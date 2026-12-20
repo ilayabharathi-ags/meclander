@@ -40,17 +40,17 @@ export default function ProgramPageSections({ program }: { program: Program }) {
           lineHeight: 1.0,
           letterSpacing: '-0.045em',
         }}
-        className="m-0 font-bold text-white text-balance"
+        className="m-0 font-bold text-[var(--mec-light-ink)] text-balance"
       >
         Build at the speed of{' '}
-        <span className="text-[var(--mec-accent)]">thought</span>
+        <span className="text-[var(--mec-light-ink)]">thought</span>
       </h2>
       <p
         style={{
           fontSize: 'clamp(1rem, 1.35vw, 1.25rem)',
           lineHeight: 1.55,
         }}
-        className="m-0 max-w-xl text-white"
+        className="m-0 max-w-xl text-[var(--mec-light-ink)]"
       >
         From semester-one prototypes to shipped systems, step inside a campus engineered for rapid iteration.
       </p>
@@ -60,7 +60,7 @@ export default function ProgramPageSections({ program }: { program: Program }) {
           color: 'var(--mec-light-ink)',
           fontSize: 'clamp(1rem, 1.25vw, 1.1875rem)',
         }}
-        className="mt-2 inline-flex items-center justify-center rounded-lg bg-[var(--mec-accent)] px-10 py-4 font-bold tracking-tight transition-[transform,background-color] duration-150 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-2 focus-visible:outline-[var(--mec-accent)] focus-visible:outline-offset-4"
+        className="mt-2 inline-flex items-center justify-center rounded-lg bg-[var(--lime)] px-10 py-4 font-bold tracking-tight transition-[transform,background-color] duration-150 hover:-translate-y-0.5 hover:bg-[#b6ed2c] focus-visible:outline-2 focus-visible:outline-[var(--mec-accent)] focus-visible:outline-offset-4"
       >
         Get started
       </Link>

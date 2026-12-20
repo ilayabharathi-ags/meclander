@@ -326,6 +326,8 @@ export function VanishRun({
         if (!entry) return;
         inView = entry.isIntersecting;
         if (inView) {
+          readTokens();
+          if (reduced && ready) draw();
           startLoop();
         } else if (raf) {
           cancelAnimationFrame(raf);
@@ -376,9 +378,9 @@ export function VanishRun({
     <section
       ref={rootRef}
       aria-label={ariaLabel}
-      style={{ backgroundColor: "#000000", ...style }}
+      style={{ backgroundColor: "#ffffff", ...style }}
       className={cn(
-        "mec-ascii-tunnel relative isolate min-h-[100svh] w-full overflow-hidden bg-black font-mono text-white",
+        "mec-ascii-tunnel mec-light-section relative isolate min-h-[100svh] w-full overflow-hidden bg-white font-mono text-[var(--mec-light-ink)]",
         className,
       )}
     >
@@ -389,7 +391,7 @@ export function VanishRun({
           fontFamily:
             "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
         }}
-        className="absolute inset-0 block h-full w-full text-white/75"
+        className="absolute inset-0 block h-full w-full text-[var(--mec-light-ink)]"
       />
       {children ? (
         <div
