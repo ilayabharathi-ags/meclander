@@ -1,7 +1,7 @@
 .startup-tools{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:80px;padding:var(--section-padding) var(--mec-page-gutter);background:var(--mec-background);color:var(--mec-text)}
 .startup-tools-copy{max-width:640px}
 .startup-tools-label{text-transform:uppercase;margin:0 0 22px}
-.mec-interior .startup-tools h2{margin:0 0 24px;font-size:clamp(2.125rem,5vw,6rem);line-height:1;letter-spacing:-.055em}
+.mec-interior .startup-tools h2{margin:0 0 24px;font-size:clamp(2.125rem,5vw,6rem);line-height:1;letter-spacing:-.025em}
 .startup-tools-copy>p:not(.startup-tools-label){color:var(--mec-secondary-text);margin:0 0 30px}
 .startup-tools-actions{display:flex;flex-wrap:wrap;gap:14px}
 .startup-tools-actions a{display:inline-flex;align-items:center;justify-content:center;gap:16px;border:1px solid #d9dcd3;border-radius:10px;padding:16px 22px;text-decoration:none;color:var(--mec-text);transition:background .2s}

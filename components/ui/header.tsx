@@ -31,14 +31,14 @@ const navigationItems = [
     ],
   },
   {
-    title: 'About Us',
-    href: '/about',
+    title: 'Campus Life',
+    href: '/campus-life',
     description: '',
     items: [],
   },
   {
-    title: 'Campus Life',
-    href: '/campus-life',
+    title: 'About',
+    href: '/about',
     description: '',
     items: [],
   },
@@ -239,7 +239,7 @@ export function Header1() {
             prefetch={false}
             aria-current={isContactPage ? 'page' : undefined}
           >
-            Contact Us
+            Contact
           </Link>
           <span className="mec-apply-link">TNEA Code 1203</span>
           <Button
@@ -334,7 +334,7 @@ export function Header1() {
             aria-current={isContactPage ? 'page' : undefined}
             onClick={() => setOpen(false)}
           >
-            <span>Contact Us</span>
+            <span>Contact</span>
             <ArrowRight className="mec-mobile-secondary-arrow" aria-hidden="true" />
           </Link>
         </div>

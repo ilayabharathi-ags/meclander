@@ -57,7 +57,7 @@ export default function ProgramPageSections({ program }: { program: Program }) {
       <Link
         href={contactHref}
         style={{
-          color: '#000',
+          color: 'var(--mec-light-ink)',
           fontSize: 'clamp(1rem, 1.25vw, 1.1875rem)',
         }}
         className="mt-2 inline-flex items-center justify-center rounded-lg bg-[var(--mec-accent)] px-10 py-4 font-bold tracking-tight transition-[transform,background-color] duration-150 hover:-translate-y-0.5 hover:bg-white focus-visible:outline-2 focus-visible:outline-[var(--mec-accent)] focus-visible:outline-offset-4"

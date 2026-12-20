@@ -1,6 +1,6 @@
 :root {
-  --mec-light-ink: #000;
-  --mec-light-muted: #000;
+  --mec-light-ink: #3a3c40;
+  --mec-light-muted: #52555a;
   --mec-light-accent: #405807;
   --mec-light-border: #dce1d7;
   --mec-campus-gradient: linear-gradient(118deg, #ff7b9c 0%, #ffa94d 16%, #ffe066 32%, #8ce99a 48%, #5ce1e6 64%, #74c0fc 80%, #b197fc 91%, #f783ac 100%);
@@ -26,10 +26,22 @@
   --grid-gap: 1.5rem;
   --video-frame-width: min(25.875rem, calc(100vw - 2 * var(--mec-min-gutter)));
   --video-frame-ratio: 414 / 864.5;
+  --home-video-card-scale: 0.9;
+  --home-video-card-gap: clamp(1rem, 1.5vw, 1.5rem);
+  --home-video-card-width: calc(var(--home-video-card-scale) * (min(90vw, 92rem) - 2 * var(--home-video-card-gap)) / 3);
+  --home-video-card-height: calc(var(--home-video-card-scale) * clamp(26rem, 62svh, 42rem));
 }
 @media (width < 1024px) {
   :root {
     --card-padding: 1.5rem;
+    --home-video-card-height: calc(var(--home-video-card-scale) * clamp(27rem, 62svh, 36rem));
+  }
+}
+@media (width < 768px) {
+  :root {
+    --home-video-card-gap: 1rem;
+    --home-video-card-width: calc(var(--home-video-card-scale) * 82vw);
+    --home-video-card-height: calc(var(--home-video-card-scale) * min(33rem, 64svh));
   }
 }
 @media (width < 600px) {
@@ -91,7 +103,7 @@
     margin-block-end: var(--section-edge-space) !important;
   }
 
-  .mec-landing :where(.home-internships-admissions:has(+ #placement-program), .campus-visit:has(+ .contact-channels)) {
+  .mec-landing :where(.home-internships-admissions:has(+ #placement-program), .home-internships-admissions:has(+ .mec-ai-to-comparison-transition), .home-internships-admissions:has(+ #our-startup-video), .campus-visit:has(+ .contact-channels)) {
     margin-block-end: 0 !important;
   }
 

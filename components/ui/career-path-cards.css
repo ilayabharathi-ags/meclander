@@ -13,7 +13,7 @@
 .mec-career-portrait-note { position: absolute; right: 0.375rem; bottom: 2.5rem; background:var(--mec-background); padding: 0.75rem 1rem; border: 1px solid #e6e6df; border-radius: 0.5rem; transform: rotate(-6deg); }
 .mec-career-divider { display: flex; justify-content: space-between; border-top: 1px solid #deded7; padding: 1.375rem 0; margin-top: 2rem; color:var(--mec-secondary-text); }
 .mec-path-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.125rem; scroll-margin-top: 6.25rem; }
-.mec-path-card { display: flex; flex-direction: column; position: relative; overflow: hidden; border: 1px solid rgb(0 0 0 / 5%); border-radius: 1.25rem; color: #111; min-height: 24.6875rem; }
+.mec-path-card { display: flex; flex-direction: column; position: relative; overflow: hidden; border: 1px solid rgb(0 0 0 / 5%); border-radius: 1.25rem; color: var(--mec-light-ink); min-height: 24.6875rem; }
 .mec-path-card--startup { background: #f2f3ee; }
 .mec-path-card--leadership { background: #fff4d9; }
 .mec-path-card--software { background: #eff6ff; }
@@ -70,7 +70,7 @@
   padding:0.1875rem 0.5625rem;
   border-radius:0.5625rem;
   background:var(--lime);
-  color:#172014;
+  color:var(--mec-light-ink);
 }
 .mec-career-outcome-copy h3 { margin:0; }
 .mec-career-outcome-control { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:grid; place-items:center; border-radius:50%; background:#e9f9c7; color:var(--mec-text); width:clamp(3.75rem,6vw,6rem); height:clamp(3.75rem,6vw,6rem); cursor:pointer; }

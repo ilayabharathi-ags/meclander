@@ -19,7 +19,7 @@
 .home-hero-actions { display: flex; gap: 0.875rem; flex-wrap: wrap; margin-top: 2rem; }
 .home-hero-actions a { display: inline-flex; align-items: center; justify-content: space-between; gap: 1.625rem; padding: 1.125rem 1.4375rem; min-height: 3.5rem; border-radius: 0.25rem; transition: background .2s, transform .2s; }
 .home-hero-actions svg { width: 1.125rem; height: 1.125rem; }
-.home-hero-primary { background: var(--lime); color: #111; }
+.home-hero-primary { background: var(--lime); color: var(--mec-light-ink); }
 .home-hero-secondary { background: rgba(255,255,255,.04); border: 1px solid #ffffff55; }
 .home-hero-primary:hover { background: #dcff83; transform: translateY(-0.125rem); }
 .home-hero-secondary:hover { background: #ffffff18; }

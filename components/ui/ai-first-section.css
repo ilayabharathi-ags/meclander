@@ -9,7 +9,7 @@
 .ai-first-section[data-theme="startup"]>div>div:last-child>p{color:#57466e}
 
 .ai-home-redesign {
-  --ai-home-ink: #000;
+  --ai-home-ink: var(--mec-light-ink);
   --ai-home-accent: #416019;
   color: var(--ai-home-ink);
   color-scheme: light;
@@ -182,7 +182,7 @@
   .ai-home-orbit-hub {
     width: 24cqw;
     font-size: clamp(1rem, 5.5cqw, 1.25rem);
-    font-weight: 600;
+    font-weight: 500;
   }
   .ai-home-orbit-ring:nth-of-type(3) {
     display: none;

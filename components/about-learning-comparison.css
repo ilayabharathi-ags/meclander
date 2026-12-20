@@ -78,7 +78,7 @@
 
 .mec-difference-table thead th {
   font-size: clamp(15px, 1.55vw, 23px);
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .mec-difference-table th:first-child { text-align: start; }
@@ -90,7 +90,7 @@
 
 .mec-difference-table tbody th {
   font-size: clamp(16px, 1.45vw, 22px);
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .mec-difference-description {
@@ -98,7 +98,7 @@
   margin-block-start: 4px;
   color: var(--mec-secondary-text);
   font-size: clamp(14px, 1.12vw, 17px);
-  font-weight: 400;
+  font-weight: 300;
 }
 
 .mec-difference-table thead th:last-child {

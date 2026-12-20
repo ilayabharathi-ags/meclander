@@ -223,13 +223,13 @@ export const StatsBento = ({ label = "Internship Outcome", threeColumns = false,
 
   return (
     <section aria-labelledby={homeTheme ? headingId : undefined} data-home-theme={homeTheme || undefined} className={homeTheme
-      ? "mec-wide-layout bg-card px-[var(--mec-page-gutter)] pb-24 text-foreground"
+      ? "mec-light-section mec-wide-layout bg-white px-0 pb-24 text-foreground"
       : threeColumns
       ? "grid min-h-screen w-full items-center overflow-hidden bg-card px-[var(--mec-page-gutter)] py-24 text-foreground"
       : "stats-bento-campus flex flex-col justify-center bg-card px-[var(--mec-page-gutter)] py-14 text-foreground lg:min-h-screen lg:py-24"}>
       <div className="min-w-0 w-full">
       {homeTheme ? (
-        <header className="mx-auto mb-7 max-w-4xl text-center md:mb-12">
+        <header className="mx-auto mb-7 max-w-4xl px-[var(--mec-page-gutter)] text-center md:mb-12">
           <p className="home-section-label">Campus life</p>
           <h2 id={headingId} className="stats-home-heading">{label}</h2>
           <p className="mx-auto mt-5 max-w-2xl text-muted-foreground">

@@ -9,10 +9,8 @@ import './hero.css';
 import './section-headings.css';
 import StatsBento from '@/components/ui/stats-bento';
 import { CoverFlowCarousel } from '@/components/ui/3-d-coverflow-carousel';
-import AboutLearningComparison from "@/components/about-learning-comparison";
-import AboutMentorSessions from "@/components/about-mentor-sessions";
-import CompanyLogoShowcase, { TechnicalSkillsGrid } from '@/components/company-logo-showcase';
-import { Feature } from "@/components/ui/feature";
+import OurStartupVideo from '@/components/our-startup-video';
+import AcceleratedByTamilpreneur from '@/components/accelerated-by-tamilpreneur';
 import CareerPathCards from "@/components/ui/career-path-cards";
 import FAQSection from '@/components/ui/faq1';
 import Testimonial from '@/components/ui/testimonial';
@@ -126,6 +124,7 @@ export default function Home() {
         </ol>
       </EngineeringExperienceMotion>
       <ProgramStack />
+      <AiFirstSection theme="home" />
       <MecImpactCards />
       <div className="home-internships-admissions">
         <div className="home-internships-admissions-media" aria-hidden="true">
@@ -149,25 +148,17 @@ export default function Home() {
           href={sitePath("/contact-us?interest=Admissions")}
         />
       </div>
-      <Feature
-        className="mec-wide-layout"
-        showAverageOffer={false}
-        logoPanel={<TechnicalSkillsGrid />}
-      />
-      <CompanyLogoShowcase className="mec-wide-layout" id="build-with-ai-title" heading="Build what’s next" highlight="with AI." />
-      <AiFirstSection theme="home" />
+      <OurStartupVideo />
+      <AcceleratedByTamilpreneur theme="light" id="tamilpreneur-ecosystem" />
       <CareerNextStepCta
         headingId="experience-next-step"
-        landmarkLabel="Next step after AI curriculum"
-        className="mec-ai-to-comparison-transition"
+        landmarkLabel="Next step after startup ecosystem"
         programsHref={sitePath("/programs#degrees")}
         admissionsHref={sitePath("/contact-us?interest=Admissions#get-in-touch")}
       />
-      <AboutLearningComparison />
-      <AboutMentorSessions />
+      <CareerPathCards outcomeLayout />
       <StatsBento label={<>Life at<br /><span className="stats-home-highlight">MEC</span></>} startupProfiles homeTheme />
       <Testimonial />
-      <CareerPathCards outcomeLayout />
       <CareerNextStepCta
         programsHref={sitePath("/programs#degrees")}
         admissionsHref={sitePath("/contact-us?interest=Admissions#get-in-touch")}

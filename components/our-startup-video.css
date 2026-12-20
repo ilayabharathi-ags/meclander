@@ -1,0 +1,403 @@
+/* -------------------------------------------------------------------------- */
+/* "Our Startup Showcase." — Watermark marquee + flanking stats + portrait video   */
+/* -------------------------------------------------------------------------- */
+
+.mec-landing main > section#our-startup-video.ss-section,
+.ss-section {
+  --ss-bg: #FFFFFF;
+  --ss-ink: #09090B;
+  --ss-body: #52525B;
+  --ss-watermark: #B4B4BC;
+  --ss-watermark-hover: #18181B;
+  --ss-video-width: clamp(17.5rem, 22vw, 23rem);
+
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow-x: clip;
+  background: var(--ss-bg) !important;
+  color: var(--ss-ink) !important;
+  padding-inline: 0 !important;
+  padding-block: 5rem !important;
+  min-height: 0 !important;
+}
+
+/* Header */
+.ss-section .ss-header {
+  position: relative;
+  z-index: 10;
+  max-width: 42rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+  text-align: center !important;
+}
+
+.mec-landing main > section#our-startup-video.ss-section h2.ss-heading,
+.ss-section h2.ss-heading {
+  margin: 0 auto !important;
+  color: var(--ss-ink) !important;
+  font-family: var(--font-primary) !important;
+  font-size: var(--type-section) !important;
+  font-weight: var(--weight-display) !important;
+  line-height: 1.06 !important;
+  letter-spacing: -0.03em !important;
+  text-align: center !important;
+}
+
+.mec-landing main > section#our-startup-video.ss-section h2.ss-heading::after,
+.ss-section h2.ss-heading::after {
+  content: none !important;
+}
+
+.mec-landing main > section#our-startup-video.ss-section h2.ss-heading + p.ss-subtitle,
+.ss-section .ss-subtitle {
+  display: block;
+  max-width: 32rem;
+  margin: 1.25rem auto 0 !important;
+  color: var(--ss-body) !important;
+  font-family: var(--font-primary) !important;
+  font-size: var(--type-description) !important;
+  font-weight: 300 !important;
+  line-height: 1.6 !important;
+  text-align: center !important;
+  text-wrap: pretty;
+}
+
+/* Stage */
+.ss-section .ss-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 3.5rem;
+}
+
+/* Desktop marquee hidden on mobile (mobile renders cleanly below stats) */
+.ss-section .ss-marquee-bg {
+  display: none;
+}
+
+/* Foreground grid (mobile: video on top, stats side by side below) */
+.ss-section .ss-foreground {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    'video video'
+    'left right';
+  align-items: center;
+  gap: 2.25rem 1.5rem;
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+.ss-section .ss-stat--left {
+  grid-area: left;
+}
+
+.ss-section .ss-stat--right {
+  grid-area: right;
+}
+
+.ss-section .ss-video-col {
+  grid-area: video;
+  display: flex;
+  justify-content: center;
+}
+
+.ss-section .ss-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.ss-section .ss-stat-value {
+  color: var(--ss-ink);
+  font-size: clamp(2.5rem, 3.6vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.ss-section .ss-stat-label {
+  margin-top: 0.45rem;
+  color: var(--ss-body);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* Centered portrait video card */
+.ss-section .ss-video-card {
+  position: relative;
+  display: block;
+  width: var(--ss-video-width);
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: var(--video-frame-ratio, 414 / 864.5);
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #18181b;
+  box-shadow:
+    0 0 0 6px #FFFFFF,
+    0 24px 60px -20px rgb(9 9 11 / 22%);
+  cursor: pointer;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease;
+}
+
+.ss-section .ss-video-card:hover {
+  box-shadow:
+    0 0 0 6px #FFFFFF,
+    0 28px 66px -18px rgb(9 9 11 / 28%);
+}
+
+.ss-section .ss-video-card:focus-visible {
+  outline: 2px solid var(--ss-ink);
+  outline-offset: 8px;
+}
+
+.ss-section .ss-video-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.ss-section .ss-video-scrim {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 28%;
+  background: linear-gradient(
+    to top,
+    rgb(0 0 0 / 76%) 0%,
+    rgb(0 0 0 / 28%) 58%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.ss-section .ss-video-label {
+  position: absolute;
+  left: 1.125rem;
+  right: 1.125rem;
+  bottom: 1.25rem;
+  color: #FFFFFF;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: left;
+  pointer-events: none;
+}
+
+.ss-section .ss-play-btn {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+/* Marquee tracks & oversized monochrome watermark logos */
+.ss-section .ss-marquee-mobile {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+  margin-top: 3rem;
+}
+
+.ss-section .ss-marquee-viewport {
+  width: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+}
+
+.ss-section .ss-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.ss-section .ss-marquee-track--left {
+  animation: ss-marquee-left 38s linear infinite;
+}
+
+.ss-section .ss-marquee-track--right {
+  animation: ss-marquee-right 40s linear infinite;
+}
+
+.ss-section .ss-marquee-viewport:hover .ss-marquee-track {
+  animation-play-state: paused;
+}
+
+.ss-section .ss-marquee-group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 3.5rem;
+  padding-right: 3.5rem;
+}
+
+.ss-section .ss-logo-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--ss-watermark);
+  white-space: nowrap;
+  user-select: none;
+  transition: color 300ms ease;
+}
+
+.ss-section .ss-logo-item:hover {
+  color: var(--ss-watermark-hover);
+}
+
+.ss-section .ss-logo-mark {
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: none;
+}
+
+.ss-section .ss-logo-img {
+  height: 2.25rem;
+  width: auto;
+  object-fit: contain;
+  filter: grayscale(100%);
+  opacity: 0.42;
+  transition: opacity 300ms ease;
+}
+
+.ss-section .ss-logo-item:hover .ss-logo-img {
+  opacity: 0.92;
+}
+
+.ss-section .ss-logo-wordmark {
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+/* Keyframes */
+@keyframes ss-marquee-left {
+  from {
+    transform: translate3d(0%, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes ss-marquee-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+/* Desktop (lg+): full-bleed background marquees + flanking stats in pure white gap */
+@media (min-width: 1024px) {
+  .mec-landing main > section#our-startup-video.ss-section,
+  .ss-section {
+    padding-block: 7rem !important;
+  }
+
+  .ss-section .ss-stage {
+    margin-top: 5rem;
+    min-height: 30rem;
+  }
+
+  .ss-section .ss-marquee-mobile {
+    display: none;
+  }
+
+  .ss-section .ss-marquee-bg {
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10.5rem;
+    width: 100%;
+    pointer-events: auto;
+  }
+
+  .ss-section .ss-marquee-group {
+    gap: 5.5rem;
+    padding-right: 5.5rem;
+  }
+
+  .ss-section .ss-logo-mark {
+    width: 2.875rem;
+    height: 2.875rem;
+  }
+
+  .ss-section .ss-logo-img {
+    height: 2.875rem;
+  }
+
+  .ss-section .ss-logo-wordmark {
+    font-size: 2.15rem;
+  }
+
+  .ss-section .ss-foreground {
+    grid-template-columns: minmax(0, 1fr) var(--ss-video-width) minmax(0, 1fr);
+    grid-template-areas: none;
+    gap: 2.5rem;
+    padding-inline: 3rem;
+    pointer-events: none;
+  }
+
+  .ss-section .ss-stat--left {
+    grid-area: auto;
+    grid-column: 1;
+  }
+
+  .ss-section .ss-video-col {
+    grid-area: auto;
+    grid-column: 2;
+    pointer-events: auto;
+    will-change: transform;
+  }
+
+  .ss-section .ss-stat--right {
+    grid-area: auto;
+    grid-column: 3;
+  }
+
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .ss-section .ss-marquee-track--left,
+  .ss-section .ss-marquee-track--right {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .ss-section .ss-video-col {
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .ss-section .ss-video-card,
+  .ss-section .ss-logo-item {
+    transition: none !important;
+  }
+}
