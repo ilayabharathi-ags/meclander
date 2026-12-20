@@ -61,7 +61,7 @@
   text-align: center;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1280px) {
   .mec-exp-cards-header {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -427,5 +427,43 @@
 
   .mec-ec-card {
     min-height: 19rem;
+  }
+}
+
+/* Match the editorial content cap on larger monitors. Short landscape
+   tablets and laptops get a naturally scrolling grid instead of a clipped
+   pinned stage; the corresponding media query in the component disables
+   scroll-driven transforms. */
+@media (min-width: 768px) {
+  .mec-exp-cards-header,
+  .mec-exp-cards-viewport {
+    max-width: var(--mec-wide-content-width);
+    margin-inline: auto;
+  }
+}
+@media (min-width: 768px) and (max-height: 679px) {
+  .mec-landing main.mec-home-page > section.mec-exp-cards-section {
+    height: auto;
+  }
+  .mec-exp-cards-stage {
+    position: static;
+    height: auto;
+    min-height: 0;
+  }
+  .mec-exp-cards-viewport {
+    overflow: visible;
+  }
+  .mec-exp-cards-track {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    transform: none !important;
+  }
+  .mec-ec-card {
+    min-width: 0;
+    min-height: 19rem;
+  }
+  .mec-exp-cards-progress {
+    display: none;
   }
 }

@@ -159,7 +159,7 @@
   aspect-ratio: var(--video-frame-ratio, 414 / 864.5);
   padding: 0;
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--mec-corner-radius);
   overflow: hidden;
   background: #18181b;
   box-shadow:
@@ -204,11 +204,11 @@
 
 .ss-section .ss-video-label {
   position: absolute;
-  left: 1.125rem;
-  right: 1.125rem;
-  bottom: 1.25rem;
+  left: var(--video-caption-inset);
+  right: var(--video-caption-inset);
+  bottom: var(--video-caption-inset);
   color: #FFFFFF;
-  font-size: 0.9375rem;
+  font-size: var(--video-caption-size);
   font-weight: 500;
   line-height: 1.25;
   text-align: left;

@@ -7,7 +7,7 @@
 @media(max-width:600px){.mec-parallax-title{padding-bottom:10svh}.mec-parallax-title h1{white-space:normal;text-align:center}}
 /* Campus-only header overlay; other pages keep their existing header. */
 .campus-minimal-page:has(>.mec-parallax){padding-top:0}
-.campus-minimal-page>.mec-parallax{height:100svh}
+.campus-minimal-page>.mec-parallax{height:min(100svh,68rem)}
 .mec-landing:has(.campus-minimal-page>.mec-parallax)>.mec-header{background:transparent;color:white}
 .mec-landing:has(.campus-minimal-page>.mec-parallax) .mec-nav-link,
 .mec-landing:has(.campus-minimal-page>.mec-parallax) .mec-nav-trigger,

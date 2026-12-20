@@ -218,13 +218,12 @@ code, pre, kbd, samp { font-family: var(--font-primary); }
   .home-faq-light header,
   .mec-admissions-cta .mec-admissions-cta-copy,
   .ab-team-heading,
-  .cl-plate-reviews .cl-heading-row,
   .outcome-video__header
 ) :is(.home-section-label, .mec-admissions-cta-label, h2, .home-intro-description, .home-section-description, .cl-heading-note, .outcome-video__lead, p) {
   color: var(--mec-light-ink) !important;
 }
 
-.mec-landing #canteen-dining .cl-heading-row :is(h2, .cl-heading-note) {
+.mec-landing :is(#canteen-dining, .cl-plate-reviews) .cl-heading-row :is(h2, .cl-heading-note) {
   color: #fff !important;
 }
 
@@ -284,7 +283,6 @@ code, pre, kbd, samp { font-family: var(--font-primary); }
 .mec-landing main :is(
   .home-faq-light,
   .ab-team-heading,
-  .cl-plate-reviews,
   #destinations,
   .outcome-video__header,
   .mec-flow-section.mec-light-section,
@@ -303,7 +301,6 @@ code, pre, kbd, samp { font-family: var(--font-primary); }
 .mec-landing main :is(
   .home-faq-light,
   .ab-team-heading,
-  .cl-plate-reviews,
   #destinations,
   .outcome-video__header,
   .mec-flow-section.mec-light-section,
@@ -326,6 +323,7 @@ code, pre, kbd, samp { font-family: var(--font-primary); }
 }
 
 .mec-landing main :is(
+  .cl-plate-reviews,
   #student-achievement,
   #achievements-accreditations,
   #job-openings,
@@ -344,6 +342,7 @@ code, pre, kbd, samp { font-family: var(--font-primary); }
 }
 
 .mec-landing main :is(
+  .cl-plate-reviews,
   #student-achievement,
   #achievements-accreditations,
   #job-openings,

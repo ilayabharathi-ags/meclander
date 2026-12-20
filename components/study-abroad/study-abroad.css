@@ -30,6 +30,7 @@
 
 .study-steps-compact{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0.75rem}
 .study-steps-compact li{display:flex;align-items:center;gap:0.75rem;padding:1.125rem 1rem;border:1px solid #e4e7de;border-radius:0.75rem;background:var(--mec-card);min-width:0}
+.study-steps-compact .study-step-title{min-width:0;overflow-wrap:anywhere}
 .study-step-icon{display:grid;place-items:center;width:2.375rem;height:2.375rem;flex-shrink:0;border-radius:0.625rem;background:var(--mec-card);color:#68547d}
 .study-steps-compact li:nth-child(n+5) .study-step-icon{background:#edf4dd;color:#637a39}
 .study-steps-compact li:nth-child(n+9) .study-step-icon{background:#ffeadc;color:#967050}
@@ -101,3 +102,6 @@
 @media(max-width:360px){.study-profile-grid{grid-template-columns:1fr}}
 
 .study-page .mec-funding{margin-top:5rem;margin-bottom:0}.study-page .mec-funding-copy h2{margin-bottom:1.75rem}@media(max-width:480px){.study-page .mec-funding{margin-top:3.125rem}}
+
+/* Very narrow phones need a full row for long step labels. */
+@media(max-width:359px){.study-steps-compact{grid-template-columns:minmax(0,1fr)}}

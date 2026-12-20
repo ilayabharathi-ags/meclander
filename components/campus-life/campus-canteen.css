@@ -24,12 +24,12 @@
 .cl-canteen .zoom-slider-stage {
   flex: 1;
   height: auto;
-  min-height: clamp(26.25rem, 44vw, 53.125rem);
+  min-height: clamp(22rem, min(44vw, 63svh), 53.125rem);
 }
 
 @media (max-width: 767px) {
   .cl-canteen .zoom-slider-stage {
-    min-height: clamp(22.5rem, 120vw, 36.25rem);
+    min-height: clamp(16rem, min(110vw, 64svh), 36rem);
   }
 }
 
@@ -43,10 +43,31 @@
   margin-bottom: clamp(0.75rem, 2svh, 1.75rem);
 }
 
+.cl-plate-reviews h2 {
+  color: #fff;
+}
+
 .cl-plate-reviews h2 em {
-  color: var(--mec-light-ink);
+  color: var(--lime);
 }
 
 .cl-plate-reviews .cl-heading-note {
-  color: var(--mec-light-muted);  margin-top: clamp(1rem, 3svh, 2.5rem);
+  color: #fff;
+  margin-top: clamp(1rem, 3svh, 2.5rem);
+}
+
+/* The dark student video band meets the white FAQ at the centre of the lime CTA. */
+.mec-landing main.campus-minimal-page > .career-next-step-section {
+  background: linear-gradient(to bottom, #000 50%, #fff 50%);
+}
+
+.cl-plate-reviews .stagger-plates-controls { color: #fff; }
+
+/* Let the canteen and review content grow naturally when the viewport is
+   short. A fixed viewport height would cut off the carousel controls. */
+@media (max-height: 720px), (max-width: 767px) {
+  .campus-minimal-page .cl-page > :is(.cl-canteen, .cl-plate-reviews) {
+    height: auto;
+    min-height: 0;
+  }
 }

@@ -102,18 +102,19 @@ Source of truth: [design-tokens.css](../app/design-tokens.css).
     - **Single-line accent span:** `display: inline-block; position: relative; isolation: isolate;` + `::after` bar (**straight `transform: none`**, `height: 0.34em`, `bottom: 0.055em`, `left/right: -0.04em`, `border-radius: 0.125rem`).
     - **Multi-line / wrapping accent span:** `display: inline !important; background: linear-gradient(transparent 62%, var(--lime, #c6ff35) 62%, var(--lime, #c6ff35) 94%, transparent 94%); box-decoration-break: clone; -webkit-box-decoration-break: clone;` and `::after { content: none !important; }` so the marker hugs every wrapped line cleanly on mobile.
 - **Dark Surfaces:**
-  - High-contrast white headings with `var(--lime)` accent text.
+  - High-contrast white headings with `var(--lime)` accent text, readable white/light-gray supporting text and controls. On every theme change, inspect the computed foreground/background on all heading, body, link, control and card elements (including global `!important` overrides); preserve dark ink inside light cards on dark sections.
 - **Spacing & Geometry:**
   - Shared section vertical seam: `--section-edge-space: clamp(5.5svh, 5vw, 10svh)`
   - Shared header-to-content gap: `--section-header-gap: clamp(4rem, 9svh, 6.5rem)`
   - Card radius: `--mec-corner-radius: 0.75rem`, control pills: `--control-radius: 999em`
   - Eyebrow-to-`h2` gap: **`14px` (`0.875rem`)** — override flex parent `gap` cleanly where needed (e.g., `.home-awards-panel > .home-awards-eyebrow`).
-  - Video cards: `--video-frame-width: clamp(17.5rem, 22vw, 23rem)` and `--video-frame-ratio: 414 / 864.5`.
+  - Portrait video cards: shared `--video-frame-width` (280–368px, limited by available width and short mobile viewport height), `--video-frame-height` and `--video-frame-ratio: 414 / 864.5`. Align corner radius, play control and caption inset across comparable cards; preserve landscape media and intentional carousel perspective.
 
 ---
 
 ## 5. Resolution Language & Container Discipline
 
+- **Large display optical scale:** Use the approved 2048px composition as the reference for QHD/4K. The rem-based token system scales fluidly from the default font size up to 187.5% on sufficiently tall large displays; narrow and short viewports retain their existing responsive rules. Treat sizes in this document as reference design units at the default root size, and verify the corresponding scaled dimensions on large displays. Do not use CSS zoom or transform the document.
 - **Content width cap:** Keep standard sections inside `.mec-container` (`--content-width: 90rem` / `1440px`).
 - **Opt-in `.mec-wide-layout` sections:** Always cap inner grids/tables/editorial stages (`max-inline-size: 90rem–96rem; margin-inline: auto;`) so `1710px`, `1920px`, `2048px`, `2560px`, and `3840px` never create giant empty center gaps or edge-to-edge stretched tables.
 - **Height discipline:** Cap `min-height: 100svh` hero stages to `min(100svh, 68rem)` on desktop so `2560×1440` and `3840×2160` screens don't produce oversized blank bottom bands. On `< 768px`, prefer `min-height: auto` where content stacks vertically.

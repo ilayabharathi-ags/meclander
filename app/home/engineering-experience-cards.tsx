@@ -19,7 +19,7 @@ export default function EngineeringExperienceCards({ years }: { years: Engineeri
     if (!section || !track || !viewport) return;
 
     const reducedMq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const desktopMq = window.matchMedia('(min-width: 768px)');
+    const desktopMq = window.matchMedia('(min-width: 768px) and (min-height: 680px)');
     let rafId = 0;
 
     const setIfChanged = (nextIdx: number) => {

@@ -61,8 +61,11 @@ const viewports = [
   [320, 640], [360, 800], [390, 844], [430, 932],
   [768, 1024], [960, 640], [1024, 768], [1280, 720], [1366, 768],
   [1440, 900], [1710, 1000], [1920, 1080], [2048, 1280], [2560, 1440], [3840, 2160],
-  // Supplementary short and modern phone viewports.
-  [320, 568], [393, 873],
+  // Extra logical CSS viewport sizes for common phone/tablet/desktop modes.
+  // Actual browser chrome and display scaling can change these dimensions.
+  [320, 568], [393, 873], [844, 390], [932, 430],
+  [834, 1194], [1024, 1366], [1180, 820],
+  [1470, 956], [1728, 1117], [1440, 720],
 ].filter(([width]) => !viewportFilter || viewportFilter.includes(width));
 const base = (process.env.AUDIT_BASE_URL || 'http://127.0.0.1:3000').replace(/\/$/, '');
 async function checkInteractions(route, width) {
@@ -176,7 +179,17 @@ async function checkInteractions(route, width) {
 const records = [];
 for (const route of routes) {
  for (const [width, height] of viewports) {
- await c('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
+ // Include touch and mobile viewport behavior rather than testing only a
+ // resized desktop browser. Keep the supplied values in CSS pixels.
+ const touch = width < 1024 || (width <= 1180 && (height > width || height <= 430 || width === 1180));
+ await c('Emulation.setDeviceMetricsOverride', {
+   width, height, deviceScaleFactor: 1, mobile: touch,
+   screenOrientation: {
+     type: width > height ? 'landscapePrimary' : 'portraitPrimary',
+     angle: width > height ? 90 : 0,
+   },
+ });
+ await c('Emulation.setTouchEmulationEnabled', { enabled: touch, maxTouchPoints: touch ? 5 : 1 });
  browserErrors = [];
  const navigation = await c('Page.navigate', { url: base + '/' + route });
  for (let attempt = 0; attempt < 60; attempt++) {

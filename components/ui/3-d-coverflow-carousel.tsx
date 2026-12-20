@@ -308,7 +308,7 @@ export function CoverFlowCarousel({
                   opacity,
                   zIndex,
                   transformOrigin: "center center",
-                  transition: reduceMotion ? "none" : "all 480ms cubic-bezier(0.22, 1, 0.36, 1)",
+                  transition: reduceMotion ? "none" : "transform 480ms cubic-bezier(0.22, 1, 0.36, 1), opacity 480ms cubic-bezier(0.22, 1, 0.36, 1)",
                   boxShadow: "none",
                   cursor: isDragging ? "grabbing" : isCenter ? "default" : "pointer",
                 }}

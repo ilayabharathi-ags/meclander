@@ -15,21 +15,45 @@
   --space-section: 6rem;
   --space-major: 7.5rem;
   --content-width: 90rem;
-  --mec-wide-gutter: max(1.25rem, 2.75vw, (100vw - 231.25rem) / 2);
-  --mec-min-gutter: var(--mec-wide-gutter);
+  /* Standard and editorial layouts share fluid gutters, with a readable
+     maximum width on large monitors rather than scaling the entire page. */
+  --mec-wide-content-width: 96rem;
+  --mec-min-gutter: clamp(1.25rem, 2.75vw, 3rem);
+  --mec-wide-gutter: max(var(--mec-min-gutter), (100vw - var(--mec-wide-content-width)) / 2);
   --mec-page-gutter: max(var(--mec-min-gutter), (100vw - var(--content-width)) / 2);
   --mec-container-width: calc(100% - 2 * var(--mec-page-gutter));
   --section-padding: clamp(3.25rem, 7vw, 6.5rem);
-  --section-edge-space: clamp(5.5svh, 5vw, 10svh);
+  --section-edge-space: clamp(2rem, min(5vw, 8svh), 6rem);
   --card-padding: 2rem;
   --mec-corner-radius: 0.75rem;
   --grid-gap: 1.5rem;
-  --video-frame-width: clamp(17.5rem, 22vw, 23rem);
   --video-frame-ratio: 414 / 864.5;
+  --video-frame-width: min(clamp(17.5rem, 22vw, 23rem), calc(100vw - 2 * var(--mec-min-gutter)));
+  --video-frame-height: calc(var(--video-frame-width) / (var(--video-frame-ratio)));
+  --video-caption-inset: 1.25rem;
+  --video-caption-size: 0.9375rem;
   --home-video-card-scale: 0.9;
   --home-video-card-gap: clamp(1rem, 1.5vw, 1.5rem);
   --home-video-card-width: calc(var(--home-video-card-scale) * (min(90vw, 92rem) - 2 * var(--home-video-card-gap)) / 3);
   --home-video-card-height: calc(var(--home-video-card-scale) * clamp(26rem, 62svh, 42rem));
+}
+/* Large-display optical scale: 2048px is the approved composition reference.
+   Scale the rem-based design system (type, spacing, controls and media) with
+   usable display area; preserve the 90/96rem editorial caps in design units.
+   Height limits prevent short ultrawide windows from becoming overcrowded.
+   Keep the default type scale on regular desktops, tablets and phones. */
+@media (min-width: 2048px) and (min-height: 1080px) {
+  :root {
+    font-size: clamp(100%, min(calc(100% + 0.78125vw - 16px), calc(100% + 1.388889svh - 16px)), 187.5%);
+  }
+}
+
+/* Tablets: keep enough usable width for two-column layouts. */
+@media (768px <= width < 1024px) {
+  :root {
+    --mec-min-gutter: clamp(1.5rem, 3vw, 2rem);
+    --grid-gap: 1.25rem;
+  }
 }
 @media (width < 1024px) {
   :root {
@@ -37,8 +61,14 @@
     --home-video-card-height: calc(var(--home-video-card-scale) * clamp(27rem, 62svh, 36rem));
   }
 }
+/* Phones: natural vertical scroll, with a usable minimum portrait card size
+   even when rotated into a short landscape viewport. */
 @media (width < 768px) {
   :root {
+    --mec-min-gutter: clamp(1rem, 5vw, 1.5rem);
+    --section-edge-space: clamp(2rem, 6vw, 3rem);
+    --video-frame-width: min(17.5rem, calc(100vw - 2 * var(--mec-min-gutter)), max(12rem, calc((100svh - 12rem) * var(--video-frame-ratio))));
+    --video-caption-inset: 1rem;
     --home-video-card-gap: 1rem;
     --home-video-card-width: calc(var(--home-video-card-scale) * 82vw);
     --home-video-card-height: calc(var(--home-video-card-scale) * min(33rem, 64svh));
@@ -60,6 +90,8 @@
    with foreground children can use --mec-page-gutter as their inline padding. */
 .mec-container {
   inline-size: var(--mec-container-width);
+  max-inline-size: 100%;
+  min-inline-size: 0;
   margin-inline: auto;
 }
 .mec-section { padding-block: var(--section-padding); }
@@ -70,6 +102,12 @@
   aspect-ratio: var(--video-frame-ratio);
   flex: none;
   align-self: start;
+}
+
+.mec-landing .startup-video-caption {
+  inset-inline: var(--video-caption-inset);
+  bottom: var(--video-caption-inset);
+  padding: 0;
 }
 
 /* Split the gap across adjacent sections so their backgrounds meet at the seam.
