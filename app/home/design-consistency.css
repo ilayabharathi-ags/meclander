@@ -195,7 +195,7 @@ body:has(.mec-home-page) {
   background: #fff !important;
 }
 
-.mec-home-page > .first-hero ~ section:not(.career-next-step-section, .hero-quote-section, .mec-stacking-journey, .mec-impact-section, .home-awards--editorial, .ai-home-redesign, .admissions-cta, #placement-program, #mentor-sessions, .mec-admissions-cta, .mec-career-outcomes, .mec-video-coverflow, #curriculum, .tamilpreneur-section, .our-startup-video-section, #student-testimonials, [data-home-theme], .mec-engineering-experience):has(~ .career-next-step-section) {
+.mec-home-page > .first-hero ~ section:not(.career-next-step-section, .hero-quote-section, .mec-stacking-journey, .mec-impact-section, .home-awards--editorial, .ai-home-redesign, .admissions-cta, #placement-program, #mentor-sessions, .mec-admissions-cta, .mec-career-outcomes, .mec-video-coverflow, #curriculum, .tamilpreneur-section, .our-startup-video-section, #student-testimonials, [data-home-theme], .mec-engineering-experience, .mec-exp-cards-section):has(~ .career-next-step-section) {
   --muted-foreground: var(--home-muted);
   --primary: var(--lime);
   background: var(--home-dark) !important;
@@ -952,7 +952,8 @@ body:has(.mec-home-page) {
     padding-block-end: clamp(0.75rem, 1.5vh, 1.25rem) !important;
   }
 
-  .mec-landing .mec-home-page > section.mec-engineering-experience {
+  .mec-landing .mec-home-page > section.mec-engineering-experience,
+  .mec-landing .mec-home-page > section.mec-exp-cards-section {
     padding-block: 0 !important;
   }
 

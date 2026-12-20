@@ -1,0 +1,418 @@
+/* "18 months of software engineering experience." — Variant B: Horizontal Editorial Card Track */
+
+.mec-landing main.mec-home-page > section.mec-exp-cards-section {
+  position: relative;
+  display: block;
+  width: 100%;
+  background: #ffffff !important;
+  color: #111827 !important;
+  padding: 0 !important;
+}
+
+@media (max-width: 767px) {
+  .mec-landing main.mec-home-page > section.mec-exp-cards-section {
+    display: none !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .mec-landing main.mec-home-page > section.mec-exp-cards-section {
+    height: 230vh;
+  }
+}
+
+.mec-exp-cards-stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  padding-block: clamp(3rem, 7vh, 4.5rem) clamp(4.75rem, 12vh, 6rem);
+  overflow-x: clip;
+  background: #ffffff;
+}
+
+@media (min-width: 768px) {
+  .mec-exp-cards-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    min-height: 100vh;
+    padding-block: clamp(2.5rem, 6vh, 4.5rem);
+  }
+}
+
+/* Top header row: centered heading (matching other /home sections) + right progress bar */
+.mec-exp-cards-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem 2rem;
+  width: 100%;
+  padding-inline: clamp(1.25rem, 5vw, 5rem);
+  margin-bottom: clamp(2.25rem, 5vh, 3.5rem);
+  text-align: center;
+}
+
+.mec-exp-cards-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+@media (min-width: 1024px) {
+  .mec-exp-cards-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: end;
+    column-gap: 1.5rem;
+  }
+
+  .mec-exp-cards-intro {
+    grid-column: 2;
+  }
+
+  .mec-exp-cards-progress {
+    grid-column: 3;
+    justify-self: end;
+    align-self: end;
+  }
+}
+
+.mec-landing main .mec-exp-cards-section h2.mec-exp-cards-heading {
+  margin: 0 !important;
+  color: #0f172a !important;
+  font-family: var(--font-heading) !important;
+  font-size: clamp(2rem, 3.5vw, 3.35rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.028em !important;
+  text-wrap: balance;
+}
+
+.mec-exp-cards-highlight {
+  display: inline;
+  background: #c2f05f;
+  color: #111827;
+  padding: 0.02em 0.14em 0.05em;
+  border-radius: 0;
+  font-style: normal;
+  font-weight: inherit;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.mec-landing main .mec-exp-cards-section p.mec-exp-cards-subtitle {
+  margin: clamp(0.65rem, 1.3vh, 1rem) 0 0 !important;
+  color: #374151 !important;
+  font-family: var(--font-primary) !important;
+  font-size: clamp(0.95rem, 1.15vw, 1.1rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+}
+
+/* Minimal top-right progress bar + tabular label */
+.mec-exp-cards-progress {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.55rem;
+  flex: none;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .mec-exp-cards-progress {
+    width: min(100%, 14rem);
+  }
+}
+
+.mec-exp-cards-progress-track {
+  position: relative;
+  width: 100%;
+  height: 3px;
+  background: #e5e7eb;
+  overflow: hidden;
+}
+
+.mec-exp-cards-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #c2f05f;
+  transform: scaleX(0.25);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.mec-exp-cards-progress-label {
+  color: #374151;
+  font-family: var(--font-primary);
+  font-size: clamp(0.8rem, 0.9vw, 0.9rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Horizontal scrolling track */
+.mec-exp-cards-viewport {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  padding-inline: clamp(1.25rem, 5vw, 5rem);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.mec-exp-cards-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .mec-exp-cards-viewport {
+    overflow: hidden;
+    scroll-snap-type: none;
+  }
+}
+
+.mec-exp-cards-track {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(1rem, 1.8vw, 1.75rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: max-content;
+  will-change: transform;
+}
+
+/* Individual card — White → #C2F05F Lime Progression */
+.mec-ec-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 0 0 clamp(18rem, 80vw, 24rem);
+  min-height: clamp(22rem, 50svh, 28rem);
+  padding: clamp(1.5rem, 2.5vw, 2.25rem);
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  color: #111827;
+  scroll-snap-align: start;
+  transition:
+    background-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 768px) {
+  .mec-ec-card {
+    flex: 0 0 clamp(19rem, 40.5vw, 24rem);
+    min-height: clamp(25rem, 52vh, 33rem);
+    padding: clamp(1.85rem, 2.8vw, 2.75rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .mec-ec-card {
+    flex: 0 0 clamp(22rem, 36.5vw, 35rem);
+  }
+}
+
+/* Step 01 — 0% Pure White */
+.mec-ec-card--step-1 {
+  background: #ffffff;
+  border-color: #e5e7eb;
+}
+
+.mec-ec-card--step-1:hover {
+  background: #f9fafb;
+  border-color: #d1d5db;
+}
+
+/* Step 02 — 25% Whisper Light Lime */
+.mec-ec-card--step-2 {
+  background: #f0fbd7;
+  border-color: #cae88c;
+}
+
+.mec-ec-card--step-2:hover {
+  background: #e7f8c2;
+  border-color: #bce076;
+}
+
+/* Step 03 — 60% Fresh Medium Lime */
+.mec-ec-card--step-3 {
+  background: #daf69f;
+  border-color: #bee56d;
+}
+
+.mec-ec-card--step-3:hover {
+  background: #cef386;
+  border-color: #b1dc5b;
+}
+
+/* Step 04 — 100% Exact Target Lime */
+.mec-ec-card--step-4 {
+  background: #c2f05f;
+  border-color: #b1e24a;
+}
+
+.mec-ec-card--step-4.mec-ec-card--active {
+  background: #bdec59;
+  border-color: #a3d838;
+}
+
+.mec-ec-card--step-4:hover {
+  background: #bdec59;
+  border-color: #9ed436;
+}
+
+/* Card top: oversized numeral + tracked category tag */
+.mec-ec-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.mec-ec-card-num {
+  color: #111827;
+  font-family: var(--font-heading);
+  font-size: clamp(3rem, 4.8vw, 4.75rem);
+  font-weight: 300;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.mec-ec-card--step-2 .mec-ec-card-num {
+  font-weight: 400;
+}
+
+.mec-ec-card--step-3 .mec-ec-card-num {
+  font-weight: 600;
+}
+
+.mec-ec-card--step-4 .mec-ec-card-num {
+  font-weight: 700;
+}
+
+.mec-ec-card-tag {
+  color: #4b5563;
+  font-family: var(--font-primary);
+  font-size: clamp(0.72rem, 0.85vw, 0.82rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: right;
+  padding-top: 0.35rem;
+}
+
+.mec-ec-card--step-3 .mec-ec-card-tag {
+  color: #374151;
+}
+
+.mec-ec-card--step-4 .mec-ec-card-tag {
+  color: #1f2937;
+}
+
+/* Card bottom: bold metric + title + description */
+.mec-ec-card-bottom {
+  display: flex;
+  flex-direction: column;
+  margin-top: auto;
+  padding-top: clamp(2.75rem, 7vh, 5.5rem);
+}
+
+.mec-ec-card-stat {
+  display: inline-block;
+  align-self: flex-start;
+  position: relative;
+  margin: 0 0 clamp(0.6rem, 1.2vh, 0.95rem);
+  color: #111827;
+  font-family: var(--font-heading);
+  font-size: clamp(2.1rem, 3.3vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.mec-ec-card--residency .mec-ec-card-stat {
+  padding-bottom: 0.1em;
+}
+
+.mec-ec-card--residency .mec-ec-card-stat::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3.5px;
+  background: #111827;
+}
+
+.mec-landing main .mec-exp-cards-section h3.mec-ec-card-title {
+  margin: 0 0 clamp(0.45rem, 0.9vh, 0.65rem) !important;
+  color: #111827 !important;
+  font-family: var(--font-heading) !important;
+  font-size: clamp(1.125rem, 1.45vw, 1.45rem) !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.015em !important;
+}
+
+.mec-landing main .mec-exp-cards-section p.mec-ec-card-desc {
+  margin: 0 !important;
+  max-width: 40ch;
+  color: #4b5563 !important;
+  font-family: var(--font-primary) !important;
+  font-size: clamp(0.92rem, 1.05vw, 1.05rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.55 !important;
+}
+
+@media (min-width: 768px) {
+  .mec-landing main .mec-exp-cards-section p.mec-ec-card-desc {
+    min-height: 4.75em;
+  }
+}
+
+.mec-landing main .mec-exp-cards-section .mec-ec-card--step-3 p.mec-ec-card-desc {
+  color: #374151 !important;
+}
+
+.mec-landing main .mec-exp-cards-section .mec-ec-card--step-4 p.mec-ec-card-desc {
+  color: #1f2937 !important;
+}
+
+/* Reduced motion fallback: clean horizontal wrap / 2x2 grid (desktop only) */
+@media (min-width: 768px) and (prefers-reduced-motion: reduce) {
+  .mec-landing main.mec-home-page > section.mec-exp-cards-section {
+    height: auto !important;
+  }
+
+  .mec-exp-cards-stage {
+    position: static !important;
+    height: auto !important;
+  }
+
+  .mec-exp-cards-viewport {
+    overflow: visible;
+  }
+
+  .mec-exp-cards-track {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    width: 100%;
+    transform: none !important;
+  }
+
+  .mec-ec-card {
+    min-height: 19rem;
+  }
+}

@@ -10,77 +10,141 @@ export interface EngineeringYearItem {
   duration: number;
 }
 
-const ARC_CX = 0;
-const ARC_CY = 450;
-const ARC_R = 420;
-const ARC_VIEW_W = 580;
-const ARC_VIEW_H = 900;
-const NODE_DEGREES = [-50, -17, 17, 50] as const;
-const YEAR_MIDPOINTS = [0.125, 0.375, 0.625, 0.875] as const;
+const MOBILE_INTERVALS = [12, 12, 12, 20] as const;
 
-function polar(deg: number) {
-  const rad = (deg * Math.PI) / 180;
-  return {
-    x: ARC_CX + ARC_R * Math.cos(rad),
-    y: ARC_CY + ARC_R * Math.sin(rad),
-  };
-}
-
-const ARC_TOP = polar(-90);
-const ARC_BOTTOM = polar(90);
-const ARC_PATH = `M ${ARC_TOP.x.toFixed(2)} ${ARC_TOP.y.toFixed(2)} A ${ARC_R} ${ARC_R} 0 0 1 ${ARC_BOTTOM.x.toFixed(2)} ${ARC_BOTTOM.y.toFixed(2)}`;
-
-const ARC_NODES = NODE_DEGREES.map((deg) => {
-  const pt = polar(deg);
-  return {
-    leftPct: (pt.x / ARC_VIEW_W) * 100,
-    topPct: (pt.y / ARC_VIEW_H) * 100,
-  };
-});
-
-function progressToIndex(p: number): number {
-  if (p < 0.25) return 0;
-  if (p < 0.5) return 1;
-  if (p < 0.75) return 2;
-  return 3;
+function getMobileTickKind(index: number, intervals: number): 'major' | 'medium' | 'minor' {
+  if (index === 0 || index === intervals) return 'major';
+  return index % 4 === 0 ? 'medium' : 'minor';
 }
 
 export default function EngineeringExperienceArc({ years }: { years: EngineeringYearItem[] }) {
-  const trackRef = useRef<HTMLElement>(null);
-  const progressPathRef = useRef<SVGPathElement>(null);
-  const mobileBarRef = useRef<HTMLSpanElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const mobileRulerRef = useRef<HTMLDivElement>(null);
+  const mobileProgressRef = useRef<HTMLSpanElement>(null);
+  const mobileRowRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const mobileTickRefs = useRef<(HTMLSpanElement | null)[][]>(years.map(() => []));
+
   const activeIndexRef = useRef(0);
+  const tapLockedRef = useRef(false);
+  const tapTimerRef = useRef(0);
+  const enteredRef = useRef(false);
+
   const [activeIndex, setActiveIndex] = useState(0);
 
+  // Trigger headline lime highlight wipe once when scrolled into view (mobile only)
   useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return;
+    const section = sectionRef.current;
+    if (!section) return;
 
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (mq.matches) return;
+    const desktopMq = window.matchMedia('(min-width: 768px)');
+    const reducedMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reducedMq.matches) {
+      enteredRef.current = true;
+      section.dataset.entered = 'true';
+      return;
+    }
 
+    const triggerEntrance = () => {
+      if (enteredRef.current) return;
+      enteredRef.current = true;
+      section.dataset.entered = 'true';
+    };
+
+    if (desktopMq.matches) return;
+
+    const rect = section.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.9 && rect.bottom > 0) {
+      triggerEntrance();
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          triggerEntrance();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.08 },
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
+  // Scroll-linked vertical ruler fill & active year sync (mobile < 768px only)
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const reducedMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reducedMq.matches) return;
+
+    const desktopMq = window.matchMedia('(min-width: 768px)');
     let rafId = 0;
 
-    const sync = () => {
-      rafId = 0;
-      const rect = track.getBoundingClientRect();
-      const travel = track.offsetHeight - window.innerHeight;
-      const raw = travel > 0 ? -rect.top / travel : 0;
-      const p = Math.min(1, Math.max(0, raw));
-
-      // Smoothly update continuous arc & mobile progress bar directly via DOM (zero React jitter)
-      if (progressPathRef.current) {
-        progressPathRef.current.style.strokeDashoffset = String(100 - p * 100);
-      }
-      if (mobileBarRef.current) {
-        mobileBarRef.current.style.transform = `scaleX(${p})`;
-      }
-
-      const nextIndex = progressToIndex(p);
+    const setIfChanged = (nextIndex: number) => {
       if (nextIndex !== activeIndexRef.current) {
         activeIndexRef.current = nextIndex;
         setActiveIndex(nextIndex);
       }
+    };
+
+    const syncMobile = () => {
+      const secRect = section.getBoundingClientRect();
+      const ruler = mobileRulerRef.current;
+
+      // Continuously fill the vertical lime progress track down the left ruler
+      if (ruler && mobileProgressRef.current) {
+        const rr = ruler.getBoundingClientRect();
+        const triggerY = window.innerHeight * 0.52;
+        const p = rr.height > 0 ? Math.min(1, Math.max(0, (triggerY - rr.top) / rr.height)) : 0;
+        mobileProgressRef.current.style.transform = `scaleY(${p})`;
+
+        // Darken individual horizontal ticks progressively as the fill edge passes them
+        mobileTickRefs.current.forEach((rowTicks, rowIdx) => {
+          const isActiveRow = rowIdx === activeIndexRef.current;
+          rowTicks.forEach((tickEl) => {
+            if (!tickEl) return;
+            const tr = tickEl.getBoundingClientRect();
+            const passed = tr.top + tr.height / 2 <= triggerY;
+            tickEl.style.backgroundColor = isActiveRow || passed ? '#111827' : '#cbd5e1';
+          });
+        });
+      }
+
+      if (tapLockedRef.current) return;
+      if (secRect.top >= -40) {
+        setIfChanged(0);
+        return;
+      }
+      if (secRect.bottom <= window.innerHeight * 0.72) {
+        setIfChanged(years.length - 1);
+        return;
+      }
+
+      const targetY = window.innerHeight * 0.45;
+      let closestIdx = 0;
+      let closestDist = Infinity;
+
+      mobileRowRefs.current.forEach((row, idx) => {
+        if (!row) return;
+        const r = row.getBoundingClientRect();
+        const mid = r.top + r.height / 2;
+        const dist = Math.abs(mid - targetY);
+        if (dist < closestDist) {
+          closestDist = dist;
+          closestIdx = idx;
+        }
+      });
+
+      setIfChanged(closestIdx);
+    };
+
+    const sync = () => {
+      rafId = 0;
+      if (desktopMq.matches) return;
+      syncMobile();
     };
 
     const schedule = () => {
@@ -90,181 +154,178 @@ export default function EngineeringExperienceArc({ years }: { years: Engineering
     sync();
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule, { passive: true });
+    desktopMq.addEventListener('change', schedule);
 
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
+      window.clearTimeout(tapTimerRef.current);
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
+      desktopMq.removeEventListener('change', schedule);
     };
-  }, []);
+  }, [years.length]);
 
-  const jumpToYear = (index: number) => {
-    const track = trackRef.current;
-    if (!track) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setActiveIndex(index);
-      return;
-    }
-    const travel = Math.max(0, track.offsetHeight - window.innerHeight);
-    const trackTop = track.getBoundingClientRect().top + window.scrollY;
-    const targetTop = trackTop + YEAR_MIDPOINTS[index] * travel;
-    window.scrollTo({ top: targetTop, behavior: 'smooth' });
+  const handleMobileSelect = (index: number) => {
+    tapLockedRef.current = true;
+    window.clearTimeout(tapTimerRef.current);
+    tapTimerRef.current = window.setTimeout(() => {
+      tapLockedRef.current = false;
+    }, 650);
+    activeIndexRef.current = index;
+    setActiveIndex(index);
   };
 
-  const active = years[activeIndex] ?? years[0];
-  const totalCount = String(years.length).padStart(2, '0');
-  const isYearFour = active.duration === 12;
+  const formatStat = (duration: number) => (duration === 12 ? `${duration} months` : `${duration} months +`);
+  const formatMeta = (item: EngineeringYearItem) => `Year ${item.year} · ${item.placement}`;
 
   return (
     <section
-      ref={trackRef}
+      ref={sectionRef}
       className="mec-engineering-experience mec-wide-layout"
-      aria-labelledby="mec-experience-heading"
+      data-entered="false"
+      aria-labelledby="mec-experience-mobile-heading"
     >
-      {/* Interactive scroll-driven sticky stage */}
-      <div className="mec-sd-stage">
-        {/* Left region (~52%): flush-left semicircle arc dial + interior headline */}
-        <div className="mec-sd-left">
-          <div className="mec-sd-arc-box">
-            <svg
-              className="mec-sd-svg"
-              viewBox={`0 0 ${ARC_VIEW_W} ${ARC_VIEW_H}`}
-              fill="none"
-              aria-hidden="true"
-            >
-              <path d={ARC_PATH} stroke="#e5e7eb" strokeWidth="2" />
-              <path
-                ref={progressPathRef}
-                className="mec-sd-arc-progress"
-                d={ARC_PATH}
-                pathLength={100}
-                stroke="#b5f23d"
-                strokeWidth="3"
-                strokeLinecap="round"
-                strokeDasharray="100"
-                strokeDashoffset="100"
-              />
-            </svg>
+      {/* Mobile (< 768px): Natural full-viewport vertical scroll ruler */}
+      <div className="mec-ruler-mobile">
+        <header className="mec-ruler-mobile-header">
+          <h2 id="mec-experience-mobile-heading" className="mec-ruler-heading">
+            18{' '}
+            <mark className="mec-ruler-highlight">
+              <span className="mec-ruler-highlight-bg" aria-hidden="true" />
+              <span className="mec-ruler-highlight-text">months</span>
+            </mark>{' '}
+            of software engineering experience.
+          </h2>
+          <p className="mec-ruler-subtitle">
+            Real projects. Real teams. Real industry experience.
+          </p>
+        </header>
 
-            {years.map((item, index) => {
-              const node = ARC_NODES[index];
-              const isActive = index === activeIndex;
-              return (
-                <button
-                  key={item.year}
-                  type="button"
-                  aria-current={isActive ? 'step' : undefined}
-                  aria-label={`Jump to Year ${item.year}: ${item.placement}`}
-                  className={isActive ? 'mec-sd-node mec-sd-node--active' : 'mec-sd-node'}
-                  style={{ left: `${node.leftPct}%`, top: `${node.topPct}%` }}
-                  onClick={() => jumpToYear(index)}
-                >
-                  <span className="mec-sd-dot" aria-hidden="true" />
-                  <span className="mec-sd-node-label">Year {item.year}</span>
-                </button>
-              );
-            })}
-          </div>
+        <div ref={mobileRulerRef} className="mec-vruler">
+          <span className="mec-vruler-master-line" aria-hidden="true" />
+          <span ref={mobileProgressRef} className="mec-vruler-progress-lime" aria-hidden="true" />
 
-          <div className="mec-sd-copy">
-            <h2 id="mec-experience-heading">
-              18 <mark className="mec-sd-highlight">months</mark> of<br />
-              software engineering<br />
-              experience.
-            </h2>
-            <p className="mec-sd-subtitle">
-              Real projects. Real teams. Real industry experience.
-            </p>
-          </div>
-        </div>
+          {years.map((item, index) => {
+            const isActive = index === activeIndex;
+            const isLast = index === years.length - 1;
+            const intervals = MOBILE_INTERVALS[index] ?? 12;
+            const tickCount = isLast ? intervals + 1 : intervals;
 
-        {/* Tablet/Mobile horizontal 4-step progress selector */}
-        <div className="mec-sd-mobile-nav" aria-label="Engineering timeline progress">
-          <div className="mec-sd-mobile-track" aria-hidden="true">
-            <span ref={mobileBarRef} className="mec-sd-mobile-fill" />
-          </div>
-          <div className="mec-sd-mobile-steps">
-            {years.map((item, index) => {
-              const isActive = index === activeIndex;
-              return (
-                <button
-                  key={item.year}
-                  type="button"
-                  aria-current={isActive ? 'step' : undefined}
-                  className={isActive ? 'mec-sd-mobile-step mec-sd-mobile-step--active' : 'mec-sd-mobile-step'}
-                  onClick={() => jumpToYear(index)}
-                >
-                  Y{item.year}
-                </button>
-              );
-            })}
-          </div>
-        </div>
+            return (
+              <div
+                key={item.year}
+                ref={(el) => {
+                  mobileRowRefs.current[index] = el;
+                }}
+                className={
+                  isActive
+                    ? isLast
+                      ? 'mec-vruler-row mec-vruler-row--active mec-vruler-row--last-year'
+                      : 'mec-vruler-row mec-vruler-row--active'
+                    : 'mec-vruler-row'
+                }
+              >
+                {/* Left vertical tick rail */}
+                <div className="mec-vruler-rail" aria-hidden="true">
+                  <span className="mec-vruler-rail-lime" />
+                  <span className="mec-vruler-ticks">
+                    {Array.from({ length: tickCount }).map((_, t) => {
+                      const kind = getMobileTickKind(t, intervals);
+                      return (
+                        <span
+                          key={t}
+                          ref={(el) => {
+                            if (!mobileTickRefs.current[index]) mobileTickRefs.current[index] = [];
+                            mobileTickRefs.current[index][t] = el;
+                          }}
+                          className={`mec-vruler-tick mec-vruler-tick--${kind}`}
+                        />
+                      );
+                    })}
+                  </span>
+                  <span className="mec-vruler-cap mec-vruler-cap--top" />
+                  <span className="mec-vruler-cap mec-vruler-cap--bottom" />
+                </div>
 
-        {/* Right region (~44%): single active-year showcase card */}
-        <div className="mec-sd-right">
-          <div className={isYearFour ? 'mec-sd-card mec-sd-card--residency' : 'mec-sd-card'}>
-            <div key={active.year} className="mec-sd-card-inner">
-              <div className="mec-sd-card-meta">
-                <span className="mec-sd-card-label">
-                  Year {active.year} &middot; {active.placement}
-                </span>
-                <span className="mec-sd-card-count">
-                  {active.year} / {totalCount}
-                </span>
+                {/* Right zone: smooth grid-template-rows expand/collapse callout */}
+                <div className="mec-vruler-body">
+                  <button
+                    type="button"
+                    aria-pressed={isActive}
+                    className={
+                      isActive
+                        ? 'mec-vruler-trigger mec-vruler-trigger--hidden'
+                        : 'mec-vruler-trigger'
+                    }
+                    onClick={() => handleMobileSelect(index)}
+                  >
+                    <span className="mec-vruler-year">
+                      <span>Year {item.year}</span>
+                      {isLast && <span className="mec-ruler-y4-dot" aria-hidden="true" />}
+                    </span>
+                    <span className="mec-vruler-stat">{formatStat(item.duration)}</span>
+                  </button>
+
+                  <div className="mec-vruler-expand" aria-hidden={!isActive}>
+                    <div className="mec-vruler-expand-inner">
+                      <div className="mec-vruler-active-wrap">
+                        <span className="mec-vruler-guide" aria-hidden="true" />
+                        <div className="mec-vruler-callout">
+                          <p className="mec-ruler-callout-meta">{formatMeta(item)}</p>
+                          <strong
+                            className={
+                              isLast
+                                ? 'mec-ruler-callout-stat mec-ruler-callout-stat--residency'
+                                : 'mec-ruler-callout-stat'
+                            }
+                          >
+                            {formatStat(item.duration)}
+                          </strong>
+                          <h3 className="mec-ruler-callout-title">{item.title}</h3>
+                          <p className="mec-ruler-callout-body">{item.description}</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <strong className="mec-sd-card-metric">
-                {isYearFour ? (
-                  <span className="mec-sd-metric-underline">{active.duration} months</span>
-                ) : (
-                  <>{active.duration} months +</>
-                )}
-              </strong>
-              <h3 className="mec-sd-card-title">{active.title}</h3>
-              <p className="mec-sd-card-desc">{active.description}</p>
-            </div>
-          </div>
+            );
+          })}
         </div>
       </div>
 
-      {/* Reduced-motion static fallback (all 4 years stacked cleanly) */}
-      <div className="mec-sd-static">
-        <div className="mec-sd-static-header">
-          <h2 className="mec-sd-static-heading">
-            18 <mark className="mec-sd-highlight">months</mark> of software engineering experience.
+      {/* Reduced-motion static fallback (mobile only) */}
+      <div className="mec-ruler-static">
+        <header className="mec-ruler-static-header">
+          <h2 className="mec-ruler-heading">
+            18{' '}
+            <mark className="mec-ruler-highlight">
+              <span className="mec-ruler-highlight-bg" aria-hidden="true" />
+              <span className="mec-ruler-highlight-text">months</span>
+            </mark>{' '}
+            of software engineering experience.
           </h2>
-          <p className="mec-sd-subtitle">
+          <p className="mec-ruler-subtitle">
             Real projects. Real teams. Real industry experience.
           </p>
-        </div>
-        <ol className="mec-sd-static-list" aria-label="Four-year software engineering journey">
-          {years.map((item) => {
-            const isLast = item.duration === 12;
-            return (
-              <li
-                key={item.year}
-                className={isLast ? 'mec-sd-card mec-sd-card--residency' : 'mec-sd-card'}
+        </header>
+        <ol className="mec-ruler-static-list" aria-label="Four-year software engineering journey">
+          {years.map((item) => (
+            <li key={item.year} className="mec-ruler-static-item">
+              <p className="mec-ruler-callout-meta">{formatMeta(item)}</p>
+              <strong
+                className={
+                  item.duration === 12
+                    ? 'mec-ruler-callout-stat mec-ruler-callout-stat--residency'
+                    : 'mec-ruler-callout-stat'
+                }
               >
-                <div className="mec-sd-card-meta">
-                  <span className="mec-sd-card-label">
-                    Year {item.year} &middot; {item.placement}
-                  </span>
-                  <span className="mec-sd-card-count">
-                    {item.year} / {totalCount}
-                  </span>
-                </div>
-                <strong className="mec-sd-card-metric">
-                  {isLast ? (
-                    <span className="mec-sd-metric-underline">{item.duration} months</span>
-                  ) : (
-                    <>{item.duration} months +</>
-                  )}
-                </strong>
-                <h3 className="mec-sd-card-title">{item.title}</h3>
-                <p className="mec-sd-card-desc">{item.description}</p>
-              </li>
-            );
-          })}
+                {formatStat(item.duration)}
+              </strong>
+              <h3 className="mec-ruler-callout-title">{item.title}</h3>
+              <p className="mec-ruler-callout-body">{item.description}</p>
+            </li>
+          ))}
         </ol>
       </div>
     </section>

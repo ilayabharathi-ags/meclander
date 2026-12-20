@@ -1,493 +1,460 @@
-/* "18 months of software engineering experience." — scroll-driven sticky semicircle dial */
+/* "18 months of software engineering experience." — Mobile Vertical Precision Ruler (< 768px) */
 
 .mec-landing main.mec-home-page > section.mec-engineering-experience {
   position: relative;
   display: block;
-  height: 260vh;
+  width: 100%;
   background: #ffffff !important;
   color: #111827 !important;
   padding: 0 !important;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
   .mec-landing main.mec-home-page > section.mec-engineering-experience {
-    height: 320vh;
+    display: none !important;
   }
 }
 
-/* Sticky full-viewport stage */
-.mec-sd-stage {
-  position: sticky;
-  top: 0;
-  width: 100%;
-  height: 100svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: clamp(1.25rem, 3svh, 2rem);
-  overflow-x: clip;
-  overflow-y: clip;
-  background: #ffffff;
-  padding-block: clamp(1.5rem, 4svh, 2.5rem);
-}
-
-@media (min-width: 1024px) {
-  .mec-sd-stage {
-    height: 100vh;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.5%;
-    padding-block: 0;
-  }
-}
-
-/* Left region: headline + flush-left semicircle dial */
-.mec-sd-left {
-  position: relative;
-  width: 90%;
-  margin-inline: auto;
-  min-width: 0;
-}
-
-.mec-sd-arc-box {
-  display: none;
-}
-
-.mec-sd-copy {
-  position: relative;
-  z-index: 2;
-}
-
-.mec-landing .mec-engineering-experience h2#mec-experience-heading,
-.mec-landing .mec-engineering-experience h2.mec-sd-static-heading {
+/* Shared headline, tight lime highlight wipe & subtitle */
+.mec-landing .mec-engineering-experience h2.mec-ruler-heading {
   margin: 0;
   color: #111827;
   font-family: var(--font-heading);
-  font-size: clamp(1.5rem, 2.05vw, 2.05rem);
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -0.022em;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.028em;
 }
 
-.mec-sd-highlight {
+.mec-ruler-highlight {
   position: relative;
   display: inline-block;
   isolation: isolate;
   background: transparent;
   color: #111827;
-  padding-inline: 0.03em;
+  padding: 0.04em 0.16em;
+  line-height: 1.02;
+  vertical-align: baseline;
   font-style: normal;
-  font-weight: 500;
+  font-weight: inherit;
 }
 
-.mec-sd-highlight::after {
-  content: '';
+.mec-ruler-highlight-bg {
   position: absolute;
-  z-index: -1;
-  left: -0.04em;
-  right: -0.04em;
-  bottom: 0.05em;
-  height: 0.28em;
-  border-radius: 0.1rem;
+  z-index: 0;
+  inset: 0.06em 0 0.02em;
   background: #b5f23d;
-}
-
-.mec-sd-subtitle {
-  margin: clamp(0.65rem, 1.3svh, 0.95rem) 0 0;
-  color: #4b5563;
-  font-family: var(--font-primary);
-  font-size: clamp(0.9rem, 1vw, 1rem);
-  font-weight: 400;
-  line-height: 1.5;
-  max-width: 26ch;
-}
-
-/* Desktop semicircle anchored flush to left viewport edge */
-@media (min-width: 1024px) {
-  .mec-sd-left {
-    flex: 0 0 46%;
-    width: 46%;
-    height: 100%;
-    margin-inline: 0;
-    display: flex;
-    align-items: center;
-  }
-
-  .mec-sd-arc-box {
-    position: absolute;
-    display: block;
-    left: 0;
-    top: 0;
-    height: 100%;
-    aspect-ratio: 580 / 900;
-    pointer-events: none;
-  }
-
-  .mec-sd-svg {
-    display: block;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-  }
-
-  .mec-sd-arc-progress {
-    will-change: stroke-dashoffset;
-  }
-
-  /* Keep headline cleanly inside the open white interior with zero arc overlap */
-  .mec-sd-copy {
-    padding-left: var(--mec-wide-gutter);
-    max-width: min(35vh, 20.5rem);
-  }
-
-  .mec-landing .mec-engineering-experience h2#mec-experience-heading {
-    font-size: clamp(1.4rem, min(1.95vw, 3.1vh), 1.95rem);
-    line-height: 1.22;
-    font-weight: 500;
-  }
-
-  .mec-sd-subtitle {
-    font-size: clamp(0.85rem, min(0.96vw, 1.55vh), 0.98rem);
-    max-width: 23ch;
-  }
-
-  /* 4 milestone node buttons locked to exact semicircle coordinates */
-  .mec-landing .mec-engineering-experience .mec-sd-node {
-    position: absolute;
-    transform: translate(-15px, -50%);
-    display: inline-flex;
-    align-items: center;
-    gap: 0.9rem;
-    margin: 0;
-    padding: 0.4rem 0.6rem 0.4rem 0;
-    border: 0 !important;
-    border-radius: 0 !important;
-    outline: none !important;
-    box-shadow: none !important;
-    background: transparent !important;
-    cursor: pointer;
-    pointer-events: auto;
-    white-space: nowrap;
-    appearance: none;
-  }
-
-  .mec-landing .mec-engineering-experience .mec-sd-node:focus-visible {
-    outline: 2px solid #111827 !important;
-    outline-offset: 4px;
-    border-radius: 9999px !important;
-  }
-
-  .mec-sd-dot {
-    display: inline-grid;
-    place-items: center;
-    width: 30px;
-    height: 30px;
-    flex: none;
-    border-radius: 9999px;
-    border: 1.5px solid transparent;
-    background: transparent;
-    transition:
-      border-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
-      background-color 240ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .mec-sd-dot::before {
-    content: '';
-    width: 11px;
-    height: 11px;
-    border-radius: 9999px;
-    background: #d1d5db;
-    transition:
-      width 240ms cubic-bezier(0.22, 1, 0.36, 1),
-      height 240ms cubic-bezier(0.22, 1, 0.36, 1),
-      background-color 240ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .mec-sd-node:hover .mec-sd-dot::before {
-    background: #9ca3af;
-  }
-
-  .mec-sd-node--active .mec-sd-dot {
-    border-color: #111827;
-    background: #ffffff;
-  }
-
-  .mec-sd-node--active .mec-sd-dot::before {
-    width: 15px;
-    height: 15px;
-    background: #b5f23d;
-  }
-
-  .mec-sd-node-label {
-    color: #6b7280;
-    font-family: var(--font-primary);
-    font-size: clamp(1rem, 1.3vw, 1.35rem);
-    font-weight: 500;
-    line-height: 1;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    font-variant-numeric: tabular-nums;
-    transition: color 220ms ease;
-  }
-
-  .mec-sd-node:hover .mec-sd-node-label {
-    color: #374151;
-  }
-
-  .mec-sd-node--active .mec-sd-node-label {
-    color: #111827;
-    font-weight: 600;
-  }
-}
-
-/* Tablet & Mobile horizontal 4-step progress bar */
-.mec-sd-mobile-nav {
-  width: 90%;
-  margin-inline: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-}
-
-@media (min-width: 1024px) {
-  .mec-sd-mobile-nav {
-    display: none;
-  }
-}
-
-.mec-sd-mobile-track {
-  position: relative;
-  width: 100%;
-  height: 3px;
-  border-radius: 9999px;
-  background: #e5e7eb;
-  overflow: hidden;
-}
-
-.mec-sd-mobile-fill {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: #b5f23d;
+  border-radius: 0;
   transform: scaleX(0);
   transform-origin: left center;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1) 180ms;
+}
+
+.mec-engineering-experience[data-entered="true"] .mec-ruler-highlight-bg {
+  transform: scaleX(1);
+}
+
+.mec-ruler-highlight-text {
+  position: relative;
+  z-index: 1;
+}
+
+.mec-ruler-subtitle {
+  margin: 0;
+  color: #374151;
+  font-family: var(--font-primary);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.mec-ruler-y4-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #b5f23d;
+  flex: none;
+}
+
+/* Open borderless callout typography */
+.mec-ruler-callout-meta {
+  margin: 0;
+  color: #111827;
+  font-family: var(--font-primary);
+  font-size: clamp(0.75rem, 0.85vw, 0.85rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.mec-ruler-callout-stat {
+  position: relative;
+  display: inline-block;
+  color: #111827;
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 4vw, 3.85rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  padding-bottom: 0.06em;
+}
+
+.mec-ruler-callout-stat--residency::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 5px;
+  background: #b5f23d;
+}
+
+.mec-landing .mec-engineering-experience h3.mec-ruler-callout-title {
+  margin: 0 0 clamp(0.4rem, 0.8vh, 0.6rem);
+  color: #111827;
+  font-family: var(--font-heading);
+  font-size: clamp(1.2rem, 1.55vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.mec-ruler-callout-body {
+  margin: 0;
+  color: #374151;
+  font-family: var(--font-primary);
+  font-size: clamp(0.98rem, 1.1vw, 1.12rem);
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.mec-ruler-static {
+  display: none;
+}
+
+.mec-ruler-mobile {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  width: 100%;
+  padding: clamp(2.5rem, 6vh, 4rem) 6% clamp(5rem, 11vh, 6.5rem);
+  background: #ffffff;
+}
+
+.mec-ruler-mobile-header .mec-ruler-heading {
+  font-size: clamp(1.9rem, 7.6vw, 2.5rem);
+  line-height: 1.12;
+  letter-spacing: -0.028em;
+}
+
+.mec-ruler-mobile-header .mec-ruler-subtitle {
+  margin-top: clamp(0.6rem, 1.5vh, 1rem);
+  font-size: clamp(0.98rem, 4.1vw, 1.08rem);
+}
+
+.mec-vruler {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  width: 100%;
+  margin-top: clamp(2rem, 5vh, 3rem);
+}
+
+/* Continuous vertical baseline + scroll-linked lime progress fill */
+.mec-vruler-master-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  background: #d1d5db;
+  pointer-events: none;
+}
+
+.mec-vruler-progress-lime {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  background: #b5f23d;
+  transform: scaleY(0);
+  transform-origin: top center;
+  pointer-events: none;
+  z-index: 1;
   will-change: transform;
 }
 
-.mec-sd-mobile-steps {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.5rem;
+.mec-vruler-row {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  flex: 1 0 clamp(4.75rem, 11.5svh, 6.25rem);
+  transition: flex-grow 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.mec-landing .mec-engineering-experience .mec-sd-mobile-step {
-  padding: 0.25rem 0;
+.mec-vruler-row--active {
+  flex: 1.9 0 auto;
+}
+
+.mec-vruler-row--last-year {
+  flex: 2.25 0 auto;
+}
+
+/* Left vertical tick-mark rail */
+.mec-vruler-rail {
+  position: relative;
+  flex: none;
+  width: clamp(24px, 7vw, 32px);
+}
+
+.mec-vruler-rail-lime {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 5px;
+  background: #b5f23d;
+  opacity: 0;
+  z-index: 2;
+  transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mec-vruler-row--active .mec-vruler-rail-lime {
+  opacity: 1;
+}
+
+.mec-vruler-ticks {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.mec-vruler-tick {
+  display: block;
+  height: 1px;
+  background: #cbd5e1;
+  transition: background-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mec-vruler-row--active .mec-vruler-tick {
+  background-color: #111827 !important;
+}
+
+.mec-vruler-tick--major {
+  width: 100%;
+  height: 1.5px;
+}
+
+.mec-vruler-tick--medium {
+  width: 66%;
+}
+
+.mec-vruler-tick--minor {
+  width: 44%;
+}
+
+.mec-vruler-cap {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background: #111827;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+  transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mec-vruler-cap--top {
+  top: 0;
+}
+
+.mec-vruler-cap--bottom {
+  bottom: 0;
+}
+
+.mec-vruler-row--active .mec-vruler-cap {
+  opacity: 1;
+}
+
+/* Right column: stacked trigger + smooth grid-template-rows expand/collapse */
+.mec-vruler-body {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.mec-landing .mec-engineering-experience .mec-vruler-trigger {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.2rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.65rem 0 0.65rem clamp(1rem, 4vw, 1.5rem);
+  margin: 0;
   border: 0 !important;
   border-radius: 0 !important;
   outline: none !important;
   box-shadow: none !important;
   background: transparent !important;
   text-align: left;
-  color: #6b7280;
-  font-family: var(--font-primary);
-  font-size: clamp(0.85rem, 3.2vw, 0.95rem);
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  font-variant-numeric: tabular-nums;
   cursor: pointer;
   appearance: none;
+  opacity: 1;
+  transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.mec-landing .mec-engineering-experience .mec-sd-mobile-step:focus-visible {
+.mec-landing .mec-engineering-experience .mec-vruler-trigger--hidden {
+  display: none;
+}
+
+.mec-landing .mec-engineering-experience .mec-vruler-trigger:focus-visible {
   outline: 2px solid #111827 !important;
   outline-offset: 2px;
 }
 
-.mec-landing .mec-engineering-experience .mec-sd-mobile-step--active {
-  color: #111827;
-  font-weight: 700;
-}
-
-/* Right region: single active-year showcase card */
-.mec-sd-right {
-  width: 90%;
-  margin-inline: auto;
-  min-width: 0;
-}
-
-@media (min-width: 1024px) {
-  .mec-sd-right {
-    flex: 0 0 52%;
-    width: 52%;
-    margin-inline: 0;
-    padding-right: var(--mec-wide-gutter);
-  }
-}
-
-.mec-sd-card {
-  position: relative;
-  background: #fafafa;
-  border: 1px solid #e5e7eb;
-  border-left: 4px solid #b5f23d;
-  border-radius: 14px;
-  padding: clamp(2rem, 4.2vw, 3.75rem);
-  min-height: clamp(20rem, 48svh, 34rem);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  overflow: hidden;
-  transition: background-color 280ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@media (min-width: 1024px) {
-  .mec-sd-card {
-    min-height: clamp(26rem, 58vh, 36rem);
-    padding: clamp(2.75rem, 4.5vw, 4.25rem) clamp(2.5rem, 4.2vw, 4rem);
-  }
-}
-
-.mec-sd-card--residency {
-  background: #f7fee7;
-}
-
-.mec-sd-card-inner {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  justify-content: space-between;
-  gap: clamp(1.5rem, 3svh, 2.5rem);
-  animation: mec-sd-swap 260ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@keyframes mec-sd-swap {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.mec-sd-card-meta {
-  display: flex;
+.mec-vruler-year {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: clamp(1rem, 2.2svh, 1.75rem);
-}
-
-.mec-sd-card-label {
-  color: #111827;
+  gap: 0.4rem;
+  color: #6b7280;
   font-family: var(--font-primary);
-  font-size: clamp(0.78rem, 0.9vw, 0.875rem);
+  font-size: clamp(0.75rem, 3.2vw, 0.85rem);
   font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0.06em;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   font-variant-numeric: tabular-nums;
 }
 
-.mec-sd-card-count {
+.mec-vruler-stat {
   color: #6b7280;
   font-family: var(--font-primary);
-  font-size: clamp(0.82rem, 0.95vw, 0.95rem);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: 0.04em;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.mec-sd-card-metric {
-  display: block;
-  margin: 0 0 clamp(1.125rem, 2.4svh, 1.875rem);
-  color: #111827;
-  font-family: var(--font-heading);
-  font-size: clamp(2.85rem, 5vw, 4.75rem);
-  font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: -0.032em;
-  font-variant-numeric: tabular-nums;
-}
-
-.mec-sd-metric-underline {
-  position: relative;
-  display: inline-block;
-  isolation: isolate;
-}
-
-.mec-sd-metric-underline::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  left: -0.04em;
-  right: -0.04em;
-  bottom: 0.05em;
-  height: 0.28em;
-  border-radius: 0.1rem;
-  background: #b5f23d;
-}
-
-.mec-landing .mec-engineering-experience h3.mec-sd-card-title {
-  margin: 0 0 clamp(0.6rem, 1.2svh, 0.9rem);
-  color: #111827;
-  font-family: var(--font-heading);
-  font-size: clamp(1.375rem, 1.95vw, 1.85rem);
-  font-weight: 600;
-  line-height: 1.22;
-  letter-spacing: -0.018em;
-}
-
-.mec-sd-card-desc {
-  margin: 0;
-  max-width: 44ch;
-  color: #4b5563;
-  font-family: var(--font-primary);
-  font-size: clamp(1rem, 1.22vw, 1.1875rem);
+  font-size: clamp(0.85rem, 3.5vw, 0.95rem);
   font-weight: 400;
-  line-height: 1.6;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
 }
 
-/* Static reduced-motion fallback (hidden when motion allowed) */
-.mec-sd-static {
-  display: none;
+/* Smooth grid-template-rows expand/collapse for zero jump */
+.mec-vruler-expand {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (prefers-reduced-motion: reduce) {
+.mec-vruler-row--active .mec-vruler-expand {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.mec-vruler-expand-inner {
+  overflow: hidden;
+}
+
+.mec-vruler-active-wrap {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding-block: clamp(1.25rem, 3.5vh, 2rem);
+}
+
+.mec-vruler-guide {
+  flex: none;
+  width: clamp(20px, 6vw, 30px);
+  height: 1.5px;
+  background: #111827;
+  margin-left: clamp(0.5rem, 2vw, 0.75rem);
+  margin-right: clamp(0.75rem, 3vw, 1.125rem);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1) 60ms;
+}
+
+.mec-vruler-row--active .mec-vruler-guide {
+  transform: scaleX(1);
+}
+
+.mec-vruler-callout {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.mec-vruler-callout .mec-ruler-callout-stat {
+  font-size: clamp(1.9rem, 8.5vw, 2.5rem);
+  margin: 0.3rem 0 0.5rem;
+}
+
+.mec-vruler-callout .mec-ruler-callout-title {
+  font-size: clamp(1.05rem, 4.5vw, 1.25rem);
+  margin-bottom: 0.35rem;
+}
+
+.mec-vruler-callout .mec-ruler-callout-body {
+  font-size: clamp(0.92rem, 3.9vw, 1rem);
+  line-height: 1.55;
+}
+
+/* Reduced motion fallback (mobile only) */
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
   .mec-landing main.mec-home-page > section.mec-engineering-experience {
     height: auto !important;
-    padding-block: clamp(2.5rem, 5svh, 4rem) !important;
+    padding: clamp(2.5rem, 6vh, 4rem) 6% !important;
   }
 
-  .mec-sd-stage {
+  .mec-ruler-mobile {
     display: none !important;
   }
 
-  .mec-sd-static {
+  .mec-ruler-static {
     display: block;
-    width: 90%;
-    max-width: 56rem;
-    margin-inline: auto;
+    width: 100%;
   }
 
-  .mec-sd-static-header {
-    margin-bottom: 2rem;
+  .mec-ruler-highlight-bg {
+    transform: scaleX(1) !important;
+    transition: none !important;
   }
 
-  .mec-sd-static-list {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
+  .mec-ruler-static-header {
+    margin-bottom: clamp(2rem, 4vh, 3rem);
+  }
+
+  .mec-ruler-static-header .mec-ruler-heading {
+    font-size: clamp(1.9rem, 7.6vw, 2.5rem);
+  }
+
+  .mec-ruler-static-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.75rem, 3.5vh, 2.5rem);
     list-style: none;
     margin: 0;
     padding: 0;
   }
 
-  .mec-sd-static .mec-sd-card {
-    min-height: 0;
+  .mec-ruler-static-item {
+    padding-left: 1.25rem;
+    border-left: 3px solid #d1d5db;
+  }
+
+  .mec-ruler-static-item:last-child {
+    border-left-color: #b5f23d;
   }
 }

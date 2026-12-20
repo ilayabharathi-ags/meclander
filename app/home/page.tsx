@@ -22,7 +22,9 @@ import { sitePath } from "@/lib/site-path";
 import BlocksSection from '@/components/ui/blocks-section';
 import CareerNextStepCta from '@/components/ui/career-next-step-cta';
 import EngineeringExperienceArc from './engineering-experience-arc';
+import EngineeringExperienceCards from './engineering-experience-cards';
 import './engineering-experience.css';
+import './engineering-experience-cards.css';
 import './design-consistency.css';
 
 const engineeringYears = [
@@ -81,6 +83,7 @@ export default function Home() {
       </FirstHomeHero>
       <BlocksSection className="mec-experience-transition" actionHref="/contact-us?interest=Admissions" />
       <EngineeringExperienceArc years={engineeringYears} />
+      <EngineeringExperienceCards years={engineeringYears} />
       <ProgramStack />
       <AiFirstSection theme="home" />
       <MecImpactCards />
