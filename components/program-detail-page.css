@@ -119,9 +119,10 @@
 }
 
 /* Reused home Internship Program circle + Real Outcomes 3-card showcase on white. */
-.program-detail-page .home-internships-admissions {
+.mec-landing main .program-detail-page .home-internships-admissions {
   position: relative;
   isolation: isolate;
+  margin-block: 0;
   background: #fff;
   overflow: clip;
 }

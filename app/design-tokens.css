@@ -154,7 +154,7 @@
     margin-block-end: var(--section-edge-space) !important;
   }
 
-  .mec-landing :where(.home-internships-admissions:has(+ #placement-program), .home-internships-admissions:has(+ .mec-ai-to-comparison-transition), .home-internships-admissions:has(+ #our-startup-video), .campus-visit:has(+ .contact-channels)) {
+  .mec-landing :where(.home-internships-admissions:has(+ #placement-program), .home-internships-admissions:has(+ .mec-ai-to-comparison-transition), .home-internships-admissions:has(+ #our-startup-video), .home-internships-admissions:has(+ #student-testimonials), .campus-visit:has(+ .contact-channels)) {
     margin-block-end: 0 !important;
   }
 
