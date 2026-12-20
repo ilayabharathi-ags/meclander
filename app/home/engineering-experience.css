@@ -18,11 +18,11 @@
 /* Shared headline, tight lime highlight wipe & subtitle */
 .mec-landing .mec-engineering-experience h2.mec-ruler-heading {
   margin: 0;
-  color: var(--mec-light-ink);
+  color: var(--mec-light-ink, #3a3c40);
   font-family: var(--font-heading);
-  font-weight: 750;
-  line-height: 1.08;
-  letter-spacing: -0.04em;
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
   text-align: center;
 }
 
@@ -462,45 +462,53 @@
   }
 }
 
-/* The desktop card track and both mobile ruler variants use the same
-   oversized 18 / months editorial lockup with a smaller second line. */
+/* Line 1 ("18 months") matches hero h1 size/weight (India's first.).
+   Line 2 ("of software engineering experience.") matches section h2 size/weight (Find your Vibe.). */
 .mec-landing main :is(.mec-exp-cards-heading, .mec-ruler-heading) .mec-experience-lead {
-  display: flex;
+  display: inline-flex;
   align-items: baseline;
-  gap: 0.085em;
+  justify-content: center;
+  gap: 0.24em;
   width: fit-content;
   max-width: 100%;
-  font-size: clamp(4rem, min(10vw, 16svh), 10rem);
-  line-height: 0.94;
-  letter-spacing: -0.055em;
+  font-size: clamp(2.5rem, 4.6vw, 4.5rem);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
   white-space: nowrap;
   margin-inline: auto;
-  margin-bottom: clamp(0.35rem, 1.1svh, 0.85rem);
+  margin-bottom: clamp(0.2rem, 0.6svh, 0.45rem);
 }
 .mec-landing main :is(.mec-exp-cards-heading, .mec-ruler-heading) .mec-experience-number {
   font-size: 1em;
-  font-weight: inherit;
+  font-weight: 500;
   font-variant-numeric: lining-nums;
   line-height: inherit;
+  letter-spacing: inherit;
 }
 .mec-landing main :is(.mec-exp-cards-heading, .mec-ruler-heading) :is(.mec-exp-cards-highlight, .mec-ruler-highlight) {
-  font-size: 0.72em;
-  font-weight: inherit;
-  letter-spacing: -0.05em;
+  font-size: 1em;
+  font-weight: 500;
+  letter-spacing: inherit;
 }
 .mec-landing main :is(.mec-exp-cards-heading, .mec-ruler-heading) .mec-experience-headline-detail {
   display: block;
-  font: inherit;
-  letter-spacing: inherit;
-  text-wrap: pretty;
+  font-family: var(--font-heading);
+  font-size: var(--type-section);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 @media (max-width: 767px) {
   .mec-landing main .mec-engineering-experience .mec-ruler-heading {
-    font-size: clamp(1.5rem, 5.9vw, 2.5rem);
-    line-height: 1.12;
+    font-size: var(--type-section);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
   }
   .mec-landing main .mec-ruler-heading .mec-experience-lead {
-    font-size: clamp(3.4rem, 17vw, 5.5rem);
-    margin-bottom: 0.55rem;
+    font-size: clamp(2.5rem, 4.6vw, 4.5rem);
+    margin-bottom: 0.35rem;
   }
 }

@@ -64,13 +64,13 @@
 
 .mec-landing main .mec-exp-cards-section h2.mec-exp-cards-heading {
   margin: 0 !important;
-  color: #3a3c40 !important;
+  color: var(--mec-light-ink, #3a3c40) !important;
   font-family: var(--font-heading) !important;
-  font-size: clamp(1.8rem, min(3.4vw, 6.2svh), 3.75rem) !important;
-  font-weight: 750 !important;
+  font-size: var(--type-section) !important;
+  font-weight: 500 !important;
   line-height: 1.08 !important;
-  letter-spacing: -0.04em !important;
-  text-wrap: pretty;
+  letter-spacing: -0.025em !important;
+  text-wrap: balance;
   text-align: center;
 }
 
