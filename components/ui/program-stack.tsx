@@ -9,7 +9,7 @@ export default function ProgramStack({
   sectionId = 'curriculum',
 }: { heading?: ReactNode; sectionId?: string } = {}) {
   return (
-    <section id={sectionId} className="mec-light-section program-stack mec-wide-layout scroll-mt-24" aria-labelledby="program-stack-title">
+    <section id={sectionId} className="program-stack mec-wide-layout scroll-mt-24" aria-labelledby="program-stack-title">
       <div className="program-stack-inner">
         <header className="program-stack-header">
                     {!heading && <p className="home-section-label">Our programs</p>}

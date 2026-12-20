@@ -67,7 +67,7 @@
   font-size: var(--type-section);
   font-weight: var(--weight-display);
   line-height: var(--leading-display);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.04em;
 }
 
 .mec-landing .hero-quote-section .hero-quote-role {
@@ -75,7 +75,7 @@
   color: var(--mec-secondary-text);
   font-family: var(--font-heading);
   font-size: var(--type-eyebrow);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.4;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -145,7 +145,7 @@
   background: #1c1f1a;
   color: #f5f5f2;
   font-size: 0.75rem;
-  font-weight: 500;
+  font-weight: 600;
   box-shadow: 0 0 0 1px rgb(255 255 255 / 14%);
   transition: box-shadow 150ms ease, opacity 150ms ease;
 }
@@ -177,7 +177,7 @@
   color: #b0b5aa;
   font-family: var(--font-heading);
   font-size: 0.75rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.4;
 }
 

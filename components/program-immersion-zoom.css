@@ -47,9 +47,9 @@
   margin: 0;
   color: var(--mec-text);
   font-size: clamp(32px, 4.4vw, 60px);
-  font-weight: 500;
+  font-weight: 750;
   line-height: 1.05;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.04em;
 }
 
 .mec-immersion-zoom__intro h2 em {

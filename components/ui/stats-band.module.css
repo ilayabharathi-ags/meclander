@@ -46,9 +46,9 @@
   margin: 0 0 0.875rem;
   color: var(--mec-accent);
   font-size: clamp(1.875rem, 3.6vw, 4.5rem);
-  font-weight: 500;
+  font-weight: 650;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -.025em;
+  letter-spacing: -.055em;
   line-height: 1;
 }
 

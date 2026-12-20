@@ -1,6 +1,6 @@
 /* Shared type roles. Layout, colour, and motion remain with each component. */
 :root {
-  --font-primary: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'SF Pro', 'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif;
+  --font-primary: 'Inter', Arial, sans-serif;
   --font-heading: var(--font-primary);
   --type-hero: clamp(2.5rem, calc(1.125rem + 3.7vw), 5rem);
   --type-section: clamp(2rem, calc(1.125rem + 2.4vw), 3.5rem);
@@ -17,8 +17,8 @@
   --leading-copy: 1.6;
   --leading-display: 1.1;
   --leading-heading: 1.2;
-  --weight-display: 500;
-  --weight-heading: 500;
+  --weight-display: 700;
+  --weight-heading: 600;
   --type-eyebrow: 0.75rem;
   --type-caption: 0.75rem;
   --icon-small: 1rem;
@@ -28,7 +28,7 @@
   --control-radius: 999em;
   --field-radius: 0.5rem;
   --control-height: 2.75rem;
-  --section-header-gap: clamp(2.5rem, 5svh, 4rem);
+  --section-header-gap: clamp(4rem, 9svh, 6.5rem);
   --play-size: 5.25rem;
   --play-icon-size: 2.125rem;
   --media-control-background: #fff;
@@ -53,29 +53,29 @@
     --play-icon-size: 1.75rem;
   }
 }
-html { font-family: var(--font-primary); font-synthesis: style; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+html { font-family: var(--font-primary); font-synthesis: style; }
 body, button, input, select, textarea, optgroup { font-family: var(--font-primary); }
-body { font-size: var(--type-body); font-weight: 300; line-height: var(--leading-copy); letter-spacing: normal; }
+body { font-size: var(--type-body); font-weight: 400; line-height: var(--leading-copy); letter-spacing: normal; }
 h1, h2, h3, h4, h5, h6 { text-wrap: balance; overflow-wrap: anywhere; font-family: var(--font-heading); }
-h1, .type-h1 { font-size: var(--type-hero); font-weight: var(--weight-display); line-height: var(--leading-display); letter-spacing: -.03em; }
-h2, .type-h2 { font-size: var(--type-section); font-weight: var(--weight-display); line-height: var(--leading-display); letter-spacing: -.025em; }
-h3, .type-h3 { font-size: var(--type-subheading); font-weight: var(--weight-heading); line-height: var(--leading-heading); letter-spacing: -.015em; }
-h4, .type-h4 { font-size: var(--type-card); font-weight: var(--weight-heading); line-height: var(--leading-heading); letter-spacing: -.01em; }
-h5, .type-h5 { font-size: var(--type-h5); font-weight: var(--weight-heading); line-height: var(--leading-heading); letter-spacing: -.01em; }
-h6, .type-h6 { font-size: var(--type-h6); font-weight: var(--weight-heading); line-height: var(--leading-heading); letter-spacing: -.01em; }
+h1, .type-h1 { font-size: var(--type-hero); font-weight: var(--weight-display); line-height: var(--leading-display); letter-spacing: -.05em; }
+h2, .type-h2 { font-size: var(--type-section); font-weight: var(--weight-display); line-height: var(--leading-display); letter-spacing: -.04em; }
+h3, .type-h3 { font-size: var(--type-subheading); font-weight: var(--weight-heading); line-height: var(--leading-heading); letter-spacing: -.025em; }
+h4, .type-h4 { font-size: var(--type-card); font-weight: var(--weight-heading); line-height: var(--leading-heading); letter-spacing: -.015em; }
+h5, .type-h5 { font-size: var(--type-h5); font-weight: var(--weight-heading); line-height: var(--leading-heading); letter-spacing: -.015em; }
+h6, .type-h6 { font-size: var(--type-h6); font-weight: var(--weight-heading); line-height: var(--leading-heading); letter-spacing: -.015em; }
 :is(h1,h2,h3,h4,h5,h6) :is(em,span,strong,b) { font: inherit; letter-spacing: inherit; }
-p, .type-description { font-size: var(--type-description); font-weight: 300; line-height: var(--leading-copy); letter-spacing: normal; overflow-wrap: anywhere; }
+p, .type-description { font-size: var(--type-description); font-weight: 400; line-height: var(--leading-copy); letter-spacing: normal; overflow-wrap: anywhere; }
 :is(.type-body, .type-secondary, p.text-muted-foreground:not(.home-intro-description, .home-section-description, .type-description)) { font-size: var(--type-body); }
-:is(.type-description, .home-section-description, .home-intro-description, .first-hero-description, .awards-carousel-description, [class$='-section-description']) { font-size: var(--type-description); font-weight: 300; line-height: var(--leading-copy); letter-spacing: normal; }
-:is(.type-eyebrow, [class*='eyebrow'], [class$='-kicker'], .home-section-label, .home-section-kicker, .mec-bootcamps-badge, .mec-admissions-cta-label) { font-size: var(--type-eyebrow); font-weight: 500; line-height: 1.4; letter-spacing: .14em; text-transform: uppercase; }
-small, figcaption, caption, .type-caption, [class$='-caption'] { font-size: var(--type-caption); font-weight: 300; line-height: var(--leading-copy); letter-spacing: normal; }
-button, [role='button'], .button, [data-slot='button'], [class$='-button'], a[class$='-cta'], [class$='-apply'], .mec-hero-apply { font-size: var(--type-button); font-weight: 500; line-height: 1.4; letter-spacing: normal; }
-nav, nav a, nav button, .mec-nav-link, .mec-nav-trigger, .mec-mobile-menu a { font-size: var(--type-nav); font-weight: 400; line-height: 1.4; letter-spacing: normal; }
+:is(.type-description, .home-section-description, .home-intro-description, .first-hero-description, .awards-carousel-description, [class$='-section-description']) { font-size: var(--type-description); font-weight: 400; line-height: var(--leading-copy); letter-spacing: normal; }
+:is(.type-eyebrow, [class*='eyebrow'], [class$='-kicker'], .home-section-label, .home-section-kicker, .mec-bootcamps-badge, .mec-admissions-cta-label) { font-size: var(--type-eyebrow); font-weight: 600; line-height: 1.4; letter-spacing: .14em; text-transform: uppercase; }
+small, figcaption, caption, .type-caption, [class$='-caption'] { font-size: var(--type-caption); font-weight: 400; line-height: var(--leading-copy); letter-spacing: normal; }
+button, [role='button'], .button, [data-slot='button'], [class$='-button'], a[class$='-cta'], [class$='-apply'], .mec-hero-apply { font-size: var(--type-button); font-weight: 600; line-height: 1.4; letter-spacing: normal; }
+nav, nav a, nav button, .mec-nav-link, .mec-nav-trigger, .mec-mobile-menu a { font-size: var(--type-nav); font-weight: 500; line-height: 1.4; letter-spacing: normal; }
 input, textarea, select, option, label { font-size: var(--type-body); line-height: var(--leading-copy); }
 input::placeholder, textarea::placeholder { font: inherit; color: var(--mec-secondary-text); opacity: 0.6; }
-strong, b { font-weight: 500; }
-.type-stat, dd, [class$='-stat-value'] { font-size: var(--type-subheading); font-weight: var(--weight-heading); line-height: var(--leading-heading); letter-spacing: -.015em; font-variant-numeric: lining-nums tabular-nums; }
-[data-slot='accordion-header'], [data-slot='accordion-trigger'], h3:has(> button) { font-size: var(--type-body); line-height: var(--leading-copy); font-weight: 500; letter-spacing: normal; }
+strong, b { font-weight: 700; }
+.type-stat, dd, [class$='-stat-value'] { font-size: var(--type-subheading); font-weight: var(--weight-heading); line-height: var(--leading-heading); letter-spacing: -.025em; font-variant-numeric: lining-nums tabular-nums; }
+[data-slot='accordion-header'], [data-slot='accordion-trigger'], h3:has(> button) { font-size: var(--type-body); line-height: var(--leading-copy); font-weight: 600; letter-spacing: normal; }
 /* Lucide UI icons inherit their control's colour. Brand artwork is untouched. */
 svg.lucide { width: var(--icon-default); height: var(--icon-default); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; vertical-align: middle; }
 svg.lucide[data-icon-size='small'] { width: var(--icon-small); height: var(--icon-small); }
@@ -86,7 +86,7 @@ svg.lucide[data-icon-size='large'] { width: var(--icon-large); height: var(--ico
 :where(button:disabled, [aria-disabled='true']) { cursor: not-allowed; opacity: .5; }
 :where([data-slot='input'], [data-slot='textarea'], .enquiry-form input, .enquiry-form select, .enquiry-form textarea) { min-height: var(--control-height); border: 1px solid var(--mec-border); border-radius: var(--field-radius); padding: 0.625rem 0.75rem; background: var(--mec-card); color: var(--mec-text); }
 /* Headings used as section labels keep their HTML level and share the H2 role. */
-.company-showcase > h3, .mentor-home-heading, .awards-heading { font-size: var(--type-section); font-weight: var(--weight-display); line-height: var(--leading-display); letter-spacing: -.025em; }
+.company-showcase > h3, .mentor-home-heading, .awards-heading { font-size: var(--type-section); font-weight: var(--weight-display); line-height: var(--leading-display); letter-spacing: -.04em; }
 /* Large playback targets remain centred even when captions sit at the bottom. */
 .cl-round-play { position: absolute; inset: 0; display: grid; place-items: center; width: auto; height: auto; transform: none; border: 0; background: transparent; }
 .mec-career-outcome-control { inset: 0; width: 100%; height: 100%; display: grid; place-items: center; background: transparent; border: 0; transform: none; }
@@ -103,16 +103,16 @@ svg.lucide[data-icon-size='large'] { width: var(--icon-large); height: var(--ico
   border-radius: var(--control-radius);
   border: 1px solid var(--mec-border);
   font-size: var(--type-button);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.4;
   transition: opacity 200ms ease, transform 200ms ease;
 }
 :is(.mec-hero-apply, .study-apply, .cl-dark-button, .enquiry-submit, .first-hero-primary) { background: var(--mec-accent); color: var(--mec-button-text); }
 :is(.first-hero-secondary, .cl-light-button) { background: var(--mec-card); color: var(--mec-text); }
 :is(.mec-hero-apply, .study-apply, .cl-dark-button, .cl-light-button, .enquiry-submit, .first-hero-primary, .first-hero-secondary):hover { opacity: .88; }
-[data-slot='badge'], [class$='-badge'] { font-size: var(--type-caption); font-weight: 500; line-height: 1.4; }
-[data-slot='tabs-trigger'], [role='tab'] { font-size: var(--type-button); font-weight: 500; line-height: 1.4; }
-.mrf-col h3 { font-size: var(--type-h6); font-weight: var(--weight-heading); line-height: var(--leading-heading); letter-spacing: -.01em; }
+[data-slot='badge'], [class$='-badge'] { font-size: var(--type-caption); font-weight: 600; line-height: 1.4; }
+[data-slot='tabs-trigger'], [role='tab'] { font-size: var(--type-button); font-weight: 600; line-height: 1.4; }
+.mrf-col h3 { font-size: var(--type-h6); font-weight: var(--weight-heading); line-height: var(--leading-heading); letter-spacing: -.015em; }
 code, pre, kbd, samp { font-family: var(--font-primary); }
 /* Explicit roles outrank legacy section icon sizes without affecting logo SVGs. */
 .mec-landing svg.lucide { width: var(--icon-default); height: var(--icon-default); stroke-width: 1.75; }
@@ -131,23 +131,23 @@ code, pre, kbd, samp { font-family: var(--font-primary); }
   transform: none; border: 0; background: transparent;
 }
 /* Local foreground tokens describe the authored light/lime surfaces. */
-.first-hero { --mec-text: var(--mec-light-ink); --mec-secondary-text: var(--mec-light-muted); }
+.first-hero { --mec-text: #000; --mec-secondary-text: #000; }
 .mec-landing .study-closing, .mec-landing .cl-visit {
   --mec-text: var(--mec-button-text);
-  --mec-secondary-text: var(--mec-button-text);
+  --mec-secondary-text: #000;
   --cl-ink: var(--mec-button-text);
-  --cl-muted: var(--mec-button-text);
+  --cl-muted: #000;
   color: var(--mec-text);
 }
 .mec-landing .mec-funding-cta { color: var(--mec-text); }
 .program-kpi__eyebrow { color: var(--mec-secondary-text); }
 
-:is(.section-head, .study-section-heading, .startup-explore > header, .startup-mindset > header) > p:not([class*='eyebrow'],[class*='kicker'],[class*='label']) { font-size: var(--type-description); line-height: var(--leading-copy); font-weight: 300; }
+:is(.section-head, .study-section-heading, .startup-explore > header, .startup-mindset > header) > p:not([class*='eyebrow'],[class*='kicker'],[class*='label']) { font-size: var(--type-description); line-height: var(--leading-copy); font-weight: 400; }
 
 .mec-landing button:hover .mec-video-play-disc { transform: scale(1.08); }
 [data-slot="tooltip-content"] { font-size: var(--type-caption); line-height: var(--leading-copy); }
 
-[data-slot="button"] { min-height: var(--control-height); border-radius: var(--control-radius); font-size: var(--type-button); font-weight: 500; line-height: 1.4; }
+[data-slot="button"] { min-height: var(--control-height); border-radius: var(--control-radius); font-size: var(--type-button); font-weight: 600; line-height: 1.4; }
 
 /* Component headings and links use their visual roles while retaining semantic levels. */
 :is(.mentor-session-card, .mec-career-outcome-card, .program-card, .cl-feature-card, .mec-expanding-cards) h3 {
@@ -158,7 +158,7 @@ code, pre, kbd, samp { font-family: var(--font-primary); }
 .tlc-eyebrow, .mec-bootcamps-badge { font-size: var(--type-eyebrow); }
 .mec-apply-link, .mec-mobile-apply, .tlc-action, .mrf-cta, .mec-bootcamps-toggle {
   font-size: var(--type-button);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.4;
 }
 
@@ -170,7 +170,7 @@ code, pre, kbd, samp { font-family: var(--font-primary); }
   font-size: var(--type-section) !important;
   font-weight: var(--weight-display) !important;
   line-height: 1.08 !important;
-  letter-spacing: -0.025em !important;
+  letter-spacing: -0.04em !important;
   text-wrap: balance;
 }
 
@@ -187,7 +187,7 @@ code, pre, kbd, samp { font-family: var(--font-primary); }
 ):not(.first-hero *, .mec-engineering-experience *, .tlc *, .program-kpi__eyebrow) {
   font-family: var(--font-primary) !important;
   font-size: var(--type-eyebrow) !important;
-  font-weight: 500 !important;
+  font-weight: 600 !important;
   line-height: 1.4 !important;
   letter-spacing: 0.14em !important;
   text-transform: uppercase !important;
@@ -206,14 +206,14 @@ code, pre, kbd, samp { font-family: var(--font-primary); }
 .mec-landing main h2:not(.first-hero h2, .mec-engineering-experience h2, .tlc h2, .mrf-hero h2) + p {
   font-family: var(--font-primary) !important;
   font-size: var(--type-description) !important;
-  font-weight: 300 !important;
+  font-weight: 400 !important;
   line-height: 1.6 !important;
   letter-spacing: normal !important;
   margin-top: 1.125rem !important;
   text-wrap: balance;
 }
 
-/* Use refined charcoal text on white/light section headers instead of harsh pure black. */
+/* Use pure black text on white/light section headers instead of muted grey. */
 .mec-landing :is(
   .home-faq-light header,
   .mec-admissions-cta .mec-admissions-cta-copy,
@@ -221,7 +221,7 @@ code, pre, kbd, samp { font-family: var(--font-primary); }
   .cl-plate-reviews .cl-heading-row,
   .outcome-video__header
 ) :is(.home-section-label, .mec-admissions-cta-label, h2, .home-intro-description, .home-section-description, .cl-heading-note, .outcome-video__lead, p) {
-  color: var(--mec-light-ink) !important;
+  color: #000 !important;
 }
 
 .mec-landing #canteen-dining .cl-heading-row :is(h2, .cl-heading-note) {
@@ -294,7 +294,7 @@ code, pre, kbd, samp { font-family: var(--font-primary); }
   position: relative;
   z-index: 0;
   display: inline-block;
-  color: var(--mec-light-ink) !important;
+  color: #000 !important;
 }
 
 .mec-landing main :is(
@@ -361,12 +361,7 @@ code, pre, kbd, samp { font-family: var(--font-primary); }
   content: none !important;
 }
 
-/* Enforce primary font stack (SF Pro) across utility classes. */
+/* Enforce Inter across utility classes. */
 .mec-landing .font-mono {
   font-family: var(--font-primary) !important;
-}
-
-/* Soften pure-black utility ink on light and lime surfaces across the site. */
-.mec-landing :is(.text-black, .text-neutral-950) {
-  color: var(--mec-light-ink);
 }

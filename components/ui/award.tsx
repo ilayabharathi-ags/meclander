@@ -66,7 +66,7 @@ export function Awards({
           <circle cx="29" cy="99" r="1.5" fill="#b99a51" />
           <circle cx="163" cy="99" r="1.5" fill="#b99a51" />
           {showIcon && <Star x="86" y="65" width="20" height="20" fill="#b99a51" stroke="#b99a51" />}
-          <text x="96" y="110" textAnchor="middle" fill="#443923" fontSize="16" fontWeight="500" fontFamily="var(--font-primary)">{recipient}</text>
+          <text x="96" y="110" textAnchor="middle" fill="#443923" fontSize="16" fontWeight="500" fontFamily="Georgia, serif">{recipient}</text>
           <text x="96" y="130" textAnchor="middle" fill="#8b7b59" fontSize="7" letterSpacing="1">{date}</text>
         </svg>
       </div>

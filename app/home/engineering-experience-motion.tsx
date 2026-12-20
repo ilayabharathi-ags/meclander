@@ -64,6 +64,8 @@ export default function EngineeringExperienceMotion({ children }: { children: Re
             duration: 0.85 + (columns - 1) * 0.15,
             onUpdate: () => { numberCounter.textContent = String(headlineValue.months); },
           }, 0)
+          .to(numberCounter, { filter: 'blur(1.25px)', duration: 0.18 }, 0.06)
+          .to(numberCounter, { filter: 'blur(0px)', duration: 0.34 }, 0.3)
           .from(months, { clipPath: hiddenBlock, yPercent: 12, duration: 0.52 }, 0.08)
           .from(words, { clipPath: hiddenBlock, yPercent: 12, duration: 0.32, stagger: 0.07 }, 0.21)
           .from(subtitle, { opacity: 0, duration: 0.26 }, 0.49);

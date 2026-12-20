@@ -71,7 +71,7 @@
   margin: 0;
   color: var(--mec-text);
   font-size: clamp(28px, 3.6vw, 48px);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.12;
   letter-spacing: -0.03em;
 }
@@ -95,8 +95,8 @@
   border-radius: 6px;
   background: transparent;
   color: var(--mec-text);
-  font-size: 0.875rem;
-  font-weight: 500;
+  font-size: 14px;
+  font-weight: 600;
   text-decoration: none;
   transition:
     border-color .22s ease,

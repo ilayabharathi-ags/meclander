@@ -42,7 +42,7 @@
   gap: 10px;
   margin: 0 0 14px;
   font-size: 0.75rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--om-muted);
@@ -58,9 +58,9 @@
 .mec-landing .outcomes-matrix-header h2 {
   margin: 0;
   font-size: clamp(2.25rem, 4.2vw, 3.75rem);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.05;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.04em;
   color: var(--om-ink);
   text-wrap: balance;
 }
@@ -124,7 +124,7 @@
 .outcomes-matrix-corner-label {
   display: block;
   font-size: 0.75rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--om-subtle);
@@ -145,7 +145,7 @@
 
 .outcomes-pathway-index {
   font-size: 0.75rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.14em;
   color: var(--om-accent);
   font-variant-numeric: tabular-nums;
@@ -158,7 +158,7 @@
 
 .outcomes-pathway-title {
   font-size: clamp(1.125rem, 1.45vw, 1.375rem);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.02em;
   color: var(--om-ink);
@@ -167,7 +167,7 @@
 .outcomes-pathway-sub {
   margin: 0;
   font-size: 0.875rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.45;
   color: var(--om-muted);
   text-wrap: pretty;
@@ -183,7 +183,7 @@
 
 .outcomes-row-category {
   font-size: 0.8125rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--om-muted);
@@ -193,7 +193,7 @@
 .outcomes-cell-title {
   margin: 0 0 6px;
   font-size: 1rem;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.3;
   letter-spacing: -0.015em;
   color: var(--om-ink);
@@ -202,7 +202,7 @@
 .outcomes-cell-desc {
   margin: 0;
   font-size: 0.875rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.5;
   color: var(--om-muted);
   display: -webkit-box;
@@ -268,7 +268,7 @@
 
   .outcomes-mobile-row dt {
     font-size: 0.75rem;
-    font-weight: 500;
+    font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--om-subtle);

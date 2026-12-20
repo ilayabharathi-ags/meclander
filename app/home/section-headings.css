@@ -9,7 +9,7 @@
 .mec-home-page .company-showcase>.home-section-label{text-align:center}
 .mec-home-page .mec-bootcamps-badge{border:0;padding:0;border-radius:0;color:#747b6e;text-transform:uppercase}
 .mec-home-page .mec-admissions-cta .home-section-description{color:#435332;margin:1.5rem 0 0;max-width:24.375rem;text-align:left}
-.mec-home-page .mec-admissions-cta .home-heading-highlight{color:var(--mec-light-ink)}
+.mec-home-page .mec-admissions-cta .home-heading-highlight{color:#172014}
 .mec-home-page .home-testimonials-section h2{text-align:center}
 @media(max-width:640px){.mec-home-page .home-section-label{margin-bottom:1.25rem}}
 .mec-home-page .mec-funding-eyebrow,.mec-home-page .mec-career-eyebrow,.mec-home-page .mec-admissions-cta-label,.mec-home-page header>p:first-child:not(.home-section-description){text-transform:uppercase}

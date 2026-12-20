@@ -15,7 +15,7 @@
 .mec-landing .mec-home-page > section.first-hero {
   --mec-background: #fff;
   --mec-card: #fff;
-  --mec-text: var(--mec-light-ink);
+  --mec-text: #172014;
   --mec-secondary-text: #5a6353;
   --mec-border: #dce1d5;
   color-scheme: light;
@@ -24,7 +24,7 @@
   flex-direction: column;
   justify-content: flex-start;
   background-color: #fff;
-  color: var(--mec-light-ink);
+  color: #172014;
   padding-inline: var(--mec-page-gutter);
   padding-block-end: var(--home-section-pad-y, clamp(4.5rem, 10.5svh, 8.5rem));
   text-align: center;
@@ -44,17 +44,17 @@
 
 .mec-home-page .first-hero .home-section-label {
   margin: 0 0 clamp(0.625rem, 1.2svh, 1rem);
-  color: var(--mec-light-ink);
+  color: #000;
 }
 
 .mec-home-page .first-hero :is(h1, h2) {
   margin: 0;
-  color: var(--mec-light-ink);
+  color: #000;
   font-family: var(--font-heading);
   font-size: clamp(2.5rem, 4.6vw, 4.5rem);
   line-height: 1.06;
   font-weight: var(--weight-display);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.04em;
   text-wrap: balance;
 }
 
@@ -82,7 +82,7 @@
 
 .mec-home-page .first-hero .first-hero-degree {
   margin: clamp(0.625rem, 1.2svh, 1rem) 0 0;
-  color: var(--mec-light-ink);
+  color: #000;
   font-size: clamp(1.0625rem, 1.45vw, 1.375rem);
   font-weight: 500;
   line-height: 1.25;
@@ -102,9 +102,9 @@
 .mec-home-page .first-hero .first-hero-description {
   margin: 0 auto;
   max-width: 38.125rem;
-  color: var(--mec-light-ink);
+  color: #000;
   font-size: clamp(0.9375rem, 1.05vw, 1.0625rem);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.5;
 }
 
@@ -126,7 +126,7 @@
   padding: 0 1.75rem;
   border-radius: 0.375rem;
   font-size: var(--type-button);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.4;
   transition: background-color 150ms ease, opacity 150ms ease;
 }
@@ -154,7 +154,7 @@
 .mec-home-page .first-hero .first-hero-actions a.first-hero-secondary {
   background: #fff;
   border: 1px solid #dce1d5;
-  color: var(--mec-light-ink);
+  color: #000;
 }
 
 .mec-home-page .first-hero .first-hero-actions a.first-hero-secondary:hover {
@@ -191,7 +191,7 @@
 
 .mec-landing .mec-header:has(+ .mec-home-page .first-hero) .mec-logo-mark,
 .mec-landing header.mec-header[data-on-light="true"] .mec-logo-mark {
-  filter: brightness(0) opacity(0.78);
+  filter: brightness(0);
 }
 
 .mec-landing header.mec-header[data-on-light="false"]:not(:has(+ .mec-home-page .first-hero)) :is(.mec-header-brand, .mec-menu-button, .mec-nav-link, .mec-nav-trigger, .mec-contact-link) {

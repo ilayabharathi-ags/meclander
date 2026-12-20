@@ -23,9 +23,9 @@
   margin: 0 0 18px;
   color: var(--mec-text);
   font-size: clamp(38px, 4.8vw, 68px);
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.04;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.04em;
 }
 
 .curriculum-process__intro {
@@ -122,7 +122,7 @@
   font-weight: 450;
   font-variant-numeric: tabular-nums;
   line-height: 0.78;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.05em;
   transform-origin: left top;
   transition:
     color 320ms ease,
@@ -215,7 +215,7 @@
   margin: 0 0 12px;
   color: var(--mec-text);
   font-size: clamp(23px, 2vw, 32px);
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.18;
   letter-spacing: -0.025em;
 }
@@ -248,8 +248,8 @@
   border-radius: 8px;
   background: #141712;
   color: var(--mec-text);
-  font-size: 0.875rem;
-  font-weight: 500;
+  font-size: 14px;
+  font-weight: 600;
   text-decoration: none;
   transition:
     border-color .22s ease,

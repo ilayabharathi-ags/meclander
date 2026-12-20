@@ -319,7 +319,7 @@
 }
 .mec-footer-meta a {
   font-size: clamp(1.125rem, 2.5vw, 1.5rem);
-  font-weight: 500;
+  font-weight: 650;
   white-space: nowrap;
   color: var(--mrf-text);
   text-decoration: none;
@@ -346,47 +346,6 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-}
-.mec-meadow-footer .mrf-logo > .mec-footer-lockup-brand {
-  position: static;
-  width: auto;
-  height: auto;
-  overflow: visible;
-  clip-path: none;
-  white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  gap: clamp(0.75rem, 1.3vw, 1.125rem);
-  color: var(--mrf-text);
-}
-.mec-meadow-footer .mec-footer-lockup-shield {
-  width: auto;
-  height: clamp(3.5rem, 5vw, 4.75rem);
-  aspect-ratio: 73 / 100;
-  object-fit: contain;
-  flex: none;
-  filter: brightness(0) invert(1);
-}
-.mec-meadow-footer .mec-footer-lockup-wordmark {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  font-family: var(--font-primary);
-  text-transform: uppercase;
-  line-height: 1;
-  letter-spacing: 0.03em;
-  text-align: left;
-}
-.mec-meadow-footer .mec-footer-lockup-wordmark strong {
-  font-size: clamp(1.375rem, 2.1vw, 1.9375rem);
-  font-weight: 500;
-  letter-spacing: 0.025em;
-}
-.mec-meadow-footer .mec-footer-lockup-wordmark span {
-  font-size: clamp(0.75rem, 1.05vw, 0.9375rem);
-  font-weight: 300;
-  letter-spacing: 0.06em;
-  opacity: 0.92;
 }
 .mec-meadow-footer .mec-footer-lockup {
   width: auto;

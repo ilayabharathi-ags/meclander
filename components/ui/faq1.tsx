@@ -1,4 +1,3 @@
-import { Minus, Plus } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
@@ -16,7 +15,7 @@ export default function FAQSection({ programFaqs = [] }: { programFaqs?: typeof 
     <section id="faq" className="home-faq-section home-faq-light w-full scroll-mt-24" aria-labelledby="home-faq-heading">
       <JsonLd data={faqPageJsonLd(items)} />
       <div className="mec-container">
-        <header className="mb-12 text-center lg:mb-16">
+        <header className="mb-14 text-center lg:mb-20">
           <p className="home-section-label">Questions &amp; answers</p>
           <h2 id="home-faq-heading" className="mb-4">
             Frequently Asked<br /><span className="home-heading-highlight">Questions</span>
@@ -29,9 +28,7 @@ export default function FAQSection({ programFaqs = [] }: { programFaqs?: typeof 
           {items.map(({ question, answer }) => (
             <AccordionItem key={question} value={question}>
               <AccordionTrigger className="items-center hover:no-underline">
-                <span className="home-faq-question">{question}</span>
-                <Plus className="home-faq-icon home-faq-icon-plus" aria-hidden="true" />
-                <Minus className="home-faq-icon home-faq-icon-minus" aria-hidden="true" />
+                {question}
               </AccordionTrigger>
               <AccordionContent className="text-muted-foreground">{answer}</AccordionContent>
             </AccordionItem>

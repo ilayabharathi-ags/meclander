@@ -1,13 +1,12 @@
 .mec-landing main > section.home-faq-section.home-faq-light,
 .mec-landing main .program-detail-page > section.home-faq-section.home-faq-light {
   color-scheme: light;
-  --home-ink: var(--mec-light-ink);
-  --home-muted: var(--mec-light-muted);
+  --home-ink: #000;
+  --home-muted: #000;
   --foreground: var(--home-ink);
   --muted-foreground: var(--home-muted);
   --mec-background: #fff;
   --mec-text: var(--home-ink);
-  --mec-secondary-text: var(--home-muted);
   background: #fff !important;
   color: var(--home-ink);
   min-height: auto;
@@ -19,9 +18,8 @@
   color: var(--home-ink);
 }
 
-.mec-landing main #faq.home-faq-section.home-faq-light h2 .home-heading-highlight::after {
-  content: none !important;
-  background: transparent !important;
+.mec-landing .home-faq-section.home-faq-light .home-heading-highlight::after {
+  background: transparent;
 }
 
 .mec-landing .home-faq-section.home-faq-light .home-section-label {
@@ -41,55 +39,23 @@
   font-size: calc(var(--type-description) * 1.2);
 }
 
-.mec-landing .home-faq-light .home-faq-list {
-  width: min(100%, 64rem);
-  margin-inline: auto;
-}
-
 .mec-landing .home-faq-light .home-faq-list [data-slot="accordion-item"] {
   border-bottom: 0;
 }
 
 .mec-landing .home-faq-light .home-faq-list button {
-  align-items: center;
-  gap: 2rem;
-  width: 100%;
-  min-height: clamp(4.5rem, 6vw, 5.75rem);
-  padding: clamp(1.25rem, 1.75vw, 1.65rem) 0.25rem;
+  gap: 1rem;
+  min-height: clamp(4.25rem, 5.5vw, 6rem);
+  padding: clamp(1rem, 1.6vw, 1.625rem) 0.25rem;
   color: var(--home-ink);
-  font-size: clamp(1.125rem, 1.45vw, 1.4375rem);
-  font-weight: 300;
-  line-height: 1.38;
-  text-decoration: none;
-  transition: opacity 160ms ease;
+  font-size: var(--type-card);
+  font-weight: 400;
+  line-height: 1.35;
 }
 
-.mec-landing .home-faq-light .home-faq-list button:hover {
-  opacity: 0.72;
-  text-decoration: none;
-}
-
-.mec-landing .home-faq-light .home-faq-question {
-  flex: 1;
-  min-width: 0;
-  text-align: left;
-}
-
-.mec-landing .home-faq-light .home-faq-list button [data-slot="accordion-trigger-icon"] {
-  display: none !important;
-}
-
-.mec-landing .home-faq-light .home-faq-list button .home-faq-icon {
-  flex-shrink: 0;
-  width: 1.5rem;
-  height: 1.5rem;
-  color: var(--home-ink);
-  stroke-width: 1.6;
-}
-
-.mec-landing .home-faq-light .home-faq-list button[aria-expanded="false"] .home-faq-icon-minus,
-.mec-landing .home-faq-light .home-faq-list button[aria-expanded="true"] .home-faq-icon-plus {
-  display: none;
+.mec-landing .home-faq-light .home-faq-list button svg {
+  width: 1.375rem;
+  height: 1.375rem;
 }
 
 .mec-landing .home-faq-light .home-faq-list button:focus-visible {
@@ -98,9 +64,8 @@
 }
 
 .mec-landing .home-faq-light .home-faq-list [data-slot="accordion-content"] > div {
-  padding: 0 3.5rem clamp(1.5rem, 2.2vw, 2rem) 0.25rem;
+  padding: 0 2rem clamp(1.375rem, 2.2vw, 2.125rem) 0.25rem;
   color: var(--home-muted);
-  font-size: clamp(1rem, 1.2vw, 1.1875rem);
-  font-weight: 300;
+  font-size: calc(var(--type-description) * 1.05);
   line-height: 1.65;
 }

@@ -31,14 +31,14 @@ const navigationItems = [
     ],
   },
   {
-    title: 'Campus Life',
-    href: '/campus-life',
+    title: 'About Us',
+    href: '/about',
     description: '',
     items: [],
   },
   {
-    title: 'About',
-    href: '/about',
+    title: 'Campus Life',
+    href: '/campus-life',
     description: '',
     items: [],
   },
@@ -57,9 +57,6 @@ export function Header1() {
   useEffect(() => {
     if (!isOpen) return;
 
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return;
       setOpen(false);
@@ -74,7 +71,6 @@ export function Header1() {
     desktop.addEventListener('change', closeOnDesktop);
     window.addEventListener('keydown', closeOnEscape);
     return () => {
-      document.body.style.overflow = prevOverflow;
       desktop.removeEventListener('change', closeOnDesktop);
       window.removeEventListener('keydown', closeOnEscape);
     };
@@ -243,7 +239,7 @@ export function Header1() {
             prefetch={false}
             aria-current={isContactPage ? 'page' : undefined}
           >
-            Contact
+            Contact Us
           </Link>
           <span className="mec-apply-link">TNEA Code 1203</span>
           <Button
@@ -338,7 +334,7 @@ export function Header1() {
             aria-current={isContactPage ? 'page' : undefined}
             onClick={() => setOpen(false)}
           >
-            <span>Contact</span>
+            <span>Contact Us</span>
             <ArrowRight className="mec-mobile-secondary-arrow" aria-hidden="true" />
           </Link>
         </div>

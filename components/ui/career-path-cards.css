@@ -13,7 +13,7 @@
 .mec-career-portrait-note { position: absolute; right: 0.375rem; bottom: 2.5rem; background:var(--mec-background); padding: 0.75rem 1rem; border: 1px solid #e6e6df; border-radius: 0.5rem; transform: rotate(-6deg); }
 .mec-career-divider { display: flex; justify-content: space-between; border-top: 1px solid #deded7; padding: 1.375rem 0; margin-top: 2rem; color:var(--mec-secondary-text); }
 .mec-path-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.125rem; scroll-margin-top: 6.25rem; }
-.mec-path-card { display: flex; flex-direction: column; position: relative; overflow: hidden; border: 1px solid rgb(0 0 0 / 5%); border-radius: 1.25rem; color: var(--mec-light-ink); min-height: 24.6875rem; }
+.mec-path-card { display: flex; flex-direction: column; position: relative; overflow: hidden; border: 1px solid rgb(0 0 0 / 5%); border-radius: 1.25rem; color: #111; min-height: 24.6875rem; }
 .mec-path-card--startup { background: #f2f3ee; }
 .mec-path-card--leadership { background: #fff4d9; }
 .mec-path-card--software { background: #eff6ff; }
@@ -70,7 +70,7 @@
   padding:0.1875rem 0.5625rem;
   border-radius:0.5625rem;
   background:var(--lime);
-  color:var(--mec-light-ink);
+  color:#172014;
 }
 .mec-career-outcome-copy h3 { margin:0; }
 .mec-career-outcome-control { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:grid; place-items:center; border-radius:50%; background:#e9f9c7; color:var(--mec-text); width:clamp(3.75rem,6vw,6rem); height:clamp(3.75rem,6vw,6rem); cursor:pointer; }
@@ -195,146 +195,5 @@
     margin-top: 0.25rem;
     font-size: 0.78125rem;
     line-height: 1.3;
-  }
-}
-
-/* Staggered static pastel pathway cards (no video) */
-.mec-outcome-static-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-items: end;
-  gap: clamp(1rem, 1.5vw, 1.5rem);
-  width: min(100%, 84rem);
-  margin: 0 auto;
-  padding: 0;
-  list-style: none;
-}
-
-.mec-outcome-static-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  position: relative;
-  overflow: hidden;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 1.125rem;
-  box-shadow: 0 12px 30px -20px rgba(0, 0, 0, 0.2);
-  color: #141517;
-}
-
-.mec-outcome-static-card--startup {
-  background-color: #dfe3e6 !important;
-  min-height: clamp(29rem, 35vw, 33rem);
-}
-
-.mec-outcome-static-card--leadership {
-  background-color: #f8d9ad !important;
-  min-height: clamp(22.5rem, 26.5vw, 24.5rem);
-}
-
-.mec-outcome-static-card--software {
-  background-color: #cbe0fb !important;
-  min-height: clamp(20.5rem, 24vw, 22.5rem);
-}
-
-.mec-outcome-static-card--study {
-  background-color: #dfc2fb !important;
-  min-height: clamp(27.5rem, 33vw, 30.5rem);
-}
-
-.mec-outcome-static-copy {
-  padding: clamp(1.35rem, 1.8vw, 1.75rem) clamp(1.25rem, 1.6vw, 1.55rem) 0.5rem;
-}
-
-.mec-landing .mec-outcome-static-card .mec-outcome-static-label {
-  margin: 0 0 0.875rem !important;
-  color: #494d52 !important;
-  font-size: 0.6875rem !important;
-  font-weight: 500 !important;
-  line-height: 1.3 !important;
-  letter-spacing: 0.1em !important;
-  text-transform: uppercase !important;
-}
-
-.mec-landing .mec-outcome-static-card h3 {
-  margin: 0 !important;
-  color: #141517 !important;
-  font-size: clamp(1.3rem, 1.65vw, 1.625rem) !important;
-  font-weight: 500 !important;
-  line-height: 1.12 !important;
-  letter-spacing: -0.025em !important;
-}
-
-.mec-landing .mec-outcome-static-card .mec-outcome-static-desc {
-  margin: 0.95rem 0 0 !important;
-  color: #2d3035 !important;
-  font-size: clamp(0.84375rem, 0.96vw, 0.9375rem) !important;
-  font-weight: 300 !important;
-  line-height: 1.48 !important;
-}
-
-.mec-outcome-static-media {
-  margin-top: auto;
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  padding-top: 0.75rem;
-}
-
-.mec-outcome-static-media img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  object-position: center bottom;
-}
-
-.mec-outcome-static-card--startup .mec-outcome-static-media img {
-  width: 90%;
-  max-height: 13.5rem;
-}
-
-.mec-outcome-static-card--leadership .mec-outcome-static-media img {
-  width: 68%;
-  max-height: 10.5rem;
-}
-
-.mec-outcome-static-card--software .mec-outcome-static-media img {
-  width: 82%;
-  max-height: 8.5rem;
-  mix-blend-mode: multiply;
-}
-
-.mec-outcome-static-card--study .mec-outcome-static-media img {
-  width: 100%;
-  max-height: 12.75rem;
-  object-fit: cover;
-}
-
-@media (max-width: 1024px) {
-  .mec-outcome-static-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: stretch;
-  }
-
-  .mec-outcome-static-card--startup,
-  .mec-outcome-static-card--leadership,
-  .mec-outcome-static-card--software,
-  .mec-outcome-static-card--study {
-    min-height: 24rem;
-  }
-}
-
-@media (max-width: 639px) {
-  .mec-outcome-static-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
-  }
-
-  .mec-outcome-static-card--startup,
-  .mec-outcome-static-card--leadership,
-  .mec-outcome-static-card--software,
-  .mec-outcome-static-card--study {
-    min-height: 21.5rem;
   }
 }
