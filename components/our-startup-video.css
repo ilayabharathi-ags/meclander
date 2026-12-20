@@ -63,6 +63,26 @@
   content: none !important;
 }
 
+.ss-section .ss-heading-highlight {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  color: var(--mec-light-ink, #3a3c40);
+}
+
+.ss-section .ss-heading-highlight::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: -0.04em;
+  right: -0.04em;
+  bottom: 0.055em;
+  height: 0.34em;
+  border-radius: 0.125rem;
+  background: var(--lime, #c6ff35);
+  transform: none;
+}
+
 .mec-landing main > section#our-startup-video.ss-section h2.ss-heading + p.ss-subtitle,
 .ss-section .ss-subtitle {
   display: block;

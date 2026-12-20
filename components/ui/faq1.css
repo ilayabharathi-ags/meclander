@@ -16,12 +16,23 @@
 }
 
 .mec-landing .home-faq-section.home-faq-light .home-heading-highlight {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
   color: var(--home-ink);
 }
 
 .mec-landing main #faq.home-faq-section.home-faq-light h2 .home-heading-highlight::after {
-  content: none !important;
-  background: transparent !important;
+  content: '' !important;
+  position: absolute;
+  z-index: -1;
+  left: -0.04em;
+  right: -0.04em;
+  bottom: 0.055em;
+  height: 0.34em;
+  border-radius: 0.125rem;
+  background: var(--lime, #c6ff35) !important;
+  transform: none;
 }
 
 .mec-landing .home-faq-section.home-faq-light .home-section-label {

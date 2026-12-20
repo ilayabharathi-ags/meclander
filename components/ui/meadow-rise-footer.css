@@ -172,7 +172,10 @@
   background: var(--mrf-pill);
 }
 .mec-meadow-footer .mrf-acc .mrf-wi {
-  background: linear-gradient(transparent 80%, var(--mrf-pill) 80%, var(--mrf-pill) 92%, transparent 92%);
+  background: linear-gradient(transparent 62%, var(--mrf-pill) 62%, var(--mrf-pill) 94%, transparent 94%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  border-radius: 0.125rem;
   color: var(--mrf-ink);
 }
 .mec-meadow-footer .mrf-h {

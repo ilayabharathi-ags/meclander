@@ -229,7 +229,7 @@ export default function OurStartupVideo() {
         <h2 id="our-startup-video-heading" className="ss-heading">
           Our Startup
           <br />
-          Showcase.
+          <span className="ss-heading-highlight">Showcase.</span>
         </h2>
         <p className="ss-subtitle">
           MEC shifts engineering education away from passive theory toward shipping real products and founder-led ventures.

@@ -287,18 +287,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.mec-ec-card--step-2 .mec-ec-card-num {
-  font-weight: 400;
-}
-
-.mec-ec-card--step-3 .mec-ec-card-num {
-  font-weight: 600;
-}
-
-.mec-ec-card--step-4 .mec-ec-card-num {
-  font-weight: 700;
-}
-
 .mec-ec-card-tag {
   color: #4b5563;
   font-family: var(--font-primary);

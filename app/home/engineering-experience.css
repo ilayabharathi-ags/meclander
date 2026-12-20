@@ -462,33 +462,34 @@
   }
 }
 
-/* Line 1 ("18 months") is oversized display scale (weight 500).
+/* Line 1 ("18 months") is oversized display scale at weight 400 so its optical stroke
+   thickness matches the smaller weight-500 hero heading (India's first.).
    Line 2 ("of software engineering experience.") matches section h2 size/weight (Find your Vibe.). */
 .mec-landing main :is(.mec-exp-cards-heading, .mec-ruler-heading) .mec-experience-lead {
   display: inline-flex;
   align-items: baseline;
   justify-content: center;
-  gap: 0.22em;
+  gap: 0.24em;
   width: fit-content;
   max-width: 100%;
   font-size: clamp(3.25rem, min(7.2vw, 11.5svh), 6.5rem);
-  font-weight: 500;
+  font-weight: 400;
   line-height: 0.98;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   white-space: nowrap;
   margin-inline: auto;
   margin-bottom: clamp(0.35rem, 0.9svh, 0.65rem);
 }
 .mec-landing main :is(.mec-exp-cards-heading, .mec-ruler-heading) .mec-experience-number {
   font-size: 1em;
-  font-weight: 500;
+  font-weight: 400;
   font-variant-numeric: lining-nums;
   line-height: inherit;
   letter-spacing: inherit;
 }
 .mec-landing main :is(.mec-exp-cards-heading, .mec-ruler-heading) :is(.mec-exp-cards-highlight, .mec-ruler-highlight) {
   font-size: 1em;
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: inherit;
 }
 .mec-landing main :is(.mec-exp-cards-heading, .mec-ruler-heading) .mec-experience-headline-detail {
