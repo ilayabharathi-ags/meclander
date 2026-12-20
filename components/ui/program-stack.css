@@ -16,7 +16,13 @@
 .program-table-wrap { width:100%; }
 .program-table { width:100%; border-collapse:collapse; text-align:left; table-layout:fixed; }
 .program-table th,.program-table td { padding:clamp(0.875rem,2.1svh,1.5rem) 0; vertical-align:middle; }
-.program-table th,.program-table a { font-size:calc(var(--type-body) * 1.1); }
+.program-table th,.program-table a {
+  font-family: var(--font-heading);
+  font-size: clamp(1rem, 4.3vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
 .program-table-course { display:flex; align-items:baseline; gap:1.75rem; padding-right:1.5rem; }
 .program-table-number { flex:0 0 1.5rem; color:var(--mec-secondary-text); font-variant-numeric:tabular-nums; }
 .program-table-name { min-width:0; color:var(--mec-text); overflow-wrap:anywhere; text-wrap:pretty; }
